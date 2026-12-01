@@ -114,6 +114,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:700}
 #footCats a{color:#bdb2a2;text-decoration:none;font-size:14px}
 #footCats a:hover{color:var(--gold)}
 .footwa{color:#8fd8ae;text-decoration:none;font-weight:700}
+.footfb{color:#8db4f2;text-decoration:none;font-weight:700}
 .copy{text-align:center;border-top:1px solid #ffffff14;margin-top:32px;padding:14px;font-size:12.5px;color:#8d8272}
 
 /* floating whatsapp */
