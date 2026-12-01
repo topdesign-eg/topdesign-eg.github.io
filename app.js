@@ -94,6 +94,30 @@
     $("dc").textContent="تصميم إعلان من تصاميم توب ديزاين اليومية.";
     $("dwa").href=wa("عايز تصميم إعلان زي ده: "+it.title);
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+  // real executed work photos (شغل منفذ)
+  var RW=D.real||{items:[],chunks:[]},rshown=PAGE,realP=null;
+  if(!RW.items.length){var rsec=$("realwork");if(rsec)rsec.style.display="none"}
+  function loadReal(){
+    if(realP)return realP;
+    realP=Promise.all(RW.chunks.map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})}));
+    return realP;
+  }
+  function renderReal(){
+    if(!RW.items.length)return;
+    loadReal().then(function(){
+      var vis=RW.items.slice(0,rshown);
+      $("realGrid").innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
+        return '<article class="card" data-rid="'+i+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" alt="شغل منفذ من توب ديزاين" src="'+src+'"></div><div class="t"><b>شغل منفذ</b><span class="c">من ورشة توب ديزاين</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز أطلب شغل زي ده")+'">اطلب زيه</a></div></article>'}).join("");
+      $("rmore").hidden=RW.items.length<=rshown;
+    });
+  }
+  $("rmore").addEventListener("click",function(){rshown+=PAGE;renderReal()});
+  $("realGrid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=RW.items[+c.dataset.rid];
+    $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt="شغل منفذ من توب ديزاين";$("dt").textContent="شغل منفذ";$("dtag").textContent="شغل منفذ";
+    $("dc").textContent="صورة حقيقية من شغل نفذناه في ورشة توب ديزاين.";
+    $("dwa").href=wa("عايز أطلب شغل زي اللي في الصورة");
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+  renderReal();
   renderSocial();
   render();
 })();
