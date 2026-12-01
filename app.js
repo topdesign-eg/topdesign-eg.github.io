@@ -1,22 +1,52 @@
 (function(){
-  const PHONE="201017265996", D=window.TD_ITEMS, PAGE=12;
-  const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
-  document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
-  const govs=["القاهرة","الجيزة","الإسكندرية","الشرقية","الدقهلية","القليوبية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
-  document.getElementById("gov").innerHTML=govs.map(g=>"<option>"+g+"</option>").join("");
-  document.getElementById("type").innerHTML=Object.values(D.cats).map(c=>"<option>"+c+"</option>").join("");
-  let cur="all", shown=PAGE;
-  const f=document.getElementById("filters"), grid=document.getElementById("grid"), more=document.getElementById("more");
-  function render(){
-    f.innerHTML=[["all","الكل"]].concat(Object.entries(D.cats)).map(([k,v])=>'<button type="button" class="'+(k===cur?"on":"")+'" data-k="'+k+'">'+v+"</button>").join("");
-    const list=D.items.filter(i=>cur==="all"||i.cat===cur);
-    grid.innerHTML=list.slice(0,shown).map(i=>'<article class="card"><div class="ph">'+(i.kind==="render"?'<span class="tag">تصميم توضيحي</span>':'<span class="tag real">شغل منفذ</span>')+(i.img?'<img loading="lazy" src="'+(window.TD_IMG||{})[i.img]+'" alt="'+i.title+'">':i.title)+'</div><div class="t"><b>'+i.title+'</b><a target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (رقم "+i.id+")")+'">اطلب تفاصيل</a></div></article>').join("");
-    more.style.display=list.length>shown?"":"none";
+  var PHONE="201017265996",D=window.TD_DATA,PAGE=12,$=function(i){return document.getElementById(i)};
+  var wa=function(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)};
+  var L=window.TD_LOGO;
+  $("logoSm").src=L.sm;$("logoLg").src=L.lg;$("logoFt").src=L.sm;
+  var ic=document.createElement("link");ic.rel="icon";ic.href=L.ico;document.head.appendChild(ic);
+  document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+  var govs=["القاهرة","الجيزة","الإسكندرية","الشرقية","الدقهلية","القليوبية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
+  $("gov").innerHTML=govs.map(function(g){return "<option>"+g+"</option>"}).join("");
+  $("type").innerHTML=D.cats.map(function(c){return "<option>"+c.name+"</option>"}).join("")+"<option>حاجة تانية</option>";
+  var name={};D.cats.forEach(function(c){name[c.key]=c.name});
+  var count={};D.items.forEach(function(i){count[i.cat]=(count[i.cat]||0)+1});
+  $("nProd").textContent="+"+D.items.length;
+  $("catGrid").innerHTML=D.cats.map(function(c){return '<button class="cat" type="button" data-k="'+c.key+'"><img loading="lazy" alt="'+c.name+'" src="'+window.TD_COVERS[c.key]+'"><span>'+c.name+'<small>'+count[c.key]+' تصميم</small></span></button>'}).join("");
+  var cur="all",shown=PAGE,q="",loaded={},loading={};
+  function load(key){ // returns promise, loads image bundles for one category
+    if(loaded[key])return Promise.resolve();
+    if(loading[key])return loading[key];
+    loading[key]=Promise.all(D.chunks[key].map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})})).then(function(){loaded[key]=1});
+    return loading[key];
   }
-  f.addEventListener("click",e=>{const k=e.target.dataset.k;if(k){cur=k;shown=PAGE;render()}});
-  more.addEventListener("click",()=>{shown+=PAGE;render()});
-  document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target);
-    const m="أهلاً توب ديزاين\nالاسم: "+d.get("name")+"\nالمحافظة: "+d.get("gov")+"\nمحتاج: "+d.get("type")+"\nالوضع: "+d.get("stage")+"\nملاحظات: "+(d.get("note")||"-");
-    window.open(wa(m),"_blank")});
+  function list(){return D.items.filter(function(i){return (cur==="all"||i.cat===cur)&&(!q||(i.title+" "+name[i.cat]).indexOf(q)>-1)})}
+  function filters(){$("filters").innerHTML=[{key:"all",name:"الكل"}].concat(D.cats).map(function(c){return '<button type="button" class="'+(c.key===cur?"on":"")+'" data-k="'+c.key+'">'+c.name+"</button>"}).join("")}
+  function pad(n){return ("00"+n).slice(-3)}
+  function render(){
+    var l=list(),vis=l.slice(0,shown);
+    var need=[];vis.forEach(function(i){if(need.indexOf(i.cat)<0)need.push(i.cat)});
+    Promise.all(need.map(load)).then(function(){
+      $("grid").innerHTML=vis.map(function(i){var src=(window.TD_IMG||{})[i.img]||"";
+        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" alt="'+i.title+'" src="'+src+'"></div><div class="t"><b>'+i.title+'</b><a target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
+      $("empty").hidden=l.length>0;
+    });
+    $("more").style.display=l.length>shown?"":"none";
+    $("pTitle").textContent=cur==="all"?"التصميمات":name[cur];
+    filters();
+  }
+  function pick(k){cur=k;shown=PAGE;render()}
+  $("catGrid").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b){pick(b.dataset.k);$("products").scrollIntoView()}});
+  $("filters").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)pick(b.dataset.k)});
+  $("more").addEventListener("click",function(){shown+=PAGE;render()});
+  $("q").addEventListener("input",function(e){q=e.target.value.trim();shown=PAGE;render()});
+  var dlg=$("dlg");
+  $("grid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=D.items.filter(function(i){return i.id==c.dataset.id})[0];
+    $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt=it.title;$("dt").textContent=it.title;$("dtag").textContent=name[it.cat];
+    $("dc").textContent=it.kind==="real"?"شغل منفذ من توب ديزاين.":"بنفصّله على مقاس مكانك بالخامات والألوان اللي تختارها.";
+    $("dwa").href=wa("عايز تفاصيل عن: "+it.title+" (كود TD-"+pad(it.id)+")");
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+  $("dx").addEventListener("click",function(){dlg.close()});dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+  $("form").addEventListener("submit",function(e){e.preventDefault();var d=new FormData(e.target);
+    var m="أهلاً توب ديزاين\nالاسم: "+d.get("name")+"\nالمحافظة: "+d.get("gov")+"\nمحتاج: "+d.get("type")+"\nالوضع: "+d.get("stage")+"\nملاحظات: "+(d.get("note")||"-");window.open(wa(m),"_blank")});
   render();
 })();
