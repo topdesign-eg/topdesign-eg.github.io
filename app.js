@@ -5,21 +5,43 @@
   $("logoSm").src=L.sm;$("logoLg").src=L.lg;$("logoFt").src=L.sm;
   var ic=document.createElement("link");ic.rel="icon";ic.href=L.ico;document.head.appendChild(ic);
   document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
-  var H=window.TD_HERO;if(H){$("heroImg").src=H.main;$("heroImg2").src=H.second;$("heroImg3").src=H.third}
+  var H=window.TD_HERO;if(H){$("heroImg").src=H.main}
   var ws=$("wsGrid");
   if(window.TD_WS){ws.innerHTML=window.TD_WS.map(function(s,i){return '<figure><img loading="lazy" alt="من ورشة توب ديزاين" src="'+s+'"><figcaption>من داخل الورشة</figcaption></figure>'}).join("")}
+
+  // gallery slides: a random mix of all site images on every visit (real work + designs + ads)
+  var POOL=D.pool||[];
+  function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  var GS=shuf(shuf(POOL.filter(function(p){return p.k==="real"})).slice(0,7).concat(
+        shuf(POOL.filter(function(p){return p.k==="render"})).slice(0,4),
+        shuf(POOL.filter(function(p){return p.k==="social"})).slice(0,1)));
+  var slidesEl=$("slides");
+  GS.forEach(function(p){
+    var d=document.createElement("div");d.className="slide gslide";
+    var tag=p.k==="real"?"شغل منفذ":p.k==="social"?"تصميم إعلان":"تصميم توضيحي";
+    var cls=p.k==="real"?"real":p.k==="social"?"gold":"";
+    d.innerHTML='<img class="gimg" alt="'+p.t+'"><div class="gmeta"><span class="tag '+cls+'">'+tag+'</span><b>'+p.t+(p.c?' · '+p.c:'')+'</b><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+p.t)+'">اطلب تفاصيل</a></div>';
+    slidesEl.appendChild(d);
+    p.el=d.querySelector(".gimg");
+  });
+  function ensureSlide(i){
+    var p=GS[i-1];
+    if(!p||p.done)return;p.done=1;
+    var s=document.createElement("script");s.src=p.f;s.onload=function(){p.el.src=(window.TD_IMG||{})[p.i]||""};s.onerror=function(){p.done=0};document.head.appendChild(s);
+  }
 
   // promo slider
   var slides=$("slides"),sd=$("sdots"),nslide=slides.children.length,cur_s=0,paused=false;
   for(var i=0;i<nslide;i++){(function(i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","شريحة "+(i+1));b.addEventListener("click",function(){go(i)});sd.appendChild(b)})(i)}
-  function go(i){cur_s=i;slides.scrollTo({left:-i*slides.clientWidth,behavior:"smooth"});dots()}
+  function go(i){cur_s=i;slides.scrollTo({left:-i*slides.clientWidth,behavior:"smooth"});dots();ensureSlide(i);ensureSlide((i+1)%nslide)}
   function dots(){var bs=sd.children;for(var j=0;j<bs.length;j++)bs[j].className=j===cur_s?"on":""}
-  slides.addEventListener("scroll",function(){var i=Math.round(-slides.scrollLeft/slides.clientWidth);if(i>=0&&i<nslide&&i!==cur_s){cur_s=i;dots()}},{passive:true});
+  slides.addEventListener("scroll",function(){var i=Math.round(-slides.scrollLeft/slides.clientWidth);if(i>=0&&i<nslide&&i!==cur_s){cur_s=i;dots();ensureSlide(i);ensureSlide((i+1)%nslide)}},{passive:true});
   ["pointerdown","touchstart"].forEach(function(e){slides.addEventListener(e,function(){paused=true},{passive:true})});
   ["pointerup","touchend"].forEach(function(e){slides.addEventListener(e,function(){setTimeout(function(){paused=false},6000)},{passive:true})});
   setInterval(function(){if(!paused&&document.visibilityState==="visible")go((cur_s+1)%nslide)},5500);
   window.addEventListener("resize",function(){slides.scrollTo({left:-cur_s*slides.clientWidth})});
   dots();
+  ensureSlide(1);ensureSlide(2);
 
   var govs=["القاهرة","الجيزة","الإسكندرية","الشرقية","الدقهلية","القليوبية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
   $("gov").innerHTML=govs.map(function(g){return "<option>"+g+"</option>"}).join("");
