@@ -71,5 +71,29 @@
   $("dx").addEventListener("click",function(){dlg.close()});dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
   $("form").addEventListener("submit",function(e){e.preventDefault();var d=new FormData(e.target);
     var m="أهلاً توب ديزاين\nالاسم: "+d.get("name")+"\nالمحافظة: "+d.get("gov")+"\nمحتاج: "+d.get("type")+"\nالوضع: "+d.get("stage")+"\nملاحظات: "+(d.get("note")||"-");window.open(wa(m),"_blank")});
+  // social media designs (تصاميم السوشيال): always designs, never شغل منفذ
+  var SOC=D.social||{items:[],chunks:[]},sshown=PAGE,socP=null;
+  if(!SOC.items.length){var ssec=$("social");if(ssec)ssec.style.display="none"}
+  function loadSocial(){
+    if(socP)return socP;
+    socP=Promise.all(SOC.chunks.map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})}));
+    return socP;
+  }
+  function renderSocial(){
+    if(!SOC.items.length)return;
+    loadSocial().then(function(){
+      var vis=SOC.items.slice(0,sshown);
+      $("socialGrid").innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
+        return '<article class="card" data-sid="'+i+'"><div class="ph"><span class="tag gold">تصميم إعلان</span><img loading="lazy" alt="'+it.title+'" src="'+src+'"></div><div class="t"><b>'+it.title+'</b><span class="c">تصاميم السوشيال</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تصميم إعلان زي ده: "+it.title)+'">اطلب تصميم زيه</a></div></article>'}).join("");
+      $("smore").hidden=SOC.items.length<=sshown;
+    });
+  }
+  $("smore").addEventListener("click",function(){sshown+=PAGE;renderSocial()});
+  $("socialGrid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=SOC.items[+c.dataset.sid];
+    $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt=it.title;$("dt").textContent=it.title;$("dtag").textContent="تصاميم السوشيال";
+    $("dc").textContent="تصميم إعلان من تصاميم توب ديزاين اليومية.";
+    $("dwa").href=wa("عايز تصميم إعلان زي ده: "+it.title);
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+  renderSocial();
   render();
 })();
