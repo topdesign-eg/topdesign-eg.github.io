@@ -5,16 +5,29 @@
   $("logoSm").src=L.sm;$("logoLg").src=L.lg;$("logoFt").src=L.sm;
   var ic=document.createElement("link");ic.rel="icon";ic.href=L.ico;document.head.appendChild(ic);
   document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
-  var H=window.TD_HERO;if(H){$("heroImg").src=H.main}
+  var H=window.TD_HERO;if(H){$("heroImg").src=H.main;$("heroImg2").src=H.second;$("heroImg3").src=H.third}
   var ws=$("wsGrid");
   if(window.TD_WS){ws.innerHTML=window.TD_WS.map(function(s,i){return '<figure><img loading="lazy" alt="من ورشة توب ديزاين" src="'+s+'"><figcaption>من داخل الورشة</figcaption></figure>'}).join("")}
+
+  // promo slider
+  var slides=$("slides"),sd=$("sdots"),nslide=slides.children.length,cur_s=0,paused=false;
+  for(var i=0;i<nslide;i++){(function(i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","شريحة "+(i+1));b.addEventListener("click",function(){go(i)});sd.appendChild(b)})(i)}
+  function go(i){cur_s=i;slides.scrollTo({left:-i*slides.clientWidth,behavior:"smooth"});dots()}
+  function dots(){var bs=sd.children;for(var j=0;j<bs.length;j++)bs[j].className=j===cur_s?"on":""}
+  slides.addEventListener("scroll",function(){var i=Math.round(-slides.scrollLeft/slides.clientWidth);if(i>=0&&i<nslide&&i!==cur_s){cur_s=i;dots()}},{passive:true});
+  ["pointerdown","touchstart"].forEach(function(e){slides.addEventListener(e,function(){paused=true},{passive:true})});
+  ["pointerup","touchend"].forEach(function(e){slides.addEventListener(e,function(){setTimeout(function(){paused=false},6000)},{passive:true})});
+  setInterval(function(){if(!paused&&document.visibilityState==="visible")go((cur_s+1)%nslide)},5500);
+  window.addEventListener("resize",function(){slides.scrollTo({left:-cur_s*slides.clientWidth})});
+  dots();
+
   var govs=["القاهرة","الجيزة","الإسكندرية","الشرقية","الدقهلية","القليوبية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
   $("gov").innerHTML=govs.map(function(g){return "<option>"+g+"</option>"}).join("");
   $("type").innerHTML=D.cats.map(function(c){return "<option>"+c.name+"</option>"}).join("")+"<option>حاجة تانية</option>";
   var name={};D.cats.forEach(function(c){name[c.key]=c.name});
   var count={},realc=0;D.items.forEach(function(i){count[i.cat]=(count[i.cat]||0)+1;if(i.kind==="real")realc++});
   $("nProd").textContent="+"+D.items.length;$("nReal").textContent="+"+realc;
-  $("catGrid").innerHTML=D.cats.map(function(c){return '<button class="cat" type="button" data-k="'+c.key+'"><img loading="lazy" alt="'+c.name+'" src="'+window.TD_COVERS[c.key]+'"><span>'+c.name+'<small>'+count[c.key]+' موديل</small></span></button>'}).join("");
+  $("catRow").innerHTML=D.cats.map(function(c){return '<button class="catc" type="button" data-k="'+c.key+'"><img loading="lazy" alt="'+c.name+'" src="'+window.TD_COVERS[c.key]+'"><span>'+c.name+'</span></button>'}).join("");
   $("footCats").innerHTML=D.cats.map(function(c){return '<a href="#products" data-k="'+c.key+'">'+c.name+'</a>'}).join("");
   var cur="all",kind="all",shown=PAGE,q="",loaded={},loading={};
   function load(key){
@@ -43,12 +56,12 @@
     filters();
   }
   function pick(k){cur=k;shown=PAGE;render()}
-  $("catGrid").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b){pick(b.dataset.k);$("products").scrollIntoView()}});
+  $("catRow").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b){pick(b.dataset.k);$("products").scrollIntoView()}});
   $("footCats").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)pick(b.dataset.k)});
   $("filters").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)pick(b.dataset.k)});
   $("kinds").addEventListener("click",function(e){var b=e.target.closest("[data-kind]");if(b){kind=b.dataset.kind;shown=PAGE;render()}});
   $("more").addEventListener("click",function(){shown+=PAGE;render()});
-  $("q").addEventListener("input",function(e){q=e.target.value.trim();shown=PAGE;render()});
+  $("q").addEventListener("input",function(e){q=e.target.value.trim();shown=PAGE;if(q)$("products").scrollIntoView();render()});
   var dlg=$("dlg");
   $("grid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=D.items.filter(function(i){return i.id==c.dataset.id})[0];
     $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt=it.title;$("dt").textContent=it.title;$("dtag").textContent=name[it.cat];
