@@ -18,6 +18,7 @@ h2{font-size:28px;font-weight:800;margin:0;position:relative;padding-bottom:12px
 .btn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:12px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--ink);color:#fff;transition:.15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px #0002}
 .btn.wa{background:var(--wa)}.btn.wa:hover{background:var(--wa2)}
+.btn.fb{background:#1877F2}.btn.fb:hover{background:#0f5fc4}
 .btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
 .btn.light{background:#fff;color:var(--ink)}
 .btn.big{padding:13px 24px;font-size:16.5px;border-radius:14px}
@@ -131,6 +132,7 @@ dialog img{width:100%;display:block;max-height:70vh;object-fit:cover}
   .sec{padding:32px 14px}
   h2{font-size:23px}
   .bar{gap:10px}
+  .bar .btn{padding:9px 13px;font-size:14px}
   .brand span{font-size:16px}
   .hsearch{order:3;flex-basis:100%}
   .slide-in{flex-direction:column-reverse;text-align:center;gap:20px;padding:26px 14px 46px}
