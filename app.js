@@ -5,29 +5,37 @@
   $("logoSm").src=L.sm;$("logoLg").src=L.lg;$("logoFt").src=L.sm;
   var ic=document.createElement("link");ic.rel="icon";ic.href=L.ico;document.head.appendChild(ic);
   document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+  var H=window.TD_HERO;if(H){$("heroImg").src=H.main}
+  var ws=$("wsGrid");
+  if(window.TD_WS){ws.innerHTML=window.TD_WS.map(function(s,i){return '<figure><img loading="lazy" alt="من ورشة توب ديزاين" src="'+s+'"><figcaption>من داخل الورشة</figcaption></figure>'}).join("")}
   var govs=["القاهرة","الجيزة","الإسكندرية","الشرقية","الدقهلية","القليوبية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
   $("gov").innerHTML=govs.map(function(g){return "<option>"+g+"</option>"}).join("");
   $("type").innerHTML=D.cats.map(function(c){return "<option>"+c.name+"</option>"}).join("")+"<option>حاجة تانية</option>";
   var name={};D.cats.forEach(function(c){name[c.key]=c.name});
-  var count={};D.items.forEach(function(i){count[i.cat]=(count[i.cat]||0)+1});
-  $("nProd").textContent="+"+D.items.length;
-  $("catGrid").innerHTML=D.cats.map(function(c){return '<button class="cat" type="button" data-k="'+c.key+'"><img loading="lazy" alt="'+c.name+'" src="'+window.TD_COVERS[c.key]+'"><span>'+c.name+'<small>'+count[c.key]+' تصميم</small></span></button>'}).join("");
-  var cur="all",shown=PAGE,q="",loaded={},loading={};
-  function load(key){ // returns promise, loads image bundles for one category
+  var count={},realc=0;D.items.forEach(function(i){count[i.cat]=(count[i.cat]||0)+1;if(i.kind==="real")realc++});
+  $("nProd").textContent="+"+D.items.length;$("nReal").textContent="+"+realc;
+  $("catGrid").innerHTML=D.cats.map(function(c){return '<button class="cat" type="button" data-k="'+c.key+'"><img loading="lazy" alt="'+c.name+'" src="'+window.TD_COVERS[c.key]+'"><span>'+c.name+'<small>'+count[c.key]+' موديل</small></span></button>'}).join("");
+  $("footCats").innerHTML=D.cats.map(function(c){return '<a href="#products" data-k="'+c.key+'">'+c.name+'</a>'}).join("");
+  var cur="all",kind="all",shown=PAGE,q="",loaded={},loading={};
+  function load(key){
     if(loaded[key])return Promise.resolve();
     if(loading[key])return loading[key];
     loading[key]=Promise.all(D.chunks[key].map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})})).then(function(){loaded[key]=1});
     return loading[key];
   }
-  function list(){return D.items.filter(function(i){return (cur==="all"||i.cat===cur)&&(!q||(i.title+" "+name[i.cat]).indexOf(q)>-1)})}
-  function filters(){$("filters").innerHTML=[{key:"all",name:"الكل"}].concat(D.cats).map(function(c){return '<button type="button" class="'+(c.key===cur?"on":"")+'" data-k="'+c.key+'">'+c.name+"</button>"}).join("")}
+  function list(){return D.items.filter(function(i){return (cur==="all"||i.cat===cur)&&(kind==="all"||i.kind===kind)&&(!q||(i.title+" "+name[i.cat]).indexOf(q)>-1)})}
+  function filters(){
+    $("filters").innerHTML=[{key:"all",name:"الكل"}].concat(D.cats).map(function(c){return '<button type="button" class="'+(c.key===cur?"on":"")+'" data-k="'+c.key+'">'+c.name+"</button>"}).join("");
+    var ks=[["all","الكل"],["real","شغل منفذ"],["render","تصميمات توضيحية"]];
+    $("kinds").innerHTML=ks.map(function(k){return '<button type="button" class="'+(k[0]==="real"?"kreal ":"")+(k[0]===kind?"on":"")+'" data-kind="'+k[0]+'">'+k[1]+"</button>"}).join("");
+  }
   function pad(n){return ("00"+n).slice(-3)}
   function render(){
     var l=list(),vis=l.slice(0,shown);
     var need=[];vis.forEach(function(i){if(need.indexOf(i.cat)<0)need.push(i.cat)});
     Promise.all(need.map(load)).then(function(){
       $("grid").innerHTML=vis.map(function(i){var src=(window.TD_IMG||{})[i.img]||"";
-        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" alt="'+i.title+'" src="'+src+'"></div><div class="t"><b>'+i.title+'</b><a target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
+        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" alt="'+i.title+'" src="'+src+'"></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
       $("empty").hidden=l.length>0;
     });
     $("more").style.display=l.length>shown?"":"none";
@@ -36,7 +44,9 @@
   }
   function pick(k){cur=k;shown=PAGE;render()}
   $("catGrid").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b){pick(b.dataset.k);$("products").scrollIntoView()}});
+  $("footCats").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)pick(b.dataset.k)});
   $("filters").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)pick(b.dataset.k)});
+  $("kinds").addEventListener("click",function(e){var b=e.target.closest("[data-kind]");if(b){kind=b.dataset.kind;shown=PAGE;render()}});
   $("more").addEventListener("click",function(){shown+=PAGE;render()});
   $("q").addEventListener("input",function(e){q=e.target.value.trim();shown=PAGE;render()});
   var dlg=$("dlg");
