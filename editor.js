@@ -520,13 +520,13 @@
         if (id !== "sink") push("upper", { w: cw, y: 1560 });
         rem -= cw; i++;
       }
-      projectName = "مطبخ " + (W / 100) + " سم";
+      projectName = "مطبخ " + (W / 10) + " سم";
     } else if (kind === "wardrobe") {
       push("wardrobe", { w: W, doors: W >= 1800 ? 3 : 2 });
-      projectName = "دولاب ملابس " + (W / 100) + " سم";
+      projectName = "دولاب ملابس " + (W / 10) + " سم";
     } else if (kind === "tv") {
       push("tv", { w: W });
-      projectName = "وحدة شاشة " + (W / 100) + " سم";
+      projectName = "وحدة شاشة " + (W / 10) + " سم";
     } else if (kind === "kids") {
       push("wardrobe", { w: W, h: 1800, d: 500, doors: 2, shelves: 3, name: "دولاب أطفال" });
       push("shelves", { w: 800, h: 900, d: 400, shelves: 2, name: "تسريحة أطفال" });
