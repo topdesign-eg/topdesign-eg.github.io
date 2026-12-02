@@ -204,3 +204,10 @@ section[id]{scroll-margin-top:78px}
 @media(max-width:760px){
   #toTop{bottom:80px;left:14px;width:40px;height:40px}
 }
+
+/* 3D studio CTA */
+.studio-cta{display:flex;align-items:center;gap:16px;justify-content:space-between;background:linear-gradient(135deg,#241a10,#3d2c17);border-radius:20px;padding:24px 22px;text-decoration:none;color:#fff;box-shadow:0 10px 30px #7a5c2e33;flex-wrap:wrap}
+.studio-cta b{font-size:21px;display:block;margin-bottom:6px}
+.studio-cta p{margin:0;color:#e8dcc4;font-size:14px;max-width:560px}
+.studio-btn{flex:none;background:var(--gold);color:#fff;padding:13px 26px;border-radius:99px;font-weight:800;font-size:15px}
+.studio-cta:hover .studio-btn{background:var(--gold2)}
