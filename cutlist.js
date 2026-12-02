@@ -192,8 +192,8 @@
     var s = settings(), output = [];
     hardware = { hingePairs: 0, slideSets: 0, slidingKits: 0, rods: 0, shelfPins: 0, handles: 0, glassArea: 0 };
     var gap = s.doorGap > 0 ? s.doorGap : 3;
-    function push(name, length, width, qty, thickness, edge) {
-      if (length > 0 && width > 0 && qty > 0) output.push({ id: nextId++, name: name, length: Math.round(length), width: Math.round(width), qty: intIn(qty, 1, 999), thickness: thickness, edge: edge || "none" });
+    function push(name, length, width, qty, thickness, edge, groove) {
+      if (length > 0 && width > 0 && qty > 0) output.push({ id: nextId++, name: name, length: Math.round(length), width: Math.round(width), qty: intIn(qty, 1, 999), thickness: thickness, edge: edge || "none", groove: groove || "none" });
     }
     units.forEach(function (unit) {
       var type = normType(unit.product), W = num(unit.width), H = num(unit.height), D = num(unit.depth), T = s.bodyThickness, BT = s.backThickness;
@@ -202,11 +202,12 @@
       var bayWidth = (W - 2 * T - dividers * T) / bays;
       var label = (unit.name || PRODUCT[type]) + " ";
       var isUpper = type === "upper" || type === "trays" || type === "placard";
-      push(label + "جنب يمين", H, D, 1, T, "front");
-      push(label + "جنب شمال", H, D, 1, T, "front");
-      push(label + "قاعدة", W - 2 * T, D, 1, T, "front");
-      if (type !== "oven" || unit.shape === "tower") push(label + "سقف", W - 2 * T, D, 1, T, "front");
-      if (dividers) push(label + "قاطع رأسي", H - 2 * T, D, dividers, T, "front");
+      var backGroove = unit.back ? "long" : "none";
+      push(label + "جنب يمين", H, D, 1, T, "front", backGroove);
+      push(label + "جنب شمال", H, D, 1, T, "front", backGroove);
+      push(label + "قاعدة", W - 2 * T, D, 1, T, "front", backGroove);
+      if (type !== "oven" || unit.shape === "tower") push(label + "سقف", W - 2 * T, D, 1, T, "front", backGroove);
+      if (dividers) push(label + "قاطع رأسي", H - 2 * T, D, dividers, T, "front", backGroove);
       var shelvesPerBay = intIn(unit.shelves, 0, 30);
       if (shelvesPerBay) for (var bay = 0; bay < bays; bay++) {
         var shelfName = type === "shoerack" && unit.shape === "tilt" ? "رف مائل خانة " : "رف خانة ";
@@ -282,13 +283,14 @@
         '<td><input type="number" min="1" data-pkey="thickness" value="' + escapeHtml(part.thickness) + '" aria-label="السُمك"></td>' +
         '<td><select data-pkey="edge">' + edgeChoices.map(function (choice) { return '<option value="' + choice[0] + '" ' + (part.edge === choice[0] ? "selected" : "") + '>' + choice[1] + "</option>"; }).join("") + '</select></td>' +
         '<td class="edge-code">' + (EDGE_CODES[part.edge] || "0") + '</td>' +
+        '<td><select data-pkey="groove">' + [["none", "بدون"], ["long", "ضلع خلفي · م"]].map(function (g) { return '<option value="' + g[0] + '" ' + ((part.groove || "none") === g[0] ? "selected" : "") + '>' + g[1] + "</option>"; }).join("") + '</select></td>' +
         '<td><button class="remove-part" type="button" data-del-part="' + part.id + '" aria-label="حذف القطعة">×</button></td></tr>';
     }).join("");
     $("parts").querySelectorAll("[data-pkey]").forEach(function (element) {
       element.addEventListener("change", function () {
         var row = element.closest("tr"), part = parts.find(function (p) { return p.id == row.dataset.part; });
         if (!part) return;
-        var key = element.dataset.pkey; part[key] = (key === "name" || key === "edge") ? element.value : num(element.value);
+        var key = element.dataset.pkey; part[key] = (key === "name" || key === "edge" || key === "groove") ? element.value : num(element.value);
         if (key === "edge") row.querySelector(".edge-code").textContent = EDGE_CODES[part.edge] || "0";
         persist(); packAndRender();
       });
@@ -348,6 +350,7 @@
     var colors = ["#dfbd78", "#b8d5c2", "#d8b5a7", "#b9cce0", "#d6ca9e", "#c5b3d4", "#a6d2cf"];
     return colors[Math.abs(hash) % colors.length];
   }
+  function cmText(mm) { var v = mm / 10; return (Math.round(v * 10) / 10 % 1 === 0 ? Math.round(v) : Math.round(v * 10) / 10) + ""; }
   function drawSheet(sheet, s) {
     var scale = Math.min(900 / s.stockWidth, 540 / s.stockLength);
     var canvas = document.createElement("canvas");
@@ -358,11 +361,50 @@
     sheet.placed.forEach(function (piece) {
       var x = piece.x * scale, y = piece.y * scale, w = piece.w * scale, h = piece.h * scale;
       ctx.fillStyle = colorFor(piece.item.name); ctx.fillRect(x, y, w, h); ctx.strokeStyle = "#604a2c"; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
-      if (w > 54 && h > 26) {
+      var lengthVertical = !piece.rot;
+      var bandSides = [];
+      if (piece.item.edge === "front") bandSides = lengthVertical ? ["right"] : ["bottom"];
+      else if (piece.item.edge === "two-long") bandSides = lengthVertical ? ["left", "right"] : ["top", "bottom"];
+      else if (piece.item.edge === "all") bandSides = ["left", "right", "top", "bottom"];
+      ctx.strokeStyle = "#8a5a00"; ctx.lineWidth = 3; ctx.lineCap = "round";
+      bandSides.forEach(function (side) {
+        ctx.beginPath();
+        if (side === "left") { ctx.moveTo(x + 2, y + 2); ctx.lineTo(x + 2, y + h - 2); }
+        if (side === "right") { ctx.moveTo(x + w - 2, y + 2); ctx.lineTo(x + w - 2, y + h - 2); }
+        if (side === "top") { ctx.moveTo(x + 2, y + 2); ctx.lineTo(x + w - 2, y + 2); }
+        if (side === "bottom") { ctx.moveTo(x + 2, y + h - 2); ctx.lineTo(x + w - 2, y + h - 2); }
+        ctx.stroke();
+      });
+      ctx.lineCap = "butt";
+      if (piece.item.groove === "long") {
+        ctx.fillStyle = "#8f1d1d"; ctx.font = "bold 9px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        var gx = lengthVertical ? x + 8 : 0, gy = lengthVertical ? 0 : y + 8;
+        var gLen = lengthVertical ? h : w;
+        for (var d = 16; d < gLen - 8; d += 26) {
+          ctx.fillText("م", lengthVertical ? gx : x + d, lengthVertical ? y + d : gy);
+        }
+      }
+      if (w > 34 && h > 18) {
+        ctx.fillStyle = "#241b13"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = "bold 10px Cairo, sans-serif";
+        if (lengthVertical) {
+          if (h > 46 && w > 20) {
+            ctx.save(); ctx.translate(x + w - 9, y + h / 2); ctx.rotate(-Math.PI / 2);
+            ctx.fillText(cmText(piece.item.length), 0, 0); ctx.restore();
+          }
+          if (w > 40) ctx.fillText(cmText(piece.item.width), x + w / 2, y + h - 8);
+        } else {
+          if (w > 40) ctx.fillText(cmText(piece.item.length), x + w / 2, y + 8);
+          if (h > 46 && w > 20) {
+            ctx.save(); ctx.translate(x + 9, y + h / 2); ctx.rotate(-Math.PI / 2);
+            ctx.fillText(cmText(piece.item.width), 0, 0); ctx.restore();
+          }
+        }
+      }
+      if (w > 54 && h > 34) {
         var label = piece.item.name.length > 22 ? piece.item.name.slice(0, 20) + "…" : piece.item.name;
         ctx.fillStyle = "#241b13"; ctx.font = "bold 11px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(label, x + w / 2, y + h / 2); ctx.font = "10px Cairo, sans-serif";
-        ctx.fillText(Math.round(piece.item.length) + "×" + Math.round(piece.item.width), x + w / 2, y + h / 2 + 13);
+        ctx.fillText(label, x + w / 2, y + h / 2);
       }
     });
     return canvas;
@@ -428,7 +470,7 @@
       result.sheets.forEach(function (sheet) {
         globalIndex++;
         markup += '<article class="sheet-card"><div class="sheet-head"><b>لوح ' + globalIndex + ' · سُمك ' + result.thickness + ' مم</b><span>استغلال ' + (sheet.util * 100).toFixed(1) + '٪</span></div>' +
-          '<div class="sheet-canvas-wrap"></div><p class="sheet-foot">الأبعاد: ' + s.stockLength + ' × ' + s.stockWidth + ' مم · القطع: ' + sheet.placed.length + ' · المساحة الفارغة غير المعبأة بلون اللوح.</p></article>';
+          '<div class="sheet-canvas-wrap"></div><p class="sheet-foot">الأبعاد: ' + s.stockLength + ' × ' + s.stockWidth + ' مم · القطع: ' + sheet.placed.length + ' · المقاسات بالسنتيمتر · الخط الذهبي السميك = حافة محار · م = ضلع عليه فحر · المساحة الفارغة بلون اللوح.</p></article>';
       });
     });
     $("sheets").innerHTML = markup || '<p class="micro-note">أضف قطعًا لتظهر خريطة الألواح.</p>';
@@ -446,8 +488,8 @@
     generateParts(); renderParts(); $("results").hidden = false; packAndRender();
   }
   function tableRows() {
-    var rows = [["اسم القطعة", "الطول مم", "العرض مم", "الكمية", "السُمك مم", "الحواف", "رمز الشريط", "إجمالي الحافة م"]];
-    parts.forEach(function (part) { rows.push([part.name, part.length, part.width, part.qty, part.thickness, part.edge, EDGE_CODES[part.edge] || "0", edgeMeters(part).toFixed(3)]); });
+    var rows = [["اسم القطعة", "الطول مم", "العرض مم", "الكمية", "السُمك مم", "الحواف", "رمز الشريط", "فحر (م)", "إجمالي الحافة م"]];
+    parts.forEach(function (part) { rows.push([part.name, part.length, part.width, part.qty, part.thickness, part.edge, EDGE_CODES[part.edge] || "0", (part.groove === "long" ? "م" : "-"), edgeMeters(part).toFixed(3)]); });
     return rows;
   }
   function csvDownload() {
