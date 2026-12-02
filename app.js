@@ -137,6 +137,7 @@
   var RW=D.real||{items:[],chunks:[]},rshown=PAGE,rcat="all";
   if(!RW.items.length){var rsec=$("realwork");if(rsec)rsec.style.display="none"}
   var rcounts={};RW.items.forEach(function(it){if(it.cat)rcounts[it.cat]=(rcounts[it.cat]||0)+1});
+  var rseq={};RW.items.forEach(function(it,ix){var k=it.cat||"";rseq[k]=(rseq[k]||0)+1;it._ix=ix;it._name=(it.cat||"شغل منفذ")+" "+rseq[k];it._code="RW-"+it.img.replace(/^real-/,"")});
   var rcats=Object.keys(rcounts).sort(function(a,b){return rcounts[b]-rcounts[a]});
   function rlist(){return rcat==="all"?RW.items:RW.items.filter(function(it){return it.cat===rcat})}
   function renderRChips(){
@@ -151,18 +152,18 @@
     var l=rlist(),vis=l.slice(0,rshown);
     loadFiles(vis.map(function(it){return it.f})).then(function(){
       $("realGrid").innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
-        var lab=it.cat?it.cat+" · من ورشة توب ديزاين":"من ورشة توب ديزاين";
-        var alt="شغل منفذ"+(it.cat?": "+it.cat:"")+" من توب ديزاين";
-        return '<article class="card" data-rid="'+i+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" decoding="async" alt="'+alt+'" src="'+src+'"></div><div class="t"><b>شغل منفذ</b><span class="c">'+lab+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز أطلب شغل زي ده")+'">اطلب زيه</a></div></article>'}).join("");
+        var lab="من ورشة توب ديزاين · كود "+it._code;
+        var alt=it._name+" — شغل منفذ من توب ديزاين";
+        return '<article class="card" data-rid="'+it._ix+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" decoding="async" alt="'+alt+'" src="'+src+'"></div><div class="t"><b>'+it._name+'</b><span class="c">'+lab+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+it._name+" (كود "+it._code+")")+'">اطلب زيه</a></div></article>'}).join("");
       $("rmore").hidden=l.length<=rshown;
     });
   }
   $("rmore").addEventListener("click",function(){rshown+=PAGE;renderReal()});
   function openReal(it){
-    $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt="شغل منفذ من توب ديزاين";$("dt").textContent="شغل منفذ";$("dtag").textContent=it.cat||"شغل منفذ";
+    $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt=it._name+" — شغل منفذ من توب ديزاين";$("dt").textContent=it._name;$("dtag").textContent=(it.cat||"شغل منفذ")+" · كود "+it._code;
     $("dc").textContent="صورة حقيقية من شغل نفذناه في ورشة توب ديزاين.";
-    $("dwa").href=wa("عايز أطلب شغل زي اللي في الصورة");
-    setShare("?r="+it.img,"شغل منفذ"+(it.cat?": "+it.cat:""));showDlg()}
+    $("dwa").href=wa("عايز تفاصيل عن: "+it._name+" (كود "+it._code+")");
+    setShare("?r="+it.img,it._name+" — شغل منفذ من توب ديزاين");showDlg()}
   $("realGrid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=RW.items[+c.dataset.rid];if(it)openReal(it)});
   // before/after execution series (من الاسكتش للتنفيذ)
   var BA=D.series||{items:[],chunks:[]};
