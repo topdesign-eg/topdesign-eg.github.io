@@ -36,6 +36,7 @@
     { id: "tall", ic: "🚪", name: "دولاب طويل", w: 600, h: 2100, d: 570, doors: 1, shelves: 2 },
     { id: "wardrobe", ic: "👔", name: "بلاكار (دولاب ملابس)", w: 1200, h: 2000, d: 600, doors: 2, shelves: 3 },
     { id: "shelves", ic: "📚", name: "دولاب أرفف", w: 800, h: 2000, d: 350, doors: 0, shelves: 4 },
+    { id: "tv", ic: "📺", name: "وحدة شاشة", w: 1800, h: 500, d: 400, doors: 2, shelves: 1 },
     { id: "panel", ic: "▭", name: "لوح حر", w: 600, h: 400, d: 0, doors: 0, shelves: 0 }
   ];
 
@@ -200,9 +201,31 @@
       if (u.id === selectedId) {
         g.traverse(function (o) { if (o.isMesh) { o.material.emissive = new THREE.Color(0x6a5210); o.material.emissiveIntensity = 0.35; } });
       }
+      if (u.y) g.position.y = u.y / 1000;
       scene.add(g); unitGroups.push(g);
     });
+    if (wallMesh) { scene.remove(wallMesh); wallMesh = null; }
+    var floorUnits = units.filter(function (u) { return u.cat !== "panel"; });
+    if (floorUnits.length) {
+      var maxD = Math.max.apply(null, floorUnits.map(function (u) { return u.d / 1000; }));
+      wallMesh = new THREE.Mesh(new THREE.PlaneGeometry(totalW + 2, 2.8), new THREE.MeshLambertMaterial({ color: 0xece4d2 }));
+      wallMesh.position.set(0, 1.4, -maxD / 2 - 0.015);
+      scene.add(wallMesh);
+    }
     document.getElementById("emptyState").hidden = units.length > 0;
+    updateWa();
+  }
+  var wallMesh = null;
+  function updateWa() {
+    var lines = ["ملخص مشروع «" + projectName + "» من محرر توب ديزاين:"];
+    var totalQty = 0, band = 0;
+    units.forEach(function (u) {
+      lines.push("- " + u.name + ": " + u.w + "×" + u.h + (u.d ? "×" + u.d : "") + " مم");
+      partsOf(u).forEach(function (p) { totalQty += p.qty; band += bandMeters(p); });
+    });
+    lines.push("عدد القطع: " + totalQty + " · شريط حواف تقديري: " + band.toFixed(1) + " م");
+    lines.push("ملحوظة: يلزم اعتماد فني قبل القص.");
+    document.getElementById("waSend").href = "https://wa.me/201017265996?text=" + encodeURIComponent(lines.join("\n"));
   }
   function loop() { requestAnimationFrame(loop); applyCam(); renderer.render(scene, camera); }
 
@@ -279,7 +302,12 @@
       }).join("");
       h('<div class="sect"><b>العناصر في المشهد (' + units.length + ')</b><div class="elist">' + (els || '<div class="hint">لسه مفيش عناصر.</div>') + '</div></div>' +
         '<div class="sect"><b>إضافة من الكتالوج</b><div class="cards">' + cards + '</div></div>' +
+        '<div class="btnrow"><button type="button" class="btn ghost" id="libRestart">ابدأ من جديد (بداية سريعة)</button></div>' +
         '<div class="hint">الكتالوج بيغطي الأنواع الأساسية حاليًا، وأنواع تانية كتير (حوض زاوية، تربو، صفاية، جزامة...) جاية تباعًا زي كيوب كت.</div>');
+      document.getElementById("libRestart").addEventListener("click", function () {
+        units = []; selectedId = null; localStorage.removeItem(WELCOME_DONE);
+        rebuild(); dirty(); closeSheet(); showWelcome();
+      });
       sheetBody.querySelectorAll("[data-add]").forEach(function (b) {
         b.addEventListener("click", function () { addUnit(b.dataset.add); });
       });
@@ -333,13 +361,13 @@
       var extraRows = "";
       if (u.cat !== "panel") {
         extraRows += '<div class="row"><label>عدد الضلف</label><input type="number" id="pDoors" min="0" max="4" value="' + (u.doors || 0) + '"></div>' +
-          '<div class="row"><label>عدد الأرفف</label><input type="number" id="pShelves" min="0" max="8" value="' + (u.shelves || 0) + '"></div>' +
-          '<div class="row"><label>الظهر</label><select id="pGroove"><option value="1"' + (groove ? " selected" : "") + '>مفحار (فحر في الجناب)</option><option value="0"' + (!groove ? " selected" : "") + '>لطش (من بره)</option></select></div>';
+          '<div class="row"><label>عدد الأرفف</label><input type="number" id="pShelves" min="0" max="8" value="' + (u.shelves || 0) + '"></div>';
       }
-      h('<div class="sect"><b>' + esc(u.name) + '</b></div><div class="rows">' + dimRows + codeRows + extraRows +
+      var advRows = (u.cat !== "panel" ? '<div class="row"><label>الظهر</label><select id="pGroove"><option value="1"' + (groove ? " selected" : "") + '>مفحار (فحر في الجناب)</option><option value="0"' + (!groove ? " selected" : "") + '>لطش (من بره)</option></select></div>' : "") + codeRows;
+      h('<div class="sect"><b>' + esc(u.name) + '</b></div><div class="rows">' + dimRows + extraRows +
         '<div class="row"><label>ملاحظات</label><input type="text" id="pNotes" value="' + esc(u.notes || "") + '" placeholder="مثال: تتفتح شمال"></div></div>' +
-        '<div class="btnrow"><button type="button" class="btn ghost" id="pDup">نسخ الوحدة</button><button type="button" class="btn danger" id="pDel">حذف الوحدة</button></div>' +
-        '<div class="hint">الأكواد هي لغة الورشة (نفس أكواد كيوب كت): O داير، I طول، II طولين، ومضاف ليها M لما يكون فيه فحر.</div>');
+        '<details class="adv"><summary>إعدادات متقدمة (أكواد الشريط والفحر — للورشة)</summary><div class="rows" style="margin-top:10px">' + advRows + "</div></details>" +
+        '<div class="btnrow"><button type="button" class="btn ghost" id="pDup">نسخ الوحدة</button><button type="button" class="btn danger" id="pDel">حذف الوحدة</button></div>');
       function read() {
         var W = +document.getElementById("pW").value, Hv = +document.getElementById("pH").value;
         if (W >= 100 && W <= 3000) u.w = Math.round(W);
@@ -398,18 +426,98 @@
   function addUnit(catId) {
     var c = CATALOG.filter(function (x) { return x.id === catId; })[0];
     if (!c) return;
-    var u = {
-      id: "u" + nextId++, cat: c.id, name: c.name + " " + (units.filter(function (x) { return x.cat === c.id; }).length + 1),
-      w: c.w, h: c.h, d: c.d, doors: c.doors, shelves: c.shelves, drawers: c.drawers || 0,
-      mat: defaults.mat, color: defaults.color, groove: true, notes: ""
-    };
+    var u = mkUnit(c, {});
     units.push(u); selectedId = u.id;
     rebuild(); dirty(); openSheet("props");
   }
+  function mkUnit(c, over) {
+    var u = {
+      id: "u" + nextId++, cat: c.id, name: c.name + " " + (units.filter(function (x) { return x.cat === c.id; }).length + 1),
+      w: c.w, h: c.h, d: c.d, doors: c.doors, shelves: c.shelves, drawers: c.drawers || 0,
+      mat: defaults.mat, color: defaults.color, groove: true, notes: "", y: 0
+    };
+    for (var k in over) u[k] = over[k];
+    return u;
+  }
+  function catOf(id) { return CATALOG.filter(function (x) { return x.id === id; })[0]; }
+
+  /* ============ البداية السريعة (تصميم جاهز على طول) ============ */
+  var WELCOME_DONE = "td_editor_welcome";
+  var welcome = document.getElementById("welcome"), wBody = document.getElementById("wBody"), wTitle = document.getElementById("wTitle"), wSub = document.getElementById("wSub");
+  function showWelcome() {
+    if (units.length || localStorage.getItem(WELCOME_DONE)) { welcome.hidden = true; return; }
+    welcome.hidden = false;
+    wTitle.textContent = "بتصمم إيه النهارده؟";
+    wSub.textContent = "اختار وإحنا نجهزلك التصميم على طول";
+    var types = [
+      ["kitchen", "🍳", "مطبخ", "وحدات سفلية وعلوية جاهزة على مقاس حيطتك"],
+      ["wardrobe", "👔", "دولاب ملابس", "بلاكار بضلف وأرفف على العرض اللي تحدده"],
+      ["tv", "📺", "وحدة شاشة", "وحدة تلفزيون بضلف وأرفف"],
+      ["kids", "🧸", "غرفة أطفال", "دولاب + تسريحة صغيرة"]
+    ];
+    wBody.innerHTML = types.map(function (t) {
+      return '<button type="button" class="wbig" data-wt="' + t[0] + '"><span class="ic">' + t[1] + '</span><span><b>' + t[2] + "</b><small>" + t[3] + "</small></span></button>";
+    }).join("");
+    wBody.querySelectorAll("[data-wt]").forEach(function (b) {
+      b.addEventListener("click", function () { welcomeSize(b.dataset.wt); });
+    });
+  }
+  function welcomeSize(kind) {
+    var conf = {
+      kitchen: ["عرض الحيطة كام سم تقريبًا؟", "هنوزع عليه وحدات مطبخ جاهزة", [120, 180, 240, 300, 360]],
+      wardrobe: ["عرض الدولاب كام سم؟", "هنجهز بلاكار بالعرض ده", [100, 150, 200, 250]],
+      tv: ["عرض وحدة الشاشة كام سم؟", "هنجهزها بالعرض ده", [120, 160, 180, 220]],
+      kids: ["عرض الدولاب كام سم؟", "دولاب أطفال + تسريحة", [100, 120, 150]]
+    }[kind];
+    wTitle.textContent = conf[0]; wSub.textContent = conf[1];
+    wBody.innerHTML = '<div class="wchips">' + conf[2].map(function (v) {
+      return '<button type="button" class="wchip" data-wv="' + v + '">' + v + "</button>";
+    }).join("") + "</div>";
+    wBody.querySelectorAll("[data-wv]").forEach(function (b) {
+      b.addEventListener("click", function () { compose(kind, +b.dataset.wv * 10); });
+    });
+  }
+  function compose(kind, W) {
+    var added = [];
+    function push(catId, over) { var u = mkUnit(catOf(catId), over || {}); units.push(u); added.push(u); return u; }
+    if (kind === "kitchen") {
+      var rem = W;
+      var seq = rem >= 1400 ? ["sink", "drawers", "base"] : ["base", "drawers"];
+      var i = 0;
+      while (rem >= 600) {
+        var id = seq[i % seq.length];
+        var cw = id === "sink" ? 800 : 600;
+        if (cw > rem) { id = "base"; cw = 600; }
+        var bu = push(id, { w: cw });
+        if (id !== "sink") push("upper", { w: cw, y: 1560 });
+        rem -= cw; i++;
+      }
+      projectName = "مطبخ " + (W / 100) + " سم";
+    } else if (kind === "wardrobe") {
+      push("wardrobe", { w: W, doors: W >= 1800 ? 3 : 2 });
+      projectName = "دولاب ملابس " + (W / 100) + " سم";
+    } else if (kind === "tv") {
+      push("tv", { w: W });
+      projectName = "وحدة شاشة " + (W / 100) + " سم";
+    } else if (kind === "kids") {
+      push("wardrobe", { w: W, h: 1800, d: 500, doors: 2, shelves: 3, name: "دولاب أطفال" });
+      push("shelves", { w: 800, h: 900, d: 400, shelves: 2, name: "تسريحة أطفال" });
+      projectName = "غرفة أطفال";
+    }
+    if (added.length) selectedId = added[0].id;
+    document.getElementById("projectName").value = projectName;
+    localStorage.setItem(WELCOME_DONE, "1");
+    welcome.hidden = true;
+    rebuild(); dirty();
+  }
+  document.getElementById("wSkip").addEventListener("click", function () {
+    localStorage.setItem(WELCOME_DONE, "1"); welcome.hidden = true;
+  });
 
   /* ============ تشغيل ============ */
   document.getElementById("projectName").addEventListener("change", function (e) { projectName = e.target.value.trim() || "مشروع جديد"; dirty(); });
   load();
   document.getElementById("projectName").value = projectName;
   resize(); rebuild(); loop();
+  showWelcome();
 })();
