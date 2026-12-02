@@ -2,6 +2,13 @@
 (function(){
 "use strict";
 var WA_NUM="201017265996";
+var TD_API=""; /* Apps Script exec URL - يتحط بعد نشر السكربت */
+var TD_TOKEN="TD-ADMIN-9F3K7";
+function postTD(payload){
+ if(!TD_API)return;
+ payload.token=TD_TOKEN;
+ try{fetch(TD_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});}catch(e){}
+}
 var LOGO="https://github.com/user-attachments/assets/f8313acf-79b1-4f54-88a6-8f6a1acc9121";
 document.getElementById("logoSm").src=LOGO;
 
@@ -531,7 +538,13 @@ document.getElementById("roomPhotos").addEventListener("change",function(ev){
  });
  ev.target.value="";
 });
-/* send: native share with files on mobile, wa.me fallback elsewhere */
+/* send: log order to the admin sheet, then native share with files on mobile, wa.me fallback elsewhere */
+document.getElementById("sendWa").addEventListener("click",function(){
+ postTD({action:"order",order:{ref:REF,product:PRODUCTS[S.product].name,shape:PRODUCTS[S.product].shapes[S.shape],
+  dims:dimText(),material:nameOf(MATS,S.material),color:nameOf(COLORS,S.color),
+  counter:S.product==="kitchen"?nameOf(COUNTERS,S.counter):"",parts:partsText(),
+  handles:nameOf(HANDLES,S.handles),extras:extrasText(),photos:roomFiles.length,summary:msgText()}});
+});
 document.getElementById("sendWa").addEventListener("click",function(ev){
  if(!navigator.canShare)return; /* fallback: anchor opens wa.me with the text summary */
  ev.preventDefault();
@@ -581,4 +594,24 @@ function rebuildAll(){
  buildWarn();buildSummary();rebuild3D();
 }
 resize();rebuildAll();loop();
+/* dynamic library + visit ping (active once TD_API is set) */
+if(TD_API){
+ var cbn="tdlib"+Date.now();
+ window[cbn]=function(d){
+  delete window[cbn];
+  if(d&&d.ok&&d.rows){
+   var lib={material:[],color:[],counter:[],handle:[]};
+   d.rows.slice(1).forEach(function(r){if(String(r[5])==="1"&&lib[r[0]])lib[r[0]].push(r);});
+   if(lib.material.length){MATS.length=0;lib.material.forEach(function(r){MATS.push([r[1],r[2],r[3],parseFloat(r[4])||.45]);});}
+   if(lib.color.length){COLORS.length=0;lib.color.forEach(function(r){COLORS.push([r[1],r[2],r[4]]);});}
+   if(lib.counter.length){COUNTERS.length=0;lib.counter.forEach(function(r){COUNTERS.push([r[1],r[2],r[4]]);});}
+   if(lib.handle.length){HANDLES.length=0;lib.handle.forEach(function(r){HANDLES.push([r[1],r[2]]);});}
+   rebuildAll();
+  }
+ };
+ var sc=document.createElement("script");
+ sc.src=TD_API+"?what=materials&callback="+cbn;
+ document.body.appendChild(sc);
+ postTD({action:"hit",page:"studio",ref2:String(document.referrer||"").slice(0,200)});
+}
 })();
