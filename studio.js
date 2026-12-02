@@ -2,12 +2,23 @@
 (function(){
 "use strict";
 var WA_NUM="201017265996";
-var TD_API="https://script.google.com/macros/s/AKfycbxwvn09ITaUcgNhoJpWYBmQaceQ_M82UDmHiUrhjr1QVQV8tiLwRsL-mr_eNkUD2LU8/exec"; /* Apps Script exec URL - يتحط بعد نشر السكربت */
+var TD_API="https://script.google.com/macros/s/AKfycbxwvn09ITaUcgNhoJpWYBmQaceQ_M82UDmHiUrhjr1QVQV8tiLwRsL-mr_eNkUD2LU8/exec"; /* Apps Script exec URL */
+var TD_WORKER="https://td-proxy.muhammadalsadiqibrahim.workers.dev/"; /* بروكسي كلاودفلير - مسار أساسي لأن شبكات كتير في مصر بتحجب script.google.com */
 var TD_TOKEN="TD-ADMIN-9F3K7";
 function postTD(payload){
  if(!TD_API)return;
  payload.token=TD_TOKEN;
- try{fetch(TD_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});}catch(e){}
+ var body=JSON.stringify(payload);
+ try{
+  var ctl=new AbortController(),tmo=setTimeout(function(){ctl.abort();},20000);
+  fetch(TD_WORKER,{method:"POST",headers:{"Content-Type":"text/plain"},body:body,signal:ctl.signal})
+   .then(function(r){clearTimeout(tmo);if(!r.ok)throw 0;return r.json();})
+   .catch(function(){
+    clearTimeout(tmo);
+    try{fetch(TD_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:body});}catch(e){}
+    try{fetch("https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(TD_API),{method:"POST",headers:{"Content-Type":"text/plain"},body:body});}catch(e){}
+   });
+ }catch(e){}
 }
 var LOGO="https://github.com/user-attachments/assets/f8313acf-79b1-4f54-88a6-8f6a1acc9121";
 document.getElementById("logoSm").src=LOGO;
@@ -609,9 +620,11 @@ if(TD_API){
    rebuildAll();
   }
  };
- var sc=document.createElement("script");
- sc.src=TD_API+"?what=materials&callback="+cbn;
- document.body.appendChild(sc);
+ fetch(TD_WORKER+"?what=materials").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){if(window[cbn])window[cbn](d);}).catch(function(){
+  var sc=document.createElement("script");
+  sc.src=TD_API+"?what=materials&callback="+cbn;
+  document.body.appendChild(sc);
+ });
  postTD({action:"hit",page:"studio",ref2:String(document.referrer||"").slice(0,200)});
 }
 })();
