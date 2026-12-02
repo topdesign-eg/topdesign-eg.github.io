@@ -200,13 +200,17 @@
     if(!SK.items.length)return;
     loadFiles(SK.items.map(function(it){return it.f})).then(function(){
       $("skGrid").innerHTML=SK.items.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
-        return '<article class="card" data-kid="'+i+'"><div class="ph"><span class="tag'+(it.design?"":" real")+'">'+(it.design?"تصميم توضيحي":"اسكتش")+'</span><img loading="lazy" decoding="async" alt="اسكتش من توب ديزاين" src="'+src+'"></div><div class="t"><b>'+(it.design?"تصميم توضيحي":"اسكتش")+'</b><span class="c">من تخطيطات توب ديزاين</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تنفيذ تصميم زي ده")+'">اطلب تنفيذه</a></div></article>'}).join("");
+        var tag=it.aisk?"تصميم اسكتش":it.design?"تصميم توضيحي":"اسكتش";
+        var ttl=it.title||tag;
+        var sub=it.aisk?"تصميم بالكمبيوتر · المقاسات استرشادية مش تنفيذية":"من تخطيطات توب ديزاين";
+        return '<article class="card" data-kid="'+i+'"><div class="ph"><span class="tag'+(it.design?"":" real")+'">'+tag+'</span><img loading="lazy" decoding="async" alt="'+ttl+' - تصميم اسكتش من توب ديزاين" src="'+src+'"></div><div class="t"><b>'+ttl+'</b><span class="c">'+sub+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تنفيذ تصميم زي: "+ttl)+'">اطلب تنفيذه</a></div></article>'}).join("");
     });
   }
   $("skGrid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=SK.items[+c.dataset.kid];
-    $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt="اسكتش من توب ديزاين";$("dt").textContent=it.design?"تصميم توضيحي":"اسكتش";$("dtag").textContent="اسكتشات";
-    $("dc").textContent=it.design?"تصميم توضيحي من توب ديزاين، مش شغل منفذ.":"اسكتش تخطيطي بيبدأ منه الشغل قبل التصنيع في ورشتنا.";
-    $("dwa").href=wa("عايز تنفيذ تصميم زي اللي في الصورة");
+    var ttl=it.title||(it.aisk?"تصميم اسكتش":it.design?"تصميم توضيحي":"اسكتش");
+    $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt=ttl;$("dt").textContent=ttl;$("dtag").textContent="اسكتشات";
+    $("dc").textContent=it.aisk?"تصميم اسكتش توضيحي من توب ديزاين، مش شغل منفذ. المقاسات اللي عليه استرشادية، والتنفيذ بيبقى على مقاس مكانك بالظبط.":it.design?"تصميم توضيحي من توب ديزاين، مش شغل منفذ.":"اسكتش تخطيطي بيبدأ منه الشغل قبل التصنيع في ورشتنا.";
+    $("dwa").href=wa("عايز تنفيذ تصميم زي: "+ttl);
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
   var toTop=$("toTop");
   if(toTop){
