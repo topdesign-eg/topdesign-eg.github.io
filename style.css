@@ -168,3 +168,14 @@ dialog img{width:100%;display:block;max-height:70vh;object-fit:cover}
   .gslide{min-height:360px}
   .gmeta{padding:56px 14px 40px}
 }
+
+/* anchor offset for sticky header */
+section[id]{scroll-margin-top:78px}
+
+/* faq */
+#faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;max-width:780px}
+#faq summary{cursor:pointer;font-weight:800;font-size:15.5px;padding:14px 16px;list-style:none;position:relative;padding-left:44px}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary:after{content:"+";position:absolute;left:16px;top:11px;font-size:20px;color:var(--gold2);font-weight:900}
+#faq details[open] summary:after{content:"–"}
+#faq details p{margin:0;padding:0 16px 14px;color:var(--ink2);font-size:14.5px}
