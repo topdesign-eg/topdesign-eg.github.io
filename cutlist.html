@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قائمة القص وحساب الألواح | توب ديزاين</title>
+<meta name="description" content="أنشئ قائمة قطع مبدئية لوحدات المطبخ والدولاب والدريسنج والتلفزيون، وراجع توزيع القطع على ألواح الخشب قبل اعتماد القص.">
+<meta name="theme-color" content="#1f1a16">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=20261202-cutlist">
+<link rel="stylesheet" href="cutlist.css?v=20261202-cutlist">
+</head>
+<body class="cutlist-page">
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/"><img src="https://github.com/user-attachments/assets/f8313acf-79b1-4f54-88a6-8f6a1acc9121" width="46" height="46" alt="شعار توب ديزاين"><span>توب ديزاين<small>قائمة القص للورشة</small></span></a>
+  <a class="btn ghost" href="/">المعرض</a><a class="btn ghost" href="/studio.html">استوديو التصميم</a>
+</div></header>
+<main class="wrap cut-wrap">
+  <section class="cut-hero">
+    <span class="kicker">أداة مساعدة للورشة</span>
+    <h1>قائمة القطع وتوزيعها على الألواح</h1>
+    <p>ابدأ من مقاسات الوحدة، راجع القطع، وبعدها شوف توزيعًا مبدئيًا على ألواح الخامة.</p>
+    <div class="cut-alert"><b>تنبيه فني:</b> الحسابات والرصّ تقديرية وليست رسومات تصنيع معتمدة أو تسلسل قص. راجع الخلوصات والتجميع واتجاه العروق وعرض المنشار وخصم الحواف مع الفني قبل القص؛ الرص مستطيلات ثنائي الأبعاد وقد لا يعطي أقل هدر.</div>
+  </section>
+  <section class="cut-card">
+    <div class="card-head"><div><h2>١. بيانات الوحدات</h2><p>كل الأبعاد بالملليمتر. تقدر تضيف أكثر من وحدة للمشروع.</p></div><div class="head-actions"><button id="importDesigner" class="btn ghost" type="button">قراءة مقاسات المصمم</button><button id="addUnit" class="btn gold" type="button">＋ إضافة وحدة</button></div></div>
+    <div id="designerHint" class="hint" hidden></div><div id="units" class="units"></div>
+  </section>
+  <section class="cut-card">
+    <div class="card-head"><div><h2>٢. إعدادات اللوح والخامة</h2><p>القيم الابتدائية أمثلة قابلة للتعديل لكل مشروع.</p></div></div>
+    <div class="settings-grid">
+      <label>طول اللوح (مم)<input id="stockLength" type="number" min="100" value="2440"></label><label>عرض اللوح (مم)<input id="stockWidth" type="number" min="100" value="1220"></label>
+      <label>سُمك جسم الوحدة (مم)<input id="bodyThickness" type="number" min="1" value="18"></label><label>سُمك الظهر (مم)<input id="backThickness" type="number" min="1" value="3"></label>
+      <label>عرض شفرة المنشار (مم)<input id="kerf" type="number" min="0" step="0.1" value="3"></label><label>سُمك شريط الحافة (مم)<input id="edgeThickness" type="number" min="0" step="0.1" value="1"></label>
+      <label>سعر لوح الجسم (جنيه، اختياري)<input id="sheetPrice" type="number" min="0" step="0.01" placeholder="اتركه فارغًا لو مش عايز سعر"></label><label>سعر لوح الظهر (جنيه، اختياري)<input id="backSheetPrice" type="number" min="0" step="0.01" placeholder="مطلوب لو فيه ظهر مختلف"></label>
+      <label>سعر متر الحافة (جنيه، اختياري)<input id="edgePrice" type="number" min="0" step="0.01" placeholder="اتركه فارغًا لو مش عايز سعر"></label>
+      <label>سعر زوج المفصلات (جنيه، اختياري)<input id="hingePrice" type="number" min="0" step="0.01" placeholder="لكل زوج"></label>
+      <label>سعر طقم سحّاب درج (جنيه، اختياري)<input id="slidePrice" type="number" min="0" step="0.01" placeholder="للطقم الواحد"></label>
+    </div>
+    <div class="settings-extra"><label class="checkline"><input id="allowRotate" type="checkbox" checked> السماح بتدوير القطع 90° عند الرص</label><label class="checkline"><input id="grainLock" type="checkbox"> احترام اتجاه العروق (يمنع تدوير القطعة)</label><label class="checkline"><input id="saveLocal" type="checkbox"> حفظ المسودة على هذا الجهاز</label><button id="clearSaved" class="btn ghost" type="button">مسح المسودة المحفوظة</button></div>
+    <p class="micro-note">اختيار اتجاه العروق يمنع تدوير القطع في الخوارزمية. سُمك شريط الحافة مرجعي فقط ولا يُخصم تلقائيًا من الأبعاد؛ طريقة الخصم تختلف حسب نظام الورشة. التكلفة تجمع أسعار ألواح الجسم والظهر والحواف والمفصلات والسحّابات التي تدخلها فقط؛ أي سُمك يدوي آخر لا يدخل التسعير، كما لا تشمل التكلفة أجور التصنيع أو التشطيب أو الإكسسوارات والخامات الأخرى، وليست عرض سعر.</p>
+  </section>
+  <div class="action-row"><button id="generate" class="btn gold big" type="button">احسب قائمة القطع ورصّ الألواح</button><button id="reset" class="btn ghost" type="button">إعادة ضبط المثال</button></div>
+  <div id="message" class="message" role="status" aria-live="polite"></div>
+  <section id="results" class="results" hidden>
+    <section class="cut-card"><div class="card-head"><div><h2>٣. راجع قائمة القطع</h2><p>راجع المقاسات والكميات والحواف وعدّلها قبل توزيع الألواح.</p></div><button id="addPart" class="btn ghost" type="button">＋ قطعة يدويًا</button></div>
+      <div class="table-scroll"><table class="parts-table"><thead><tr><th>اسم القطعة</th><th>الطول مم</th><th>العرض مم</th><th>الكمية</th><th>السُمك مم</th><th>الحواف المطلوبة</th><th></th></tr></thead><tbody id="parts"></tbody></table></div>
+    </section>
+    <section class="cut-card"><div class="card-head"><div><h2>٤. ملخص الألواح والمواد</h2><p>تقدير توزيع ثنائي الأبعاد؛ ليس مسار قص CNC ولا يضمن أقل هدر ممكن.</p></div><button id="repack" class="btn gold" type="button">إعادة الرص</button></div>
+      <div id="summary" class="summary-grid"></div><p class="micro-note export-note">تنبيه قبل الاعتماد: التوزيع والمواد والتكلفة تقريبية، والتكلفة تشمل أسعار البنود المدخلة فقط. القطع غير الموزعة تجعل الإجمالي غير مكتمل؛ راجع القائمة وخطة القص مع الفني.</p><div id="sheets" class="sheet-list"></div>
+      <div class="exports"><button id="csv" class="btn ghost" type="button">تنزيل CSV</button><button id="print" class="btn ghost" type="button">طباعة / حفظ PDF</button><a id="whatsapp" class="btn wa" target="_blank" rel="noopener">إرسال ملخص واتساب</a></div>
+    </section>
+  </section>
+  <p class="cut-foot"><a href="/">توب ديزاين</a> · الحسابات تتم داخل المتصفح ولا تُرسل مقاساتك إلى خادم.</p>
+</main>
+<script src="cutlist.js?v=20261202-cutlist"></script>
+</body></html>
