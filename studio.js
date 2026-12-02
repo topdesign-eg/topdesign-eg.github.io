@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 var WA_NUM="201017265996";
-var TD_API=""; /* Apps Script exec URL - يتحط بعد نشر السكربت */
+var TD_API="https://script.google.com/macros/s/AKfycbxwvn09ITaUcgNhoJpWYBmQaceQ_M82UDmHiUrhjr1QVQV8tiLwRsL-mr_eNkUD2LU8/exec"; /* Apps Script exec URL - يتحط بعد نشر السكربت */
 var TD_TOKEN="TD-ADMIN-9F3K7";
 function postTD(payload){
  if(!TD_API)return;
