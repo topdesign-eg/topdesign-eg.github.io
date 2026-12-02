@@ -101,7 +101,7 @@ function jsonp(params,cb,attempt){
   function fail(){
     if(done)return;cleanup();
     if(attempt<3){setTimeout(function(){jsonp(params,cb,attempt+1);},1500*attempt);}
-    else showErr('الاتصال بالسيرفر متقطع — حدّث الصفحة، ولو المشكلة مستمرة افتح اللوحة من متصفح كروم مباشرة مش من جوا تيليجرام.');
+    else proxyGet(params,cb,0);
   }
   s.onerror=fail;
   tmo=setTimeout(fail,15000);
@@ -110,7 +110,31 @@ function jsonp(params,cb,attempt){
 function post(payload){
   if(!TD_API)return;
   payload.token=TD_TOKEN;
-  fetch(TD_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});
+  var body=JSON.stringify(payload);
+  fetch(TD_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:body}).catch(function(){});
+  fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(TD_API),{method:'POST',headers:{'Content-Type':'text/plain'},body:body}).catch(function(){});
+}
+function proxyGet(params,cb,idx){
+  idx=idx||0;
+  var url=TD_API+'?'+params;
+  var proxies=[
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
+  ];
+  if(idx>=proxies.length){showErr('كل مسارات الاتصال بالسيرفر فشلت من على شبكتك — جرّب شبكة نت تانية (واي فاي أو بيانات موبايل) أو حاول بعد شوية.');return;}
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},15000);
+  fetch(proxies[idx],{signal:ctl.signal}).then(function(r){
+    clearTimeout(to);
+    if(!r.ok)throw 0;
+    return r.text();
+  }).then(function(t){
+    var d=JSON.parse(t);
+    showOk('الاتصال المباشر بجوجل مقطوع على شبكتك — اللوحة شغالة بمسار بديل.');
+    cb(d);
+  }).catch(function(){
+    clearTimeout(to);
+    proxyGet(params,cb,idx+1);
+  });
 }
 function loadAll(){
   jsonp('what=stats&token='+TD_TOKEN,function(d){
