@@ -314,10 +314,13 @@ section[id]{scroll-margin-top:78px}
 .tools-note{text-align:center;margin:10px 0 0;font-size:12px}
 .tools-note a{color:#a8751a}
 
-/* let each hero slide keep its natural height + slimmer text slide on mobile */
-.slides{align-items:flex-start}
+/* compact hero: text slide becomes a row on mobile so all slides stay short */
 @media(max-width:760px){
-  .slide-vis{width:min(52vw,200px)}
-  .slide p{font-size:13.5px;margin:0 auto 14px}
-  .slide .btn{padding:9px 18px;font-size:14px}
+  .slide-in{flex-direction:row;align-items:center;text-align:right;gap:14px;padding:16px 14px 36px}
+  .slide-txt{max-width:62%}
+  .slide h1,.slide h2{font-size:19px;margin:8px 0 6px}
+  .slide p{font-size:12.5px;margin:0 0 12px}
+  .slide .btn{padding:8px 16px;font-size:13px;margin:0}
+  .slide-vis{width:34vw;max-width:160px}
+  .slide-vis img:first-child{border-radius:14px}
 }
