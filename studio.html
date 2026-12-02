@@ -161,7 +161,7 @@ body{padding-bottom:86px}
   <div class="foot">توب ديزاين — تصنيع وتركيب مطابخ ودريسنج روم وكل الأثاث الخشب · عمريت - أبو حماد، الشرقية · <a href="/">ارجع للموقع</a></div>
 </div>
 
-<a id="waFloat" target="_blank" rel="noopener" style="position:fixed;bottom:18px;left:18px;z-index:40;background:var(--wa);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #1faa5966" aria-label="واتساب">
+<a id="waFloat" target="_blank" rel="noopener" style="position:fixed;bottom:96px;left:14px;z-index:40;background:var(--wa);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #1faa5966" aria-label="واتساب">
 <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5 13.9c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
 
 <div class="stepnav"><button class="btn ghost" id="prevBtn" type="button">السابق</button><div class="dots" id="stepDots"></div><button class="btn gold" id="nextBtn" type="button">التالي</button></div>
@@ -195,8 +195,8 @@ body{padding-bottom:86px}
   if(cur>1)return;
   var o=ev.target.closest('.opt');if(!o)return;
   var pid=o.parentElement&&o.parentElement.id;
-  if(pid==='oProduct'||pid==='oShape')setTimeout(function(){show(cur+1)},380);
- });
+  if(pid==='oProduct'||pid==='oShape'){var from=cur;setTimeout(function(){if(cur===from)show(from+1);},380);}
+ },true);
  var vt=document.getElementById('vTgl');
  vt.onclick=function(){viewer.classList.toggle('mini');vt.textContent=viewer.classList.contains('mini')?'عرض المعاينة 3D':'طي المعاينة';};
  show(0);
