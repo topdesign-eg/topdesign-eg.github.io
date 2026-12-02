@@ -394,7 +394,7 @@
           }
           if (w > 40) ctx.fillText(cmText(piece.item.width), x + w / 2, y + h - 8);
         } else {
-          if (w > 40) ctx.fillText(cmText(piece.item.length), x + w / 2, y + 8);
+          if (w > 40) ctx.fillText(cmText(piece.item.length), x + w / 2, piece.item.groove === "long" ? y + h - 8 : y + 8);
           if (h > 46 && w > 20) {
             ctx.save(); ctx.translate(x + 9, y + h / 2); ctx.rotate(-Math.PI / 2);
             ctx.fillText(cmText(piece.item.width), 0, 0); ctx.restore();
