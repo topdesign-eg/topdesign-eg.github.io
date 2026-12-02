@@ -313,3 +313,11 @@ section[id]{scroll-margin-top:78px}
 .tm-go{color:#e8c97a;font-size:12px;font-weight:800;margin-top:2px}
 .tools-note{text-align:center;margin:10px 0 0;font-size:12px}
 .tools-note a{color:#a8751a}
+
+/* let each hero slide keep its natural height + slimmer text slide on mobile */
+.slides{align-items:flex-start}
+@media(max-width:760px){
+  .slide-vis{width:min(52vw,200px)}
+  .slide p{font-size:13.5px;margin:0 auto 14px}
+  .slide .btn{padding:9px 18px;font-size:14px}
+}
