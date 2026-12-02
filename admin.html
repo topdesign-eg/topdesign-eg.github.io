@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم توب ديزاين</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--cream:#f6ecd9;--bg:#faf6ee;--ink:#221c17;--ink2:#6b5f52;--gold:#c99327;--gold2:#a8751a;--card:#fff;--wa:#1faa59;--wa2:#168a47;--line:#eadfca}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:960px;margin:auto;padding:0 14px}
+.top{background:#241a10;color:#fff;padding:14px 0;margin-bottom:16px}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.top b{font-size:18px;flex:1}
+.top a{color:#e8dcc4;font-size:13px;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--gold2)}
+.stat span{font-size:12px;color:var(--ink2)}
+h2{font-size:17px;font-weight:800;margin:22px 0 10px;border-right:4px solid var(--gold);padding-right:10px}
+.order{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.order .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.order .hd b{color:var(--gold2)}
+.order .hd .ts{font-size:12px;color:var(--ink2);flex:1}
+.order pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#fbf8f1;border-radius:10px;padding:10px;margin:8px 0}
+.order .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input[type=text]{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+button{font:inherit;font-weight:700;padding:9px 16px;border-radius:99px;border:0;background:var(--gold);color:#fff;cursor:pointer}
+button.gh{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.tag{display:inline-block;background:#fdf6e4;border:1px solid var(--gold);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card)}
+td,th{border:1px solid var(--line);padding:7px 8px;text-align:right}
+th{background:#fbf8f1}
+td input{width:100%;border:0;font:inherit;background:transparent}
+.gate{max-width:380px;margin:80px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+.gate input{width:100%;margin:12px 0;text-align:center;font-size:18px}
+.gate p{color:var(--ink2);font-size:13px}
+.err{background:#fff4f4;border:1px solid #f0c8c8;color:#8a2b2b;border-radius:10px;padding:10px;margin:10px 0;font-size:13px;display:none}
+.ok{background:#f2fbf5;border:1px solid #c8e6d2;color:#1a7a4a;border-radius:10px;padding:10px;margin:10px 0;font-size:13px;display:none}
+.sw2{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>لوحة تحكم توب ديزاين</b><a href="/">الموقع</a></div></header>
+
+<div class="wrap">
+  <div class="gate" id="gate">
+    <b style="font-size:18px">دخول الإدارة</b>
+    <p>الباسوورد الخاص بتوب ديزاين</p>
+    <input type="password" id="pw" placeholder="••••••••">
+    <button onclick="tryLogin()" style="width:100%">دخول</button>
+    <p id="pwErr" style="color:#8a2b2b;display:none">الباسوورد مش صح</p>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div class="err" id="errBox"></div>
+    <div class="ok" id="okBox"></div>
+    <div class="cards" id="stats"></div>
+
+    <h2>الطلبات</h2>
+    <div id="orders"></div>
+
+    <h2>الخامات والألوان (بتظهر في الاستوديو على طول بعد الحفظ)</h2>
+    <div style="overflow-x:auto"><table id="mats"></table></div>
+    <div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="gh" onclick="addMatRow()">+ إضافة صف</button>
+      <button onclick="saveMats()">حفظ الخامات</button>
+    </div>
+    <p style="font-size:12px;color:var(--ink2)">عمود "active": 1 يعني ظاهر في الاستوديو، 0 يعني مخفي. النوع: material / color / counter / handle. الخانة الأخيرة: رقم اللمعان للخامة (0.1 لامع - 0.7 مطفي) أو كود اللون # للألوان والكاونتر.</p>
+  </div>
+</div>
+
+<script>
+var TD_API=''; /* Apps Script exec URL - يتحط بعد نشر السكربت */
+var TD_TOKEN='TD-ADMIN-9F3K7';
+var ordersRows=[], matsRows=[];
+function tryLogin(){
+  var v=document.getElementById('pw').value.trim();
+  if(v===TD_TOKEN){sessionStorage.setItem('tdadm','1');showDash();}
+  else document.getElementById('pwErr').style.display='block';
+}
+if(sessionStorage.getItem('tdadm'))showDash();
+function showDash(){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('dash').style.display='block';
+  loadAll();
+}
+function showErr(m){var e=document.getElementById('errBox');e.textContent=m;e.style.display='block';}
+function showOk(m){var e=document.getElementById('okBox');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},3000);}
+function jsonp(params,cb){
+  if(!TD_API){showErr('سيرفر الإدارة (Apps Script) لسه متنشرش — الخطوة الجاية.');return;}
+  var cbn='tdcb'+Math.random().toString(36).slice(2);
+  window[cbn]=function(d){delete window[cbn];document.getElementById(cbn).remove();cb(d);};
+  var s=document.createElement('script');s.id=cbn;
+  s.src=TD_API+'?callback='+cbn+'&'+params;
+  s.onerror=function(){showErr('مشكلة اتصال بالسيرفر');};
+  document.body.appendChild(s);
+}
+function post(payload){
+  if(!TD_API)return;
+  payload.token=TD_TOKEN;
+  fetch(TD_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});
+}
+function loadAll(){
+  jsonp('what=stats&token='+TD_TOKEN,function(d){
+    if(!d||!d.ok){showErr('قراءة الإحصائيات فشلت');return;}
+    var today=new Date().toDateString(),hitsToday=0;
+    (d.hitsRows||[]).forEach(function(r){if(new Date(r[0]).toDateString()===today)hitsToday++;});
+    var news=0;ordersRows.forEach(function(r){if(r[12]==='جديد')news++;});
+    document.getElementById('stats').innerHTML=
+      '<div class="stat"><b>'+d.hits+'</b><span>زيارة إجمالي</span></div>'+
+      '<div class="stat"><b>'+hitsToday+'</b><span>زيارة النهاردة</span></div>'+
+      '<div class="stat"><b>'+d.orders+'</b><span>طلب تصميم</span></div>'+
+      '<div class="stat"><b>'+news+'</b><span>طلب جديد</span></div>';
+  });
+  jsonp('what=orders&token='+TD_TOKEN,function(d){
+    if(!d||!d.ok){showErr('قراءة الطلبات فشلت');return;}
+    ordersRows=d.rows.slice(1).reverse();
+    var w=document.getElementById('orders');
+    if(!ordersRows.length){w.innerHTML='<p style="color:var(--ink2);font-size:14px">لسه مفيش طلبات — أول طلب من الاستوديو هيظهر هنا ويوصلك إيميل بيه.</p>';return;}
+    var stages=['جديد','تم التواصل','معاينة','تصنيع','تركيب','تم التسليم','ملغي'];
+    w.innerHTML=ordersRows.map(function(r,i){
+      var st=stages.map(function(s){return '<option'+(s===r[12]?' selected':'')+'>'+s+'</option>'}).join('');
+      return '<div class="order"><div class="hd"><b>'+r[1]+'</b><span class="tag">'+r[2]+' - '+r[3]+'</span><span class="ts">'+new Date(r[0]).toLocaleString('ar-EG')+'</span></div>'+
+      '<pre>'+(r[14]||'')+'</pre>'+
+      '<div class="ctl"><select id="st'+i+'">'+st+'</select>'+
+      '<input type="text" id="nt'+i+'" placeholder="ملاحظات داخلية" value="'+(r[13]||'').replace(/"/g,'&quot;')+'">'+
+      '<button onclick="saveStage('+i+')">حفظ</button></div></div>';
+    }).join('');
+  });
+  jsonp('what=materials&token='+TD_TOKEN,function(d){
+    if(!d||!d.ok)return;
+    matsRows=d.rows;
+    renderMats();
+  });
+}
+function renderMats(){
+  var t=document.getElementById('mats');
+  t.innerHTML='<tr><th>النوع</th><th>id</th><th>الاسم</th><th>وصف</th><th>لون/لمعان</th><th>active</th></tr>'+
+  matsRows.slice(1).map(function(r,i){
+    var sw=r[4]&&String(r[4]).charAt(0)==='#'?'<span class="sw2" style="background:'+r[4]+'"></span> ':'';
+    return '<tr>'+r.map(function(c,j){return '<td>'+(j===4?sw:'')+'<input data-i="'+(i+1)+'" data-j="'+j+'" value="'+String(c==null?'':c).replace(/"/g,'&quot;')+'"'+(j===0?' style="width:80px"':'')+'></td>'}).join('')+'</tr>';
+  }).join('');
+  t.querySelectorAll('input').forEach(function(inp){
+    inp.onchange=function(){matsRows[+inp.dataset.i][+inp.dataset.j]=inp.value;};
+  });
+}
+function addMatRow(){matsRows.push(['material','new-'+Date.now().toString(36),'اسم جديد','','','1']);renderMats();}
+function saveMats(){
+  post({action:'materials',rows:matsRows});
+  showOk('اتبعت للحفظ — هيتأكد في الشيت خلال ثواني');
+  setTimeout(loadAll,4000);
+}
+function saveStage(i){
+  post({action:'stage',ref:ordersRows[i][1],stage:document.getElementById('st'+i).value,notes:document.getElementById('nt'+i).value});
+  ordersRows[i][12]=document.getElementById('st'+i).value;
+  showOk('اتحفظت مرحلة '+ordersRows[i][1]);
+}
+</script>
+</body>
+</html>
