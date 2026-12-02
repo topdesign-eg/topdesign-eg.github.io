@@ -41,7 +41,7 @@ h2{font-size:28px;font-weight:800;margin:0;position:relative;padding-bottom:12px
 .slide-vis{position:relative;flex:none;width:min(32vw,330px)}
 .slide-vis img:first-child{width:100%;aspect-ratio:4/3.6;object-fit:cover;border-radius:20px;box-shadow:0 20px 50px #0009;display:block}
 .slide-badge{position:absolute;top:12px;right:12px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 20px #0007;background:#fff}
-.gslide{position:relative;min-height:430px;display:flex;align-items:flex-end;background:#241f19}
+.gslide{position:relative;min-height:340px;display:flex;align-items:flex-end;background:#241f19}
 .gimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gslide:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000d 0%,#0005 38%,#0000 62%)}
 .gmeta{position:relative;z-index:2;width:100%;padding:70px 18px 48px;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
@@ -173,7 +173,7 @@ dialog img{width:100%;display:block;max-height:56vh;max-height:56dvh;object-fit:
   .foot-in{grid-template-columns:1fr;gap:22px;text-align:center}
   .brandcol img{margin:0 auto 10px}
   .wafloat{width:54px;height:54px;bottom:14px;left:14px}
-  .gslide{min-height:360px}
+  .gslide{min-height:250px}
   .gmeta{padding:56px 14px 40px}
 }
 
