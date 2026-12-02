@@ -134,11 +134,11 @@
   var grid = new THREE.GridHelper(14, 28, 0xcbbfa5, 0xdcd2ba); grid.position.y = 0.001; scene.add(grid);
   var unitGroups = [];
 
-  var yaw = -0.55, pitch = 0.30, dist = 4.0, cx = 0, cz = 0;
+  var yaw = -0.55, pitch = 0.30, dist = 4.0, cx = 0, cz = 0, ty = 0.45, userZoomed = false;
   function applyCam() {
     var cy = Math.max(0.05, Math.min(1.45, pitch));
-    camera.position.set(cx + dist * Math.sin(yaw) * Math.cos(cy), dist * Math.sin(cy) + 0.5, cz + dist * Math.cos(yaw) * Math.cos(cy));
-    camera.lookAt(cx, 0.45, cz);
+    camera.position.set(cx + dist * Math.sin(yaw) * Math.cos(cy), dist * Math.sin(cy) + ty + 0.05, cz + dist * Math.cos(yaw) * Math.cos(cy));
+    camera.lookAt(cx, ty, cz);
   }
   function resize() {
     var r = canvas.parentElement.getBoundingClientRect();
@@ -192,12 +192,13 @@
     unitGroups.forEach(function (g) { scene.remove(g); });
     unitGroups = [];
     var totalW = 0, gap = 0.02;
-    units.forEach(function (u) { totalW += u.w / 1000 + gap; });
-    var x = -totalW / 2;
+    units.forEach(function (u) { if (!(u.y > 0)) totalW += u.w / 1000 + gap; });
+    var x = -totalW / 2, lastFloorX = 0;
     units.forEach(function (u) {
       var g = buildUnit(u);
       var w = u.w / 1000;
-      g.position.x = x + w / 2 + gap / 2; x += w + gap;
+      if (u.y > 0) { g.position.x = lastFloorX; }
+      else { g.position.x = x + w / 2 + gap / 2; lastFloorX = g.position.x; x += w + gap; }
       if (u.id === selectedId) {
         g.traverse(function (o) { if (o.isMesh) { o.material.emissive = new THREE.Color(0x6a5210); o.material.emissiveIntensity = 0.35; } });
       }
@@ -208,10 +209,13 @@
     var floorUnits = units.filter(function (u) { return u.cat !== "panel"; });
     if (floorUnits.length) {
       var maxD = Math.max.apply(null, floorUnits.map(function (u) { return u.d / 1000; }));
-      wallMesh = new THREE.Mesh(new THREE.PlaneGeometry(totalW + 2, 2.8), new THREE.MeshLambertMaterial({ color: 0xece4d2 }));
+      wallMesh = new THREE.Mesh(new THREE.PlaneGeometry(totalW + 2, 2.8), new THREE.MeshLambertMaterial({ color: 0xf2ede2 }));
       wallMesh.position.set(0, 1.4, -maxD / 2 - 0.015);
       scene.add(wallMesh);
     }
+    var hasUppers = units.some(function (u) { return (u.y || 0) > 0; });
+    ty = hasUppers ? 0.95 : 0.45;
+    if (!userZoomed) dist = Math.max(2.4, totalW * 1.25 + 0.9);
     document.getElementById("emptyState").hidden = units.length > 0;
     updateWa();
   }
@@ -240,14 +244,14 @@
       var d0 = Math.hypot(p.x - o.x, p.y - o.y);
       p.x = e.clientX; p.y = e.clientY;
       var d1 = Math.hypot(p.x - o.x, p.y - o.y);
-      dist = Math.max(0.8, Math.min(12, dist * d0 / Math.max(1, d1))); moved += 3;
+      dist = Math.max(0.8, Math.min(16, dist * d0 / Math.max(1, d1))); moved += 3; userZoomed = true;
     } else {
       yaw -= (e.clientX - p.x) * 0.008; pitch += (e.clientY - p.y) * 0.006;
       moved += Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y);
       p.x = e.clientX; p.y = e.clientY;
     }
   });
-  canvas.addEventListener("wheel", function (e) { e.preventDefault(); dist = Math.max(0.8, Math.min(12, dist + e.deltaY * 0.003)); }, { passive: false });
+  canvas.addEventListener("wheel", function (e) { e.preventDefault(); dist = Math.max(0.8, Math.min(16, dist + e.deltaY * 0.003)); userZoomed = true; }, { passive: false });
   canvas.addEventListener("pointerup", function (e) {
     delete pointers[e.pointerId];
     if (moved < 6) pick(e);
