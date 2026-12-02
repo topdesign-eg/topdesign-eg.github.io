@@ -133,11 +133,11 @@
   var grid = new THREE.GridHelper(14, 28, 0xcbbfa5, 0xdcd2ba); grid.position.y = 0.001; scene.add(grid);
   var unitGroups = [];
 
-  var yaw = -0.55, pitch = 0.34, dist = 2.9, cx = 0, cz = 0;
+  var yaw = -0.55, pitch = 0.30, dist = 4.0, cx = 0, cz = 0;
   function applyCam() {
     var cy = Math.max(0.05, Math.min(1.45, pitch));
-    camera.position.set(cx + dist * Math.sin(yaw) * Math.cos(cy), dist * Math.sin(cy) + 0.55, cz + dist * Math.cos(yaw) * Math.cos(cy));
-    camera.lookAt(cx, 0.5, cz);
+    camera.position.set(cx + dist * Math.sin(yaw) * Math.cos(cy), dist * Math.sin(cy) + 0.5, cz + dist * Math.cos(yaw) * Math.cos(cy));
+    camera.lookAt(cx, 0.45, cz);
   }
   function resize() {
     var r = canvas.parentElement.getBoundingClientRect();
