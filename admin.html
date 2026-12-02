@@ -89,13 +89,22 @@ function showDash(){
 }
 function showErr(m){var e=document.getElementById('errBox');e.textContent=m;e.style.display='block';}
 function showOk(m){var e=document.getElementById('okBox');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},3000);}
-function jsonp(params,cb){
+function jsonp(params,cb,attempt){
   if(!TD_API){showErr('سيرفر الإدارة (Apps Script) لسه متنشرش — الخطوة الجاية.');return;}
+  attempt=attempt||1;
   var cbn='tdcb'+Math.random().toString(36).slice(2);
-  window[cbn]=function(d){delete window[cbn];document.getElementById(cbn).remove();cb(d);};
+  var done=false,tmo;
+  function cleanup(){done=true;clearTimeout(tmo);try{delete window[cbn];}catch(e){}var el=document.getElementById(cbn);if(el)el.remove();}
+  window[cbn]=function(d){if(done)return;cleanup();cb(d);};
   var s=document.createElement('script');s.id=cbn;
   s.src=TD_API+'?callback='+cbn+'&'+params;
-  s.onerror=function(){showErr('مشكلة اتصال بالسيرفر');};
+  function fail(){
+    if(done)return;cleanup();
+    if(attempt<3){setTimeout(function(){jsonp(params,cb,attempt+1);},1500*attempt);}
+    else showErr('الاتصال بالسيرفر متقطع — حدّث الصفحة، ولو المشكلة مستمرة افتح اللوحة من متصفح كروم مباشرة مش من جوا تيليجرام.');
+  }
+  s.onerror=fail;
+  tmo=setTimeout(fail,15000);
   document.body.appendChild(s);
 }
 function post(payload){
