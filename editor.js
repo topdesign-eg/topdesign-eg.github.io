@@ -133,11 +133,11 @@
   var grid = new THREE.GridHelper(14, 28, 0xcbbfa5, 0xdcd2ba); grid.position.y = 0.001; scene.add(grid);
   var unitGroups = [];
 
-  var yaw = -0.7, pitch = 0.42, dist = 3.6, cx = 0, cz = 0;
+  var yaw = -0.55, pitch = 0.34, dist = 2.9, cx = 0, cz = 0;
   function applyCam() {
     var cy = Math.max(0.05, Math.min(1.45, pitch));
-    camera.position.set(cx + dist * Math.sin(yaw) * Math.cos(cy), dist * Math.sin(cy) + 0.7, cz + dist * Math.cos(yaw) * Math.cos(cy));
-    camera.lookAt(cx, 0.7, cz);
+    camera.position.set(cx + dist * Math.sin(yaw) * Math.cos(cy), dist * Math.sin(cy) + 0.55, cz + dist * Math.cos(yaw) * Math.cos(cy));
+    camera.lookAt(cx, 0.5, cz);
   }
   function resize() {
     var r = canvas.parentElement.getBoundingClientRect();
@@ -153,7 +153,7 @@
   function buildUnit(u) {
     var g = new THREE.Group();
     var T = matOf(u).t / 1000, W = u.w / 1000, H = u.h / 1000, D = u.d / 1000;
-    var cc = colorOf(u).c, dc = new THREE.Color(cc).multiplyScalar(0.93).getHex();
+    var cc = colorOf(u).c, dc = new THREE.Color(cc).multiplyScalar(0.82).getHex();
     if (u.cat === "panel") {
       var pw = Math.max(u.w, u.h) / 1000, ph = Math.min(u.w, u.h) / 1000;
       g.add(box(pw, Math.max(T, 0.008), ph, cc, 0, 0.02, 0));
