@@ -373,6 +373,7 @@
         prefix = prefix.slice(0, i);
       });
       if (prefix.length < 4) prefix = ""; else if (prefix.slice(-1) !== " ") prefix = prefix.slice(0, prefix.lastIndexOf(" ") + 1);
+      if (prefix && prefix === sheet.placed[0].item.name) { var li = prefix.lastIndexOf(" "); prefix = li > 0 ? prefix.slice(0, li + 1) : ""; }
     }
     sheet.placed.forEach(function (piece) {
       var x = piece.x * scale, y = piece.y * scale + mTop, w = piece.w * scale, h = piece.h * scale;
