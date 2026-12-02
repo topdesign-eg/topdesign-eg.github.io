@@ -87,7 +87,7 @@
   }
   function applySnapshot(data) {
     if (!data) return false;
-    if (Array.isArray(data.units) && data.units.length) units = data.units.map(function (u) { u.product = normType(u.product); return u; });
+    if (Array.isArray(data.units)) units = data.units.map(function (u) { u.product = normType(u.product); return u; });
     if (Array.isArray(data.parts)) parts = data.parts;
     nextId = Math.max(nextId, num(data.nextId) || 1);
     setSettings(data.settings); setProjectInfo(data.project);
@@ -581,6 +581,9 @@
   }
   function init() {
     units = [newUnit("base")]; units[0].name = "وحدة مطبخ سفلية"; renderUnits(); restore(); if (!units.length) { units = [newUnit("base")]; units[0].name = "وحدة مطبخ سفلية"; } renderUnits(); refreshProjectList();
+    var openName = "";
+    try { openName = new URLSearchParams(location.search).get("open") || ""; } catch (e) {}
+    if (openName && readProjects()[openName]) { loadProject(openName); showMessage("اتنقلت قطع التصميم من المحرر — راجعها واضغط «احسب» لو مش اتحسبت لوحدها.", false); }
     $("addUnit").onclick = function () { addUnit("base"); };
     $("importDesigner").onclick = importDesigner;
     $("generate").onclick = generate;
