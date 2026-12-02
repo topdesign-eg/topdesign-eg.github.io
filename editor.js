@@ -215,7 +215,11 @@
     }
     var hasUppers = units.some(function (u) { return (u.y || 0) > 0; });
     ty = hasUppers ? 0.95 : 0.45;
-    if (!userZoomed) dist = Math.max(2.4, totalW * 1.25 + 0.9);
+    var wpx = canvas.clientWidth || 390, hpx = canvas.clientHeight || 700;
+    var tanV = Math.tan(21 * Math.PI / 180), tanH = tanV * (wpx / Math.max(1, hpx));
+    var halfW = totalW / 2 + 0.25, halfH = hasUppers ? 1.25 : 0.65;
+    var need = Math.max(halfW / Math.max(0.05, tanH), halfH / tanV) * 1.12;
+    if (!userZoomed) dist = Math.max(2.2, need);
     document.getElementById("emptyState").hidden = units.length > 0;
     updateWa();
   }
