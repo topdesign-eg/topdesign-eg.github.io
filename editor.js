@@ -406,8 +406,28 @@
       var band = all.reduce(function (s, r) { return s + bandMeters(r.p); }, 0);
       h('<div class="sect"><b>قائمة القطع — كل المقاسات بالملليمتر</b><div style="overflow-x:auto"><table class="parts"><tr><th>الوحدة</th><th>القطعة</th><th>الطول</th><th>العرض</th><th>العدد</th><th>السمك</th><th>الكود</th><th>فحر</th></tr>' + rows + "</table></div>" +
         '<div class="tot"><span>عدد القطع: ' + totalQty + '</span><span>المساحة: ' + area.toFixed(2) + ' م²</span><span>شريط الحواف: ' + band.toFixed(1) + " م</span></div></div>" +
-        '<div class="btnrow"><button type="button" class="btn ghost" id="dCsv">تنزيل CSV</button><a class="btn wa" id="dWa" target="_blank" rel="noopener">إرسال ملخص واتساب</a><a class="btn gold" href="cutlist.html">توزيع على الألواح (قائمة القص)</a></div>' +
-        '<div class="hint">الحسابات تقديرية ومحتاجة اعتماد فني قبل القص. زر «توزيع على الألواح» بيفتح أداة قائمة القص الكاملة برسم الألواح.</div>');
+        '<div class="btnrow"><button type="button" class="btn gold" id="dCut" style="flex:1;font-size:15px">حوّل لكاتنج ليست جاهز للتقطيع ⬅</button></div>' +
+        '<div class="btnrow"><button type="button" class="btn ghost" id="dCsv">تنزيل CSV</button><a class="btn wa" id="dWa" target="_blank" rel="noopener">إرسال ملخص واتساب</a></div>' +
+        '<div class="hint">زر «حوّل لكاتنج ليست» بينقل القطع بمقاساتها بالظبط لأداة توزيع الألواح: هتلاقيها جاهزة ترصّ على اللوح برسم المحار والفحر. الحسابات تقديرية ومحتاجة اعتماد فني قبل القص.</div>');
+      document.getElementById("dCut").addEventListener("click", function () {
+        try {
+          var map = JSON.parse(localStorage.getItem("td_cutlist_projects_v1") || "{}") || {};
+          var pname = "من المحرر - " + projectName;
+          var out = [], nid = 1;
+          units.forEach(function (u) {
+            partsOf(u).forEach(function (p) {
+              var edge = "none";
+              if (p.code === "O" || p.code === "OM") edge = "all";
+              else if (p.code === "II" || p.code === "IIM" || p.code === "U" || p.code === "UM") edge = "two-long";
+              else if (p.code !== "-") edge = "front";
+              out.push({ id: nid++, name: u.name + " " + p.name, length: p.length, width: p.width, qty: p.qty, thickness: p.thickness, edge: edge, groove: p.groove ? "long" : "none" });
+            });
+          });
+          map[pname] = { units: [], parts: out, project: { project: projectName, customer: "", phone: "" }, nextId: nid };
+          localStorage.setItem("td_cutlist_projects_v1", JSON.stringify(map));
+          location.href = "cutlist.html?open=" + encodeURIComponent(pname);
+        } catch (e) { alert("تعذر نقل القطع لقائمة القص."); }
+      });
       document.getElementById("dCsv").addEventListener("click", function () {
         var lines = [["الوحدة", "القطعة", "الطول", "العرض", "العدد", "السمك", "الكود", "فحر"].join(",")];
         all.forEach(function (r) { lines.push([r.unit, r.p.name, r.p.length, r.p.width, r.p.qty, r.p.thickness, r.p.code, r.p.groove ? "م" : ""].join(",")); });
