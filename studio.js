@@ -215,12 +215,14 @@ function summaryLines(){
  L.push("الإضافات: "+extrasText());
  return L;
 }
+function msgText(){
+ return "تصميم جديد من استوديو توب ديزاين\nرقم مرجعي: "+REF+"\n"+summaryLines().join("\n")+
+  "\n\nملحوظة: تصميم مبدئي من الموقع يحتاج اعتماد مهندس توب ديزاين، والمقاسات النهائية بتتأكد بالمعاينة.";
+}
 function buildSummary(){
  document.getElementById("refCode").textContent="رقم مرجعي: "+REF;
  document.getElementById("sumList").innerHTML=summaryLines().map(function(l){return "<li>"+l+"</li>"}).join("");
- var msg="تصميم جديد من استوديو توب ديزاين 🛠️\nرقم مرجعي: "+REF+"\n"+summaryLines().join("\n")+
-  "\n\nملحوظة: تصميم مبدئي من الموقع يحتاج اعتماد مهندس توب ديزاين، والمقاسات النهائية بتتأكد بالمعاينة. صور المكان هرفقها هنا في الشات.";
- document.getElementById("sendWa").href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg);
+ document.getElementById("sendWa").href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msgText()+"\nصور المكان هرفقها هنا في الشات.");
 }
 
 /* ---------- 3D ---------- */
@@ -493,6 +495,62 @@ function loop(){
  if(spin)yaw+=0.006;
  placeCam();renderer.render(scene,camera);
 }
+/* render to blob */
+function renderBlob(y,p,cb){
+ var oy=yaw,op=pitch;yaw=y;pitch=p;placeCam();renderer.render(scene,camera);
+ canvas.toBlob(function(b){yaw=oy;pitch=op;placeCam();cb(b);},"image/png");
+}
+/* room photos from the phone */
+var roomFiles=[];
+function downscale(f,max,cb){
+ var img=new Image();
+ img.onload=function(){
+  var k=Math.min(1,max/Math.max(img.width,img.height));
+  var c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  c.toBlob(function(b){cb(new File([b],"room-"+(roomFiles.length+1)+".jpg",{type:"image/jpeg"}));},"image/jpeg",0.85);
+  URL.revokeObjectURL(img.src);
+ };
+ img.src=URL.createObjectURL(f);
+}
+function renderThumbs(){
+ var t=document.getElementById("photoThumbs");t.innerHTML="";
+ roomFiles.forEach(function(f,i){
+  var d=el("div","th");d.style.backgroundImage="url("+URL.createObjectURL(f)+")";
+  var x=el("b","","×");x.onclick=function(){roomFiles.splice(i,1);renderThumbs();};
+  d.appendChild(x);t.appendChild(d);
+ });
+ document.getElementById("photoCount").textContent=roomFiles.length?(" — "+roomFiles.length+" صورة جاهزة"):"";
+}
+document.getElementById("roomPhotos").addEventListener("change",function(ev){
+ var fl=Array.prototype.slice.call(ev.target.files||[]);
+ fl.forEach(function(f){
+  if(roomFiles.length>=7)return;
+  if(!/^image\//.test(f.type))return;
+  downscale(f,1600,function(file){roomFiles.push(file);renderThumbs();});
+ });
+ ev.target.value="";
+});
+/* send: native share with files on mobile, wa.me fallback elsewhere */
+document.getElementById("sendWa").addEventListener("click",function(ev){
+ if(!navigator.canShare)return; /* fallback: anchor opens wa.me with the text summary */
+ ev.preventDefault();
+ var msg=msgText();
+ renderBlob(0,0.25,function(b1){
+  renderBlob(Math.PI/2,0.25,function(b2){
+   renderBlob(0.6,1.25,function(b3){
+    var renders=[new File([b1],REF+"-wageha.png",{type:"image/png"}),new File([b2],REF+"-ganbi.png",{type:"image/png"}),new File([b3],REF+"-fo2.png",{type:"image/png"})];
+    var all=renders.concat(roomFiles).slice(0,10);
+    var fallback=function(){window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg+"\n(صور التصميم محملة من الزرار اللي فوق)"),"_blank");};
+    if(navigator.canShare({files:all})){
+     navigator.share({files:all,text:msg,title:"تصميم "+REF}).catch(function(){fallback();});
+    }else if(navigator.canShare({files:renders})){
+     navigator.share({files:renders,text:msg,title:"تصميم "+REF}).catch(function(){fallback();});
+    }else fallback();
+   });
+  });
+ });
+});
 /* screenshots */
 function snap(y,p,name){
  var oy=yaw,op=pitch;
