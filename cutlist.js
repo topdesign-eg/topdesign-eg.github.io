@@ -364,6 +364,16 @@
     ctx.fillStyle = "#241b13"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "bold 10px Cairo, sans-serif";
     ctx.fillText(cmText(s.stockWidth), sheetW / 2, mTop / 2);
     ctx.save(); ctx.translate(sheetW + mRight / 2, mTop + sheetH / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(cmText(s.stockLength), 0, 0); ctx.restore();
+    var prefix = "";
+    if (sheet.placed.length > 1) {
+      prefix = sheet.placed[0].item.name;
+      sheet.placed.forEach(function (p) {
+        var i = 0;
+        while (i < prefix.length && p.item.name.slice(0, i + 1) === prefix.slice(0, i + 1)) i++;
+        prefix = prefix.slice(0, i);
+      });
+      if (prefix.length < 4) prefix = ""; else if (prefix.slice(-1) !== " ") prefix = prefix.slice(0, prefix.lastIndexOf(" ") + 1);
+    }
     sheet.placed.forEach(function (piece) {
       var x = piece.x * scale, y = piece.y * scale + mTop, w = piece.w * scale, h = piece.h * scale;
       ctx.fillStyle = colorFor(piece.item.name); ctx.fillRect(x, y, w, h); ctx.strokeStyle = "#604a2c"; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
@@ -412,11 +422,11 @@
           }
         }
       }
-      if (w > 54 && h > 34) {
-        var label = piece.item.name.length > 22 ? piece.item.name.slice(0, 20) + "…" : piece.item.name;
-        ctx.fillStyle = "#241b13"; ctx.font = "bold 11px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(label, x + w / 2, y + h / 2);
-      }
+      var label = piece.item.name.slice(prefix.length) || piece.item.name;
+      if (label.length > 22) label = label.slice(0, 20) + "…";
+      ctx.fillStyle = "#241b13"; ctx.font = "bold 11px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (w > 54 && h > 34) ctx.fillText(label, x + w / 2, y + h / 2);
+      else if (h > 110 && w > 20) { ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(label, 0, 0); ctx.restore(); }
     });
     return canvas;
   }
