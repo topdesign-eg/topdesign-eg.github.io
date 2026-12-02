@@ -1,0 +1,415 @@
+(function () {
+  "use strict";
+  /* ============ البيانات الثابتة ============ */
+  var MATERIALS = [
+    { id: "pb16", name: "حبيبي 16مم", t: 16 },
+    { id: "pb18", name: "حبيبي 18مم", t: 18 },
+    { id: "mdf18", name: "MDF 18مم", t: 18 },
+    { id: "hb3", name: "هاردبورد 3.2مم", t: 3.2 }
+  ];
+  var COLORS = [
+    { id: "white", name: "أبيض", c: 0xf2f1ec },
+    { id: "cream", name: "كريمي", c: 0xe9e0cf },
+    { id: "grey", name: "رمادي", c: 0x9aa0a3 },
+    { id: "dark", name: "رمادي غامق", c: 0x4a4643 },
+    { id: "oak", name: "خشب فاتح", c: 0xc8a97e },
+    { id: "walnut", name: "خشب غامق", c: 0x8a5a3b },
+    { id: "green", name: "أخضر", c: 0x5c7a5f },
+    { id: "blue", name: "أزرق", c: 0x4a5d7a }
+  ];
+  var CODES = [
+    ["-", "بدون"], ["I", "شريط طول (I)"], ["II", "شريط طولين (II)"],
+    ["L", "طول + عرض (L)"], ["C", "طول + عرضين (C)"], ["U", "طولين + عرض (U)"],
+    ["O", "شريط داير (O)"], ["B1", "شريط عرض"], ["B2", "شريط عرضين"],
+    ["IM", "طول + مفحار عكس (IM)"], ["IIM", "طولين + مفحار مع الطول (IIM)"],
+    ["OM", "داير + مفحار مع الطول (OM)"], ["CM", "طول + عرضين + مفحار (CM)"],
+    ["UM", "طولين + عرض + مفحار (UM)"], ["LM", "طول + عرض + مفحار (LM)"],
+    ["B1M", "عرض + مفحار"], ["B2M", "عرضين + مفحار"],
+    ["DR", "طول + مفحار درج بلوم (DR)"], ["LL", "وحدة زاوية (LL)"],
+    ["LS", "ركنة مشطوفة (LS)"], ["LLM", "زاوية + مفحار (LLM)"], ["LSM", "مشطوفة + مفحار (LSM)"]
+  ];
+  var CATALOG = [
+    { id: "base", ic: "🗄️", name: "خزانة سفلية", w: 600, h: 900, d: 570, doors: 2, shelves: 1 },
+    { id: "sink", ic: "🚰", name: "وحدة حوض", w: 800, h: 900, d: 570, doors: 2, shelves: 0 },
+    { id: "drawers", ic: "🗃️", name: "وحدة أدراج", w: 600, h: 900, d: 570, doors: 0, shelves: 0, drawers: 3 },
+    { id: "upper", ic: "📦", name: "دولاب علوي", w: 800, h: 720, d: 320, doors: 2, shelves: 1 },
+    { id: "tall", ic: "🚪", name: "دولاب طويل", w: 600, h: 2100, d: 570, doors: 1, shelves: 2 },
+    { id: "wardrobe", ic: "👔", name: "بلاكار (دولاب ملابس)", w: 1200, h: 2000, d: 600, doors: 2, shelves: 3 },
+    { id: "shelves", ic: "📚", name: "دولاب أرفف", w: 800, h: 2000, d: 350, doors: 0, shelves: 4 },
+    { id: "panel", ic: "▭", name: "لوح حر", w: 600, h: 400, d: 0, doors: 0, shelves: 0 }
+  ];
+
+  /* ============ الحالة ============ */
+  var KEY = "td_editor_v1";
+  var units = [], selectedId = null, nextId = 1;
+  var defaults = { mat: "pb18", color: "white" };
+  var projectName = "مشروع جديد";
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, name: projectName, units: units, defaults: defaults }));
+      var el = document.getElementById("saveState");
+      el.textContent = "محفوظ"; el.className = "savestate";
+    } catch (e) {}
+  }
+  function dirty() {
+    var el = document.getElementById("saveState");
+    el.textContent = "جارٍ الحفظ…"; el.className = "savestate dirty";
+    save();
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (s && s.units) {
+        units = s.units; defaults = s.defaults || defaults; projectName = s.name || projectName;
+        units.forEach(function (u) { var n = parseInt((u.id || "").slice(1), 10); if (n >= nextId) nextId = n + 1; });
+      }
+    } catch (e) {}
+  }
+  function matOf(u) { return MATERIALS.filter(function (m) { return m.id === (u || defaults).mat; })[0] || MATERIALS[1]; }
+  function colorOf(u) { return COLORS.filter(function (c) { return c.id === (u || defaults).color; })[0] || COLORS[0]; }
+  function sel() { return units.filter(function (u) { return u.id === selectedId; })[0] || null; }
+
+  /* ============ توليد القطع (اتفاقات كيوب كت) ============ */
+  function partsOf(u) {
+    var T = matOf(u).t, W = u.w, H = u.h, D = u.d, P = [];
+    var groove = u.groove !== false;
+    var codeSide = u.codeSide || (groove ? "OM" : "O");
+    var codeBase = u.codeBase || (groove ? "IIM" : "II");
+    var codeDoor = u.codeDoor || "O";
+    function p(name, len, wid, qty, t, code, grooveM, matId) {
+      P.push({ name: name, length: Math.round(len), width: Math.round(wid), qty: qty, thickness: t, code: code, groove: !!grooveM, mat: matId || u.mat });
+    }
+    if (u.cat === "panel") {
+      p(u.name, Math.max(W, H), Math.min(W, H), 1, T, u.codePanel || "-", /M$/.test(u.codePanel || ""));
+      return P;
+    }
+    p("جنب يمين", H, D, 1, T, codeSide, groove);
+    p("جنب شمال", H, D, 1, T, codeSide, groove);
+    p("قاعدة", W - 2 * T, D, 1, T, codeBase, groove);
+    if (u.cat === "base" || u.cat === "sink" || u.cat === "drawers") {
+      p("كمرة أمامية", W - 2 * T, 100, 1, T, "II", false);
+      p("كمرة خلفية", W - 2 * T, 100, 1, T, "II", false);
+    } else {
+      p("سقف", W - 2 * T, D, 1, T, codeBase, groove);
+    }
+    var shelves = u.shelves || 0, i;
+    for (i = 0; i < shelves; i++) p("رف " + (i + 1), W - 2 * T - 2, D - 10, 1, T, "I", false);
+    var doors = u.doors || 0;
+    if (doors > 0) {
+      var dw = (W - (doors + 1) * 2) / doors, dh = H - 4;
+      for (i = 0; i < doors; i++) p("ضلفة " + (i + 1), dh, dw, 1, T, codeDoor, false);
+    }
+    var drawers = u.drawers || 0;
+    if (drawers > 0) {
+      var fh = (H - (drawers + 1) * 2) / drawers, dd = D - 50;
+      for (i = 0; i < drawers; i++) {
+        p("واجهة درج " + (i + 1), fh, W - 4, 1, T, codeDoor, false);
+        p("جانب درج " + (i + 1), dd, 140, 2, T, "IM", true);
+        p("قاع درج " + (i + 1), W - 2 * T - 30, dd, 1, 3.2, "-", false, "hb3");
+      }
+    }
+    p("ظهر", W - 2, H - 2, 1, 3.2, "-", false, "hb3");
+    return P;
+  }
+  function bandMeters(part) {
+    var L = part.length / 1000, Wd = part.width / 1000, c = part.code;
+    var map = { "I": L, "II": 2 * L, "B1": Wd, "B2": 2 * Wd, "L": L + Wd, "C": L + 2 * Wd, "U": 2 * L + Wd, "O": 2 * (L + Wd), "IM": L, "IIM": 2 * L, "OM": 2 * (L + Wd), "CM": L + 2 * Wd, "UM": 2 * L + Wd, "LM": L + Wd, "B1M": Wd, "B2M": 2 * Wd, "DR": L };
+    return (map[c] || 0) * part.qty;
+  }
+
+  /* ============ المشهد 3D ============ */
+  var canvas = document.getElementById("view3d");
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf1ead9);
+  var camera = new THREE.PerspectiveCamera(42, 1, 0.05, 100);
+  scene.add(new THREE.HemisphereLight(0xfff6e6, 0x8a7a63, 0.85));
+  var dir = new THREE.DirectionalLight(0xfff2dd, 0.9); dir.position.set(3, 6, 4); scene.add(dir);
+  var dir2 = new THREE.DirectionalLight(0xdde6ff, 0.3); dir2.position.set(-4, 3, -3); scene.add(dir2);
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), new THREE.MeshLambertMaterial({ color: 0xe4dbc6 }));
+  ground.rotation.x = -Math.PI / 2; scene.add(ground);
+  var grid = new THREE.GridHelper(14, 28, 0xcbbfa5, 0xdcd2ba); grid.position.y = 0.001; scene.add(grid);
+  var unitGroups = [];
+
+  var yaw = -0.7, pitch = 0.42, dist = 3.6, cx = 0, cz = 0;
+  function applyCam() {
+    var cy = Math.max(0.05, Math.min(1.45, pitch));
+    camera.position.set(cx + dist * Math.sin(yaw) * Math.cos(cy), dist * Math.sin(cy) + 0.7, cz + dist * Math.cos(yaw) * Math.cos(cy));
+    camera.lookAt(cx, 0.7, cz);
+  }
+  function resize() {
+    var r = canvas.parentElement.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+
+  function box(w, h, d, color, x, y, z) {
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: color }));
+    m.position.set(x, y, z); return m;
+  }
+  function buildUnit(u) {
+    var g = new THREE.Group();
+    var T = matOf(u).t / 1000, W = u.w / 1000, H = u.h / 1000, D = u.d / 1000;
+    var cc = colorOf(u).c, dc = new THREE.Color(cc).multiplyScalar(0.93).getHex();
+    if (u.cat === "panel") {
+      var pw = Math.max(u.w, u.h) / 1000, ph = Math.min(u.w, u.h) / 1000;
+      g.add(box(pw, Math.max(T, 0.008), ph, cc, 0, 0.02, 0));
+    } else {
+      g.add(box(T, H, D, cc, -W / 2 + T / 2, H / 2, 0));
+      g.add(box(T, H, D, cc, W / 2 - T / 2, H / 2, 0));
+      g.add(box(W - 2 * T, T, D, cc, 0, T / 2, 0));
+      if (u.cat === "base" || u.cat === "sink" || u.cat === "drawers") {
+        g.add(box(W - 2 * T, T, 0.1, cc, 0, H - T / 2, D / 2 - 0.05));
+        g.add(box(W - 2 * T, T, 0.1, cc, 0, H - T / 2, -D / 2 + 0.05));
+      } else {
+        g.add(box(W - 2 * T, T, D, cc, 0, H - T / 2, 0));
+      }
+      g.add(box(W - 0.004, H - 0.004, 0.004, new THREE.Color(cc).multiplyScalar(0.8).getHex(), 0, H / 2, -D / 2 + 0.003));
+      var i, shelves = u.shelves || 0;
+      for (i = 0; i < shelves; i++) {
+        var sy = (H - 2 * T) * (i + 1) / (shelves + 1) + T;
+        g.add(box(W - 2 * T - 0.004, T, D - 0.02, cc, 0, sy, 0));
+      }
+      var doors = u.doors || 0;
+      for (i = 0; i < doors; i++) {
+        var dw = (W - (doors + 1) * 0.002) / doors, dx = -W / 2 + 0.002 + dw / 2 + i * (dw + 0.002);
+        g.add(box(dw, H - 0.004, T, dc, dx, H / 2, D / 2 + T / 2 + 0.001));
+      }
+      var drawers = u.drawers || 0;
+      for (i = 0; i < drawers; i++) {
+        var fh = (H - (drawers + 1) * 0.002) / drawers, fy = 0.002 + fh / 2 + i * (fh + 0.002);
+        g.add(box(W - 0.004, fh, T, dc, 0, fy, D / 2 + T / 2 + 0.001));
+      }
+    }
+    g.userData.unitId = u.id;
+    return g;
+  }
+  function rebuild() {
+    unitGroups.forEach(function (g) { scene.remove(g); });
+    unitGroups = [];
+    var totalW = 0, gap = 0.02;
+    units.forEach(function (u) { totalW += u.w / 1000 + gap; });
+    var x = -totalW / 2;
+    units.forEach(function (u) {
+      var g = buildUnit(u);
+      var w = u.w / 1000;
+      g.position.x = x + w / 2 + gap / 2; x += w + gap;
+      if (u.id === selectedId) {
+        g.traverse(function (o) { if (o.isMesh) { o.material.emissive = new THREE.Color(0x6a5210); o.material.emissiveIntensity = 0.35; } });
+      }
+      scene.add(g); unitGroups.push(g);
+    });
+    document.getElementById("emptyState").hidden = units.length > 0;
+  }
+  function loop() { requestAnimationFrame(loop); applyCam(); renderer.render(scene, camera); }
+
+  /* تدوير بالسحب + زووم */
+  var pointers = {}, moved = 0;
+  canvas.addEventListener("pointerdown", function (e) { pointers[e.pointerId] = { x: e.clientX, y: e.clientY }; moved = 0; });
+  canvas.addEventListener("pointermove", function (e) {
+    var p = pointers[e.pointerId]; if (!p) return;
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      var o = pointers[ids[0] === e.pointerId ? ids[1] : ids[0]];
+      var d0 = Math.hypot(p.x - o.x, p.y - o.y);
+      p.x = e.clientX; p.y = e.clientY;
+      var d1 = Math.hypot(p.x - o.x, p.y - o.y);
+      dist = Math.max(0.8, Math.min(12, dist * d0 / Math.max(1, d1))); moved += 3;
+    } else {
+      yaw -= (e.clientX - p.x) * 0.008; pitch += (e.clientY - p.y) * 0.006;
+      moved += Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y);
+      p.x = e.clientX; p.y = e.clientY;
+    }
+  });
+  canvas.addEventListener("wheel", function (e) { e.preventDefault(); dist = Math.max(0.8, Math.min(12, dist + e.deltaY * 0.003)); }, { passive: false });
+  canvas.addEventListener("pointerup", function (e) {
+    delete pointers[e.pointerId];
+    if (moved < 6) pick(e);
+  });
+  canvas.addEventListener("pointercancel", function (e) { delete pointers[e.pointerId]; });
+  var ray = new THREE.Raycaster(), mv = new THREE.Vector2();
+  function pick(e) {
+    var r = canvas.getBoundingClientRect();
+    mv.x = ((e.clientX - r.left) / r.width) * 2 - 1; mv.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(mv, camera);
+    var hits = ray.intersectObjects(unitGroups, true);
+    if (hits.length) {
+      var o = hits[0].object;
+      while (o && !o.userData.unitId) o = o.parent;
+      if (o) { selectedId = o.userData.unitId; rebuild(); openSheet("props"); return; }
+    }
+    selectedId = null; rebuild(); closeSheet();
+  }
+
+  /* ============ الشِّيتس ============ */
+  var sheet = document.getElementById("sheet"), sheetBody = document.getElementById("sheetBody"), sheetTitle = document.getElementById("sheetTitle");
+  var TITLES = { lib: "المكتبة", mat: "الخامات", props: "الخصائص", docs: "المستندات" };
+  var openTab = null;
+  function openSheet(tab) {
+    openTab = tab;
+    sheet.hidden = false; sheetTitle.textContent = TITLES[tab];
+    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === tab); });
+    RENDER[tab]();
+  }
+  function closeSheet() {
+    openTab = null; sheet.hidden = true;
+    document.querySelectorAll(".tab").forEach(function (b) { b.classList.remove("active"); });
+  }
+  document.querySelectorAll(".tab").forEach(function (b) {
+    b.addEventListener("click", function () { openTab === b.dataset.tab ? closeSheet() : openSheet(b.dataset.tab); });
+  });
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+
+  function h(html) { sheetBody.innerHTML = html; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function codeOptions(cur) {
+    return CODES.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === cur ? " selected" : "") + ">" + esc(c[1]) + "</option>"; }).join("");
+  }
+
+  var RENDER = {
+    lib: function () {
+      var els = units.map(function (u) {
+        return '<div class="el' + (u.id === selectedId ? " on" : "") + '" data-sel="' + u.id + '"><span class="sp">' + esc(u.name) + " — " + u.w + "×" + u.h + (u.d ? "×" + u.d : "") + '</span><button type="button" data-del="' + u.id + '">حذف</button></div>';
+      }).join("");
+      var cards = CATALOG.map(function (c) {
+        return '<button type="button" class="card" data-add="' + c.id + '"><span class="ic">' + c.ic + '</span><span class="nm">' + esc(c.name) + "</span></button>";
+      }).join("");
+      h('<div class="sect"><b>العناصر في المشهد (' + units.length + ')</b><div class="elist">' + (els || '<div class="hint">لسه مفيش عناصر.</div>') + '</div></div>' +
+        '<div class="sect"><b>إضافة من الكتالوج</b><div class="cards">' + cards + '</div></div>' +
+        '<div class="hint">الكتالوج بيغطي الأنواع الأساسية حاليًا، وأنواع تانية كتير (حوض زاوية، تربو، صفاية، جزامة...) جاية تباعًا زي كيوب كت.</div>');
+      sheetBody.querySelectorAll("[data-add]").forEach(function (b) {
+        b.addEventListener("click", function () { addUnit(b.dataset.add); });
+      });
+      sheetBody.querySelectorAll("[data-sel]").forEach(function (b) {
+        b.addEventListener("click", function (e) {
+          if (e.target.dataset.del) return;
+          selectedId = b.dataset.sel; rebuild(); openSheet("props");
+        });
+      });
+      sheetBody.querySelectorAll("[data-del]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          units = units.filter(function (u) { return u.id !== b.dataset.del; });
+          if (selectedId === b.dataset.del) selectedId = null;
+          rebuild(); dirty(); openSheet("lib");
+        });
+      });
+    },
+    mat: function () {
+      var u = sel();
+      var who = u ? u.name : "الافتراضي للوحدات الجديدة";
+      var curMat = u ? u.mat : defaults.mat, curColor = u ? u.color : defaults.color, curGrain = u ? (u.grain || "طولي") : "طولي";
+      var mchips = MATERIALS.map(function (m) { return '<button type="button" class="chip' + (m.id === curMat ? " on" : "") + '" data-m="' + m.id + '">' + esc(m.name) + "</button>"; }).join("");
+      var sws = COLORS.map(function (c) {
+        return '<button type="button" class="sw' + (c.id === curColor ? " on" : "") + '" data-c="' + c.id + '" style="background:#' + c.c.toString(16).padStart(6, "0") + '" title="' + esc(c.name) + '"><span class="lb">' + esc(c.name) + "</span></button>";
+      }).join("");
+      h('<div class="sect"><b>خامة ولون: ' + esc(who) + '</b></div>' +
+        '<div class="sect"><b>الخامة والسماكة</b><div class="chips">' + mchips + '</div></div>' +
+        '<div class="sect" style="padding-bottom:14px"><b>اللون / الديكور</b><div class="swatches">' + sws + '</div></div>' +
+        '<div class="sect"><b>اتجاه العروق</b><div class="chips"><button type="button" class="chip' + (curGrain === "طولي" ? " on" : "") + '" data-g="طولي">طولي</button><button type="button" class="chip' + (curGrain === "عرضي" ? " on" : "") + '" data-g="عرضي">عرضي</button></div></div>' +
+        (u ? "" : '<div class="hint">حدد وحدة من المشهد عشان تغير خامتها هي بس.</div>'));
+      sheetBody.querySelectorAll("[data-m]").forEach(function (b) {
+        b.addEventListener("click", function () { if (u) u.mat = b.dataset.m; else defaults.mat = b.dataset.m; rebuild(); dirty(); RENDER.mat(); });
+      });
+      sheetBody.querySelectorAll("[data-c]").forEach(function (b) {
+        b.addEventListener("click", function () { if (u) u.color = b.dataset.c; else defaults.color = b.dataset.c; rebuild(); dirty(); RENDER.mat(); });
+      });
+      sheetBody.querySelectorAll("[data-g]").forEach(function (b) {
+        b.addEventListener("click", function () { if (u) { u.grain = b.dataset.g; dirty(); } RENDER.mat(); });
+      });
+    },
+    props: function () {
+      var u = sel();
+      if (!u) { h('<div class="hint">اضغط على وحدة في المشهد (أو من المكتبة) عشان تظهر خصائصها هنا.</div>'); return; }
+      var groove = u.groove !== false;
+      var dimRows = u.cat === "panel"
+        ? '<div class="row"><label>طول اللوح (مم)</label><input type="number" id="pW" value="' + u.w + '"></div><div class="row"><label>عرض اللوح (مم)</label><input type="number" id="pH" value="' + u.h + '"></div>'
+        : '<div class="row"><label>العرض (مم)</label><input type="number" id="pW" value="' + u.w + '"></div><div class="row"><label>الارتفاع (مم)</label><input type="number" id="pH" value="' + u.h + '"></div><div class="row"><label>العمق (مم)</label><input type="number" id="pD" value="' + u.d + '"></div>';
+      var codeRows = u.cat === "panel"
+        ? '<div class="row"><label>كود الشريط</label><select id="pCodeP">' + codeOptions(u.codePanel || "-") + "</select></div>"
+        : '<div class="row"><label>شريط الجناب</label><select id="pCodeS">' + codeOptions(u.codeSide || (groove ? "OM" : "O")) + '</select></div><div class="row"><label>شريط القاعدة/السقف</label><select id="pCodeB">' + codeOptions(u.codeBase || (groove ? "IIM" : "II")) + '</select></div>' + (u.doors ? '<div class="row"><label>شريط الضلف</label><select id="pCodeD">' + codeOptions(u.codeDoor || "O") + "</select></div>" : "");
+      var extraRows = "";
+      if (u.cat !== "panel") {
+        extraRows += '<div class="row"><label>عدد الضلف</label><input type="number" id="pDoors" min="0" max="4" value="' + (u.doors || 0) + '"></div>' +
+          '<div class="row"><label>عدد الأرفف</label><input type="number" id="pShelves" min="0" max="8" value="' + (u.shelves || 0) + '"></div>' +
+          '<div class="row"><label>الظهر</label><select id="pGroove"><option value="1"' + (groove ? " selected" : "") + '>مفحار (فحر في الجناب)</option><option value="0"' + (!groove ? " selected" : "") + '>لطش (من بره)</option></select></div>';
+      }
+      h('<div class="sect"><b>' + esc(u.name) + '</b></div><div class="rows">' + dimRows + codeRows + extraRows +
+        '<div class="row"><label>ملاحظات</label><input type="text" id="pNotes" value="' + esc(u.notes || "") + '" placeholder="مثال: تتفتح شمال"></div></div>' +
+        '<div class="btnrow"><button type="button" class="btn ghost" id="pDup">نسخ الوحدة</button><button type="button" class="btn danger" id="pDel">حذف الوحدة</button></div>' +
+        '<div class="hint">الأكواد هي لغة الورشة (نفس أكواد كيوب كت): O داير، I طول، II طولين، ومضاف ليها M لما يكون فيه فحر.</div>');
+      function read() {
+        var W = +document.getElementById("pW").value, Hv = +document.getElementById("pH").value;
+        if (W >= 100 && W <= 3000) u.w = Math.round(W);
+        if (Hv >= 100 && Hv <= 3000) u.h = Math.round(Hv);
+        var D = document.getElementById("pD"); if (D && +D.value >= 100 && +D.value <= 1200) u.d = Math.round(+D.value);
+        var cs = document.getElementById("pCodeS"); if (cs) u.codeSide = cs.value;
+        var cb = document.getElementById("pCodeB"); if (cb) u.codeBase = cb.value;
+        var cd = document.getElementById("pCodeD"); if (cd) u.codeDoor = cd.value;
+        var cp = document.getElementById("pCodeP"); if (cp) u.codePanel = cp.value;
+        var dr = document.getElementById("pDoors"); if (dr) u.doors = Math.max(0, Math.min(4, +dr.value | 0));
+        var sh = document.getElementById("pShelves"); if (sh) u.shelves = Math.max(0, Math.min(8, +sh.value | 0));
+        var gr = document.getElementById("pGroove"); if (gr) u.groove = gr.value === "1";
+        u.notes = document.getElementById("pNotes").value;
+        rebuild(); dirty();
+      }
+      sheetBody.querySelectorAll("input,select").forEach(function (el) { el.addEventListener("change", read); });
+      document.getElementById("pDup").addEventListener("click", function () {
+        var c = JSON.parse(JSON.stringify(u)); c.id = "u" + nextId++; c.name = u.name + " (نسخة)";
+        units.push(c); selectedId = c.id; rebuild(); dirty(); openSheet("props");
+      });
+      document.getElementById("pDel").addEventListener("click", function () {
+        units = units.filter(function (x) { return x.id !== u.id; }); selectedId = null;
+        rebuild(); dirty(); closeSheet();
+      });
+    },
+    docs: function () {
+      var all = [];
+      units.forEach(function (u) { partsOf(u).forEach(function (p) { all.push({ unit: u.name, p: p }); }); });
+      if (!all.length) { h('<div class="hint">أضف وحدات الأول من المكتبة عشان تطلع قائمة القطع هنا.</div>'); return; }
+      var rows = all.map(function (r) {
+        var p = r.p;
+        return "<tr><td>" + esc(r.unit) + "</td><td>" + esc(p.name) + "</td><td>" + p.length + "</td><td>" + p.width + "</td><td>" + p.qty + "</td><td>" + p.thickness + "</td><td>" + esc(p.code) + "</td><td>" + (p.groove ? "م" : "") + "</td></tr>";
+      }).join("");
+      var totalQty = all.reduce(function (s, r) { return s + r.p.qty; }, 0);
+      var area = all.reduce(function (s, r) { return s + r.p.length * r.p.width * r.p.qty / 1000000; }, 0);
+      var band = all.reduce(function (s, r) { return s + bandMeters(r.p); }, 0);
+      h('<div class="sect"><b>قائمة القطع — كل المقاسات بالملليمتر</b><div style="overflow-x:auto"><table class="parts"><tr><th>الوحدة</th><th>القطعة</th><th>الطول</th><th>العرض</th><th>العدد</th><th>السمك</th><th>الكود</th><th>فحر</th></tr>' + rows + "</table></div>" +
+        '<div class="tot"><span>عدد القطع: ' + totalQty + '</span><span>المساحة: ' + area.toFixed(2) + ' م²</span><span>شريط الحواف: ' + band.toFixed(1) + " م</span></div></div>" +
+        '<div class="btnrow"><button type="button" class="btn ghost" id="dCsv">تنزيل CSV</button><a class="btn wa" id="dWa" target="_blank" rel="noopener">إرسال ملخص واتساب</a><a class="btn gold" href="cutlist.html">توزيع على الألواح (قائمة القص)</a></div>' +
+        '<div class="hint">الحسابات تقديرية ومحتاجة اعتماد فني قبل القص. زر «توزيع على الألواح» بيفتح أداة قائمة القص الكاملة برسم الألواح.</div>');
+      document.getElementById("dCsv").addEventListener("click", function () {
+        var lines = [["الوحدة", "القطعة", "الطول", "العرض", "العدد", "السمك", "الكود", "فحر"].join(",")];
+        all.forEach(function (r) { lines.push([r.unit, r.p.name, r.p.length, r.p.width, r.p.qty, r.p.thickness, r.p.code, r.p.groove ? "م" : ""].join(",")); });
+        var blob = new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = (projectName || "cutlist") + ".csv"; a.click();
+      });
+      var lines = ["ملخص مشروع «" + projectName + "» من محرر توب ديزاين:"];
+      units.forEach(function (u) { lines.push("- " + u.name + ": " + u.w + "×" + u.h + (u.d ? "×" + u.d : "") + " مم"); });
+      lines.push("عدد القطع: " + totalQty + " · شريط حواف تقديري: " + band.toFixed(1) + " م");
+      lines.push("ملحوظة: يلزم اعتماد فني قبل القص.");
+      document.getElementById("dWa").href = "https://wa.me/201017265996?text=" + encodeURIComponent(lines.join("\n"));
+    }
+  };
+
+  function addUnit(catId) {
+    var c = CATALOG.filter(function (x) { return x.id === catId; })[0];
+    if (!c) return;
+    var u = {
+      id: "u" + nextId++, cat: c.id, name: c.name + " " + (units.filter(function (x) { return x.cat === c.id; }).length + 1),
+      w: c.w, h: c.h, d: c.d, doors: c.doors, shelves: c.shelves, drawers: c.drawers || 0,
+      mat: defaults.mat, color: defaults.color, groove: true, notes: ""
+    };
+    units.push(u); selectedId = u.id;
+    rebuild(); dirty(); openSheet("props");
+  }
+
+  /* ============ تشغيل ============ */
+  document.getElementById("projectName").addEventListener("change", function (e) { projectName = e.target.value.trim() || "مشروع جديد"; dirty(); });
+  load();
+  document.getElementById("projectName").value = projectName;
+  resize(); rebuild(); loop();
+})();
