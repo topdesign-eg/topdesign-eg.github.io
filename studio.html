@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var m=location.search.match(/[?&]mw=(\d{3,4})/);if(m)document.querySelector('meta[name=viewport]').setAttribute('content','width='+m[1]);})()</script>
 <title>استوديو التصميم 3D | توب ديزاين - صمّم وحدتك بنفسك</title>
 <meta name="description" content="صمّم مطبخك أو دولابك أو دريسنج روم بنفسك: اختار الشكل والمقاسات والخامات والألوان وشوف النتيجة 3D، وابعت تصميمك لتوب ديزاين.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -77,6 +78,26 @@ body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:
 .foot{text-align:center;color:var(--ink2);font-size:13px;padding:26px 0}
 .foot a{color:var(--gold2);font-weight:700;text-decoration:none}
 @media(min-width:720px){#cv{height:430px}.cta{flex-direction:row}.cta .btn{flex:1}}
+/* wizard */
+.prog{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:12px;display:flex;align-items:center;gap:12px}
+.prog .pl{font-size:13px;font-weight:800;white-space:nowrap}
+.prog .tr{flex:1;height:8px;background:#f0e8d8;border-radius:99px;overflow:hidden}
+.prog .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e3b452);border-radius:99px;transition:width .3s}
+.wrap>.sec{display:none}
+.wrap>.sec.cur{display:block;animation:fadeUp .25s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stepnav{position:fixed;bottom:0;right:0;left:0;z-index:35;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.stepnav .btn{flex:1;justify-content:center;padding:14px;font-size:16px;min-height:52px}
+.stepnav .btn:disabled{opacity:.4}
+.stepnav .dots{display:flex;align-items:center;gap:5px;flex:none}
+.stepnav .dots i{width:8px;height:8px;border-radius:50%;background:#e3d8c2;transition:.2s}
+.stepnav .dots i.on{background:var(--gold);transform:scale(1.3)}
+.stepnav .dots i.done{background:#cbb27e}
+body{padding-bottom:86px}
+.vtgl{position:absolute;top:10px;left:10px;z-index:5;background:#fffffff0;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink2)}
+.viewer{position:relative}
+.viewer.mini #cv,.viewer.mini .vhint,.viewer.mini .vrow{display:none}
+@media(max-width:719px){#cv{height:250px}.viewer{top:62px}.opt{min-height:64px;padding:16px 10px}.opt b{font-size:16px}.stp button{width:44px;height:44px}.sw{width:64px}.sw i{width:52px;height:52px}.chk{min-height:56px;padding:14px}.chk b{font-size:14px}.dim .val{font-size:15px;padding:8px 6px}.dim input[type=range]{height:28px}}
 </style>
 </head>
 <body>
@@ -89,11 +110,13 @@ body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:
 <div class="wrap">
   <div class="hero">
     <h1>صمّم وحدتك بنفسك</h1>
-    <p>اختار الشكل والمقاسات والخامة واللون والتقسيمات، وشوف تصميمك 3D بيلف معاك لحظة بلحظة</p>
-    <div class="disc">تصميم مبدئي للمعاينة، مش رسومات تصنيع — التنفيذ بيبدأ بعد اعتماد مهندس توب ديزاين ومعاينة المكان</div>
+    <p>٧ خطوات بسيطة من غير أي خبرة، وشوف تصميمك 3D بيلف معاك لحظة بلحظة</p>
   </div>
+  <div class="prog"><span class="pl" id="progLabel"></span><span class="tr"><i id="progFill"></i></span></div>
+  <div class="disc" style="display:block;text-align:center;margin-top:10px">تصميم مبدئي للمعاينة، مش رسومات تصنيع — التنفيذ بيبدأ بعد اعتماد مهندس توب ديزاين ومعاينة المكان</div>
 
-  <div class="viewer">
+  <div class="viewer" id="viewerBox">
+    <button class="vtgl" id="vTgl" type="button">طي المعاينة</button>
     <canvas id="cv"></canvas>
     <div class="vhint">اسحب عشان تلف التصميم · قرّب وبعّد بإيديك أو بالعجلة</div>
     <div class="vrow">
@@ -141,7 +164,43 @@ body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:
 <a id="waFloat" target="_blank" rel="noopener" style="position:fixed;bottom:18px;left:18px;z-index:40;background:var(--wa);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #1faa5966" aria-label="واتساب">
 <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5 13.9c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
 
+<div class="stepnav"><button class="btn ghost" id="prevBtn" type="button">السابق</button><div class="dots" id="stepDots"></div><button class="btn gold" id="nextBtn" type="button">التالي</button></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="studio.js"></script>
+<script>
+(function(){
+ var secs=[].slice.call(document.querySelectorAll('.wrap > .sec'));
+ var titles=["نوع المنتج","الشكل","المقاسات","الخامة واللون","التقسيمات الداخلية","المقابض والإضافات","الملخص والإرسال"];
+ var cur=0,last=secs.length-1;
+ var prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn'),dots=document.getElementById('stepDots');
+ var pl=document.getElementById('progLabel'),tf=document.getElementById('progFill'),viewer=document.getElementById('viewerBox');
+ for(var i=0;i<=last;i++){dots.appendChild(document.createElement('i'));}
+ var dd=dots.children;
+ function show(i){
+  cur=Math.max(0,Math.min(last,i));
+  secs.forEach(function(s,j){s.classList.toggle('cur',j===cur);});
+  for(var j=0;j<=last;j++){dd[j].className=j<cur?'done':(j===cur?'on':'');}
+  pl.textContent='خطوة '+(cur+1)+' من '+(last+1)+' · '+titles[cur];
+  tf.style.width=((cur+1)/(last+1)*100)+'%';
+  prev.disabled=cur===0;
+  next.style.display=cur===last?'none':'';
+  next.textContent=cur===last-1?'الملخص والإرسال':'التالي';
+  var off=viewer.classList.contains('mini')?104:viewer.offsetHeight+62;
+  var y=secs[cur].getBoundingClientRect().top+window.pageYOffset-off-8;
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+ }
+ prev.onclick=function(){show(cur-1)};
+ next.onclick=function(){show(cur+1)};
+ document.addEventListener('click',function(ev){
+  if(cur>1)return;
+  var o=ev.target.closest('.opt');if(!o)return;
+  var pid=o.parentElement&&o.parentElement.id;
+  if(pid==='oProduct'||pid==='oShape')setTimeout(function(){show(cur+1)},380);
+ });
+ var vt=document.getElementById('vTgl');
+ vt.onclick=function(){viewer.classList.toggle('mini');vt.textContent=viewer.classList.contains('mini')?'عرض المعاينة 3D':'طي المعاينة';};
+ show(0);
+})();
+</script>
 </body>
 </html>
