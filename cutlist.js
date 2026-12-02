@@ -203,11 +203,11 @@
       var label = (unit.name || PRODUCT[type]) + " ";
       var isUpper = type === "upper" || type === "trays" || type === "placard";
       var backGroove = unit.back ? "long" : "none";
-      push(label + "جنب يمين", H, D, 1, T, "front", backGroove);
-      push(label + "جنب شمال", H, D, 1, T, "front", backGroove);
-      push(label + "قاعدة", W - 2 * T, D, 1, T, "front", backGroove);
-      if (type !== "oven" || unit.shape === "tower") push(label + "سقف", W - 2 * T, D, 1, T, "front", backGroove);
-      if (dividers) push(label + "قاطع رأسي", H - 2 * T, D, dividers, T, "front", backGroove);
+      push(label + "جنب يمين", H, D, 1, T, "all", backGroove);
+      push(label + "جنب شمال", H, D, 1, T, "all", backGroove);
+      push(label + "قاعدة", W - 2 * T, D, 1, T, "two-long", backGroove);
+      if (type !== "oven" || unit.shape === "tower") push(label + "سقف", W - 2 * T, D, 1, T, "two-long", backGroove);
+      if (dividers) push(label + "قاطع رأسي", H - 2 * T, D, dividers, T, "two-long", backGroove);
       var shelvesPerBay = intIn(unit.shelves, 0, 30);
       if (shelvesPerBay) for (var bay = 0; bay < bays; bay++) {
         var shelfName = type === "shoerack" && unit.shape === "tilt" ? "رف مائل خانة " : "رف خانة ";
@@ -231,7 +231,7 @@
           hardware.slidingKits += doors; hardware.handles += doors;
         } else {
           var doorWidth = (W - (doors + 1) * gap) / doors;
-          push(label + "ضلفة", H - 2 * gap, doorWidth, doors, T, "front");
+          push(label + "ضلفة", H - 2 * gap, doorWidth, doors, T, "all");
           hardware.hingePairs += doors * (H <= 900 ? 1 : 2) * (type === "corner" && unit.shape === "blind" ? 2 : 1);
           hardware.handles += doors;
         }
@@ -354,35 +354,46 @@
   function drawSheet(sheet, s) {
     var scale = Math.min(900 / s.stockWidth, 540 / s.stockLength);
     var canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(s.stockWidth * scale)); canvas.height = Math.max(1, Math.round(s.stockLength * scale));
+    var mTop = 15, mRight = 15;
+    var sheetW = Math.max(1, Math.round(s.stockWidth * scale)), sheetH = Math.max(1, Math.round(s.stockLength * scale));
+    canvas.width = sheetW + mRight; canvas.height = sheetH + mTop;
     canvas.className = "sheet-canvas"; canvas.setAttribute("aria-label", "مخطط توزيع قطع اللوح");
-    var ctx = canvas.getContext("2d"); ctx.fillStyle = "#eee4d1"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = "#826b49"; ctx.lineWidth = 2; ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#eee4d1"; ctx.fillRect(0, mTop, sheetW, sheetH);
+    ctx.strokeStyle = "#826b49"; ctx.lineWidth = 2; ctx.strokeRect(1, mTop + 1, sheetW - 2, sheetH - 2);
+    ctx.fillStyle = "#241b13"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "bold 10px Cairo, sans-serif";
+    ctx.fillText(cmText(s.stockWidth), sheetW / 2, mTop / 2);
+    ctx.save(); ctx.translate(sheetW + mRight / 2, mTop + sheetH / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(cmText(s.stockLength), 0, 0); ctx.restore();
     sheet.placed.forEach(function (piece) {
-      var x = piece.x * scale, y = piece.y * scale, w = piece.w * scale, h = piece.h * scale;
+      var x = piece.x * scale, y = piece.y * scale + mTop, w = piece.w * scale, h = piece.h * scale;
       ctx.fillStyle = colorFor(piece.item.name); ctx.fillRect(x, y, w, h); ctx.strokeStyle = "#604a2c"; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
       var lengthVertical = !piece.rot;
       var bandSides = [];
       if (piece.item.edge === "front") bandSides = lengthVertical ? ["right"] : ["bottom"];
       else if (piece.item.edge === "two-long") bandSides = lengthVertical ? ["left", "right"] : ["top", "bottom"];
       else if (piece.item.edge === "all") bandSides = ["left", "right", "top", "bottom"];
-      ctx.strokeStyle = "#8a5a00"; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]); ctx.lineCap = "round";
       bandSides.forEach(function (side) {
         ctx.beginPath();
-        if (side === "left") { ctx.moveTo(x + 2, y + 2); ctx.lineTo(x + 2, y + h - 2); }
-        if (side === "right") { ctx.moveTo(x + w - 2, y + 2); ctx.lineTo(x + w - 2, y + h - 2); }
-        if (side === "top") { ctx.moveTo(x + 2, y + 2); ctx.lineTo(x + w - 2, y + 2); }
-        if (side === "bottom") { ctx.moveTo(x + 2, y + h - 2); ctx.lineTo(x + w - 2, y + h - 2); }
+        if (side === "left") { ctx.moveTo(x + 3, y + 3); ctx.lineTo(x + 3, y + h - 3); }
+        if (side === "right") { ctx.moveTo(x + w - 3, y + 3); ctx.lineTo(x + w - 3, y + h - 3); }
+        if (side === "top") { ctx.moveTo(x + 3, y + 3); ctx.lineTo(x + w - 3, y + 3); }
+        if (side === "bottom") { ctx.moveTo(x + 3, y + h - 3); ctx.lineTo(x + w - 3, y + h - 3); }
         ctx.stroke();
       });
-      ctx.lineCap = "butt";
+      ctx.lineCap = "butt"; ctx.setLineDash([]);
       if (piece.item.groove === "long") {
-        ctx.fillStyle = "#8f1d1d"; ctx.font = "bold 9px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        var gx = lengthVertical ? x + 8 : 0, gy = lengthVertical ? 0 : y + 8;
-        var gLen = lengthVertical ? h : w;
-        for (var d = 16; d < gLen - 8; d += 26) {
-          ctx.fillText("م", lengthVertical ? gx : x + d, lengthVertical ? y + d : gy);
+        var gEdge = lengthVertical ? "right" : "bottom";
+        if (bandSides.indexOf(gEdge) === -1) {
+          ctx.strokeStyle = "#b91c1c"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          if (gEdge === "right") { ctx.moveTo(x + w - 3, y + 3); ctx.lineTo(x + w - 3, y + h - 3); }
+          else { ctx.moveTo(x + 3, y + h - 3); ctx.lineTo(x + w - 3, y + h - 3); }
+          ctx.stroke(); ctx.setLineDash([]);
         }
+        ctx.fillStyle = "#b91c1c"; ctx.font = "bold 10px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        var mx = gEdge === "right" ? x + w - 9 : x + w / 2, my = gEdge === "right" ? y + h / 2 : y + h - 9;
+        ctx.fillText("م", mx, my);
       }
       if (w > 34 && h > 18) {
         ctx.fillStyle = "#241b13"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -470,7 +481,7 @@
       result.sheets.forEach(function (sheet) {
         globalIndex++;
         markup += '<article class="sheet-card"><div class="sheet-head"><b>لوح ' + globalIndex + ' · سُمك ' + result.thickness + ' مم</b><span>استغلال ' + (sheet.util * 100).toFixed(1) + '٪</span></div>' +
-          '<div class="sheet-canvas-wrap"></div><p class="sheet-foot">الأبعاد: ' + s.stockLength + ' × ' + s.stockWidth + ' مم · القطع: ' + sheet.placed.length + ' · المقاسات بالسنتيمتر · الخط الذهبي السميك = حافة محار · م = ضلع عليه فحر · المساحة الفارغة بلون اللوح.</p></article>';
+          '<div class="sheet-canvas-wrap"></div><p class="sheet-foot">الأبعاد: ' + s.stockLength + ' × ' + s.stockWidth + ' مم · القطع: ' + sheet.placed.length + ' · المقاسات بالسنتيمتر · متقطع تركوازي = حافة محار (شريط) · م = ضلع مفحار · المساحة الفارغة بلون اللوح.</p></article>';
       });
     });
     $("sheets").innerHTML = markup || '<p class="micro-note">أضف قطعًا لتظهر خريطة الألواح.</p>';
