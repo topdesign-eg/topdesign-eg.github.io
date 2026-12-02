@@ -425,7 +425,7 @@
     Object.keys(groups).sort(function (a, b) { return num(b) - num(a); }).forEach(function (thickness) {
       var expanded = [];
       groups[thickness].forEach(function (part) {
-        for (var i = 0; i < intIn(part.qty, 1, 999); i++) expanded.push({ name: part.name + (part.qty > 1 ? " " + (i + 1) : ""), length: num(part.length), width: num(part.width), thickness: num(thickness), edge: part.edge });
+        for (var i = 0; i < intIn(part.qty, 1, 999); i++) expanded.push({ name: part.name + (part.qty > 1 ? " " + (i + 1) : ""), length: num(part.length), width: num(part.width), thickness: num(thickness), edge: part.edge, groove: part.groove });
       });
       var packed = packGroup(expanded, s); results.push({ thickness: num(thickness), sheets: packed.sheets, unplaced: packed.unplaced }); unplaced = unplaced.concat(packed.unplaced);
     });
