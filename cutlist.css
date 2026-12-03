@@ -3,3 +3,5 @@
 @media(max-width:390px){.unit-fields,.settings-grid{grid-template-columns:1fr 1fr}.cut-hero h1{font-size:25px}.unit-head h3{font-size:14px}}
 @media print{body.cutlist-page{background:#fff;color:#111}.top,.cut-hero,main>.cut-card,.action-row,.message,.cut-foot,.exports,.head-actions,.settings-extra,.unit-card .remove-unit,#addPart,#repack{display:none!important}.cut-wrap{max-width:none;padding:0}.results{display:block!important}.results>.cut-card{box-shadow:none;border:0;padding:0;margin:0 0 14px;break-inside:avoid}.card-head{margin-bottom:8px}.parts-table{min-width:0;font-size:10px}.parts-table input,.parts-table select,.parts-table button{border:0;background:transparent;padding:0;appearance:none}.parts-table th,.parts-table td{padding:4px}.sheet-card{break-inside:avoid}.sheet-canvas{max-width:100%;max-height:175mm}.sheet-list{grid-template-columns:1fr 1fr}.metric{padding:6px}.metric b{font-size:13px}}
 .edge-code{font-weight:800;color:#76500c;text-align:center}.project-select{min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;max-width:220px}
+
+@media(max-width:760px){.top .bar{flex-wrap:wrap}}
