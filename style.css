@@ -328,3 +328,8 @@ a.chip:active{transform:scale(.96)}
   .slide-vis{width:34vw;max-width:160px}
   .slide-vis img:first-child{border-radius:14px}
 }
+.stats-bottom{margin-top:20px;background:transparent;border-top:1px solid var(--line);border-bottom:none}
+.stats-bottom .stats-in{padding:8px 10px;gap:5px}
+.stats-bottom .stats-in>div{padding:3px 10px;box-shadow:none}
+.stats-bottom .stats b{font-size:12px}
+.stats-bottom .stats span{font-size:10.5px}
