@@ -227,8 +227,8 @@
       }
       if (u.cat === "corner" || u.cat === "corner-up") {
         var W2 = Math.max(D + 0.1, ((+u.wing) || 900) / 1000);
-        g.add(box(D, H, W2, cc, -W / 2 + D / 2, H / 2, D / 2 - W2 / 2));
-        g.add(box(D - 0.004, H - 0.004, 0.004, new THREE.Color(cc).multiplyScalar(0.8).getHex(), -W / 2 + D / 2, H / 2, D / 2 - W2 + 0.002));
+        g.add(box(D, H, W2, cc, -W / 2 + D / 2, H / 2, -D / 2 + W2 / 2));
+        g.add(box(D - 0.004, H - 0.004, T, dc, -W / 2 + D / 2, H / 2, -D / 2 + W2 - T / 2));
       }
       if (u.handle === "bar") {
         var hc = 0x8f8f94, hz = D / 2 + T + 0.014;
