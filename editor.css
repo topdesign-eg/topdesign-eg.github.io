@@ -78,3 +78,5 @@ table.parts th{background:var(--cream);font-weight:800}
 .wskip{margin-top:14px;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
 details.adv{margin-top:12px;border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px}
 details.adv summary{font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}
+
+.cathdr{grid-column:1/-1;font-size:12px;font-weight:800;color:#76500c;margin:8px 2px 0;padding-top:6px;border-top:1px dashed #e5d8c0}.cathdr:first-child{border-top:0;margin-top:0}
