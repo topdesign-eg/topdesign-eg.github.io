@@ -14,3 +14,11 @@
 .piece-dlg .micro-note{margin:10px 0 0}
 .row-actions{white-space:nowrap}
 .view-part{border:0;background:#eef6f2;color:#245b40;border-radius:9px;width:34px;height:34px;font-size:16px;cursor:pointer;margin-inline-end:4px}
+#labelsSheet{display:none}
+@media print{body.print-labels .top,body.print-labels main,body.print-labels .cut-foot,body.print-labels dialog{display:none!important}body.print-labels #labelsSheet{display:block!important}}
+.lbl-grid{display:flex;flex-wrap:wrap;gap:4mm;direction:rtl}
+.lbl{width:62mm;height:38mm;border:1px solid #333;border-radius:2mm;padding:2.5mm 3mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-size:9.5pt;page-break-inside:avoid}
+.lbl-name{font-size:11pt}
+.lbl-dims{font-weight:700}
+.lbl-code{color:#0f766e;font-size:8.5pt}
+.lbl-proj{color:#666;font-size:8pt}
