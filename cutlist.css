@@ -22,3 +22,5 @@
 .lbl-dims{font-weight:700}
 .lbl-code{color:#0f766e;font-size:8.5pt}
 .lbl-proj{color:#666;font-size:8pt}
+
+.ktype-pick{grid-column:1/-1}
