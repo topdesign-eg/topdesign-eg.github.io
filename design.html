@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صمّم وحدتك في 3 خطوات | توب ديزاين</title>
+<meta name="description" content="صمّم مطبخك أو دولابك أو دريسنج روم بنفسك في دقيقة: اختار النوع، شوف تصميم جاهز، عدّل بضغطة، وابعت التصميم على واتساب. توب ديزاين - أبو حماد، الشرقية.">
+<link rel="canonical" href="https://topdesign-eg.github.io/design.html">
+<style>
+:root{--gold:#c8a24a;--dark:#1f1a16;--line:#e7e2d8;--bg:#faf8f4;--ok:#1f7a3f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:#221c16;font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top img{width:38px;height:38px;border-radius:8px;object-fit:cover}
+.top b{font-size:15px}
+.top .bk{margin-inline-start:auto;font-size:13px;color:#6b6257;border:1px solid var(--line);padding:7px 12px;border-radius:20px}
+h1{font-size:19px;margin:14px 14px 4px}
+.sub{font-size:13px;color:#6b6257;margin:0 14px 12px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 12px 10px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;line-height:1.5;cursor:pointer;transition:.15s}
+.card .ic{font-size:20px;display:block;margin-bottom:4px}
+.card.on{border-color:var(--gold);background:#fffaf0;box-shadow:0 4px 14px rgba(200,162,74,.18)}
+.stage{position:relative;margin:0 12px;border-radius:16px;overflow:hidden;background:linear-gradient(#f3efe8,#e9e3d9);height:44vh;min-height:260px}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(31,26,22,.72);color:#fff;font-size:11px;padding:6px 10px;border-radius:20px;pointer-events:none}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;color:#6b6257}
+.empty b{font-size:16px;color:#221c16}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.btn{border:0;border-radius:14px;padding:15px 10px;font-size:15px;font-weight:700;font-family:inherit;background:#fff;border:1.5px solid var(--line);cursor:pointer;min-height:52px}
+.btn:active{transform:scale(.985)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1f1a16}
+.btn.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn[disabled]{opacity:.45}
+details{margin:0 12px 12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+summary{padding:15px;font-size:15px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"\2304";font-size:18px;color:#9a9186}
+details[open] summary::after{content:"\2303"}
+.body{padding:0 14px 14px}
+.row{margin:10px 0}
+.row .lb{font-size:13px;color:#6b6257;margin-bottom:6px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1;min-width:88px;text-align:center;padding:12px 8px;border:1.5px solid var(--line);border-radius:12px;font-size:13px;background:#fff;cursor:pointer}
+.chip.on{border-color:var(--gold);background:#fffaf0;font-weight:700}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:52px;height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:22px;font-weight:700;font-family:inherit}
+.stepper .val{flex:1;text-align:center;font-size:16px;font-weight:700}
+.cta{position:fixed;inset-inline:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);z-index:30}
+.cta .btn{width:100%}
+.pad{height:92px}
+.note{font-size:11.5px;color:#8a8175;text-align:center;margin:0 14px 8px;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="logo.js" alt="توب ديزاين" onerror="this.style.display='none'">
+  <b>توب ديزاين</b>
+  <a class="bk" href="./">رجوع للموقع</a>
+</header>
+
+<h1>صمّم وحدتك بنفسك</h1>
+<p class="sub">اختار النوع، هيظهرلك تصميم جاهز على طول، وعدّل بضغطة.</p>
+
+<div class="cards" id="cards"></div>
+
+<div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="empty" id="empty"><b>اختار نوع الوحدة من فوق</b><span>مطبخ، دولاب، دريسنج، وحدة تلفزيون، أو سرير</span></div>
+  <div class="hint" id="hint" style="display:none">اسحب بإصبعك لف وشف التصميم من الجنب</div>
+</div>
+
+<div class="bar">
+  <button class="btn gold" id="addUnit">+ وحدة جنبها</button>
+  <button class="btn" id="delUnit">− شيل وحدة</button>
+  <button class="btn" id="wPlus">عرض الوحدة +</button>
+  <button class="btn" id="wMinus">عرض الوحدة −</button>
+</div>
+
+<details id="cust">
+  <summary>تخصيص (الواجهة واللون والرفوف)</summary>
+  <div class="body">
+    <div class="row"><span class="lb">الواجهة</span>
+      <div class="chips" id="fronts"></div>
+    </div>
+    <div class="row"><span class="lb">اللون</span>
+      <div class="chips" id="colors"></div>
+    </div>
+    <div class="row"><span class="lb">الرفوف في الوحدة</span>
+      <div class="stepper"><button id="shMinus">−</button><span class="val" id="shVal">2</span><button id="shPlus">+</button></div>
+    </div>
+    <div class="row"><span class="lb">الأدراج في الوحدة</span>
+      <div class="stepper"><button id="drMinus">−</button><span class="val" id="drVal">1</span><button id="drPlus">+</button></div>
+    </div>
+  </div>
+</details>
+
+<p class="note">التصميم على الموقع توضيحي للشكل والمقاسات، والتنفيذ النهائي بيتحدد بعد المعاينة مع المهندس.</p>
+<div class="pad"></div>
+<div class="cta"><button class="btn dark" id="send" disabled>ابعت تصميمك على واتساب</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+(function(){
+  var WA="201017265996";
+  var TYPES=[
+    {k:"kitchen",n:"مطبخ",ic:"K",units:3,w:60,h:90,d:60,sh:1,dr:1,front:"wood"},
+    {k:"wardrobe",n:"دولاب",ic:"W",units:3,w:60,h:240,d:60,sh:4,dr:1,front:"wood"},
+    {k:"dressing",n:"دريسنج",ic:"D",units:3,w:60,h:220,d:60,sh:3,dr:2,front:"glass"},
+    {k:"tv",n:"وحدة تلفزيون",ic:"T",units:3,w:80,h:45,d:40,sh:1,dr:1,front:"wood"},
+    {k:"bed",n:"سرير",ic:"B",units:1,w:160,h:45,d:200,sh:0,dr:0,front:"open"}
+  ];
+  var COLORS=[{k:"white",n:"أبيض",hex:0xf2efe9},{k:"wood",n:"خشب",hex:0xb07b46},{k:"gray",n:"رمادي",hex:0x9aa0a6}];
+  var FRONTS=[{k:"wood",n:"خشب"},{k:"glass",n:"زجاج"},{k:"open",n:"مفتوح بدون أبواب"}];
+  var S={type:null,units:3,w:60,sh:2,dr:1,front:"wood",color:"white"};
+  var cfg=null;
+  function $(id){return document.getElementById(id)}
+
+  $("cards").innerHTML=TYPES.map(function(t){return '<div class="card" data-k="'+t.k+'"><span class="ic">'+t.ic+'</span>'+t.n+'</div>'}).join("");
+  $("fronts").innerHTML=FRONTS.map(function(f){return '<div class="chip" data-f="'+f.k+'">'+f.n+'</div>'}).join("");
+  $("colors").innerHTML=COLORS.map(function(c){return '<div class="chip" data-c="'+c.k+'">'+c.n+'</div>'}).join("");
+
+  function hexOf(k){for(var i=0;i<COLORS.length;i++){if(COLORS[i].k===k)return COLORS[i].hex}return 0xf2efe9}
+  function nameOfColor(k){for(var i=0;i<COLORS.length;i++){if(COLORS[i].k===k)return COLORS[i].n}return ""}
+  function nameOfFront(k){for(var i=0;i<FRONTS.length;i++){if(FRONTS[i].k===k)return FRONTS[i].n}return ""}
+
+  function pickType(k){
+    for(var i=0;i<TYPES.length;i++){
+      if(TYPES[i].k===k){
+        cfg=TYPES[i];
+        S.type=k;S.units=cfg.units;S.w=cfg.w;S.sh=cfg.sh;S.dr=cfg.dr;S.front=cfg.front;S.color="white";
+        $("empty").style.display="none";$("hint").style.display="block";
+        $("send").disabled=false;
+        syncUI();build();placeCam();
+      }
+    }
+  }
+
+  function syncUI(){
+    var cs=$("cards").children;
+    for(var i=0;i<cs.length;i++){cs[i].classList.toggle("on",cs[i].getAttribute("data-k")===S.type)}
+    var fs=$("fronts").children;
+    for(var j=0;j<fs.length;j++){fs[j].classList.toggle("on",fs[j].getAttribute("data-f")===S.front)}
+    var cl=$("colors").children;
+    for(var m=0;m<cl.length;m++){cl[m].classList.toggle("on",cl[m].getAttribute("data-c")===S.color)}
+    $("shVal").textContent=S.sh;$("drVal").textContent=S.dr;
+    $("delUnit").disabled=S.units<=1;
+    $("wMinus").disabled=S.w<=30;
+    $("wPlus").disabled=S.w>=120;
+  }
+
+  $("cards").addEventListener("click",function(e){var c=e.target.closest(".card");if(c)pickType(c.getAttribute("data-k"))});
+  $("fronts").addEventListener("click",function(e){var c=e.target.closest(".chip");if(c){S.front=c.getAttribute("data-f");syncUI();build()}});
+  $("colors").addEventListener("click",function(e){var c=e.target.closest(".chip");if(c){S.color=c.getAttribute("data-c");syncUI();build()}});
+  $("addUnit").addEventListener("click",function(){if(!S.type)return;if(S.units<6){S.units++;syncUI();build();placeCam()}});
+  $("delUnit").addEventListener("click",function(){if(!S.type)return;if(S.units>1){S.units--;syncUI();build();placeCam()}});
+  $("wPlus").addEventListener("click",function(){if(!S.type)return;if(S.w<120){S.w+=10;syncUI();build();placeCam()}});
+  $("wMinus").addEventListener("click",function(){if(!S.type)return;if(S.w>30){S.w-=10;syncUI();build();placeCam()}});
+  $("shPlus").addEventListener("click",function(){if(S.sh<8){S.sh++;syncUI();build()}});
+  $("shMinus").addEventListener("click",function(){if(S.sh>0){S.sh--;syncUI();build()}});
+  $("drPlus").addEventListener("click",function(){if(S.dr<4){S.dr++;syncUI();build()}});
+  $("drMinus").addEventListener("click",function(){if(S.dr>0){S.dr--;syncUI();build()}});
+
+  var cv=$("cv"),stage=$("stage");
+  var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(38,1,0.05,60);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xcfc7ba,1.05));
+  var dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(2.4,4,3);scene.add(dl);
+  var dl2=new THREE.DirectionalLight(0xffffff,.35);dl2.position.set(-3,2,-2);scene.add(dl2);
+  var root=new THREE.Group();scene.add(root);
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshStandardMaterial({color:0xe3dcd0,roughness:1}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-0.002;scene.add(floor);
+
+  var yaw=-0.55, pitch=0.22, dragging=false, lx=0, ly=0, dist=4.6, M={};
+
+  function resize(){
+    var r=stage.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    renderer.setSize(r.width,r.height,false);
+    cam.aspect=r.width/r.height;cam.updateProjectionMatrix();placeCam();
+  }
+  window.addEventListener("resize",resize);
+
+  function disposeAll(){
+    while(root.children.length){var c=root.children.pop();c.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material)){o.material.forEach(function(m){m.dispose()})}else{o.material.dispose()}}})}
+  }
+
+  function mats(){
+    var base=hexOf(S.color);
+    M.body=new THREE.MeshStandardMaterial({color:base,roughness:.75,metalness:.05});
+    M.inner=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9});
+    M.wood=new THREE.MeshStandardMaterial({color:base,roughness:.6});
+    M.glass=new THREE.MeshPhysicalMaterial({color:0xbfd8d6,roughness:.08,metalness:0,transparent:true,opacity:.34,side:THREE.DoubleSide});
+    M.frame=new THREE.MeshStandardMaterial({color:0x2f2a25,roughness:.5,metalness:.2});
+    M.counter=new THREE.MeshStandardMaterial({color:0x2f2a25,roughness:.35,metalness:.15});
+    M.fabric=new THREE.MeshStandardMaterial({color:0xe9e3d8,roughness:1});
+  }
+  function box(w,h,d,mat,x,y,z){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    m.position.set(x,y,z);root.add(m);return m;
+  }
+
+  function build(){
+    if(!cfg)return;
+    disposeAll();mats();
+    var W=S.w/100,H=cfg.h/100,D=cfg.d/100;
+    var total=S.units*W+(S.units-1)*0.01;
+    var startX=-total/2;
+    var isBed=(S.type==="bed");
+    for(var i=0;i<S.units;i++){
+      var x=startX+i*(W+0.01)+W/2;
+      if(isBed){
+        box(W,0.28,D-0.1,M.body,x,0.14,0);
+        box(W-0.06,0.18,D-0.2,M.fabric,x,0.37,0.02);
+        box(W,0.9,0.08,M.wood,x,0.45,-(D/2)+0.04);
+        continue;
+      }
+      box(W,H,D,M.body,x,H/2,0);
+      var insW=Math.max(W-0.06,0.1), insH=Math.max(H-0.06,0.1);
+      if(S.front==="open"){
+        for(var s=1;s<=S.sh;s++){
+          var yy=(H/(S.sh+1))*s;
+          box(insW-0.02,0.018,D-0.05,M.inner,x,yy,0.01);
+        }
+        for(var dr=1;dr<=S.dr;dr++){
+          var dh=0.18, y0=0.06+(dr-1)*(dh+0.03);
+          box(insW-0.04,dh,0.02,M.inner,x,y0+dh/2,D/2-0.02);
+        }
+      } else {
+        var mat=(S.front==="glass")?M.glass:M.wood;
+        box(insW,insH,0.03,mat,x,H/2,D/2+0.015);
+        if(S.front==="glass"){box(insW,0.03,0.05,M.frame,x,H-0.03,D/2+0.02);box(insW,0.03,0.05,M.frame,x,0.03,D/2+0.02)}
+        box(0.02,0.16,0.03,M.frame,x+insW/2-0.06,H/2,D/2+0.05);
+      }
+      if(S.type==="kitchen"){ box(W+0.02,0.04,D+0.03,M.counter,x,H+0.02,0) }
+      if(S.type==="wardrobe"||S.type==="dressing"){ box(W,H,0.02,M.body,x,H/2,-D/2) }
+    }
+    dist=Math.max(3.2,total*1.15+2.2);
+  }
+
+  function placeCam(){
+    var hh=cfg?cfg.h/100:1;
+    cam.position.set(Math.sin(yaw)*dist*Math.cos(pitch),Math.sin(pitch)*dist+hh/2+0.25,Math.cos(yaw)*dist*Math.cos(pitch));
+    cam.lookAt(0,hh/2,0);
+    renderer.render(scene,cam);
+  }
+
+  cv.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(err){}});
+  cv.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    yaw-=(e.clientX-lx)*0.008; pitch=Math.max(-0.05,Math.min(0.8,pitch+(e.clientY-ly)*0.005));
+    lx=e.clientX;ly=e.clientY;placeCam();
+  });
+  cv.addEventListener("pointerup",function(){dragging=false});
+
+  $("send").addEventListener("click",function(){
+    if(!S.type)return;
+    var total=S.units*S.w;
+    var lines=["أهلاً توب ديزاين، عملت تصميم "+cfg.n+" على الموقع:",
+      "• عدد الوحدات: "+S.units+" × عرض "+S.w+" سم (الإجمالي "+total+" سم)",
+      "• الارتفاع: "+cfg.h+" سم",
+      "• العمق: "+cfg.d+" سم"];
+    if(S.type!=="bed"){
+      lines.push("• الواجهة: "+nameOfFront(S.front));
+      if(S.front!=="open")lines.push("• اللون: "+nameOfColor(S.color));
+      lines.push("• الرفوف: "+S.sh+" لكل وحدة، الأدراج: "+S.dr);
+    }
+    lines.push("عايز أعرف التفاصيل والتكلفة بعد المعاينة.");
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+  });
+
+  resize();
+  if(window.ResizeObserver){new ResizeObserver(resize).observe(stage)}
+  setTimeout(resize,120);
+})();
+</script>
+</body>
+</html>
