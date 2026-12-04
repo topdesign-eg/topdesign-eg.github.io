@@ -167,6 +167,53 @@
       }).join("") + "</optgroup>";
     }).join("");
   }
+  // كتالوج كيوبكات: 57 نوع وحدة. [الاسم, المنتج, الشكل, عرض, ارتفاع, عمق, أرفف, قواطع, ضلف, أدراج, ظهر]
+  var KGROUPS = [
+    ["وحدات أرضية", [
+      ["خزانة سفلية","base","I",600,720,560,1,0,2,0,1],["وحدة حوض","sink","under",800,720,560,0,0,2,0,0],
+      ["ارضي ثابت","base","I",600,720,560,1,0,0,0,1],["حوض ثابت","sink","free",800,720,560,0,0,0,0,0],
+      ["ادراج","drawers","under",600,720,560,0,0,0,3,1],["ادراج م سفلية","drawers","under",600,720,560,0,0,0,3,1],
+      ["ارضي بها قاطع 3 ضلف","base","I",900,720,560,1,1,3,0,1],["ركنه L ارضي","corner","blind",900,720,560,1,0,2,0,1],
+      ["وحدة درج م جانبية + ضلف","base","I",600,720,560,0,0,1,1,1],["وحدة درج م سفلية + ضلف","base","I",600,720,560,0,0,1,1,1],
+      ["ادراج تاندوم","drawers","chest",600,720,560,0,0,0,2,1],["وحدة 3 تربو","drawers","chest",600,720,560,0,0,0,3,1],
+      ["ادراج مخصصة","drawers","chest",600,720,560,0,0,0,4,1],["وحدة فرن + درج م جانبية","oven","built",600,720,560,0,0,0,1,0],
+      ["وحدة فرن + درج م سفلية","oven","built",600,720,560,0,0,0,1,0],["2درج صغير20سم + درج كبير م جانبية","drawers","chest",600,720,560,0,0,0,3,1],
+      ["2 درج صغير 60 سم + درج كبير م سفلية","drawers","chest",600,720,560,0,0,0,3,1],["درج صغير 16 سم + 2 درج كبير م جانبية","drawers","chest",600,720,560,0,0,0,3,1],
+      ["درج صغير 16 سم + 2 درج كبير م سفلية","drawers","chest",600,720,560,0,0,0,3,1]]],
+    ["دواليب مطبخ", [
+      ["دولاب ضلف","wardrobe-hinged","hinged",600,2100,560,3,0,2,0,1],["دولاب ضلف طويلة","wardrobe-hinged","hinged",600,2300,560,4,0,2,0,1],
+      ["دولاب ضلف + اجهزة","wardrobe-hinged","hinged",600,2300,560,1,0,2,0,1],["دولاب ادراج م جانبية + ضلف علوية","wardrobe-hinged","hinged",600,2100,560,2,0,2,2,1],
+      ["دولاب ادراج م سفلية + ضلف علوية","wardrobe-hinged","hinged",600,2100,560,2,0,2,2,1],["دولاب ادراج جانبية + اجهزة + ضلف علوية","wardrobe-hinged","hinged",600,2300,560,1,0,2,2,1],
+      ["دولاب ادراج م سفلية + اجهزة + ضلف علوية","wardrobe-hinged","hinged",600,2300,560,1,0,2,2,1],["بلاكار قاعدة خشبية","placard","wall",600,2300,560,4,0,2,0,1],
+      ["بلاكار ثابت","placard","wall",600,2300,560,4,0,0,0,1]]],
+    ["وحدات علوية", [
+      ["علوي ضلف","upper","I",600,720,320,1,0,2,0,1],["علوي ثابت","upper","I",600,720,320,1,0,0,0,1],
+      ["علوي قلاب + ضلف","upper","I",600,720,320,1,0,2,0,1],["علوي قلاب ضلفة زجاج و ضلفة","glass","display",600,720,320,1,0,2,0,1],
+      ["صفاية / مطبقية","trays","plate",600,720,300,0,0,0,0,1],["علوي ميكرويف","upper","I",600,360,320,0,0,1,0,1],
+      ["علوي L ركنة","upper","L",600,720,320,1,0,2,0,1],["وحدة صواني علوية","trays","open",600,720,300,2,0,0,0,1],
+      ["علوي بها قاطع 3 ضلف","upper","I",900,720,320,1,1,3,0,1]]],
+    ["وحدات خاصة", [
+      ["جنب لطش","base","I",100,720,560,0,0,0,0,0],["وحدة زجاج من الجنب","glass","display",400,720,320,2,0,1,0,1],
+      ["جزامة ضلف","shoerack","flat",600,1200,320,3,0,2,0,1],["جزامة درج + ضلف","shoerack","flat",600,1200,320,2,0,1,1,1],
+      ["وحدة شاشة ضلف","tv","wall",1200,450,420,1,1,2,0,1],["وحدة شاشة ٣ ادراج","tv","low",1200,450,420,0,0,0,3,1]]],
+    ["وحدات الدريسينج", [
+      ["دولاب ارفف","dressing","I",800,2400,580,5,0,0,0,0],["دولاب ارفف + ادراج","dressing","I",800,2400,580,4,0,0,2,0],
+      ["دولاب ارفف + ادراج + درج بناطيل","dressing","I",800,2400,580,3,0,0,3,0],["ارفف L ركنة دريسنج شكل L","dressing","L",900,2400,580,5,0,0,0,0],
+      ["ركنة دريسنج ارفف عدله","dressing","L",900,2400,580,5,1,0,0,0],["رفوف L ركنة دريسنج جانبية","dressing","L",900,2400,580,5,0,0,0,0],
+      ["درج + تسريحة/كمود ضلف","vanity","desk",1000,750,450,0,1,1,1,1],["ادراج ( تسريحة / كومود )","vanity","desk",1000,750,450,0,0,0,3,1],
+      ["ادراج افقية درج واحد","vanity","side",800,300,450,0,0,0,1,1],["ادراج افقية 2 درج","vanity","side",800,450,450,0,0,0,2,1],
+      ["جلسة / سوكلو خشب","vanity","side",1000,450,400,0,0,0,0,0]]],
+    ["دواليب ملابس", [
+      ["دولاب 4 أجزاء متساوية","wardrobe-hinged","hinged",1600,2100,600,3,3,4,0,1],["دولاب أرفف جانبية","wardrobe-hinged","hinged",1200,2100,600,5,1,2,0,1],
+      ["أدراج داخل دولاب","wardrobe-hinged","hinged",800,2100,600,3,1,2,3,1]]]
+  ];
+  var KTYPES = {};
+  KGROUPS.forEach(function (g) { g[1].forEach(function (r) { KTYPES[r[0]] = { product: r[1], shape: r[2], width: r[3], height: r[4], depth: r[5], shelves: r[6], dividers: r[7], doors: r[8], drawers: r[9], back: !!r[10] }; }); });
+  function ktypeOptions(unit) {
+    return '<option value="">— اختر من ٥٧ نوع —</option>' + KGROUPS.map(function (g) {
+      return '<optgroup label="' + g[0] + '">' + g[1].map(function (r) { return '<option value="' + escapeHtml(r[0]) + '" ' + (unit.ktype === r[0] ? "selected" : "") + '>' + escapeHtml(r[0]) + "</option>"; }).join("") + "</optgroup>";
+    }).join("");
+  }
   function unitField(unit, key, label, min, max) {
     return '<label>' + label + '<input type="number" min="' + min + '" max="' + max + '" step="1" data-unit="' + unit.id + '" data-key="' + key + '" value="' + escapeHtml(unit[key]) + '"></label>';
   }
@@ -175,7 +222,7 @@
       return '<article class="unit-card" data-unit-card="' + unit.id + '">' +
         '<div class="unit-head"><h3>وحدة ' + (index + 1) + ': ' + escapeHtml(unit.name || PRODUCT[unit.product]) + '</h3>' +
         '<button type="button" class="remove-unit" data-remove-unit="' + unit.id + '">حذف الوحدة</button></div>' +
-        '<div class="unit-fields"><label>النوع<select data-unit="' + unit.id + '" data-key="product">' + productOptions(unit) + '</select></label>' +
+        '<div class="unit-fields"><label class="ktype-pick">نوع الوحدة (كتالوج كيوبكات)<select data-unit="' + unit.id + '" data-key="ktype">' + ktypeOptions(unit) + '</select></label><label>النوع<select data-unit="' + unit.id + '" data-key="product">' + productOptions(unit) + '</select></label>' +
         '<label>الشكل / الاستخدام<select data-unit="' + unit.id + '" data-key="shape">' + shapeOptions(unit) + '</select></label>' +
         unitField(unit, "width", "العرض / طول الوحدة (مم)", 100, 6000) +
         unitField(unit, "height", "الارتفاع (مم)", 100, 4000) +
@@ -192,8 +239,15 @@
         var unit = units.find(function (x) { return x.id == element.dataset.unit; });
         if (!unit) return;
         var key = element.dataset.key;
+        if (key === "ktype") {
+          var kp = KTYPES[element.value];
+          unit.ktype = element.value;
+          if (kp) { Object.keys(kp).forEach(function (k) { unit[k] = kp[k]; }); unit.name = element.value; renderUnits(); persist(); if (!$("results").hidden) generate(); }
+          return;
+        }
         unit[key] = element.type === "checkbox" ? element.checked : ((key === "product" || key === "shape") ? element.value : num(element.value));
         if (key === "product") {
+          unit.ktype = "";
           var d = DEFAULTS[unit.product]; Object.keys(d).forEach(function (k) { unit[k] = d[k]; });
           unit.name = PRODUCT[unit.product] + " " + unit.id; renderUnits();
         }
