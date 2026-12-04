@@ -317,7 +317,7 @@
         '<td><input type="number" min="1" data-pkey="thickness" value="' + escapeHtml(part.thickness) + '" aria-label="السُمك"></td>' +
         '<td><select class="part-code" data-pkey="code" aria-label="كود التقطيع">' + CODE_DEFS.map(function (def) { return '<option value="' + def.c + '" ' + (code === def.c ? "selected" : "") + '>' + escapeHtml(def.c + " · " + def.t) + "</option>"; }).join("") + '</select></td>' +
         '<td class="edge-m">' + edgeMeters(part).toFixed(2) + '</td>' +
-        '<td><button class="remove-part" type="button" data-del-part="' + part.id + '" aria-label="حذف القطعة">×</button></td></tr>';
+        '<td class="row-actions"><button class="view-part" type="button" data-view-part="' + part.id + '" aria-label="معاينة حواف القطعة" title="معاينة الحواف والفحر">◱</button><button class="remove-part" type="button" data-del-part="' + part.id + '" aria-label="حذف القطعة">×</button></td></tr>';
     }).join("");
     $("parts").querySelectorAll("[data-pkey]").forEach(function (element) {
       element.addEventListener("change", function () {
@@ -331,6 +331,12 @@
     });
     $("parts").querySelectorAll("[data-del-part]").forEach(function (button) {
       button.onclick = function () { parts = parts.filter(function (p) { return p.id != button.dataset.delPart; }); renderParts(); persist(); packAndRender(); };
+    });
+    $("parts").querySelectorAll("[data-view-part]").forEach(function (button) {
+      button.onclick = function () {
+        var part = parts.find(function (p) { return p.id == button.dataset.viewPart; });
+        if (part) openPiecePreview(part);
+      };
     });
   }
   function packGroup(items, s) {
@@ -484,6 +490,68 @@
       else if (h > 110 && w > 20) { ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(label, 0, 0); ctx.restore(); }
     });
     return canvas;
+  }
+  function openPiecePreview(part) {
+    var dlg = $("pieceDlg");
+    if (!dlg) return;
+    var code = partCode(part), def = codeDef(code);
+    $("pieceTitle").textContent = part.name + " (" + cmText(num(part.length)) + " × " + cmText(num(part.width)) + "، سُمك " + part.thickness + " مم)";
+    $("pieceDesc").textContent = "كود " + code + " · " + def.t + " · شريط " + edgeMeters(part).toFixed(2) + " م" + (def.groove ? " · فيه فحر (م)" : "");
+    var canvas = $("pieceCanvas"), ctx = canvas.getContext("2d");
+    var L = Math.max(num(part.length), 1), W = Math.max(num(part.width), 1);
+    var scale = Math.min(240 / L, 150 / W);
+    var w = Math.max(50, L * scale), h = Math.max(36, W * scale);
+    canvas.width = 340; canvas.height = 240;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var x = (canvas.width - w) / 2, y = (canvas.height - h) / 2 + 8;
+    ctx.fillStyle = "#f4e7ca"; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = "#604a2c"; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
+    var sideMap = { f: "bottom", b: "top", r: "left", l: "right" };
+    ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 3; ctx.setLineDash([7, 5]); ctx.lineCap = "round";
+    def.band.forEach(function (local) {
+      var side = sideMap[local];
+      ctx.beginPath();
+      if (side === "left") { ctx.moveTo(x + 3, y + 3); ctx.lineTo(x + 3, y + h - 3); }
+      if (side === "right") { ctx.moveTo(x + w - 3, y + 3); ctx.lineTo(x + w - 3, y + h - 3); }
+      if (side === "top") { ctx.moveTo(x + 3, y + 3); ctx.lineTo(x + w - 3, y + 3); }
+      if (side === "bottom") { ctx.moveTo(x + 3, y + h - 3); ctx.lineTo(x + w - 3, y + h - 3); }
+      ctx.stroke();
+    });
+    ctx.lineCap = "butt"; ctx.setLineDash([]);
+    if (def.groove) {
+      var lenParallel = (def.groove === "len" || def.groove === "blum");
+      var gSide;
+      if (def.groove === "wid-r") gSide = "left";
+      else if (def.groove === "wid-l") gSide = "right";
+      else if (lenParallel) gSide = def.band.indexOf("b") === -1 ? "top" : "bottom";
+      else gSide = def.band.indexOf("l") === -1 ? "right" : "left";
+      ctx.strokeStyle = "#b91c1c"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      var mx, my;
+      if (lenParallel) {
+        var gy = gSide === "top" ? y + 10 : y + h - 10;
+        ctx.moveTo(x + 3, gy); ctx.lineTo(x + w - 3, gy); mx = x + w / 2; my = gy;
+      } else {
+        var gx = gSide === "left" ? x + 10 : x + w - 10;
+        ctx.moveTo(gx, y + 3); ctx.lineTo(gx, y + h - 3); mx = gx; my = y + h / 2;
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#b91c1c"; ctx.font = "bold 11px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("م", mx, my);
+    }
+    if (def.shape === "chamfer") {
+      ctx.strokeStyle = "#604a2c"; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.moveTo(x + 18, y + 1); ctx.lineTo(x + 1, y + 18); ctx.stroke();
+    } else if (def.shape === "L") {
+      ctx.strokeStyle = "#604a2c"; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath();
+      ctx.moveTo(x + w * 0.5, y + 2); ctx.lineTo(x + w * 0.5, y + h * 0.5); ctx.lineTo(x + 2, y + h * 0.5); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.fillStyle = "#241b13"; ctx.font = "bold 12px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(cmText(num(part.length)), x + w / 2, y - 12);
+    ctx.save(); ctx.translate(x + w + 14, y + h / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(cmText(num(part.width)), 0, 0); ctx.restore();
+    ctx.fillStyle = "#0f766e"; ctx.font = "bold 13px Cairo, sans-serif";
+    ctx.fillText(code, x + w / 2, y + h / 2);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
   function metric(label, value) { return '<div class="metric"><span>' + label + '</span><b>' + value + "</b></div>"; }
   function packAndRender() {
@@ -644,6 +712,11 @@
     $("repack").onclick = packAndRender;
     $("addPart").onclick = function () { addPart(); $("results").hidden = false; renderParts(); packAndRender(); };
     $("csv").onclick = csvDownload; $("excel").onclick = excelDownload; $("print").onclick = function () { window.print(); };
+    var pieceDlg = $("pieceDlg");
+    if (pieceDlg) {
+      $("pieceClose").onclick = function () { if (pieceDlg.close) pieceDlg.close(); else pieceDlg.removeAttribute("open"); };
+      pieceDlg.addEventListener("click", function (e) { if (e.target === pieceDlg && pieceDlg.close) pieceDlg.close(); });
+    }
     $("reset").onclick = function () {
       localStorage.removeItem(STORE); units = [newUnit("base")]; units[0].name = "وحدة مطبخ سفلية"; parts = [];
       setSettings({ stockLength: 2440, stockWidth: 1220, bodyThickness: 18, backThickness: 3, kerf: 3, edgeThickness: 1, doorGap: 3, edgeWastePct: 10, allowRotate: true });
