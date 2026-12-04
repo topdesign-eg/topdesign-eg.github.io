@@ -29,15 +29,24 @@
     ["LS", "ركنة مشطوفة (LS)"], ["LLM", "زاوية + مفحار (LLM)"], ["LSM", "مشطوفة + مفحار (LSM)"]
   ];
   var CATALOG = [
-    { id: "base", ic: "🗄️", name: "خزانة سفلية", w: 600, h: 900, d: 570, doors: 2, shelves: 1 },
-    { id: "sink", ic: "🚰", name: "وحدة حوض", w: 800, h: 900, d: 570, doors: 2, shelves: 0 },
-    { id: "drawers", ic: "🗃️", name: "وحدة أدراج", w: 600, h: 900, d: 570, doors: 0, shelves: 0, drawers: 3 },
-    { id: "upper", ic: "📦", name: "دولاب علوي", w: 800, h: 720, d: 320, doors: 2, shelves: 1 },
-    { id: "tall", ic: "🚪", name: "دولاب طويل", w: 600, h: 2100, d: 570, doors: 1, shelves: 2 },
-    { id: "wardrobe", ic: "👔", name: "بلاكار (دولاب ملابس)", w: 1200, h: 2000, d: 600, doors: 2, shelves: 3 },
-    { id: "shelves", ic: "📚", name: "دولاب أرفف", w: 800, h: 2000, d: 350, doors: 0, shelves: 4 },
-    { id: "tv", ic: "📺", name: "وحدة شاشة", w: 1800, h: 500, d: 400, doors: 2, shelves: 1 },
-    { id: "panel", ic: "▭", name: "لوح حر", w: 600, h: 400, d: 0, doors: 0, shelves: 0 }
+    { id: "base", g: "مطبخ أرضي", ic: "🗄️", name: "خزانة سفلية", w: 600, h: 900, d: 570, doors: 2, shelves: 1, plinth: 100 },
+    { id: "sink", g: "مطبخ أرضي", ic: "🚰", name: "وحدة حوض", w: 800, h: 900, d: 570, doors: 2, shelves: 0, plinth: 100 },
+    { id: "drawers", g: "مطبخ أرضي", ic: "🗃️", name: "وحدة أدراج", w: 600, h: 900, d: 570, doors: 0, shelves: 0, drawers: 3, plinth: 100 },
+    { id: "oven", g: "مطبخ أرضي", ic: "🔥", name: "وحدة فرن بلت إن", w: 600, h: 900, d: 570, doors: 0, shelves: 0, drawers: 1, plinth: 100 },
+    { id: "corner", g: "مطبخ أرضي", ic: "📐", name: "ركنة أرضية L", w: 900, h: 900, d: 570, doors: 2, shelves: 1, plinth: 100, wing: 900 },
+    { id: "upper", g: "مطبخ علوي", ic: "📦", name: "دولاب علوي", w: 800, h: 720, d: 320, doors: 2, shelves: 1, y: 1400 },
+    { id: "corner-up", g: "مطبخ علوي", ic: "📐", name: "ركنة علوية L", w: 600, h: 720, d: 320, doors: 2, shelves: 1, y: 1400, wing: 600 },
+    { id: "trays", g: "مطبخ علوي", ic: "🍽️", name: "صفاية / مطبقية", w: 800, h: 720, d: 300, doors: 0, shelves: 2, y: 1400 },
+    { id: "placard", g: "مطبخ علوي", ic: "🗄️", name: "بلاكار علوي (فوق الدولاب)", w: 1200, h: 500, d: 600, doors: 2, shelves: 0, y: 2100 },
+    { id: "tall", g: "دواليب ودريسنج", ic: "🚪", name: "دولاب طويل", w: 600, h: 2100, d: 570, doors: 1, shelves: 3 },
+    { id: "tall-dev", g: "دواليب ودريسنج", ic: "🎛️", name: "دولاب طويل + أجهزة", w: 600, h: 2100, d: 570, doors: 1, shelves: 1 },
+    { id: "wardrobe", g: "دواليب ودريسنج", ic: "👔", name: "بلاكار (دولاب ملابس)", w: 1200, h: 2000, d: 600, doors: 2, shelves: 3 },
+    { id: "shelves", g: "دواليب ودريسنج", ic: "📚", name: "دولاب أرفف", w: 800, h: 2000, d: 350, doors: 0, shelves: 4 },
+    { id: "shoerack", g: "دواليب ودريسنج", ic: "👟", name: "جزامة", w: 800, h: 1200, d: 320, doors: 2, shelves: 3 },
+    { id: "tv", g: "وحدات خاصة", ic: "📺", name: "وحدة شاشة سفلية", w: 1800, h: 500, d: 400, doors: 2, shelves: 1 },
+    { id: "tv3", g: "وحدات خاصة", ic: "📺", name: "وحدة شاشة ٣ أدراج", w: 1600, h: 500, d: 400, doors: 0, shelves: 0, drawers: 3 },
+    { id: "dresser", g: "وحدات خاصة", ic: "🪞", name: "تسريحة / كومود", w: 1000, h: 750, d: 450, doors: 0, shelves: 0, drawers: 3 },
+    { id: "panel", g: "وحدات خاصة", ic: "▭", name: "لوح حر", w: 600, h: 400, d: 0, doors: 0, shelves: 0 }
   ];
 
   /* ============ الحالة ============ */
@@ -84,6 +93,38 @@
     if (u.cat === "panel") {
       p(u.name, Math.max(W, H), Math.min(W, H), 1, T, u.codePanel || "-", /M$/.test(u.codePanel || ""));
       return P;
+    }
+    if (u.cat === "corner" || u.cat === "corner-up") {
+      // الركنة: صندوق رئيسي W×D + جناح (wing-D)×D على الاتجاه التاني
+      var wingW = Math.max(D + 100, (+u.wing) || 900) - D;
+      p("جنب يمين", H, D, 1, T, codeSide, groove);
+      p("جنب شمال", H, D, 1, T, codeSide, groove);
+      p("قاعدة", W - 2 * T, D, 1, T, codeBase, groove);
+      p("سقف", W - 2 * T, D, 1, T, codeBase, groove);
+      p("كمرة ركن", H - 2 * T, 100, 1, T, "I", false);
+      var shelvesC = u.shelves || 0, ci;
+      for (ci = 0; ci < shelvesC; ci++) { p("رف ركنة " + (ci + 1), W - 2 * T - 2, D - 10, 1, T, "I", false); }
+      var doorsC = u.doors || 0;
+      if (doorsC > 0) {
+        var dcw = (W - (doorsC + 1) * 2) / doorsC;
+        for (ci = 0; ci < doorsC; ci++) p("ضلفة ركنة " + (ci + 1), H - 4, dcw, 1, T, codeDoor, false);
+      }
+      p("ظهر", W - 2, H - 2, 1, 3.2, "-", false, "hb3");
+      // الجناح
+      p("جناح ركنة: جنب يمين", H, D, 1, T, codeSide, groove);
+      p("جناح ركنة: جنب شمال", H, D, 1, T, codeSide, groove);
+      p("جناح ركنة: قاعدة", wingW - 2 * T, D, 1, T, codeBase, groove);
+      p("جناح ركنة: سقف", wingW - 2 * T, D, 1, T, codeBase, groove);
+      p("جناح ركنة: ظهر", wingW - 2, H - 2, 1, 3.2, "-", false, "hb3");
+      if (u.plinth) {
+        p("كعب أمامي", W - 60, u.plinth, 1, T, "I", false);
+        p("كعب جناح", Math.max(60, D + wingW - 60), u.plinth, 1, T, "I", false);
+      }
+      return P;
+    }
+    if (u.plinth) {
+      p("كعب أمامي", W - 60, u.plinth, 1, T, "I", false);
+      p("كعب جانبي", D - 100, u.plinth, 2, T, "I", false);
     }
     p("جنب يمين", H, D, 1, T, codeSide, groove);
     p("جنب شمال", H, D, 1, T, codeSide, groove);
@@ -183,6 +224,28 @@
       for (i = 0; i < drawers; i++) {
         var fh = (H - (drawers + 1) * 0.002) / drawers, fy = 0.002 + fh / 2 + i * (fh + 0.002);
         g.add(box(W - 0.004, fh, T, dc, 0, fy, D / 2 + T / 2 + 0.001));
+      }
+      if (u.cat === "corner" || u.cat === "corner-up") {
+        var W2 = Math.max(D + 0.1, ((+u.wing) || 900) / 1000);
+        g.add(box(D, H, W2, cc, -W / 2 + D / 2, H / 2, D / 2 - W2 / 2));
+        g.add(box(D - 0.004, H - 0.004, 0.004, new THREE.Color(cc).multiplyScalar(0.8).getHex(), -W / 2 + D / 2, H / 2, D / 2 - W2 + 0.002));
+      }
+      if (u.handle === "bar") {
+        var hc = 0x8f8f94, hz = D / 2 + T + 0.014;
+        for (i = 0; i < doors; i++) {
+          var dw2 = (W - (doors + 1) * 0.002) / doors, dx2 = -W / 2 + 0.002 + dw2 / 2 + i * (dw2 + 0.002);
+          var hx = dx2 + dw2 / 2 - 0.03, hh = Math.min(0.16, (H - 0.004) * 0.35);
+          g.add(box(0.012, hh, 0.012, hc, hx, H - 0.08 - hh / 2, hz));
+        }
+        for (i = 0; i < drawers; i++) {
+          var fh2 = (H - (drawers + 1) * 0.002) / drawers, fy2 = 0.002 + fh2 / 2 + i * (fh2 + 0.002);
+          g.add(box(Math.min(0.18, (W - 0.004) * 0.4), 0.012, 0.012, hc, 0, fy2 + fh2 / 2 - 0.045, hz));
+        }
+      }
+      if (u.plinth && u.cat !== "upper" && u.cat !== "corner-up" && u.cat !== "trays" && u.cat !== "placard") {
+        var pm = u.plinth / 1000;
+        g.children.forEach(function (ch) { ch.position.y += pm; });
+        g.add(box(W - 0.06, pm, D - 0.06, 0x3a342c, 0, pm / 2, -0.02));
       }
     }
     g.userData.unitId = u.id;
@@ -305,13 +368,15 @@
       var els = units.map(function (u) {
         return '<div class="el' + (u.id === selectedId ? " on" : "") + '" data-sel="' + u.id + '"><span class="sp">' + esc(u.name) + " — " + u.w + "×" + u.h + (u.d ? "×" + u.d : "") + '</span><button type="button" data-del="' + u.id + '">حذف</button></div>';
       }).join("");
-      var cards = CATALOG.map(function (c) {
-        return '<button type="button" class="card" data-add="' + c.id + '"><span class="ic">' + c.ic + '</span><span class="nm">' + esc(c.name) + "</span></button>";
-      }).join("");
+      var gseen = [], cards = "";
+      CATALOG.forEach(function (c) {
+        if (gseen.indexOf(c.g) < 0) { gseen.push(c.g); cards += '<div class="cathdr">' + esc(c.g) + "</div>"; }
+        cards += '<button type="button" class="card" data-add="' + c.id + '"><span class="ic">' + c.ic + '</span><span class="nm">' + esc(c.name) + "</span></button>";
+      });
       h('<div class="sect"><b>العناصر في المشهد (' + units.length + ')</b><div class="elist">' + (els || '<div class="hint">لسه مفيش عناصر.</div>') + '</div></div>' +
         '<div class="sect"><b>إضافة من الكتالوج</b><div class="cards">' + cards + '</div></div>' +
         '<div class="btnrow"><button type="button" class="btn ghost" id="libRestart">ابدأ من جديد (بداية سريعة)</button></div>' +
-        '<div class="hint">الكتالوج بيغطي الأنواع الأساسية حاليًا، وأنواع تانية كتير (حوض زاوية، تربو، صفاية، جزامة...) جاية تباعًا زي كيوب كت.</div>');
+        '<div class="hint">العلوية بتتعلّق تلقائيًا على ارتفاعها، وتقدر تغيّر «ارتفاع عن الأرض» من الخصائص. الركنة L ليها جناح بيطوّل براحتك.</div>');
       document.getElementById("libRestart").addEventListener("click", function () {
         units = []; selectedId = null; localStorage.removeItem(WELCOME_DONE);
         rebuild(); dirty(); closeSheet(); showWelcome();
@@ -369,7 +434,21 @@
       var extraRows = "";
       if (u.cat !== "panel") {
         extraRows += '<div class="row"><label>عدد الضلف</label><input type="number" id="pDoors" min="0" max="4" value="' + (u.doors || 0) + '"></div>' +
-          '<div class="row"><label>عدد الأرفف</label><input type="number" id="pShelves" min="0" max="8" value="' + (u.shelves || 0) + '"></div>';
+          '<div class="row"><label>عدد الأرفف</label><input type="number" id="pShelves" min="0" max="8" value="' + (u.shelves || 0) + '"></div>' +
+          '<div class="row"><label>ارتفاع عن الأرض (مم)</label><input type="number" id="pY" min="0" max="2400" step="10" value="' + (u.y || 0) + '"></div>';
+        if (u.cat === "base" || u.cat === "sink" || u.cat === "drawers" || u.cat === "oven" || u.cat === "corner") {
+          extraRows += '<div class="row"><label>كعب / سوكلو (مم، 0 بدون)</label><input type="number" id="pPlinth" min="0" max="200" step="10" value="' + (u.plinth || 0) + '"></div>';
+        }
+        if (u.cat === "corner" || u.cat === "corner-up") {
+          extraRows += '<div class="row"><label>طول جناح الركنة (مم)</label><input type="number" id="pWing" min="300" max="2000" step="10" value="' + (u.wing || 900) + '"></div>';
+        }
+        if ((u.doors || 0) + (u.drawers || 0) > 0) {
+          var hcur = u.handle || "none";
+          extraRows += '<div class="row"><label>نوع المقبض</label><select id="pHandle">' +
+            '<option value="none"' + (hcur === "none" ? " selected" : "") + '>بدون (بروفايل)</option>' +
+            '<option value="bar"' + (hcur === "bar" ? " selected" : "") + '>مقبض بار معدني</option>' +
+            '<option value="builtin"' + (hcur === "builtin" ? " selected" : "") + '>بيلت إن (في الضلفة)</option></select></div>';
+        }
       }
       var advRows = (u.cat !== "panel" ? '<div class="row"><label>الظهر</label><select id="pGroove"><option value="1"' + (groove ? " selected" : "") + '>مفحار (فحر في الجناب)</option><option value="0"' + (!groove ? " selected" : "") + '>لطش (من بره)</option></select></div>' : "") + codeRows;
       h('<div class="sect"><b>' + esc(u.name) + '</b></div><div class="rows">' + dimRows + extraRows +
@@ -388,6 +467,10 @@
         var dr = document.getElementById("pDoors"); if (dr) u.doors = Math.max(0, Math.min(4, +dr.value | 0));
         var sh = document.getElementById("pShelves"); if (sh) u.shelves = Math.max(0, Math.min(8, +sh.value | 0));
         var gr = document.getElementById("pGroove"); if (gr) u.groove = gr.value === "1";
+        var py = document.getElementById("pY"); if (py) u.y = Math.max(0, Math.min(2400, +py.value | 0));
+        var pp = document.getElementById("pPlinth"); if (pp) u.plinth = Math.max(0, Math.min(200, +pp.value | 0));
+        var pw2 = document.getElementById("pWing"); if (pw2) u.wing = Math.max(300, Math.min(2000, +pw2.value | 0));
+        var ph2 = document.getElementById("pHandle"); if (ph2) u.handle = ph2.value;
         u.notes = document.getElementById("pNotes").value;
         rebuild(); dirty();
       }
@@ -412,8 +495,9 @@
       var totalQty = all.reduce(function (s, r) { return s + r.p.qty; }, 0);
       var area = all.reduce(function (s, r) { return s + r.p.length * r.p.width * r.p.qty / 1000000; }, 0);
       var band = all.reduce(function (s, r) { return s + bandMeters(r.p); }, 0);
+      var hcount = units.reduce(function (s, u) { return s + ((u.handle === "bar" || u.handle === "builtin") ? (u.doors || 0) + (u.drawers || 0) : 0); }, 0);
       h('<div class="sect"><b>قائمة القطع — كل المقاسات بالملليمتر</b><div style="overflow-x:auto"><table class="parts"><tr><th>الوحدة</th><th>القطعة</th><th>الطول</th><th>العرض</th><th>العدد</th><th>السمك</th><th>الكود</th><th>فحر</th></tr>' + rows + "</table></div>" +
-        '<div class="tot"><span>عدد القطع: ' + totalQty + '</span><span>المساحة: ' + area.toFixed(2) + ' م²</span><span>شريط الحواف: ' + band.toFixed(1) + " م</span></div></div>" +
+        '<div class="tot"><span>عدد القطع: ' + totalQty + '</span><span>المساحة: ' + area.toFixed(2) + ' م²</span><span>شريط الحواف: ' + band.toFixed(1) + " م</span>" + (hcount ? '<span>مقابض: ' + hcount + "</span>" : "") + "</div></div>" +
         '<div class="btnrow"><button type="button" class="btn gold" id="dCut" style="flex:1;font-size:15px">حوّل لكاتنج ليست جاهز للتقطيع ⬅</button></div>' +
         '<div class="btnrow"><button type="button" class="btn ghost" id="dCsv">تنزيل CSV</button><a class="btn wa" id="dWa" target="_blank" rel="noopener">إرسال ملخص واتساب</a></div>' +
         '<div class="hint">زر «حوّل لكاتنج ليست» بينقل القطع بمقاساتها بالظبط لأداة توزيع الألواح: هتلاقيها جاهزة ترصّ على اللوح برسم المحار والفحر. الحسابات تقديرية ومحتاجة اعتماد فني قبل القص.</div>');
@@ -462,7 +546,8 @@
     var u = {
       id: "u" + nextId++, cat: c.id, name: c.name + " " + (units.filter(function (x) { return x.cat === c.id; }).length + 1),
       w: c.w, h: c.h, d: c.d, doors: c.doors, shelves: c.shelves, drawers: c.drawers || 0,
-      mat: defaults.mat, color: defaults.color, groove: true, notes: "", y: 0
+      mat: defaults.mat, color: defaults.color, groove: true, notes: "", y: c.y || 0,
+      plinth: c.plinth || 0, handle: "none", wing: c.wing || 0
     };
     for (var k in over) u[k] = over[k];
     return u;
