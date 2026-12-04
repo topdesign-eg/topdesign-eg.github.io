@@ -73,7 +73,7 @@
   }
   function partCode(part) { return (part.code && CODE_MAP[part.code]) ? part.code : legacyCode(part.edge, part.groove); }
   var units = [], parts = [], nextId = 1, lastResult = null;
-  var hardware = { hingePairs: 0, slideSets: 0, slidingKits: 0, rods: 0, shelfPins: 0, handles: 0 };
+  var hardware = { hingePairs: 0, slideSets: 0, slidingKits: 0, rods: 0, shelfPins: 0, handles: 0, glassArea: 0, legSets: 0, hangRails: 0, butterflies: 0 };
   function num(value) { var v = Number(value); return Number.isFinite(v) ? v : 0; }
   function intIn(value, min, max) { return Math.max(min, Math.min(max, Math.floor(num(value)))); }
   function escapeHtml(value) {
@@ -224,7 +224,7 @@
   }
   function generateParts() {
     var s = settings(), output = [];
-    hardware = { hingePairs: 0, slideSets: 0, slidingKits: 0, rods: 0, shelfPins: 0, handles: 0, glassArea: 0 };
+    hardware = { hingePairs: 0, slideSets: 0, slidingKits: 0, rods: 0, shelfPins: 0, handles: 0, glassArea: 0, legSets: 0, hangRails: 0, butterflies: 0 };
     var gap = s.doorGap > 0 ? s.doorGap : 3;
     function push(name, length, width, qty, thickness, code) {
       if (length > 0 && width > 0 && qty > 0) output.push({ id: nextId++, name: name, length: Math.round(length), width: Math.round(width), qty: intIn(qty, 1, 999), thickness: thickness, code: code || "-" });
@@ -232,6 +232,9 @@
     units.forEach(function (unit) {
       var type = normType(unit.product), W = num(unit.width), H = num(unit.height), D = num(unit.depth), T = s.bodyThickness, BT = s.backThickness;
       if (W <= 2 * T || H <= 2 * T || D <= 0) return;
+      if (type === "upper" || type === "placard" || type === "trays") hardware.hangRails += 2;
+      else if (type !== "glass") hardware.legSets += 4;
+      hardware.butterflies += 8;
       var dividers = intIn(unit.dividers, 0, 20), bays = dividers + 1;
       var bayWidth = (W - 2 * T - dividers * T) / bays;
       var label = (unit.name || PRODUCT[type]) + " ";
@@ -553,6 +556,20 @@
     ctx.fillText(code, x + w / 2, y + h / 2);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
+  function hardwareRows() {
+    var rows = [];
+    if (hardware.hingePairs) rows.push(["مفصلات (أزواج)", hardware.hingePairs]);
+    if (hardware.slideSets) rows.push(["أطقم سحّاب أدراج", hardware.slideSets]);
+    if (hardware.slidingKits) rows.push(["أطقم جرار", hardware.slidingKits]);
+    if (hardware.legSets) rows.push(["طقم رجل (أرجل)", hardware.legSets]);
+    if (hardware.hangRails) rows.push(["علاقة مطبخ", hardware.hangRails]);
+    if (hardware.butterflies) rows.push(["فراشات تجميع", hardware.butterflies]);
+    if (hardware.rods) rows.push(["أعواد تعليق", hardware.rods.toFixed(2) + " م"]);
+    if (hardware.shelfPins) rows.push(["دعامات أرفف (تكاية)", hardware.shelfPins]);
+    if (hardware.handles) rows.push(["مقابض", hardware.handles]);
+    if (hardware.glassArea) rows.push(["زجاج تقريبي", hardware.glassArea.toFixed(2) + " م²"]);
+    return rows;
+  }
   function metric(label, value) { return '<div class="metric"><span>' + label + '</span><b>' + value + "</b></div>"; }
   function packAndRender() {
     var s = settings();
@@ -607,14 +624,22 @@
       (hardware.rods ? metric("أعواد تعليق", hardware.rods.toFixed(2) + " م") : "") +
       (hardware.shelfPins ? metric("دعامات أرفف", hardware.shelfPins) : "") +
       (hardware.handles ? metric("مقابض", hardware.handles) : "") +
+      (hardware.legSets ? metric("طقم رجل", hardware.legSets) : "") +
+      (hardware.hangRails ? metric("علاقة مطبخ", hardware.hangRails) : "") +
+      (hardware.butterflies ? metric("فراشات تجميع", hardware.butterflies) : "") +
       (hardware.glassArea ? metric("زجاج تقريبي", hardware.glassArea.toFixed(2) + " م²") : "") +
       metric("تكلفة تقريبية", unplaced.length ? "غير مكتملة — راجع القطع" : (cost === null ? (unknownThicknessSheets ? "أدخل سعر كل سُمك" : "أدخل الأسعار") : cost.toLocaleString("ar-EG", { maximumFractionDigits: 2 }) + " ج.م"));
     var markup = "", globalIndex = 0;
     results.forEach(function (result) {
       result.sheets.forEach(function (sheet) {
         globalIndex++;
-        markup += '<article class="sheet-card"><div class="sheet-head"><b>لوح ' + globalIndex + ' · سُمك ' + result.thickness + ' مم</b><span>استغلال ' + (sheet.util * 100).toFixed(1) + '٪</span></div>' +
-          '<div class="sheet-canvas-wrap"></div><p class="sheet-foot">الأبعاد: ' + s.stockLength + ' × ' + s.stockWidth + ' مم · القطع: ' + sheet.placed.length + ' · المقاسات بالسنتيمتر · متقطع تركوازي = حافة محار (شريط) · م = ضلع مفحار · المساحة الفارغة بلون اللوح.</p></article>';
+        var usedCm2 = sheet.placed.reduce(function (sum, p) { return sum + p.w * p.h; }, 0) / 100;
+        var wastePct = (1 - sheet.util) * 100;
+        var largest = null;
+        (sheet.free || []).forEach(function (r) { if (!largest || r.w * r.h > largest.w * largest.h) largest = r; });
+        var remnant = largest ? " · أكبر بقية " + Math.round(largest.w / 10) + "×" + Math.round(largest.h / 10) + " سم (" + ((largest.w >= 300 && largest.h >= 300) ? "صالحة لإعادة الاستخدام" : "غير صالحة") + ")" : "";
+        markup += '<article class="sheet-card"><div class="sheet-head"><b>لوح ' + globalIndex + ' · سُمك ' + result.thickness + ' مم</b><span>استغلال ' + (sheet.util * 100).toFixed(1) + '٪ · هدر ' + wastePct.toFixed(1) + '٪</span></div>' +
+          '<div class="sheet-canvas-wrap"></div><p class="sheet-foot">الأبعاد: ' + s.stockLength + ' × ' + s.stockWidth + ' مم · القطع: ' + sheet.placed.length + ' · المستخدم ' + Math.round(usedCm2).toLocaleString("ar-EG") + ' سم²' + remnant + ' · متقطع تركوازي = شريط · م = فحر</p></article>';
       });
     });
     $("sheets").innerHTML = markup || '<p class="micro-note">أضف قطعًا لتظهر خريطة الألواح.</p>';
@@ -646,13 +671,60 @@
   }
   function excelDownload() {
     if (!parts.length) return;
-    var info = projectInfo();
-    var rows = [["المشروع", info.project || "-"], ["العميل", info.customer || "-"], ["تليفون العميل", info.phone || "-"], []].concat(tableRows());
-    var html = '<html dir="rtl"><head><meta charset="utf-8"></head><body><table border="1">' +
-      rows.map(function (row) { return "<tr>" + row.map(function (cell) { return "<td>" + escapeHtml(cell) + "</td>"; }).join("") + "</tr>"; }).join("") +
-      "</table></body></html>";
+    var info = projectInfo(), s = settings();
+    var css = "table{border-collapse:collapse;font-family:Arial,Tahoma}td,th{border:1px solid #999;padding:4px 8px;font-size:12px;text-align:right}th{background:#f0e6d2;font-weight:700}.meta td{border:0;font-size:13px}.meta td:first-child{font-weight:700;background:#fff6df}";
+    var html = '<html dir="rtl"><head><meta charset="utf-8"><style>' + css + '</style></head><body>';
+    html += '<table class="meta"><tr><td>المشروع</td><td>' + escapeHtml(info.project || "-") + '</td></tr>' +
+      '<tr><td>العميل</td><td>' + escapeHtml(info.customer || "-") + '</td></tr>' +
+      '<tr><td>تليفون العميل</td><td>' + escapeHtml(info.phone || "-") + '</td></tr>' +
+      '<tr><td>التاريخ</td><td>' + new Date().toLocaleDateString("ar-EG") + '</td></tr>' +
+      '<tr><td>اللوح</td><td>' + s.stockLength + ' × ' + s.stockWidth + ' مم · منشار ' + s.kerf + ' مم</td></tr></table><br>';
+    html += '<table><tr><th>م</th><th>اسم القطعة</th><th>الطول مم</th><th>العرض مم</th><th>الكمية</th><th>السُمك مم</th><th>كود التقطيع</th><th>وصف الكود</th><th>فحر</th><th>شريط م</th></tr>';
+    parts.forEach(function (part, i) {
+      var def = codeDef(partCode(part));
+      html += '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(part.name) + '</td><td>' + part.length + '</td><td>' + part.width + '</td><td>' + part.qty + '</td><td>' + part.thickness + '</td><td>' + escapeHtml(partCode(part)) + '</td><td>' + escapeHtml(def.t) + '</td><td>' + (def.groove ? "م" : "-") + '</td><td>' + edgeMeters(part).toFixed(3) + '</td></tr>';
+    });
+    html += '</table>';
+    if (lastResult) {
+      html += '<br><table><tr><th>لوح</th><th>السُمك مم</th><th>القطع</th><th>استغلال ٪</th><th>هدر ٪</th><th>أكبر بقية سم</th></tr>';
+      var gi = 0;
+      lastResult.results.forEach(function (result) {
+        result.sheets.forEach(function (sheet) {
+          gi++;
+          var largest = null;
+          (sheet.free || []).forEach(function (r) { if (!largest || r.w * r.h > largest.w * largest.h) largest = r; });
+          html += '<tr><td>' + gi + '</td><td>' + result.thickness + '</td><td>' + sheet.placed.length + '</td><td>' + (sheet.util * 100).toFixed(1) + '</td><td>' + ((1 - sheet.util) * 100).toFixed(1) + '</td><td>' + (largest ? Math.round(largest.w / 10) + "×" + Math.round(largest.h / 10) : "-") + '</td></tr>';
+        });
+      });
+      html += '</table>';
+    }
+    var hw = hardwareRows();
+    if (hw.length) {
+      html += '<br><table><tr><th>الإكسسوار</th><th>الكمية</th></tr>';
+      hw.forEach(function (row) { html += '<tr><td>' + escapeHtml(row[0]) + '</td><td>' + escapeHtml(row[1]) + '</td></tr>'; });
+      html += '</table>';
+    }
+    html += '<p style="font-size:11px;color:#666">قائمة قص تقديرية من توب ديزاين — يلزم اعتماد فني قبل القص.</p></body></html>';
     var link = document.createElement("a"); link.href = URL.createObjectURL(new Blob(["﻿" + html], { type: "application/vnd.ms-excel;charset=utf-8" })); link.download = "top-design-cutlist.xls"; link.click();
     setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+  }
+  function printLabels() {
+    if (!parts.length) return;
+    var info = projectInfo();
+    var sheet = $("labelsSheet"), html = "";
+    parts.forEach(function (part) {
+      var code = partCode(part), def = codeDef(code), qty = intIn(part.qty, 1, 999);
+      for (var i = 1; i <= qty; i++) {
+        html += '<div class="lbl"><b class="lbl-name">' + escapeHtml(part.name) + (qty > 1 ? " (" + i + "/" + qty + ")" : "") + '</b>' +
+          '<span class="lbl-dims">' + cmText(num(part.length)) + " × " + cmText(num(part.width)) + ' · سُمك ' + part.thickness + ' مم</span>' +
+          '<span class="lbl-code">كود ' + escapeHtml(code) + ' · ' + escapeHtml(def.t) + '</span>' +
+          '<span class="lbl-proj">' + escapeHtml(info.project || "توب ديزاين") + (info.customer ? " · " + escapeHtml(info.customer) : "") + '</span></div>';
+      }
+    });
+    sheet.innerHTML = '<div class="lbl-grid">' + html + '</div>';
+    document.body.classList.add("print-labels");
+    window.print();
+    setTimeout(function () { document.body.classList.remove("print-labels"); }, 500);
   }
   function updateWhatsApp() {
     var s = settings(), info = projectInfo();
@@ -712,6 +784,7 @@
     $("repack").onclick = packAndRender;
     $("addPart").onclick = function () { addPart(); $("results").hidden = false; renderParts(); packAndRender(); };
     $("csv").onclick = csvDownload; $("excel").onclick = excelDownload; $("print").onclick = function () { window.print(); };
+    $("labels").onclick = printLabels;
     var pieceDlg = $("pieceDlg");
     if (pieceDlg) {
       $("pieceClose").onclick = function () { if (pieceDlg.close) pieceDlg.close(); else pieceDlg.removeAttribute("open"); };
