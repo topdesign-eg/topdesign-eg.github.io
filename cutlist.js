@@ -37,7 +37,41 @@
     "vanity": { shape: "desk", width: 1000, height: 750, depth: 450, shelves: 0, dividers: 1, doors: 0, drawers: 3, back: true },
     "glass": { shape: "display", width: 800, height: 1800, depth: 400, shelves: 3, dividers: 0, doors: 2, drawers: 0, back: true }
   };
-  var EDGE_CODES = { none: "0", front: "1", "two-long": "2", all: "4" };
+  var CODE_DEFS = [
+    { c: "-", t: "بدون", band: [] },
+    { c: "I", t: "شريط طول", band: ["f"] },
+    { c: "L", t: "شريط (طول + عرض)", band: ["f", "r"] },
+    { c: "LM", t: "شريط (طول + عرض) + مفحار", band: ["f", "r"], groove: "len" },
+    { c: "C", t: "شريط (طول + 2 عرض)", band: ["f", "r", "l"] },
+    { c: "U", t: "شريط (2 طول + عرض)", band: ["f", "b", "r"] },
+    { c: "O", t: "شريط داير", band: ["f", "b", "r", "l"] },
+    { c: "\\", t: "شريط عرض", band: ["r"] },
+    { c: "II", t: "شريط 2 طول", band: ["f", "b"] },
+    { c: "\\\\", t: "شريط 2 عرض", band: ["r", "l"] },
+    { c: "IM", t: "شريط طول + مفحار عكس", band: ["f"], groove: "wid" },
+    { c: "CM", t: "شريط (طول + 2 عرض) + مفحار عكس", band: ["f", "r", "l"], groove: "wid" },
+    { c: "UM-R", t: "شريط (2 طول + عرض) + مفحار يمين", band: ["f", "b", "l"], groove: "wid-r" },
+    { c: "UM-L", t: "شريط (2 طول + عرض) + مفحار شمال", band: ["f", "b", "r"], groove: "wid-l" },
+    { c: "IIM", t: "شريط 2 طول + مفحار مع الطول", band: ["f", "b"], groove: "len" },
+    { c: "\\M", t: "شريط عرض + مفحار عكس", band: ["r"], groove: "len" },
+    { c: "\\\\M", t: "شريط 2 عرض + مفحار مع العرض", band: ["r", "l"], groove: "wid" },
+    { c: "OM", t: "شريط داير + مفحار مع الطول", band: ["f", "b", "r", "l"], groove: "len" },
+    { c: "DR", t: "شريط طول + مفحار درج بلوم", band: ["f"], groove: "blum" },
+    { c: "LL", t: "وحدة زاوية حرف L", band: ["f", "r"], shape: "L" },
+    { c: "LS", t: "وحدة ركنة مشطوفة", band: ["f"], shape: "chamfer" },
+    { c: "LLM", t: "وحدة زاوية L + مفحار", band: ["f", "r"], groove: "len", shape: "L" },
+    { c: "LSM", t: "ركنة مشطوفة + مفحار", band: ["f"], groove: "len", shape: "chamfer" }
+  ];
+  var CODE_MAP = {}; CODE_DEFS.forEach(function (d) { CODE_MAP[d.c] = d; });
+  function codeDef(code) { return CODE_MAP[code] || CODE_MAP["-"]; }
+  function legacyCode(edge, groove) {
+    var g = groove === "long";
+    if (edge === "all") return g ? "OM" : "O";
+    if (edge === "two-long") return g ? "IIM" : "II";
+    if (edge === "front") return g ? "IM" : "I";
+    return g ? "IM" : "-";
+  }
+  function partCode(part) { return (part.code && CODE_MAP[part.code]) ? part.code : legacyCode(part.edge, part.groove); }
   var units = [], parts = [], nextId = 1, lastResult = null;
   var hardware = { hingePairs: 0, slideSets: 0, slidingKits: 0, rods: 0, shelfPins: 0, handles: 0 };
   function num(value) { var v = Number(value); return Number.isFinite(v) ? v : 0; }
@@ -185,15 +219,15 @@
   }
   function addPart(data) {
     var s = settings();
-    parts.push(Object.assign({ id: nextId++, name: "قطعة جديدة", length: 400, width: 300, qty: 1, thickness: s.bodyThickness, edge: "front" }, data || {}));
+    parts.push(Object.assign({ id: nextId++, name: "قطعة جديدة", length: 400, width: 300, qty: 1, thickness: s.bodyThickness, code: "I" }, data || {}));
     renderParts();
   }
   function generateParts() {
     var s = settings(), output = [];
     hardware = { hingePairs: 0, slideSets: 0, slidingKits: 0, rods: 0, shelfPins: 0, handles: 0, glassArea: 0 };
     var gap = s.doorGap > 0 ? s.doorGap : 3;
-    function push(name, length, width, qty, thickness, edge, groove) {
-      if (length > 0 && width > 0 && qty > 0) output.push({ id: nextId++, name: name, length: Math.round(length), width: Math.round(width), qty: intIn(qty, 1, 999), thickness: thickness, edge: edge || "none", groove: groove || "none" });
+    function push(name, length, width, qty, thickness, code) {
+      if (length > 0 && width > 0 && qty > 0) output.push({ id: nextId++, name: name, length: Math.round(length), width: Math.round(width), qty: intIn(qty, 1, 999), thickness: thickness, code: code || "-" });
     }
     units.forEach(function (unit) {
       var type = normType(unit.product), W = num(unit.width), H = num(unit.height), D = num(unit.depth), T = s.bodyThickness, BT = s.backThickness;
@@ -202,23 +236,22 @@
       var bayWidth = (W - 2 * T - dividers * T) / bays;
       var label = (unit.name || PRODUCT[type]) + " ";
       var isUpper = type === "upper" || type === "trays" || type === "placard";
-      var backGroove = unit.back ? "long" : "none";
-      push(label + "جنب يمين", H, D, 1, T, "all", backGroove);
-      push(label + "جنب شمال", H, D, 1, T, "all", backGroove);
-      push(label + "قاعدة", W - 2 * T, D, 1, T, "two-long", backGroove);
-      if (type !== "oven" || unit.shape === "tower") push(label + "سقف", W - 2 * T, D, 1, T, "two-long", backGroove);
-      if (dividers) push(label + "قاطع رأسي", H - 2 * T, D, dividers, T, "two-long", backGroove);
+      push(label + "جنب يمين", H, D, 1, T, unit.back ? "OM" : "O");
+      push(label + "جنب شمال", H, D, 1, T, unit.back ? "OM" : "O");
+      push(label + "قاعدة", W - 2 * T, D, 1, T, unit.back ? "IIM" : "II");
+      if (type !== "oven" || unit.shape === "tower") push(label + "سقف", W - 2 * T, D, 1, T, unit.back ? "IIM" : "II");
+      if (dividers) push(label + "قاطع رأسي", H - 2 * T, D, dividers, T, unit.back ? "IIM" : "II");
       var shelvesPerBay = intIn(unit.shelves, 0, 30);
       if (shelvesPerBay) for (var bay = 0; bay < bays; bay++) {
         var shelfName = type === "shoerack" && unit.shape === "tilt" ? "رف مائل خانة " : "رف خانة ";
-        push(label + shelfName + (bay + 1), bayWidth - 2, D - (unit.back ? BT : 0) - (type === "shoerack" ? 60 : 0), shelvesPerBay, T, "front");
+        push(label + shelfName + (bay + 1), bayWidth - 2, D - (unit.back ? BT : 0) - (type === "shoerack" ? 60 : 0), shelvesPerBay, T, "I");
         hardware.shelfPins += shelvesPerBay * 4;
       }
-      if (unit.back) push(label + "ظهر", W - 2 * T, H - 2 * T, 1, BT, "none");
-      if (type === "upper" || type === "placard") push(label + "كمرة تعليق", W - 2 * T, 100, 2, T, "front");
-      if (type === "sink") push(label + "كمرة واجهة علوية", W - 2 * T, 100, 2, T, "front");
-      if (type === "oven") push(label + "كمرة تثبيت الفرن", W - 2 * T, 80, 2, T, "front");
-      if (type === "corner") push(label + "كمرة ركن", H - 2 * T, 100, 1, T, "front");
+      if (unit.back) push(label + "ظهر", W - 2 * T, H - 2 * T, 1, BT, "-");
+      if (type === "upper" || type === "placard") push(label + "كمرة تعليق", W - 2 * T, 100, 2, T, "I");
+      if (type === "sink") push(label + "كمرة واجهة علوية", W - 2 * T, 100, 2, T, "I");
+      if (type === "oven") push(label + "كمرة تثبيت الفرن", W - 2 * T, 80, 2, T, "I");
+      if (type === "corner") push(label + "كمرة ركن", H - 2 * T, 100, 1, T, "I");
       if (type === "wardrobe-hinged" || type === "wardrobe-sliding" || type === "dressing") {
         hardware.rods += bays * bayWidth / 1000;
       }
@@ -227,11 +260,11 @@
         if (type === "wardrobe-sliding") {
           var overlap = 40;
           var panelWidth = (W + (doors - 1) * overlap) / doors;
-          push(label + "ضلفة جرار", H - gap, panelWidth, doors, T, "all");
+          push(label + "ضلفة جرار", H - gap, panelWidth, doors, T, "O");
           hardware.slidingKits += doors; hardware.handles += doors;
         } else {
           var doorWidth = (W - (doors + 1) * gap) / doors;
-          push(label + "ضلفة", H - 2 * gap, doorWidth, doors, T, "all");
+          push(label + "ضلفة", H - 2 * gap, doorWidth, doors, T, "O");
           hardware.hingePairs += doors * (H <= 900 ? 1 : 2) * (type === "corner" && unit.shape === "blind" ? 2 : 1);
           hardware.handles += doors;
         }
@@ -243,10 +276,10 @@
       if (drawers) {
         var drawerWidth = Math.max(80, W - 2 * T - 50), drawerDepth = Math.max(80, D - 50);
         var drawerHeight = Math.max(90, (H - 2 * T) / drawers - 15);
-        push(label + "جنب درج", drawerDepth, drawerHeight, 2 * drawers, T, "front");
-        push(label + "أمام/خلف صندوق درج", drawerWidth - 2 * T, drawerHeight, 2 * drawers, T, "front");
-        push(label + "واجهة درج", drawerWidth, drawerHeight, drawers, T, "all");
-        push(label + "قاعدة درج", drawerWidth - 2 * T, drawerDepth - 2 * T, drawers, BT, "none");
+        push(label + "جنب درج", drawerDepth, drawerHeight, 2 * drawers, T, "DR");
+        push(label + "أمام/خلف صندوق درج", drawerWidth - 2 * T, drawerHeight, 2 * drawers, T, "I");
+        push(label + "واجهة درج", drawerWidth, drawerHeight, drawers, T, "O");
+        push(label + "قاعدة درج", drawerWidth - 2 * T, drawerDepth - 2 * T, drawers, BT, "-");
         hardware.slideSets += drawers; hardware.handles += drawers;
       }
     });
@@ -270,28 +303,29 @@
     return "";
   }
   function edgeMeters(part) {
-    var lengths = { none: 0, front: part.length, "two-long": 2 * part.length, all: 2 * (part.length + part.width) };
-    return (lengths[part.edge] || 0) * part.qty / 1000;
+    var def = codeDef(partCode(part)), total = 0;
+    def.band.forEach(function (side) { total += (side === "f" || side === "b") ? num(part.length) : num(part.width); });
+    return total * intIn(part.qty, 0, 999) / 1000;
   }
   function renderParts() {
-    var edgeChoices = [["none", "بدون · 0"], ["front", "حافة أمامية واحدة · 1"], ["two-long", "الضلعان الطويلان · 2"], ["all", "الأربع جهات · 4"]];
     $("parts").innerHTML = parts.map(function (part) {
+      var code = partCode(part);
       return '<tr data-part="' + part.id + '"><td><input class="part-name" data-pkey="name" value="' + escapeHtml(part.name) + '" aria-label="اسم القطعة"></td>' +
         '<td><input type="number" min="1" data-pkey="length" value="' + escapeHtml(part.length) + '" aria-label="الطول"></td>' +
         '<td><input type="number" min="1" data-pkey="width" value="' + escapeHtml(part.width) + '" aria-label="العرض"></td>' +
         '<td><input type="number" min="1" max="999" data-pkey="qty" value="' + escapeHtml(part.qty) + '" aria-label="الكمية"></td>' +
         '<td><input type="number" min="1" data-pkey="thickness" value="' + escapeHtml(part.thickness) + '" aria-label="السُمك"></td>' +
-        '<td><select data-pkey="edge">' + edgeChoices.map(function (choice) { return '<option value="' + choice[0] + '" ' + (part.edge === choice[0] ? "selected" : "") + '>' + choice[1] + "</option>"; }).join("") + '</select></td>' +
-        '<td class="edge-code">' + (EDGE_CODES[part.edge] || "0") + '</td>' +
-        '<td><select data-pkey="groove">' + [["none", "بدون"], ["long", "ضلع خلفي · م"]].map(function (g) { return '<option value="' + g[0] + '" ' + ((part.groove || "none") === g[0] ? "selected" : "") + '>' + g[1] + "</option>"; }).join("") + '</select></td>' +
+        '<td><select class="part-code" data-pkey="code" aria-label="كود التقطيع">' + CODE_DEFS.map(function (def) { return '<option value="' + def.c + '" ' + (code === def.c ? "selected" : "") + '>' + escapeHtml(def.c + " · " + def.t) + "</option>"; }).join("") + '</select></td>' +
+        '<td class="edge-m">' + edgeMeters(part).toFixed(2) + '</td>' +
         '<td><button class="remove-part" type="button" data-del-part="' + part.id + '" aria-label="حذف القطعة">×</button></td></tr>';
     }).join("");
     $("parts").querySelectorAll("[data-pkey]").forEach(function (element) {
       element.addEventListener("change", function () {
         var row = element.closest("tr"), part = parts.find(function (p) { return p.id == row.dataset.part; });
         if (!part) return;
-        var key = element.dataset.pkey; part[key] = (key === "name" || key === "edge" || key === "groove") ? element.value : num(element.value);
-        if (key === "edge") row.querySelector(".edge-code").textContent = EDGE_CODES[part.edge] || "0";
+        var key = element.dataset.pkey; part[key] = (key === "name" || key === "code") ? element.value : num(element.value);
+        var meterCell = row.querySelector(".edge-m");
+        if (meterCell) meterCell.textContent = edgeMeters(part).toFixed(2);
         persist(); packAndRender();
       });
     });
@@ -379,10 +413,9 @@
       var x = piece.x * scale, y = piece.y * scale + mTop, w = piece.w * scale, h = piece.h * scale;
       ctx.fillStyle = colorFor(piece.item.name); ctx.fillRect(x, y, w, h); ctx.strokeStyle = "#604a2c"; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
       var lengthVertical = !piece.rot;
-      var bandSides = [];
-      if (piece.item.edge === "front") bandSides = lengthVertical ? ["right"] : ["bottom"];
-      else if (piece.item.edge === "two-long") bandSides = lengthVertical ? ["left", "right"] : ["top", "bottom"];
-      else if (piece.item.edge === "all") bandSides = ["left", "right", "top", "bottom"];
+      var pieceDef = codeDef(partCode(piece.item));
+      var sideMap = lengthVertical ? { f: "right", b: "left", r: "bottom", l: "top" } : { f: "bottom", b: "top", r: "left", l: "right" };
+      var bandSides = pieceDef.band.map(function (side) { return sideMap[side]; });
       ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]); ctx.lineCap = "round";
       bandSides.forEach(function (side) {
         ctx.beginPath();
@@ -393,18 +426,35 @@
         ctx.stroke();
       });
       ctx.lineCap = "butt"; ctx.setLineDash([]);
-      if (piece.item.groove === "long") {
-        var gEdge = lengthVertical ? "right" : "bottom";
-        if (bandSides.indexOf(gEdge) === -1) {
-          ctx.strokeStyle = "#b91c1c"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
-          ctx.beginPath();
-          if (gEdge === "right") { ctx.moveTo(x + w - 3, y + 3); ctx.lineTo(x + w - 3, y + h - 3); }
-          else { ctx.moveTo(x + 3, y + h - 3); ctx.lineTo(x + w - 3, y + h - 3); }
-          ctx.stroke(); ctx.setLineDash([]);
+      var grooveKind = pieceDef.groove;
+      if (grooveKind) {
+        var lenParallel = (grooveKind === "len" || grooveKind === "blum");
+        var verticalLine = (lenParallel === lengthVertical);
+        var gSide;
+        if (grooveKind === "wid-r") gSide = lengthVertical ? "bottom" : "left";
+        else if (grooveKind === "wid-l") gSide = lengthVertical ? "top" : "right";
+        else if (lenParallel) gSide = lengthVertical ? (pieceDef.band.indexOf("b") === -1 ? "left" : "right") : (pieceDef.band.indexOf("b") === -1 ? "top" : "bottom");
+        else gSide = lengthVertical ? (pieceDef.band.indexOf("l") === -1 ? "top" : "bottom") : (pieceDef.band.indexOf("l") === -1 ? "right" : "left");
+        ctx.strokeStyle = "#b91c1c"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        var mx, my;
+        if (verticalLine) {
+          var gx = (gSide === "left") ? x + 8 : x + w - 8;
+          ctx.moveTo(gx, y + 3); ctx.lineTo(gx, y + h - 3); mx = gx; my = y + h / 2;
+        } else {
+          var gy = (gSide === "top") ? y + 8 : y + h - 8;
+          ctx.moveTo(x + 3, gy); ctx.lineTo(x + w - 3, gy); mx = x + w / 2; my = gy;
         }
+        ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = "#b91c1c"; ctx.font = "bold 10px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        var mx = gEdge === "right" ? x + w - 9 : x + w / 2, my = gEdge === "right" ? y + h / 2 : y + h - 9;
         ctx.fillText("م", mx, my);
+      }
+      if (pieceDef.shape === "chamfer") {
+        ctx.strokeStyle = "#604a2c"; ctx.lineWidth = 1.5; ctx.beginPath();
+        ctx.moveTo(x + 14, y + 1); ctx.lineTo(x + 1, y + 14); ctx.stroke();
+      } else if (pieceDef.shape === "L") {
+        ctx.strokeStyle = "#604a2c"; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath();
+        ctx.moveTo(x + w * 0.5, y + 2); ctx.lineTo(x + w * 0.5, y + h * 0.5); ctx.lineTo(x + 2, y + h * 0.5); ctx.stroke(); ctx.setLineDash([]);
       }
       if (w > 34 && h > 18) {
         ctx.fillStyle = "#241b13"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -416,7 +466,7 @@
           }
           if (w > 40) ctx.fillText(cmText(piece.item.width), x + w / 2, y + h - 8);
         } else {
-          if (w > 40) ctx.fillText(cmText(piece.item.length), x + w / 2, piece.item.groove === "long" ? y + h - 8 : y + 8);
+          if (w > 40) ctx.fillText(cmText(piece.item.length), x + w / 2, y + 8);
           if (h > 46 && w > 20) {
             ctx.save(); ctx.translate(x + 9, y + h / 2); ctx.rotate(-Math.PI / 2);
             ctx.fillText(cmText(piece.item.width), 0, 0); ctx.restore();
@@ -426,7 +476,11 @@
       var label = piece.item.name.slice(prefix.length) || piece.item.name;
       if (label.length > 22) label = label.slice(0, 20) + "…";
       ctx.fillStyle = "#241b13"; ctx.font = "bold 11px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      if (w > 54 && h > 34) ctx.fillText(label, x + w / 2, y + h / 2);
+      if (w > 54 && h > 34) {
+        var showCode = h > 52 && partCode(piece.item) !== "-";
+        ctx.fillText(label, x + w / 2, y + h / 2 - (showCode ? 6 : 0));
+        if (showCode) { ctx.fillStyle = "#0f766e"; ctx.font = "bold 9px Cairo, sans-serif"; ctx.fillText(partCode(piece.item), x + w / 2, y + h / 2 + 9); }
+      }
       else if (h > 110 && w > 20) { ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(label, 0, 0); ctx.restore(); }
     });
     return canvas;
@@ -447,7 +501,7 @@
     Object.keys(groups).sort(function (a, b) { return num(b) - num(a); }).forEach(function (thickness) {
       var expanded = [];
       groups[thickness].forEach(function (part) {
-        for (var i = 0; i < intIn(part.qty, 1, 999); i++) expanded.push({ name: part.name + (part.qty > 1 ? " " + (i + 1) : ""), length: num(part.length), width: num(part.width), thickness: num(thickness), edge: part.edge, groove: part.groove });
+        for (var i = 0; i < intIn(part.qty, 1, 999); i++) expanded.push({ name: part.name + (part.qty > 1 ? " " + (i + 1) : ""), length: num(part.length), width: num(part.width), thickness: num(thickness), code: partCode(part) });
       });
       var packed = packGroup(expanded, s); results.push({ thickness: num(thickness), sheets: packed.sheets, unplaced: packed.unplaced }); unplaced = unplaced.concat(packed.unplaced);
     });
@@ -510,8 +564,8 @@
     generateParts(); renderParts(); $("results").hidden = false; packAndRender();
   }
   function tableRows() {
-    var rows = [["اسم القطعة", "الطول مم", "العرض مم", "الكمية", "السُمك مم", "الحواف", "رمز الشريط", "فحر (م)", "إجمالي الحافة م"]];
-    parts.forEach(function (part) { rows.push([part.name, part.length, part.width, part.qty, part.thickness, part.edge, EDGE_CODES[part.edge] || "0", (part.groove === "long" ? "م" : "-"), edgeMeters(part).toFixed(3)]); });
+    var rows = [["اسم القطعة", "الطول مم", "العرض مم", "الكمية", "السُمك مم", "كود التقطيع", "وصف الكود", "فحر (م)", "إجمالي الحافة م"]];
+    parts.forEach(function (part) { var def = codeDef(partCode(part)); rows.push([part.name, part.length, part.width, part.qty, part.thickness, partCode(part), def.t, (def.groove ? "م" : "-"), edgeMeters(part).toFixed(3)]); });
     return rows;
   }
   function csvDownload() {
