@@ -26,21 +26,15 @@ document.getElementById("logoSm").src=LOGO;
 /* ---------- data ---------- */
 var PRODUCTS={
  kitchen:{name:"مطبخ",shapes:{I:"مستقيم (حائط واحد)",L:"زاوية L",U:"حرف U"}},
- wardrobe:{name:"دولاب",shapes:{sliding:"سلايد (أبواب جرارة)",hinged:"مفصلي (أبواب عادية)"}},
- dressing:{name:"دريسنج روم",shapes:{I:"حائط واحد",L:"حائطين L",U:"3 حوائط U"}},
- tv:{name:"وحدة تلفزيون",shapes:{wall:"وحدة حائط كاملة",low:"وحدة سفلية فقط"}}
+ dressing:{name:"دريسنج روم",shapes:{I:"حائط واحد",L:"حائطين L",U:"3 حوائط U"}}
 };
 var DIMS={
  kitchen:{I:[["a","طول الحائط",150,450,300]],
    L:[["a","حائط أ",120,450,300],["b","حائط ب",120,450,220]],
    U:[["a","حائط أ",120,450,260],["b","الحائط الخلفي",180,450,280],["c","حائط ج",120,450,220]]},
- wardrobe:{sliding:[["w","العرض",120,400,240],["h","الارتفاع",200,280,260],["d","العمق",55,70,60]],
-   hinged:[["w","العرض",100,400,240],["h","الارتفاع",200,280,260],["d","العمق",45,70,60]]},
  dressing:{I:[["a","طول الحائط",120,400,300],["d","العمق",45,65,58]],
    L:[["a","حائط أ",120,400,300],["b","حائط ب",120,400,240],["d","العمق",45,65,58]],
-   U:[["a","حائط أ",120,400,280],["b","حائط ب",120,400,280],["c","حائط ج",120,400,280],["d","العمق",45,65,58]]},
- tv:{wall:[["w","عرض الحائط",120,400,300],["h","ارتفاع الخلفية",200,280,260]],
-   low:[["w","عرض الوحدة",120,400,200]]}
+   U:[["a","حائط أ",120,400,280],["b","حائط ب",120,400,280],["c","حائط ج",120,400,280],["d","العمق",45,65,58]]}
 };
 var MATS=[["melamine","ميلامين MDF","اقتصادية وعملية",.55],["hpl","HPL","مقاومة عالية للخدش والرطوبة",.45],
  ["acrylic","أكليريك","لامعة وفخمة",.12],["duco","دوكو لاكيه","دهان ناعم بلون موحد",.3],
@@ -52,16 +46,12 @@ var COLORS=[["white","أبيض","#f4f1ea"],["offwhite","أوف وايت","#e9e2d
 var COUNTERS=[["granite","جرانيت أسود","#1f1d1b"],["quartz","كوارتز فاتح","#e8e4dc"],["corian","كوريان رمادي","#9a968e"]];
 var HANDLES=[["bar","مقبض بار معدني"],["knob","مقبض زرار"],["gola","جورجيا (بدون مقبض)"],["push","Push (ضغطة، بدون مقبض)"]];
 var STEPS={
- wardrobe:[["shelves","أرفف",0,6,3],["drawers","أدراج",0,4,2],["rails","علاقات",1,3,2]],
  kitchen:[["drawers","أدراج",1,4,3]],
- dressing:[["shelves","أرفف",0,6,3],["drawers","أدراج",0,4,2],["rails","علاقات",1,3,2]],
- tv:[["drawers","أدراج",1,4,3],["shelves","أرفف جانبية",0,6,4]]
+ dressing:[["shelves","أرفف",0,6,3],["drawers","أدراج",0,4,2],["rails","علاقات",1,3,2]]
 };
 var CHECKS={
- wardrobe:[["shoes","أرفف جزمة مائلة"],["mirror","مراية داخلية"]],
  kitchen:[["uppers","وحدات علوية"],["tall","وحدة عالية (تلاجة/فرن)"],["island","جزيرة وسط المطبخ"],["glass","وحدات علوية بواجهة زجاج"]],
- dressing:[["island","جزيرة أدراج وسط الأوضة"],["mirror","مراية طولية"]],
- tv:[["backdrop","خلفية خشب مضلّع"],["ledtv","إضاءة خلف الشاشة"]]
+ dressing:[["island","جزيرة أدراج وسط الأوضة"],["mirror","مراية طولية"]]
 };
 var EXTRAS=[["led","إضاءة LED مخفية"],["softclose","مفصلات وسكك سوفت كلوز"],["glassEx","أرفف زجاج"]];
 
@@ -73,6 +63,7 @@ function defState(){return {product:"kitchen",shape:"L",dims:{a:300,b:220,c:260,
  handles:"bar",doors:"none",extras:{led:true,softclose:true,glassEx:false}};}
 var S=defState(),REF=null;
 try{var sv=JSON.parse(localStorage.getItem("td3d")||"null");if(sv&&sv.S){S=sv.S;REF=sv.ref;}}catch(e){}
+if(!PRODUCTS[S.product]||!PRODUCTS[S.product].shapes[S.shape]){var _d=defState();S.product=_d.product;S.shape=_d.shape;S.dims=_d.dims;}
 if(!REF)REF="TD-"+Date.now().toString(36).toUpperCase().slice(-5);
 var saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem("td3d",JSON.stringify({S:S,ref:REF}));document.getElementById("savedNote").style.display="block";}catch(e){}},400);}
@@ -87,7 +78,7 @@ function buildProductUI(){
   var o=el("div","opt"+(S.product===p?" on":""),"<b>"+PRODUCTS[p].name+"</b>");
   o.onclick=function(){S.product=p;S.shape=Object.keys(PRODUCTS[p].shapes)[0];
    if(p==="kitchen"){S.shape="L";} if(p==="dressing"){S.shape="U";}
-   var V={kitchen:[-0.75,0.42],wardrobe:[-0.4,0.3],dressing:[-1.15,0.55],tv:[0.12,0.28]};
+   var V={kitchen:[-0.75,0.42],dressing:[-1.15,0.55]};
    yaw=V[p][0];pitch=V[p][1];
    save();rebuildAll();};
   w.appendChild(o);
@@ -196,12 +187,6 @@ function buildHandlesUI(){
 /* ---------- feasibility ---------- */
 function validate(){
  var w=[],d=S.dims;
- if(S.product==="wardrobe"){
-  if(S.shape==="sliding"&&d.w<140)w.push("الدولاب السلايد الأفضل عرضه 140 سم أو أكتر عشان الأبواب الجرارة تشتغل براحة.");
-  if(S.shape==="hinged"&&d.w/Math.max(2,Math.round(d.w/55))>60)w.push("اتقسم على وحدات أبواب أصغر تلقائيًا عشان مفصلات الباب متبقاش مثقلة.");
-  if(d.w/(d.w>200?3:2)>100)w.push("اتضاف قوائم تقسيم وسطية تلقائيًا عشان الأرفف الطويلة متهلهلش.");
-  if(d.d<55&&S.steps.rails>0)w.push("العمق أقل من 55 سم — علاقات الهدوم محتاجة 55 سم على الأقل، والهندس هيقترح حلول في المعاينة.");
- }
  if(S.product==="kitchen"){
   if(S.shape==="U"&&d.b<200)w.push("الحائط الخلفي أقل من 2 متر — فراغ الحركة جوه الـ U هيبقى ضيق (الأفضل 90 سم ممر على الأقل).");
   if(S.checks.island&&S.shape==="I")w.push("الجزيرة متاحة في أشكال L و U بس — شيلناها من المستقيم.");
@@ -212,7 +197,6 @@ function validate(){
   if(S.checks.island&&Math.min(d.a,d.b||999,d.c||999)<240)w.push("جزيرة الأدراج محتاجة ممر حواليها 80 سم على الأقل — ممكن مش تليق في المقاس ده.");
   if(d.d<50)w.push("العمق أقل من 50 سم — مناسب للأرفف بس، مش لعلاقات الهدوم.");
  }
- if(S.product==="tv"&&d.w<160)w.push("عرض أقل من 160 سم — الخلفية المضلعة هتبقى ضيقة حوالين الشاشة.");
  return w;
 }
 function buildWarn(){
@@ -241,7 +225,7 @@ function summaryLines(){
   "خامة الواجهات: "+nameOf(MATS,S.material)+" — اللون: "+nameOf(COLORS,S.color)];
  if(S.product==="kitchen")L.push("سطح العمل: "+nameOf(COUNTERS,S.counter));
  L.push("التقسيمات: "+partsText());
- if((S.product==="dressing"||S.product==="wardrobe")&&S.doors)L.push("الأبواب: "+(S.doors==="glass"?"زجاج شفاف":S.doors==="wood"?"خشب مقفول":"من غير أبواب"));
+ if(S.product==="dressing"&&S.doors)L.push("الأبواب: "+(S.doors==="glass"?"زجاج شفاف":S.doors==="wood"?"خشب مقفول":"من غير أبواب"));
  L.push("المقابض: "+nameOf(HANDLES,S.handles));
  L.push("الإضافات: "+extrasText());
  return L;
@@ -306,66 +290,6 @@ function handlesFor(g,x0,width,y,z,count,mt){
  }
 }
 
-function buildWardrobe(g,mt){
- var W=S.dims.w/100,H=S.dims.h/100,D=S.dims.d/100,t=0.018,pl=0.08;
- /* قاعدة غاطسة (بلينث) */
- bx(g,W-0.09,pl,D-0.07,0,pl/2,-0.02,mt.dark);
- var b=new THREE.Group();b.position.y=pl;g.add(b);
- bx(b,t,H,D,-W/2+t/2,H/2,0,mt.carc);bx(b,t,H,D,W/2-t/2,H/2,0,mt.carc);
- bx(b,W,t,D,0,H-t/2,0,mt.carc);bx(b,W,t,D,0,t/2,0,mt.carc);
- bx(b,W,H,0.006,0,H/2,-D/2+0.003,mt.dark);
- var nSec=W>2.0?3:(W>1.2?2:1),secW=(W-2*t)/nSec;
- for(var s=0;s<nSec;s++){
-  var sx=-W/2+t+secW*s+secW/2;
-  if(s>0)bx(b,t,H-2*t,D-0.02,-W/2+t+secW*s,H/2,0,mt.carc);
-  if(s===0){
-   var nd=S.steps.drawers,dh=0.19;
-   for(var dr=0;dr<nd;dr++){
-    bx(b,secW-0.05,dh,0.015,sx,0.14+dr*(dh+0.02),D/2-0.02,mt.front);
-    handlesFor(b,sx-(secW-0.05)/2,secW-0.05,0.14+dr*(dh+0.02),D/2-0.005,1,mt);
-   }
-   var baseY=0.14+nd*(dh+0.02)+0.06;
-   var ns=S.steps.shelves;
-   for(var sh=0;sh<ns;sh++){
-    var yy=baseY+(H-0.1-baseY)*(sh+1)/(ns+1);
-    bx(b,secW-0.02,0.016,D-0.06,sx,yy,0,mt.carc);
-   }
-  }else{
-   var nr=S.steps.rails,railYs=nr===1?[1.68]:(s===1&&nr>=2?[1.72,0.95]:[1.68]);
-   if(nr===3&&s===2)railYs=[1.68];
-   railYs.forEach(function(ry){
-    if(ry<H-0.15)cyl(b,0.012,secW-0.05,sx,ry,0,mt.metal,Math.PI/2);
-    for(var hgr=0;hgr<3;hgr++)bx(b,0.02,0.24,0.02,sx-secW/4+hgr*secW/4,ry-0.14,0,mt.glass);
-   });
-   if(S.checks.shoes&&s===nSec-1){
-    for(var q=0;q<2;q++){var sl=bx(b,secW-0.04,0.014,D-0.15,sx,0.25+q*0.22,0.02,mt.carc);sl.rotation.x=-0.35;}
-   }
-  }
- }
- if(S.extras.led)bx(b,W-0.08,0.015,0.02,0,H-0.05,D/2-0.08,mt.led);
- if(S.checks.mirror)bx(b,0.5,1.4,0.01,-W/2+t+0.26,1.1,-D/2+0.015,mt.glass);
- /* وش الباب: إطار غاطس + بروفيل معدني على الحرف + مقبض */
- function panel(cx,cz,w,h,lead){
-  var th=0.022,m=0.07,gw=0.011;
-  bx(b,w,h,th,cx,H/2,cz,mt.front);
-  bx(b,gw,h-2*m,th+0.008,cx-(w/2-m),H/2,cz+0.002,mt.carc);
-  bx(b,gw,h-2*m,th+0.008,cx+(w/2-m),H/2,cz+0.002,mt.carc);
-  bx(b,w-2*m,gw,th+0.008,cx,H-m,cz+0.002,mt.carc);
-  bx(b,w-2*m,gw,th+0.008,cx,m,cz+0.002,mt.carc);
-  bx(b,0.015,h-0.012,th+0.010,cx+lead*(w/2-0.0075),H/2,cz+0.001,mt.metal);
-  if(S.handles==="bar")cyl(b,0.011,Math.min(0.55,h*0.34),cx+lead*(w/2-0.055),H*0.52,cz+0.03,mt.metal,0);
-  else if(S.handles==="knob"){var sp=new THREE.Mesh(new THREE.SphereGeometry(0.019,14,12),mt.metal);sp.position.set(cx+lead*(w/2-0.055),H*0.55,cz+0.032);b.add(sp);}
- }
- if(S.shape==="sliding"){
-  var np=W>2.9?3:2,pw=W/np+0.022;
-  for(var i=0;i<np;i++){
-   panel(-W/2+(i+0.5)*(W/np),D/2+0.014+(i%2?0.028:0),pw,H-0.02,(i%2?-1:1));
-  }
- }else{
-  var ndr=Math.max(2,Math.round(W/0.55)),dw=W/ndr;
-  for(var j=0;j<ndr;j++)panel(-W/2+(j+0.5)*dw,D/2+0.014,dw-0.008,H-0.02,(j%2?-1:1));
- }
-}
 function runBase(len,mt,withUp){
  var g=new THREE.Group();
  bx(g,len,0.1,0.5,len/2,0.05,-0.05,mt.dark);
@@ -495,35 +419,13 @@ function buildDressing(g,mt){
  }
  if(S.checks.mirror)bx(g,0.5,1.6,0.02,-a/2+0.3,1.1,(S.shape==="I"?D/2+0.1:b*0.4),mt.glass);
 }
-function buildTV(g,mt){
- var W=S.dims.w/100,H=(S.dims.h||260)/100;
- if(S.shape==="wall"&&S.checks.backdrop!==false){
-  var slatW=0.09,gap=0.015,n=Math.floor(W/(slatW+gap)),tot=n*(slatW+gap)-gap;
-  for(var i=0;i<n;i++)bx(g,slatW,H,0.025,-tot/2+slatW/2+i*(slatW+gap),H/2,-0.03,mt.carc);
- }
- var cw=Math.min(W*0.6,2.2);
- bx(g,cw,0.35,0.32,0,0.42,0.16,mt.carc);
- var nd=S.steps.drawers;
- for(var dr=0;dr<nd;dr++){bx(g,cw/nd-0.01,0.29,0.015,-cw/2+cw/nd*(dr+.5),0.42,0.325,mt.front);}
- if(S.extras.led)bx(g,cw,0.015,0.015,0,0.23,0.16,mt.led);
- if(S.shape==="wall"){
-  bx(g,1.25,0.72,0.05,0,1.45,0.06,mt.black);
-  if(S.checks.ledtv)bx(g,1.31,0.78,0.01,0,1.45,0.02,mt.led);
-  var ns=S.steps.shelves;
-  for(var sh=0;sh<ns;sh++){
-   bx(g,0.5,0.025,0.22,W/2-0.35,0.8+sh*0.32,0.11,mt.front);
-  }
- }
-}
 function rebuild3D(){
  try{resize();}catch(e){}
  if(model){scene.remove(model);model.traverse(function(o){if(o.geometry)o.geometry.dispose();});}
  model=new THREE.Group();
  var mt=M();
- if(S.product==="wardrobe")buildWardrobe(model,mt);
- else if(S.product==="kitchen")buildKitchen(model,mt);
- else if(S.product==="dressing")buildDressing(model,mt);
- else buildTV(model,mt);
+ if(S.product==="dressing")buildDressing(model,mt);
+ else buildKitchen(model,mt);
  scene.add(model);
  fitCamera();
 }
@@ -594,10 +496,6 @@ canvas.addEventListener("pointermove",function(e){
 canvas.addEventListener("pointerup",function(e){delete pts[e.pointerId];});
 canvas.addEventListener("pointercancel",function(e){delete pts[e.pointerId];});
 canvas.addEventListener("wheel",function(e){e.preventDefault();dist=Math.max(fitDist*0.55,Math.min(14,dist*(1+e.deltaY*0.001)));},{passive:false});
-document.getElementById("angF").onclick=function(){yaw=0;pitch=0.25;};
-document.getElementById("angS").onclick=function(){yaw=Math.PI/2;pitch=0.25;};
-document.getElementById("angT").onclick=function(){pitch=1.3;};
-document.getElementById("spinBtn").onclick=function(){spin=!spin;document.getElementById("spinBtn").textContent=spin?"إيقاف التدوير":"تدوير تلقائي";};
 function loop(){
  requestAnimationFrame(loop);
  if(spin)yaw+=0.006;
