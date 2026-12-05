@@ -42,9 +42,9 @@ body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:
 .opt.on{border-color:var(--gold);background:#fdf6e4;box-shadow:0 2px 10px #c9932722}
 .dims{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .dim label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
-.dim .rng{display:flex;align-items:center;gap:8px}
-.dim input[type=range]{flex:1;accent-color:var(--gold)}
-.dim .val{min-width:64px;text-align:center;background:#fbf8f1;border:1px solid var(--line);border-radius:10px;padding:6px 4px;font-weight:800;font-size:14px}
+.dim .rng{display:flex;align-items:center;gap:6px;min-width:0}
+.dim input[type=range]{flex:1;min-width:0;accent-color:var(--gold)}
+.dim .val{min-width:56px;flex:none;text-align:center;background:#fbf8f1;border:1px solid var(--line);border-radius:10px;padding:6px 4px;font-weight:800;font-size:14px}
 .dim small{display:block;color:var(--ink2);font-size:11px;margin-top:2px}
 .swatches{display:flex;gap:10px;flex-wrap:wrap}
 .sw{width:56px;text-align:center;cursor:pointer}
@@ -93,6 +93,8 @@ body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:
 .stepnav .dots i.on{background:var(--gold);transform:scale(1.3)}
 .stepnav .dots i.done{background:#cbb27e}
 body{padding-bottom:20px}
+html{overflow-x:clip}
+@media(max-width:479px){.dims{grid-template-columns:1fr}}
 .vtgl{position:absolute;top:10px;left:10px;z-index:5;background:#fffffff0;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink2)}
 .viewer.mini #cv,.viewer.mini .vhint,.viewer.mini .vrow{display:none}
 @media(max-width:719px){#cv{height:190px}.opt{min-height:64px;padding:16px 10px}.opt b{font-size:16px}.stp button{width:44px;height:44px}.sw{width:64px}.sw i{width:52px;height:52px}.chk{min-height:56px;padding:14px}.chk b{font-size:14px}.dim .val{font-size:15px;padding:8px 6px}.dim input[type=range]{height:28px}}
