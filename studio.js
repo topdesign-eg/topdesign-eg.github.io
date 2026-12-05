@@ -252,22 +252,22 @@ var canvas=document.getElementById("cv");
 renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 if(THREE.sRGBEncoding)renderer.outputEncoding=THREE.sRGBEncoding;
-if(THREE.ACESFilmicToneMapping){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;}
+if(THREE.ACESFilmicToneMapping){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.98;}
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 scene=new THREE.Scene();
 scene.background=new THREE.Color(0xf7f1e4);
 camera=new THREE.PerspectiveCamera(42,1,0.05,100);
 scene.environment=makeEnv();
-var hemi=new THREE.HemisphereLight(0xfff6e6,0x9a8a72,0.42);scene.add(hemi);
+var hemi=new THREE.HemisphereLight(0xfff6e6,0x9a8a72,0.34);scene.add(hemi);
 scene.add(new THREE.AmbientLight(0xffffff,0.14));
-var dir=new THREE.DirectionalLight(0xfff2dd,0.75);dir.position.set(3,6,4);dir.castShadow=true;
+var dir=new THREE.DirectionalLight(0xfff2dd,0.95);dir.position.set(3,6,4);dir.castShadow=true;
 dir.shadow.mapSize.set(1024,1024);dir.shadow.camera.left=-5;dir.shadow.camera.right=5;dir.shadow.camera.top=5;dir.shadow.camera.bottom=-5;
 scene.add(dir);
 var dir2=new THREE.DirectionalLight(0xdde6ff,0.22);dir2.position.set(-4,3,-3);scene.add(dir2);
 var fillL=new THREE.PointLight(0xfff3e0,0,9);fillL.position.set(0,2.1,0.8);scene.add(fillL);
-var ground=new THREE.Mesh(new THREE.PlaneGeometry(26,26),new THREE.MeshStandardMaterial({color:0xded2bb,roughness:.96,transparent:true,alphaMap:radialTex("rgba(255,255,255,1)","rgba(255,255,255,.82)"),depthWrite:false}));
+var ground=new THREE.Mesh(new THREE.PlaneGeometry(26,26),new THREE.MeshStandardMaterial({color:0xd8cbb2,roughness:.96,transparent:true,alphaMap:radialTex("rgba(255,255,255,1)","rgba(255,255,255,.82)"),depthWrite:false}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-0.002;ground.receiveShadow=true;scene.add(ground);
-var contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.22,alphaMap:radialTex("rgba(255,255,255,.95)","rgba(255,255,255,.35)"),depthWrite:false}));
+var contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.30,alphaMap:radialTex("rgba(255,255,255,.95)","rgba(255,255,255,.35)"),depthWrite:false}));
 contact.rotation.x=-Math.PI/2;contact.position.y=0.002;scene.add(contact);
 
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
