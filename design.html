@@ -150,16 +150,16 @@ details[open] summary::after{content:"\2303"}
   }
 
   $("cards").addEventListener("click",function(e){var c=e.target.closest(".card");if(c)pickType(c.getAttribute("data-k"))});
-  $("fronts").addEventListener("click",function(e){var c=e.target.closest(".chip");if(c){S.front=c.getAttribute("data-f");syncUI();build()}});
-  $("colors").addEventListener("click",function(e){var c=e.target.closest(".chip");if(c){S.color=c.getAttribute("data-c");syncUI();build()}});
+  $("fronts").addEventListener("click",function(e){var c=e.target.closest(".chip");if(c){S.front=c.getAttribute("data-f");syncUI();build();placeCam()}});
+  $("colors").addEventListener("click",function(e){var c=e.target.closest(".chip");if(c){S.color=c.getAttribute("data-c");syncUI();build();placeCam()}});
   $("addUnit").addEventListener("click",function(){if(!S.type)return;if(S.units<6){S.units++;syncUI();build();placeCam()}});
   $("delUnit").addEventListener("click",function(){if(!S.type)return;if(S.units>1){S.units--;syncUI();build();placeCam()}});
   $("wPlus").addEventListener("click",function(){if(!S.type)return;if(S.w<120){S.w+=10;syncUI();build();placeCam()}});
   $("wMinus").addEventListener("click",function(){if(!S.type)return;if(S.w>30){S.w-=10;syncUI();build();placeCam()}});
-  $("shPlus").addEventListener("click",function(){if(S.sh<8){S.sh++;syncUI();build()}});
-  $("shMinus").addEventListener("click",function(){if(S.sh>0){S.sh--;syncUI();build()}});
-  $("drPlus").addEventListener("click",function(){if(S.dr<4){S.dr++;syncUI();build()}});
-  $("drMinus").addEventListener("click",function(){if(S.dr>0){S.dr--;syncUI();build()}});
+  $("shPlus").addEventListener("click",function(){if(S.sh<8){S.sh++;syncUI();build();placeCam()}});
+  $("shMinus").addEventListener("click",function(){if(S.sh>0){S.sh--;syncUI();build();placeCam()}});
+  $("drPlus").addEventListener("click",function(){if(S.dr<4){S.dr++;syncUI();build();placeCam()}});
+  $("drMinus").addEventListener("click",function(){if(S.dr>0){S.dr--;syncUI();build();placeCam()}});
 
   var cv=$("cv"),stage=$("stage");
   var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
