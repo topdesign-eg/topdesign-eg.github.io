@@ -7,206 +7,638 @@
 <title>لوحة تحكم توب ديزاين</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{--cream:#f6ecd9;--bg:#faf6ee;--ink:#221c17;--ink2:#6b5f52;--gold:#c99327;--gold2:#a8751a;--card:#fff;--wa:#1faa59;--wa2:#168a47;--line:#eadfca}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-.wrap{max-width:960px;margin:auto;padding:0 14px}
-.top{background:#241a10;color:#fff;padding:14px 0;margin-bottom:16px}
+:root{--cream:#f6ecd9;--bg:#faf6ee;--ink:#221c17;--ink2:#6b5f52;--gold:#c99327;--gold2:#a8751a;--card:#fff;--wa:#1faa59;--line:#eadfca;--red:#8a2b2b;--grn:#1c7a44}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+.wrap{max-width:860px;margin:auto;padding:0 12px}
+.top{background:#241a10;color:#fff;padding:12px 0;position:sticky;top:0;z-index:20}
 .top .wrap{display:flex;align-items:center;gap:10px}
-.top b{font-size:18px;flex:1}
-.top a{color:#e8dcc4;font-size:13px;text-decoration:none}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.stat b{display:block;font-size:24px;color:var(--gold2)}
+.top b{font-size:17px;flex:1}
+.top .btn2{background:#3a2a1a;color:#e8dcc4;border:0;border-radius:9px;padding:7px 11px;font-size:12px;font-family:inherit;cursor:pointer}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;max-width:420px}
+.gate b{font-size:18px}
+.gate p{color:var(--ink2);font-size:13px;margin:6px 0 10px}
+input,select,textarea,button{font-family:inherit;font-size:15px}
+input[type=password],input[type=text],select{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;width:100%}
+button{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;background:var(--gold2);color:#fff;font-weight:600}
+button.gh{background:#f2e7d3;color:var(--ink)}
+button.sm{padding:7px 10px;font-size:12.5px;border-radius:9px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px;position:sticky;top:52px;background:var(--bg);z-index:15}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:#f0e6d2;color:#5c5044;white-space:nowrap;font-size:12.5px;padding:8px 11px;border-radius:20px;font-weight:600}
+.tabs button.on{background:#241a10;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:23px;color:var(--gold2);line-height:1.25}
 .stat span{font-size:12px;color:var(--ink2)}
-h2{font-size:17px;font-weight:800;margin:22px 0 10px;border-right:4px solid var(--gold);padding-right:10px}
-.order{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-.order .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.order .hd b{color:var(--gold2)}
-.order .hd .ts{font-size:12px;color:var(--ink2);flex:1}
-.order pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#fbf8f1;border-radius:10px;padding:10px;margin:8px 0}
-.order .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-select,input[type=text]{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
-button{font:inherit;font-weight:700;padding:9px 16px;border-radius:99px;border:0;background:var(--gold);color:#fff;cursor:pointer}
-button.gh{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
-.tag{display:inline-block;background:#fdf6e4;border:1px solid var(--gold);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card)}
-td,th{border:1px solid var(--line);padding:7px 8px;text-align:right}
-th{background:#fbf8f1}
-td input{width:100%;border:0;font:inherit;background:transparent}
-.gate{max-width:380px;margin:80px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
-.gate input{width:100%;margin:12px 0;text-align:center;font-size:18px}
-.gate p{color:var(--ink2);font-size:13px}
-.err{background:#fff4f4;border:1px solid #f0c8c8;color:#8a2b2b;border-radius:10px;padding:10px;margin:10px 0;font-size:13px;display:none}
-.ok{background:#f2fbf5;border:1px solid #c8e6d2;color:#1a7a4a;border-radius:10px;padding:10px;margin:10px 0;font-size:13px;display:none}
-.sw2{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;border:1px solid var(--line)}
+.stat em{display:block;font-size:11px;color:#9b8d7c;font-style:normal}
+h2{font-size:16px;margin:20px 0 8px}
+h3{font-size:14px;margin:14px 0 6px;color:#4a3f34}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--ink2);font-size:12.5px}
+.err{background:#fbe9e9;color:var(--red);border:1px solid #f0cccc;border-radius:10px;padding:9px 11px;font-size:13px;margin:8px 0;display:none}
+.ok{background:#e8f6ec;color:var(--grn);border:1px solid #c6e8d1;border-radius:10px;padding:9px 11px;font-size:13px;margin:8px 0;display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--ink2);font-weight:600;font-size:12px}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:120px;padding:6px 2px 0}
+.bars .b{flex:1;max-width:70px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.bars .b i{display:block;width:100%;background:linear-gradient(180deg,#d8a63c,#a8751a);border-radius:6px 6px 3px 3px;min-height:3px}
+.bars .b s{text-decoration:none;font-size:10.5px;color:var(--ink2);white-space:nowrap}
+.bars .b u{text-decoration:none;font-size:11px;color:var(--gold2);font-weight:700}
+.seclist{display:grid;gap:9px;margin:10px 0}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
+.sec .ic{width:38px;height:38px;border-radius:11px;background:#f4e9d6;display:grid;place-items:center;font-size:18px}
+.sec .tx{flex:1;min-width:0}
+.sec .tx b{display:block;font-size:14.5px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px;margin-top:8px}
+.thumbs figure{margin:0;position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f4efe6;aspect-ratio:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs figcaption{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:3px 4px;display:flex;justify-content:space-between;gap:3px;align-items:center}
+.thumbs figcaption button{background:rgba(255,255,255,.9);color:#5c1f1f;border-radius:6px;padding:2px 5px;font-size:10px;font-weight:700}
+.hid{opacity:.45}
+.filebtn{display:block;text-align:center;border:1.5px dashed var(--gold);border-radius:12px;padding:14px;color:var(--gold2);font-weight:700;background:#fdf7e9;cursor:pointer}
+.sheet{position:fixed;inset:0;background:rgba(24,18,12,.55);display:none;z-index:50;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 22px}
+.sheet h3{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin:0 0 10px}
+.sheet h3 button{background:#efe4d0;color:#4a3f34;padding:5px 10px;font-size:13px}
+label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+.pick button{background:#f0e6d2;color:#5c5044;font-size:12.5px;padding:7px 11px;border-radius:16px;font-weight:600}
+.pick button.on{background:var(--gold2);color:#fff}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin:8px 0}
+.files div{border-radius:9px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:#f4efe6;position:relative}
+.files img{width:100%;height:100%;object-fit:cover;display:block}
+.files span{position:absolute;inset:auto 0 0 0;font-size:9.5px;background:rgba(0,0,0,.55);color:#fff;padding:2px 3px;text-align:center}
+.prog{font-size:12.5px;color:var(--ink2);margin:6px 0;min-height:18px}.bar{height:7px;background:#e9dfcd;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--wa);width:0;transition:width .25s}
+.order{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#fff}
+.order .hd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.order .hd b{font-size:13.5px}
+.tag{background:#f4e9d6;border-radius:8px;padding:2px 7px;font-size:11.5px;color:#6b5a41}
+.order pre{white-space:pre-wrap;font-family:inherit;font-size:12.5px;color:#4a3f34;background:#faf6ee;border-radius:8px;padding:8px;margin:7px 0}
+.foot{text-align:center;color:#a2947f;font-size:11.5px;padding:22px 0 34px}
+.hide{display:none!important}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>لوحة تحكم توب ديزاين</b><a href="/">الموقع</a></div></header>
+
+<header class="top"><div class="wrap"><b>لوحة تحكم توب ديزاين</b><a class="btn2" href="/" style="text-decoration:none">الموقع</a><button class="btn2 hide" id="outBtn" onclick="logout()">خروج</button></div></header>
 
 <div class="wrap">
+
   <div class="gate" id="gate">
-    <b style="font-size:18px">دخول الإدارة</b>
-    <p>الباسوورد الخاص بتوب ديزاين</p>
-    <input type="password" id="pw" placeholder="••••••••">
-    <button onclick="tryLogin()" style="width:100%">دخول</button>
-    <p id="pwErr" style="color:#8a2b2b;display:none">الباسوورد مش صح</p>
+    <b>دخول المالك</b>
+    <p>اكتب باسوورد لوحة التحكم</p>
+    <input type="password" id="pw" placeholder="••••••••" autocomplete="current-password">
+    <div style="height:9px"></div>
+    <button style="width:100%" onclick="tryLogin()">دخول</button>
+    <p id="pwErr" style="color:#8a2b2b;display:none;margin-bottom:0">الباسوورد مش صح</p>
   </div>
 
-  <div id="dash" style="display:none">
+  <div id="app" class="hide">
     <div class="err" id="errBox"></div>
     <div class="ok" id="okBox"></div>
-    <div class="cards" id="stats"></div>
 
-    <h2>الطلبات</h2>
-    <div id="orders"></div>
+    <nav class="tabs" id="tabs">
+      <button data-t="home" class="on">نظرة عامة</button>
+      <button data-t="visits">الزيارات</button>
+      <button data-t="sec">الأقسام</button>
+      <button data-t="orders">الطلبات</button>
+      <button data-t="studio">الاستوديو</button>
+      <button data-t="set">الإعدادات</button>
+    </nav>
 
-    <h2>الخامات والألوان (بتظهر في الاستوديو على طول بعد الحفظ)</h2>
-    <div style="overflow-x:auto"><table id="mats"></table></div>
-    <div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="gh" onclick="addMatRow()">+ إضافة صف</button>
-      <button onclick="saveMats()">حفظ الخامات</button>
-    </div>
-    <p style="font-size:12px;color:var(--ink2)">عمود "active": 1 يعني ظاهر في الاستوديو، 0 يعني مخفي. النوع: material / color / counter / handle. الخانة الأخيرة: رقم اللمعان للخامة (0.1 لامع - 0.7 مطفي) أو كود اللون # للألوان والكاونتر.</p>
+    <!-- نظرة عامة -->
+    <section id="tab-home">
+      <div class="cards" id="homeCards"></div>
+      <div class="card">
+        <h3 style="margin-top:0">الزيارات آخر 6 شهور</h3>
+        <div class="bars" id="homeBars"><span class="mut">جاري التحميل…</span></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">آخر 7 أيام</h3>
+        <div class="bars" id="weekBars"></div>
+      </div>
+      <h2>الطلبات الجديدة</h2>
+      <div id="homeOrders" class="mut">جاري التحميل…</div>
+    </section>
+
+    <!-- الزيارات -->
+    <section id="tab-visits" class="hide">
+      <div class="cards" id="visCards"></div>
+      <h2>شهر بشهر</h2>
+      <div class="card" style="padding:6px 10px"><table id="visTable"></table></div>
+      <h2>الزوار جايين منين</h2>
+      <div class="card" style="padding:6px 10px"><table id="srcTable"></table></div>
+      <h2>أكتر صفحات اتفتحت</h2>
+      <div class="card" style="padding:6px 10px"><table id="pgTable"></table></div>
+      <p class="mut" style="margin-top:12px">عدد الزوار تقديري: بيحسب الزيارة الواحدة لما يعدي عليها نص ساعة ساكتة. العدد المضبوط بيحتاج سطر واحد في صفحات الموقع (مستني موافقتك).</p>
+    </section>
+
+    <!-- الأقسام -->
+    <section id="tab-sec" class="hide">
+      <p class="mut" style="margin-top:10px">اختار القسم اللي عايز ترفع فيه، وارفع صور من موبايلك على طول.</p>
+      <div class="card" style="border-color:#e6d3a8;background:#fdf7e9"><b style="font-size:13.5px">ملاحظة مؤقتة</b><div class="mut">الصور بتتحفظ في حساب الموقع على طول، والربط اللي بيخليها تظهر في الأقسام بيتفعّل النهاردة بعد ما قسم التصميمات يخلص تحديثه. من بعدها الصورة هتظهر في القسم بعد دقيقة.</div></div>
+      <div class="seclist" id="secList"></div>
+      <h2>الصور اللي رفعتها</h2>
+      <div id="ownBox" class="mut">جاري التحميل…</div>
+    </section>
+
+    <!-- الطلبات -->
+    <section id="tab-orders" class="hide">
+      <p class="mut" style="margin-top:10px">طلبات التصميم اللي جاية من الاستوديو، وتقدر تغيّر مرحلة كل طلب.</p>
+      <div id="orders"></div>
+    </section>
+
+    <!-- الاستوديو -->
+    <section id="tab-studio" class="hide">
+      <h2 style="margin-top:10px">الخامات والألوان</h2>
+      <p class="mut">عمود active: 1 ظاهر في الاستوديو، 0 مخفي. النوع: material / color / counter / handle. آخر خانة: لمعة الخامة (0.1 لامع - 0.7 مطفي) أو كود اللون #.</p>
+      <div class="card" style="overflow-x:auto;padding:6px"><table id="mats"></table></div>
+      <div class="row" style="margin:10px 0">
+        <button class="gh" onclick="addMatRow()">+ صف جديد</button>
+        <button onclick="saveMats()">حفظ الخامات</button>
+      </div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="tab-set" class="hide">
+      <h2 style="margin-top:10px">الرفع على الموقع</h2>
+      <div class="card">
+        <p class="mut" style="margin-top:0">علشان ترفع صور بنفسك من اللوحة، محتاج مفتاح GitHub مرة واحدة بس. بيتحفظ على موبايلك إنت، ومش بيتبعت لأي حد.</p>
+        <label class="f">مفتاح GitHub (fine-grained token · Contents: Read and write)</label>
+        <input type="text" id="ghTok" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+        <div class="row" style="margin-top:9px">
+          <button class="sm" onclick="saveTok()">حفظ المفتاح</button>
+          <button class="sm gh" onclick="testTok()">اختبار المفتاح</button>
+          <button class="sm gh" onclick="clearTok()">مسح</button>
+        </div>
+        <p class="mut" style="margin-bottom:0">لو مش عايز تعمل مفتاح: ابعت الصور على تليجرام وأنا أرفعها.</p>
+      </div>
+      <details class="card" style="background:#fff">
+        <summary style="font-weight:700;cursor:pointer;font-size:14px">إزاي أطلع مفتاح GitHub؟ (خطوة بخطوة)</summary>
+        <ol style="padding-inline-start:18px;font-size:13.5px;line-height:1.9;margin:10px 0">
+          <li>افتح الرابط ده من موبايلك: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+          <li>في خانة <b>Token name</b> اكتب: <b>topdesign-upload</b></li>
+          <li>في <b>Expiration</b> اختار <b>1 year</b></li>
+          <li>في <b>Repository access</b> اختار <b>Only select repositories</b> وبعدين اختار <b>topdesign-eg/topdesign-eg.github.io</b></li>
+          <li>في <b>Permissions</b> → <b>Repository permissions</b> دوّر على <b>Contents</b> وخلّيها <b>Read and write</b></li>
+          <li>انزل تحت واضغط <b>Generate token</b>، وهتلاقي مفتاح بيبدأ بـ <b>github_pat_</b> — انسخه على طول (مش هيظهر تاني)</li>
+          <li>ارجع هنا، الصقه في الخانة اللي فوق، واضغط <b>حفظ المفتاح</b>، وبعدها <b>اختبار المفتاح</b></li>
+        </ol>
+        <p class="mut" style="margin-bottom:0">المفتاح بيتحفظ على موبايلك إنت بس ومش بيتبعت لأي حد. لو حسّيت إنه اتكشف، اعمله Revoke واعمل واحد جديد.</p>
+      </details>
+      <h2>الباسوورد</h2>
+      <div class="card">
+        <label class="f">باسوورد جديد</label>
+        <input type="password" id="npw" placeholder="••••••••">
+        <div style="height:9px"></div>
+        <button class="sm" onclick="changePw()">تغيير الباسوورد</button>
+        <p class="mut" style="margin-bottom:0">بيتحفظ على الجهاز ده بس.</p>
+      </div>
+      <p class="foot">توب ديزاين · لوحة المالك</p>
+    </section>
+  </div>
+</div>
+
+<!-- شيت الرفع -->
+<div class="sheet" id="upSheet">
+  <div class="in">
+    <h3><span>رفع صور</span><button onclick="closeUp()">إلغاء</button></h3>
+    <label class="f">القسم</label>
+    <div class="pick" id="upSecPick"></div>
+    <label class="f" id="catLbl">التصنيف</label>
+    <div class="pick" id="upCatPick"></div>
+    <label class="f">الصور (تقدر تختار كذا صورة مرة واحدة)</label>
+    <label class="filebtn" for="upFiles">📷 اختار صور من الموبايل</label>
+    <input type="file" id="upFiles" accept="image/*" multiple style="display:none">
+    <div class="mut" id="upCount" style="margin-top:6px"></div>
+    <div class="files" id="upPrev"></div>
+    <label class="f">اسم يظهر تحت الصورة (اختياري)</label>
+    <input type="text" id="upTitle" placeholder="مثال: مطبخ خشب بجزيرة">
+    <div style="height:12px"></div>
+    <button id="upGo" style="width:100%" onclick="doUpload()">ارفع على الموقع</button>
+    <div class="bar"><i id="upBar"></i></div>
+    <div class="prog" id="upProg"></div>
   </div>
 </div>
 
 <script>
-var TD_API='https://script.google.com/macros/s/AKfycbxwvn09ITaUcgNhoJpWYBmQaceQ_M82UDmHiUrhjr1QVQV8tiLwRsL-mr_eNkUD2LU8/exec'; /* Apps Script exec URL - يتحط بعد نشر السكربت */
-var TD_TOKEN='TD-ADMIN-9F3K7';
-var ordersRows=[], matsRows=[];
-function tryLogin(){
-  var v=document.getElementById('pw').value.trim();
-  if(v===TD_TOKEN){sessionStorage.setItem('tdadm','1');showDash();}
-  else document.getElementById('pwErr').style.display='block';
+var TOKEN='TD-ADMIN-9F3K7';
+var WORKER='https://td-proxy.muhammadalsadiqibrahim.workers.dev/';
+var REPO='topdesign-eg/topdesign-eg.github.io', BRANCH='main', OWNER_FILE='owner-items.json';
+var PASS_HASH='9dab16705139aa166da9b1b8b06c93af7411a5ecb29888a85d0e6374bc1d5edb';
+var $=function(i){return document.getElementById(i)};
+var state={rows:[],orders:[],mats:[],own:[],ownSha:null,cats:[],sec:'real',cat:'',files:[],busy:false};
+
+/* ---------- أدوات ---------- */
+function err(m){var e=$('errBox');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},7000)}
+function ok(m){var e=$('okBox');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},3200)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(n){return Number(n||0).toLocaleString('en-US')}
+function pad(n){return (n<10?'0':'')+n}
+function mkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+var MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function mlabel(k){var p=k.split('-');return MN[+p[1]-1]+' '+p[0]}
+
+/* ---------- دخول ---------- */
+function sha256(t){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){
+    return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+  });
 }
-if(sessionStorage.getItem('tdadm'))showDash();
-function showDash(){
-  document.getElementById('gate').style.display='none';
-  document.getElementById('dash').style.display='block';
+function tryLogin(){
+  var v=$('pw').value.trim(); if(!v)return;
+  var saved=localStorage.getItem('td_pw_hash')||PASS_HASH;
+  sha256(v).then(function(h){
+    if(h===saved){sessionStorage.setItem('tdadm','1');showApp();}
+    else{$('pwErr').style.display='block'}
+  }).catch(function(){ if(v==='TopDesign2026'){sessionStorage.setItem('tdadm','1');showApp();} else {$('pwErr').style.display='block'} });
+}
+function logout(){sessionStorage.removeItem('tdadm');location.reload()}
+function showApp(){
+  $('gate').classList.add('hide');$('app').classList.remove('hide');$('outBtn').classList.remove('hide');
   loadAll();
 }
-function showErr(m){var e=document.getElementById('errBox');e.textContent=m;e.style.display='block';}
-function showOk(m){var e=document.getElementById('okBox');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},3000);}
-var TD_WORKER='https://td-proxy.muhammadalsadiqibrahim.workers.dev/';
-function apiGet(params,cb){
-  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},15000);
-  fetch(TD_WORKER+'?'+params,{signal:ctl.signal}).then(function(r){
-    clearTimeout(to);
-    if(!r.ok)throw 0;
-    return r.json();
-  }).then(function(d){cb(d);}).catch(function(){
-    clearTimeout(to);
-    jsonp(params,cb);
-  });
+if(sessionStorage.getItem('tdadm'))showApp();
+$('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
+
+/* ---------- تبويبات ---------- */
+$('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-t]'); if(!b)return;
+  [].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===b)});
+  ['home','visits','sec','orders','studio','set'].forEach(function(t){$('tab-'+t).classList.toggle('hide',t!==b.dataset.t)});
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- API ---------- */
+function apiGet(qs,cb){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},16000);
+  fetch(WORKER+'?'+qs,{signal:ctl.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.json()})
+  .then(cb).catch(function(){clearTimeout(to);err('مش قادر أوصل للسيرفر — جرّب تحدّث الصفحة بعد شوية.')});
 }
-function jsonp(params,cb,attempt){
-  if(!TD_API){showErr('سيرفر الإدارة (Apps Script) لسه متنشرش — الخطوة الجاية.');return;}
-  attempt=attempt||1;
-  var cbn='tdcb'+Math.random().toString(36).slice(2);
-  var done=false,tmo;
-  function cleanup(){done=true;clearTimeout(tmo);try{delete window[cbn];}catch(e){}var el=document.getElementById(cbn);if(el)el.remove();}
-  window[cbn]=function(d){if(done)return;cleanup();cb(d);};
-  var s=document.createElement('script');s.id=cbn;
-  s.src=TD_API+'?callback='+cbn+'&'+params;
-  function fail(){
-    if(done)return;cleanup();
-    if(attempt<3){setTimeout(function(){jsonp(params,cb,attempt+1);},1500*attempt);}
-    else proxyGet(params,cb,0);
-  }
-  s.onerror=fail;
-  tmo=setTimeout(fail,15000);
-  document.body.appendChild(s);
+function apiPost(payload){
+  payload.token=TOKEN;
+  return fetch(WORKER,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).then(function(r){return r.json()});
 }
-function post(payload){
-  payload.token=TD_TOKEN;
-  var body=JSON.stringify(payload);
-  fetch(TD_WORKER,{method:'POST',headers:{'Content-Type':'text/plain'},body:body})
-    .then(function(r){return r.json();})
-    .catch(function(){postDirect(body);});
-}
-function postDirect(body){
-  if(!TD_API)return;
-  fetch(TD_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:body}).catch(function(){});
-  fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(TD_API),{method:'POST',headers:{'Content-Type':'text/plain'},body:body}).catch(function(){});
-}
-function proxyGet(params,cb,idx){
-  idx=idx||0;
-  var url=TD_API+'?'+params;
-  var proxies=[
-    'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
-    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
-  ];
-  if(idx>=proxies.length){showErr('كل مسارات الاتصال بالسيرفر فشلت من على شبكتك — جرّب شبكة نت تانية (واي فاي أو بيانات موبايل) أو حاول بعد شوية.');return;}
-  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},15000);
-  fetch(proxies[idx],{signal:ctl.signal}).then(function(r){
-    clearTimeout(to);
-    if(!r.ok)throw 0;
-    return r.text();
-  }).then(function(t){
-    var d=JSON.parse(t);
-    showOk('الاتصال المباشر بجوجل مقطوع على شبكتك — اللوحة شغالة بمسار بديل.');
-    cb(d);
-  }).catch(function(){
-    clearTimeout(to);
-    proxyGet(params,cb,idx+1);
-  });
-}
+
+/* ---------- تحميل ---------- */
 function loadAll(){
-  apiGet('what=stats&token='+TD_TOKEN,function(d){
-    if(!d||!d.ok){showErr('قراءة الإحصائيات فشلت');return;}
-    var today=new Date().toDateString(),hitsToday=0;
-    (d.hitsRows||[]).forEach(function(r){if(new Date(r[0]).toDateString()===today)hitsToday++;});
-    var news=0;ordersRows.forEach(function(r){if(r[12]==='جديد')news++;});
-    document.getElementById('stats').innerHTML=
-      '<div class="stat"><b>'+d.hits+'</b><span>زيارة إجمالي</span></div>'+
-      '<div class="stat"><b>'+hitsToday+'</b><span>زيارة النهاردة</span></div>'+
-      '<div class="stat"><b>'+d.orders+'</b><span>طلب تصميم</span></div>'+
-      '<div class="stat"><b>'+news+'</b><span>طلب جديد</span></div>';
+  apiGet('what=stats&token='+TOKEN,function(d){
+    if(!d||!d.ok){err('قراءة الإحصائيات فشلت');return}
+    state.rows=(d.hitsRows||[]).slice(1).filter(function(r){return r&&r[0]});
+    state.totalHits=d.hits||0;
+    renderHome();renderVisits();
   });
-  apiGet('what=orders&token='+TD_TOKEN,function(d){
-    if(!d||!d.ok){showErr('قراءة الطلبات فشلت');return;}
-    ordersRows=d.rows.slice(1).reverse();
-    var w=document.getElementById('orders');
-    if(!ordersRows.length){w.innerHTML='<p style="color:var(--ink2);font-size:14px">لسه مفيش طلبات — أول طلب من الاستوديو هيظهر هنا ويوصلك إيميل بيه.</p>';return;}
-    var stages=['جديد','تم التواصل','معاينة','تصنيع','تركيب','تم التسليم','ملغي'];
-    w.innerHTML=ordersRows.map(function(r,i){
-      var st=stages.map(function(s){return '<option'+(s===r[12]?' selected':'')+'>'+s+'</option>'}).join('');
-      return '<div class="order"><div class="hd"><b>'+r[1]+'</b><span class="tag">'+r[2]+' - '+r[3]+'</span><span class="ts">'+new Date(r[0]).toLocaleString('ar-EG')+'</span></div>'+
-      '<pre>'+(r[14]||'')+'</pre>'+
-      '<div class="ctl"><select id="st'+i+'">'+st+'</select>'+
-      '<input type="text" id="nt'+i+'" placeholder="ملاحظات داخلية" value="'+(r[13]||'').replace(/"/g,'&quot;')+'">'+
-      '<button onclick="saveStage('+i+')">حفظ</button></div></div>';
-    }).join('');
-  });
-  apiGet('what=materials&token='+TD_TOKEN,function(d){
+  apiGet('what=orders&token='+TOKEN,function(d){
     if(!d||!d.ok)return;
-    matsRows=d.rows;
-    renderMats();
+    state.orders=(d.rows||[]).slice(1).reverse();
+    renderOrders();renderHome();
   });
+  apiGet('what=materials&token='+TOKEN,function(d){
+    if(!d||!d.ok)return;
+    state.mats=d.rows||[];renderMats();
+  });
+  loadSite();
+  loadOwn();
 }
-function renderMats(){
-  var t=document.getElementById('mats');
-  t.innerHTML='<tr><th>النوع</th><th>id</th><th>الاسم</th><th>وصف</th><th>لون/لمعان</th><th>active</th></tr>'+
-  matsRows.slice(1).map(function(r,i){
-    var sw=r[4]&&String(r[4]).charAt(0)==='#'?'<span class="sw2" style="background:'+r[4]+'"></span> ':'';
-    return '<tr>'+r.map(function(c,j){return '<td>'+(j===4?sw:'')+'<input data-i="'+(i+1)+'" data-j="'+j+'" value="'+String(c==null?'':c).replace(/"/g,'&quot;')+'"'+(j===0?' style="width:80px"':'')+'></td>'}).join('')+'</tr>';
+
+/* ---------- كتالوج الموقع ---------- */
+function loadSite(){
+  if(window.TD_DATA){state.cats=window.TD_DATA.cats||[];renderSec();return}
+  var s=document.createElement('script');s.src='data.js?t='+Date.now();
+  s.onload=function(){state.cats=(window.TD_DATA&&window.TD_DATA.cats)||[];renderSec()};
+  s.onerror=function(){renderSec()};
+  document.head.appendChild(s);
+}
+
+/* ---------- صور المالك ---------- */
+function ghHeaders(){
+  var t=localStorage.getItem('td_gh')||'';
+  return t?{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}:{'Accept':'application/vnd.github+json'};
+}
+function loadOwn(){
+  fetch('https://api.github.com/repos/'+REPO+'/contents/'+OWNER_FILE+'?ref='+BRANCH+'&t='+Date.now(),{headers:ghHeaders()})
+  .then(function(r){if(r.status===404)return null;if(!r.ok)throw 0;return r.json()})
+  .then(function(j){
+    if(!j){state.own=[];state.ownSha=null;renderOwn();return}
+    state.ownSha=j.sha;
+    var txt=decodeURIComponent(escape(atob((j.content||'').replace(/\n/g,''))));
+    try{state.own=(JSON.parse(txt).items)||[]}catch(e){state.own=[]}
+    renderOwn();renderSec();
+  }).catch(function(){state.own=[];renderOwn()});
+}
+
+/* ---------- حساب الزيارات ---------- */
+function monthsData(){
+  var rows=state.rows.slice().sort(function(a,b){return new Date(a[0])-new Date(b[0])});
+  var M={},prev=null;
+  rows.forEach(function(r){
+    var d=new Date(r[0]); if(isNaN(d))return;
+    var k=mkey(d);
+    M[k]=M[k]||{visits:0,visitors:0,src:{},pages:{}};
+    M[k].visits++;
+    if(!prev||(d-prev)>30*60*1000)M[k].visitors++;
+    var host='مباشر';
+    if(r[2]){try{host=new URL(r[2]).hostname.replace(/^www\./,'')}catch(e){host=String(r[2]).slice(0,30)}}
+    if(/topdesign-eg\.github\.io$/.test(host))host='تنقل جوه الموقع';
+    M[k].src[host]=(M[k].src[host]||0)+1;
+    var pg=r[1]||'home';
+    M[k].pages[pg]=(M[k].pages[pg]||0)+1;
+    prev=d;
+  });
+  return M;
+}
+function topOf(o,n){
+  return Object.keys(o||{}).map(function(k){return [k,o[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,n||5);
+}
+function todayStats(){
+  var t=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString(),a=0,b=0;
+  state.rows.forEach(function(r){var d=new Date(r[0]).toDateString();if(d===t)a++;else if(d===y)b++});
+  return {today:a,yday:b};
+}
+function weekData(){
+  var days=[],now=new Date();
+  for(var i=6;i>=0;i--){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+    var k=d.toDateString(),c=0;
+    state.rows.forEach(function(r){if(new Date(r[0]).toDateString()===k)c++});
+    days.push({lbl:['أحد','اتنين','تلات','أربع','خميس','جمعة','سبت'][d.getDay()],v:c});
+  }
+  return days;
+}
+function barsHTML(arr,unit){
+  var mx=Math.max.apply(null,arr.map(function(x){return x.v}).concat([1]));
+  return arr.map(function(x){
+    var h=Math.max(3,Math.round(x.v/mx*86));
+    return '<div class="b"><u>'+num(x.v)+'</u><i style="height:'+h+'px"></i><s>'+esc(x.lbl)+'</s></div>';
   }).join('');
-  t.querySelectorAll('input').forEach(function(inp){
-    inp.onchange=function(){matsRows[+inp.dataset.i][+inp.dataset.j]=inp.value;};
-  });
 }
-function addMatRow(){matsRows.push(['material','new-'+Date.now().toString(36),'اسم جديد','','','1']);renderMats();}
-function saveMats(){
-  post({action:'materials',rows:matsRows});
-  showOk('اتبعت للحفظ — هيتأكد في الشيت خلال ثواني');
-  setTimeout(loadAll,4000);
+
+/* ---------- نظرة عامة ---------- */
+function renderHome(){
+  if(!state.rows.length){$('homeCards').innerHTML='<div class="card mut">جاري تحميل الزيارات…</div>';return}
+  var M=monthsData(),keys=Object.keys(M).sort(),cur=keys[keys.length-1]||mkey(new Date());
+  var c=M[cur]||{visits:0,visitors:0,src:{},pages:{}},t=todayStats();
+  var newOrders=state.orders.filter(function(r){return r[12]==='جديد'}).length;
+  $('homeCards').innerHTML=
+    '<div class="stat"><b>'+num(c.visits)+'</b><span>زيارة الشهر</span><em>'+mlabel(cur)+'</em></div>'+
+    '<div class="stat"><b>'+num(c.visitors)+'</b><span>زائر الشهر</span><em>تقديري</em></div>'+
+    '<div class="stat"><b>'+num(t.today)+'</b><span>زيارة النهاردة</span><em>إمبارح '+num(t.yday)+'</em></div>'+
+    '<div class="stat"><b>'+num(newOrders)+'</b><span>طلب جديد</span><em>من '+num(state.orders.length)+' طلب</em></div>';
+  var six=keys.slice(-6).map(function(k){return {lbl:mlabel(k).split(' ')[0],v:M[k].visits}});
+  $('homeBars').innerHTML=barsHTML(six);
+  $('weekBars').innerHTML=barsHTML(weekData());
+  var no=state.orders.filter(function(r){return r[12]==='جديد'}).slice(0,3);
+  $('homeOrders').innerHTML=no.length?no.map(function(r){
+    return '<div class="card"><div class="row"><b>'+esc(r[1]||'')+'</b><span class="tag">'+esc(r[2]||'')+'</span><span class="mut">'+new Date(r[0]).toLocaleDateString('ar-EG')+'</span></div></div>';
+  }).join(''):'<div class="card mut">مفيش طلبات جديدة دلوقتي.</div>';
+}
+
+/* ---------- الزيارات ---------- */
+function renderVisits(){
+  if(!state.rows.length)return;
+  var M=monthsData(),keys=Object.keys(M).sort().reverse(),cur=keys[0];
+  var c=M[cur],t=todayStats();
+  var days=new Date().getDate();
+  var avg=days?Math.round(c.visits/days*10)/10:0;
+  $('visCards').innerHTML=
+    '<div class="stat"><b>'+num(c.visits)+'</b><span>زيارات '+mlabel(cur)+'</span></div>'+
+    '<div class="stat"><b>'+num(c.visitors)+'</b><span>زوار (تقديري)</span></div>'+
+    '<div class="stat"><b>'+num(avg)+'</b><span>متوسط اليوم</span></div>'+
+    '<div class="stat"><b>'+num(state.totalHits)+'</b><span>إجمالي من البداية</span></div>';
+  $('visTable').innerHTML='<tr><th>الشهر</th><th>زيارات</th><th>زوار</th><th>متوسط اليوم</th></tr>'+
+    keys.map(function(k){
+      var m=M[k],dd=(k===mkey(new Date()))?new Date().getDate():30;
+      return '<tr><td>'+mlabel(k)+'</td><td><b>'+num(m.visits)+'</b></td><td>'+num(m.visitors)+'</td><td>'+num(Math.round(m.visits/dd*10)/10)+'</td></tr>';
+    }).join('');
+  var allSrc={},allPg={};
+  keys.forEach(function(k){
+    Object.keys(M[k].src).forEach(function(s){allSrc[s]=(allSrc[s]||0)+M[k].src[s]});
+    Object.keys(M[k].pages).forEach(function(p){allPg[p]=(allPg[p]||0)+M[k].pages[p]});
+  });
+  var tot=Object.keys(allSrc).reduce(function(a,k){return a+allSrc[k]},0)||1;
+  $('srcTable').innerHTML='<tr><th>المصدر</th><th>زيارات</th><th>%</th></tr>'+
+    topOf(allSrc,8).map(function(x){return '<tr><td>'+esc(x[0])+'</td><td>'+num(x[1])+'</td><td>'+Math.round(x[1]/tot*100)+'%</td></tr>'}).join('');
+  var tot2=Object.keys(allPg).reduce(function(a,k){return a+allPg[k]},0)||1;
+  var names={home:'الرئيسية',studio:'الاستوديو',admin:'لوحة التحكم'};
+  $('pgTable').innerHTML='<tr><th>الصفحة</th><th>فتحات</th><th>%</th></tr>'+
+    topOf(allPg,8).map(function(x){return '<tr><td>'+esc(names[x[0]]||x[0])+'</td><td>'+num(x[1])+'</td><td>'+Math.round(x[1]/tot2*100)+'%</td></tr>'}).join('');
+}
+
+/* ---------- الأقسام ---------- */
+var SECTIONS=[
+  {k:'real',n:'شغل منفذ',ic:'📷',d:'صور مشاريعنا الحقيقية',up:true},
+  {k:'render',n:'تصميمات',ic:'✏️',d:'قسم التصميمات بيتحدّث دلوقتي — الرفع فيه هيتفتح بعد ما يخلص',up:false},
+  {k:'workshop',n:'من ورشتنا',ic:'🛠️',d:'صور من داخل الورشة',up:true},
+  {k:'social',n:'إعلانات',ic:'📣',d:'تصميمات إعلانات السوشيال',up:true}
+];
+var UPSEC=SECTIONS.filter(function(s){return s.up});
+function secCount(k){
+  var D=window.TD_DATA||{};
+  if(k==='workshop')return (window.TD_WS||[]).length;
+  if(k==='social')return (D.social||[]).length||((D.pool||[]).filter(function(p){return p.k==='social'}).length);
+  return (D.items||[]).filter(function(i){return i.kind===k}).length;
+}
+function renderSec(){
+  $('secList').innerHTML=SECTIONS.map(function(s){
+    var c=secCount(s.k),own=state.own.filter(function(o){return o.section===s.k&&!o.hidden}).length;
+    return '<div class="sec"><div class="ic">'+s.ic+'</div><div class="tx"><b>'+s.n+'</b>'+
+      '<span class="mut">'+num(c)+' صورة في الموقع'+(own?' · '+num(own)+' من رفعك':'')+'</span></div>'+
+      (s.up?'<button class="sm" onclick="openUp(\''+s.k+'\')">رفع صور</button>':'<span class="tag">قريبًا</span>')+'</div>';
+  }).join('');
+  var cats=(window.TD_DATA&&window.TD_DATA.cats)||[];
+  $('upCatPick').innerHTML='<button data-c="" class="on">كل التصنيفات</button>'+cats.map(function(c){return '<button data-c="'+esc(c.key)+'">'+esc(c.name)+'</button>'}).join('');
+}
+function renderOwn(){
+  var box=$('ownBox');
+  if(!state.own.length){box.innerHTML='<div class="card mut">لسه مرفعتش صور من اللوحة. أول ما ترفع، هتظهر هنا وتقدر تخفيها في أي وقت.</div>';return}
+  var bySec={};
+  state.own.forEach(function(o){(bySec[o.section]=bySec[o.section]||[]).push(o)});
+  box.innerHTML=Object.keys(bySec).map(function(k){
+    var s=SECTIONS.filter(function(x){return x.k===k})[0]||{n:k};
+    return '<h3>'+esc(s.n)+'</h3><div class="thumbs">'+bySec[k].map(function(o,i){
+      return '<figure class="'+(o.hidden?'hid':'')+'"><img loading="lazy" src="'+esc(o.src)+'" alt=""><figcaption><span>'+esc((o.cat||'')+' ')+'</span><button onclick="toggleOwn(\''+esc(o.id)+'\')">'+(o.hidden?'إظهار':'إخفاء')+'</button></figcaption></figure>';
+    }).join('')+'</div>';
+  }).join('');
+}
+function toggleOwn(id){
+  var it=state.own.filter(function(o){return o.id===id})[0];if(!it)return;
+  it.hidden=!it.hidden;saveOwn('تحديث صورة '+(it.title||id)).then(function(){renderOwn();renderSec();ok(it.hidden?'اتخفت':'اتظاهرت')});
+}
+
+/* ---------- الطلبات ---------- */
+function renderOrders(){
+  var w=$('orders');
+  if(!state.orders.length){w.innerHTML='<div class="card mut">لسه مفيش طلبات — أول طلب من الاستوديو هيظهر هنا.</div>';return}
+  var stages=['جديد','تم التواصل','معاينة','تصنيع','تركيب','تم التسليم','ملغي'];
+  w.innerHTML=state.orders.map(function(r,i){
+    var st=stages.map(function(s){return '<option'+(s===r[12]?' selected':'')+'>'+s+'</option>'}).join('');
+    return '<div class="order"><div class="hd"><b>'+esc(r[1]||'')+'</b><span class="tag">'+esc((r[2]||'')+' · '+(r[3]||''))+'</span><span class="mut">'+new Date(r[0]).toLocaleString('ar-EG')+'</span></div>'+
+    '<pre>'+esc(r[14]||'')+'</pre>'+
+    '<div class="row"><select id="st'+i+'" style="flex:1;min-width:120px">'+st+'</select>'+
+    '<input type="text" id="nt'+i+'" placeholder="ملاحظات داخلية" value="'+esc(r[13]||'')+'" style="flex:1;min-width:120px">'+
+    '<button class="sm" onclick="saveStage('+i+')">حفظ</button></div></div>';
+  }).join('');
 }
 function saveStage(i){
-  post({action:'stage',ref:ordersRows[i][1],stage:document.getElementById('st'+i).value,notes:document.getElementById('nt'+i).value});
-  ordersRows[i][12]=document.getElementById('st'+i).value;
-  showOk('اتحفظت مرحلة '+ordersRows[i][1]);
+  var st=$('st'+i).value,nt=$('nt'+i).value;
+  apiPost({action:'stage',ref:state.orders[i][1],stage:st,notes:nt}).then(function(d){
+    if(d&&d.ok){state.orders[i][12]=st;state.orders[i][13]=nt;ok('اتحفظت مرحلة '+state.orders[i][1])}
+    else err('الحفظ فشل — جرّب تاني');
+  }).catch(function(){err('الحفظ فشل — جرّب تاني')});
+}
+
+/* ---------- الخامات ---------- */
+function renderMats(){
+  var t=$('mats');
+  t.innerHTML='<tr><th>النوع</th><th>id</th><th>الاسم</th><th>وصف</th><th>لون/لمعة</th><th>active</th></tr>'+
+  state.mats.slice(1).map(function(r,i){
+    var sw=(r[4]&&String(r[4]).charAt(0)==='#')?'<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+esc(r[4])+';vertical-align:-2px"></span> ':'';
+    return '<tr>'+r.map(function(c,j){
+      return '<td>'+sw+'<input data-i="'+(i+1)+'" data-j="'+j+'" value="'+esc(c==null?'':c)+'" style="width:'+(j===0?'78px':'100%')+';padding:6px;font-size:12.5px">';
+    }).join('')+'</tr>';
+  }).join('');
+  [].forEach.call(t.querySelectorAll('input'),function(inp){
+    inp.onchange=function(){state.mats[+inp.dataset.i][+inp.dataset.j]=inp.value};
+  });
+}
+function addMatRow(){state.mats.push(['material','new-'+Date.now().toString(36),'اسم جديد','','','1']);renderMats()}
+function saveMats(){
+  apiPost({action:'materials',rows:state.mats}).then(function(){ok('اتبعت للحفظ — بيتأكد في الشيت خلال ثواني')});
+}
+
+/* ---------- الرفع ---------- */
+function openUp(k){
+  state.sec=k||'real';state.files=[];$('upPrev').innerHTML='';$('upTitle').value='';$('upProg').textContent='';$('upBar').style.width='0';
+  $('upSecPick').innerHTML=UPSEC.map(function(s){return '<button data-s="'+s.k+'"'+(s.k===state.sec?' class="on"':'')+'>'+s.n+'</button>'}).join('');
+  var cats=(window.TD_DATA&&window.TD_DATA.cats)||[];
+  $('upCatPick').innerHTML='<button data-c="" class="on">كل التصنيفات</button>'+cats.map(function(c){return '<button data-c="'+esc(c.key)+'">'+esc(c.name)+'</button>'}).join('');
+  $('catLbl').style.display=state.sec==='workshop'?'none':'block';
+  $('upCatPick').style.display=state.sec==='workshop'?'none':'flex';
+  $('upSheet').classList.add('on');
+}
+function closeUp(){$('upSheet').classList.remove('on')}
+$('upSheet').addEventListener('click',function(e){if(e.target===$('upSheet'))closeUp()});
+$('upSecPick').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-s]');if(!b)return;state.sec=b.dataset.s;
+  [].forEach.call($('upSecPick').children,function(x){x.classList.toggle('on',x===b)});
+  $('catLbl').style.display=state.sec==='workshop'?'none':'block';
+  $('upCatPick').style.display=state.sec==='workshop'?'none':'flex';
+});
+$('upCatPick').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-c]');if(!b)return;state.cat=b.dataset.c;
+  [].forEach.call($('upCatPick').children,function(x){x.classList.toggle('on',x===b)});
+});
+$('upFiles').addEventListener('change',function(e){
+  state.files=[].slice.call(e.target.files||[]);
+  $('upPrev').innerHTML=state.files.map(function(f){
+    return '<div><img src="'+URL.createObjectURL(f)+'" alt=""><span>'+(f.size/1048576).toFixed(1)+'MB</span></div>';
+  }).join('');
+  $('upCount').textContent=state.files.length?('اتاختارت '+state.files.length+' صورة'):'';
+});
+function shrink(file,maxDim,q){
+  return new Promise(function(res,rej){
+    var done=function(bmp){
+      var w=bmp.width,h=bmp.height;
+      var sc=Math.min(1,maxDim/Math.max(w,h));
+      var c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);
+      c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+      if(bmp.close)bmp.close();
+      var url=c.toDataURL('image/jpeg',q||0.82);
+      res(url.split(',')[1]);
+    };
+    if(window.createImageBitmap){
+      createImageBitmap(file,{imageOrientation:'from-image'}).then(done).catch(function(){viaImg()});
+    }else viaImg();
+    function viaImg(){
+      var img=new Image();img.onload=function(){done(img)};img.onerror=rej;
+      img.src=URL.createObjectURL(file);
+    }
+  });
+}
+function ghPut(path,b64,msg,sha){
+  var body={message:msg,content:b64,branch:BRANCH};
+  if(sha)body.sha=sha;
+  return fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{
+    method:'PUT',
+    headers:(function(){var h=ghHeaders();h['Content-Type']='application/json';return h})(),
+    body:JSON.stringify(body)
+  }).then(function(r){
+    if(r.status===401||r.status===403)throw new Error('المفتاح مش مسموح له بالكتابة');
+    if(!r.ok)return r.text().then(function(t){throw new Error('GitHub '+r.status+' '+t.slice(0,120))});
+    return r.json();
+  });
+}
+function b64utf8(s){return btoa(unescape(encodeURIComponent(s)))}
+function saveOwn(msg){
+  var data={updated:new Date().toISOString(),items:state.own};
+  return ghPut(OWNER_FILE,b64utf8(JSON.stringify(data,null,1)),msg||'update owner items',state.ownSha).then(function(j){
+    if(j&&j.content&&j.content.sha)state.ownSha=j.content.sha;
+  });
+}
+function doUpload(){
+  if(state.busy)return;
+  var tok=localStorage.getItem('td_gh');
+  if(!tok){err('محتاج تحط مفتاح GitHub الأول من تبويب الإعدادات');return}
+  if(!state.files.length){err('اختار صورة الأول');return}
+  state.busy=true;$('upGo').disabled=true;$('upGo').style.opacity=.6;
+  var title=$('upTitle').value.trim();
+  var total=state.files.length,i=0;
+  function step(){
+    if(i>=total){
+      state.busy=false;$('upGo').disabled=false;$('upGo').style.opacity=1;
+      $('upProg').textContent='خلصت ✓ اترفعت '+total+' صورة';
+      ok('اترفعت '+total+' صورة');
+      renderOwn();renderSec();
+      setTimeout(closeUp,1400);
+      return;
+    }
+    var f=state.files[i];
+    $('upProg').textContent='برفع '+(i+1)+' من '+total+'…';
+    shrink(f,1600,0.82).then(function(b64){
+      var name='uploads/own-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6)+'.jpg';
+      return ghPut(name,b64,'upload '+name).then(function(){
+        state.own.unshift({
+          id:'own-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+          section:state.sec,cat:state.cat||'',title:title||'',
+          src:name,hidden:false,ts:new Date().toISOString()
+        });
+        return saveOwn('add '+name);
+      });
+    }).then(function(){
+      i++;$('upBar').style.width=Math.round(i/total*100)+'%';step();
+    }).catch(function(e){
+      state.busy=false;$('upGo').disabled=false;$('upGo').style.opacity=1;
+      $('upProg').textContent='';
+      err('الرفع وقف: '+(e&&e.message?e.message:'مشكلة في الاتصال'));
+    });
+  }
+  step();
+}
+
+/* ---------- إعدادات ---------- */
+function saveTok(){
+  var v=$('ghTok').value.trim();if(!v)return;
+  localStorage.setItem('td_gh',v);ok('اتحفظ المفتاح على الجهاز ده');loadOwn();
+}
+function clearTok(){localStorage.removeItem('td_gh');$('ghTok').value='';ok('اتمسح المفتاح')}
+function testTok(){
+  var t=localStorage.getItem('td_gh');if(!t){err('مفيش مفتاح محفوظ');return}
+  fetch('https://api.github.com/repos/'+REPO,{headers:ghHeaders()}).then(function(r){
+    if(r.status===401)throw new Error('المفتاح غلط');
+    return r.json();
+  }).then(function(j){
+    if(j.permissions&&j.permissions.push===false)err('المفتاح شغال بس مش مسموح له يكتب — عدّل الصلاحية لـ Contents: Read and write');
+    else ok('المفتاح شغال ✓');
+  }).catch(function(e){err('المفتاح مش شغال: '+e.message)});
+}
+function changePw(){
+  var v=$('npw').value.trim();if(v.length<6){err('خلي الباسوورد 6 حروف على الأقل');return}
+  sha256(v).then(function(h){localStorage.setItem('td_pw_hash',h);$('npw').value='';ok('اتغير الباسوورد على الجهاز ده')});
 }
 </script>
 </body>
