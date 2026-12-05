@@ -93,6 +93,8 @@ body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:
 .stepnav .dots i.on{background:var(--gold);transform:scale(1.3)}
 .stepnav .dots i.done{background:#cbb27e}
 body{padding-bottom:20px}
+body.kbd #cv{height:110px}
+body.kbd .vhint,body.kbd .vrow{display:none}
 html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
 @media(max-width:479px){.dims{grid-template-columns:1fr}}
 .vtgl{position:absolute;top:10px;left:10px;z-index:5;background:#fffffff0;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink2)}
@@ -183,6 +185,14 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
  var head=document.querySelector('.top');
  function setHH(){if(head){document.documentElement.style.setProperty('--hh',head.offsetHeight+'px');}}
  setHH();window.addEventListener('resize',setHH);window.addEventListener('load',setHH);
+ var vv=window.visualViewport;
+ function kbdCheck(){
+  var open=vv?(vv.height<window.innerHeight-120):false;
+  document.body.classList.toggle('kbd',open);
+  setHH();
+ }
+ if(vv){vv.addEventListener('resize',kbdCheck);vv.addEventListener('scroll',kbdCheck);}
+ window.addEventListener('resize',kbdCheck);
  vt.onclick=function(){
   viewer.classList.toggle('mini');
   vt.textContent=viewer.classList.contains('mini')?'عرض المعاينة 3D':'طي المعاينة';
