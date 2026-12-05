@@ -39,10 +39,14 @@ var DIMS={
 var MATS=[["melamine","ميلامين MDF","اقتصادية وعملية",.55],["hpl","HPL","مقاومة عالية للخدش والرطوبة",.45],
  ["acrylic","أكليريك","لامعة وفخمة",.12],["duco","دوكو لاكيه","دهان ناعم بلون موحد",.3],
  ["pvc","PVC","عملية وسهلة التنضيف",.4],["wood","خشب طبيعي زان","الأصل والفخامة",.65]];
-var COLORS=[["white","أبيض","#f4f1ea"],["offwhite","أوف وايت","#e9e2d2"],["cream","كريمي","#e0d2b4"],
- ["beige","بيج","#cbb79a"],["grey","رمادي فاتح","#b3afa8"],["darkgrey","رمادي غامق","#6e6a64"],
- ["oak","خشبي فاتح","#b98d5e"],["walnut","جوزي","#6b4a2f"],["olive","زيتوني","#4c5541"],
- ["navy","كحلي","#2e3a4d"],["black","أسود","#26221e"]];
+var COLORS=[["oak","بلوط فاتح","#c9a678","#8d6a3f"],
+ ["beech","زان","#c08a52","#8a5c30"],
+ ["ash","سنط","#d9c3a0","#b0966f"],
+ ["walnut","جوز","#6f4a2e","#3f2716"],
+ ["teak","تيك","#9a6b3f","#5f3d22"],
+ ["wenge","ونجة","#4a3323","#241610"],
+ ["white","أبيض مطفي","#efe9dd","#cfc5b2"],
+ ["grey","رمادي مطفي","#a09d96","#78756f"]];
 var COUNTERS=[["granite","جرانيت أسود","#1f1d1b"],["quartz","كوارتز فاتح","#e8e4dc"],["corian","كوريان رمادي","#9a968e"]];
 var HANDLES=[["bar","مقبض بار معدني"],["knob","مقبض زرار"],["gola","جورجيا (بدون مقبض)"],["push","Push (ضغطة، بدون مقبض)"]];
 var STEPS={
@@ -64,6 +68,7 @@ function defState(){return {product:"kitchen",shape:"L",dims:{a:300,b:220,c:260,
 var S=defState(),REF=null;
 try{var sv=JSON.parse(localStorage.getItem("td3d")||"null");if(sv&&sv.S){S=sv.S;REF=sv.ref;}}catch(e){}
 if(!PRODUCTS[S.product]||!PRODUCTS[S.product].shapes[S.shape]){var _d=defState();S.product=_d.product;S.shape=_d.shape;S.dims=_d.dims;}
+if(!COLORS.filter(function(c){return c[0]===S.color;}).length)S.color="oak";
 if(!REF)REF="TD-"+Date.now().toString(36).toUpperCase().slice(-5);
 var saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem("td3d",JSON.stringify({S:S,ref:REF}));document.getElementById("savedNote").style.display="block";}catch(e){}},400);}
@@ -116,7 +121,7 @@ function buildMatUI(){
  });
  var c=document.getElementById("oColor");c.innerHTML="";
  COLORS.forEach(function(col){
-  var s=el("div","sw"+(S.color===col[0]?" on":""),"<i style='background:"+col[2]+"'></i><span>"+col[1]+"</span>");
+  var s=el("div","sw"+(S.color===col[0]?" on":""),"<i style=\"background-image:url("+woodSwatch(col[0])+");background-size:cover\"></i><span>"+col[1]+"</span>");
   s.onclick=function(){S.color=col[0];save();rebuildAll();};
   c.appendChild(s);
  });
@@ -246,6 +251,8 @@ var yaw=-0.75,pitch=0.38,dist=4.5,fitDist=4.5,target=new THREE.Vector3(0,0.9,0),
 var canvas=document.getElementById("cv");
 renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+if(THREE.sRGBEncoding)renderer.outputEncoding=THREE.sRGBEncoding;
+if(THREE.ACESFilmicToneMapping){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;}
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 scene=new THREE.Scene();
 scene.background=new THREE.Color(0xf7f1e4);
@@ -260,26 +267,76 @@ var fillL=new THREE.PointLight(0xfff3e0,0,9);fillL.position.set(0,2.1,0.8);scene
 var ground=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshStandardMaterial({color:0xe0d5c0,roughness:.95}));
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function woodOf(id){for(var i=0;i<COLORS.length;i++)if(COLORS[i][0]===id)return COLORS[i];return COLORS[0];}
+function grainCanvas(base,dark,seed,size){
+ var N=size||256,c=document.createElement("canvas");c.width=c.height=N;
+ var g=c.getContext("2d"),rnd=mulberry(seed||7);
+ g.fillStyle=base;g.fillRect(0,0,N,N);
+ for(var b=0;b<12;b++){
+  var x0=rnd()*N,w=N*(0.05+rnd()*0.18);
+  var gr=g.createLinearGradient(x0,0,x0+w,0);
+  gr.addColorStop(0,"rgba(0,0,0,0)");
+  gr.addColorStop(.5,(rnd()>.5?"rgba(0,0,0,":"rgba(255,255,255,")+(0.03+rnd()*0.05).toFixed(3)+")");
+  gr.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=gr;g.fillRect(x0,0,w,N);
+ }
+ for(var i=0;i<95;i++){
+  var x=rnd()*N,y=0,xx=x;
+  g.beginPath();g.moveTo(xx,0);
+  while(y<N){y+=9+rnd()*26;xx+=(rnd()-.5)*4.5;g.lineTo(xx,y);}
+  g.strokeStyle=dark;g.globalAlpha=0.05+rnd()*0.15;g.lineWidth=0.5+rnd()*1.9;g.stroke();
+ }
+ g.globalAlpha=1;
+ for(var k=0;k<1400;k++){
+  g.fillStyle=rnd()>.5?dark:"#ffffff";
+  g.globalAlpha=0.02+rnd()*0.05;
+  g.fillRect(rnd()*N,rnd()*N,1+rnd()*1.6,2+rnd()*6);
+ }
+ g.globalAlpha=1;
+ return c;
+}
+var TEXC={},SWC={};
+function woodTex(id){
+ if(TEXC[id])return TEXC[id];
+ var w=woodOf(id);
+ var cv=grainCanvas(w[2],w[3],w[0].length*97+13,256);
+ var t=new THREE.CanvasTexture(cv);
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.7,1.7);
+ if(THREE.sRGBEncoding)t.encoding=THREE.sRGBEncoding;
+ TEXC[id]=t;return t;
+}
+function woodSwatch(id){
+ if(SWC[id])return SWC[id];
+ var w=woodOf(id);
+ SWC[id]=grainCanvas(w[2],w[3],w[0].length*97+13,96).toDataURL("image/jpeg",0.82);
+ return SWC[id];
+}
 function M(){ /* material set from state */
- var hex=parseInt(nameOfColorHex(S.color).slice(1),16);
+ var tx=woodTex(S.color);
+ var w=woodOf(S.color);
  var rough=.45;for(var i=0;i<MATS.length;i++)if(MATS[i][0]===S.material)rough=MATS[i][3];
- var front=new THREE.MeshStandardMaterial({color:hex,roughness:rough,metalness:S.material==="acrylic"?.08:0});
- var c2=new THREE.Color(hex).multiplyScalar(.72);
- var carc=new THREE.MeshStandardMaterial({color:c2,roughness:.6});
+ var front=new THREE.MeshStandardMaterial({map:tx,color:0xffffff,roughness:rough,metalness:S.material==="acrylic"?.08:0});
+ var carc=new THREE.MeshStandardMaterial({map:tx,color:0xd2c6b2,roughness:.6});
  var cHex="1f1d1b";for(var ci=0;ci<COUNTERS.length;ci++)if(COUNTERS[ci][0]===S.counter)cHex=COUNTERS[ci][2].slice(1);
  cHex=parseInt(cHex,16);
  return {front:front,carc:carc,
-  counter:new THREE.MeshStandardMaterial({color:cHex,roughness:.25}),
-  metal:new THREE.MeshStandardMaterial({color:0xb9b2a6,roughness:.35,metalness:.8}),
+  counter:new THREE.MeshStandardMaterial({color:cHex,roughness:.22,metalness:.05}),
+  metal:new THREE.MeshStandardMaterial({color:0x9d968a,roughness:.26,metalness:.9}),
   black:new THREE.MeshStandardMaterial({color:0x14120f,roughness:.3}),
   glass:new THREE.MeshStandardMaterial({color:0x39424a,roughness:.05,metalness:.35,transparent:true,opacity:.38}),
   frame:new THREE.MeshStandardMaterial({color:0x14120f,roughness:.45,metalness:.35}),
   led:new THREE.MeshBasicMaterial({color:0xffe6ad}),
   refl:new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.14}),
   glassEdge:new THREE.MeshBasicMaterial({color:0xdfeef2,transparent:true,opacity:.5}),
-  dark:new THREE.MeshStandardMaterial({color:new THREE.Color(hex).multiplyScalar(.5),roughness:.6})};
+  dark:new THREE.MeshStandardMaterial({color:new THREE.Color(parseInt(w[2].slice(1),16)).multiplyScalar(.5),roughness:.6}),
+  cloth1:new THREE.MeshStandardMaterial({color:0xd9d2c4,roughness:.95}),
+  cloth2:new THREE.MeshStandardMaterial({color:0xa8a094,roughness:.95}),
+  cloth3:new THREE.MeshStandardMaterial({color:0x6d7a86,roughness:.95}),
+  leather:new THREE.MeshStandardMaterial({color:0x5a3a26,roughness:.7}),
+  shoe:new THREE.MeshStandardMaterial({color:0x2b2723,roughness:.6})};
 }
-function nameOfColorHex(id){for(var i=0;i<COLORS.length;i++)if(COLORS[i][0]===id)return COLORS[i][2];return "#e9e2d2";}
+function nameOfColorHex(id){return woodOf(id)[2];}
 function bx(g,w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;g.add(m);return m;}
 function cyl(g,r,h,x,y,z,mat,rotZ){var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),mat);m.position.set(x,y,z);if(rotZ)m.rotation.z=rotZ;m.castShadow=true;g.add(m);return m;}
 
@@ -327,6 +384,10 @@ function buildKitchen(g,mt){
  bx(g,0.58,0.012,0.5,ckx,0.923,0,mt.black);
  [[-.14,-.12],[.14,-.12],[-.14,.12],[.14,.12]].forEach(function(p){cyl(g,0.07,0.008,ckx+p[0],0.93,p[1],mt.dark,0);});
  cyl(g,0.015,0.25,snkx,1.02,-0.22,mt.metal,0);
+ /* أدوات على الرخامة */
+ bx(g,0.34,0.015,0.24,ox+0.45,0.945,0.06,mt.dark);
+ cyl(g,0.055,0.14,ox+0.45,1.02,0.06,mt.metal,0);
+ for(var jr=0;jr<3;jr++)cyl(g,0.038,0.11+jr*0.02,ox+Math.min(a-ox-0.3,1.9)+jr*0.11,0.98+jr*0.01,-0.1,mt.front,0);
  if(S.shape==="L"||S.shape==="U"){
   var rB=run(b);rB.rotation.y=-Math.PI/2;rB.position.set(a-0.6,0,0.001);g.add(rB);
  }
@@ -362,10 +423,28 @@ function openUnit(len,H,D,mt,rails){
    for(var sh=0;sh<ns;sh++)bx(g,secW-0.02,0.016,D-0.04,sx,baseY+(H-0.1-baseY)*(sh+1)/(ns+1),0,mt.carc);
   }else{
    var ry=rails>1&&s%2===0?[1.7,0.95]:[1.7];
-   ry.forEach(function(y){cyl(g,0.012,secW-0.05,sx,y,0,mt.metal,Math.PI/2);
-    for(var hgr=0;hgr<3;hgr++)bx(g,0.02,0.24,0.02,sx-secW/4+hgr*secW/4,y-0.14,0,mt.glass);});
+   ry.forEach(function(y){
+    cyl(g,0.012,secW-0.05,sx,y,0,mt.metal,Math.PI/2);
+    var nCl=5,cw=(secW-0.16)/nCl,cl=[mt.cloth1,mt.cloth2,mt.cloth3];
+    for(var ci=0;ci<nCl;ci++){
+     var cxp=sx-secW/2+0.08+cw*(ci+0.5),ch=0.74+((ci*37)%21)/100;
+     bx(g,cw*0.9,0.02,0.03,cxp,y-0.05,0.02,mt.metal);
+     bx(g,cw*0.84,ch,0.055,cxp,y-0.06-ch/2,0.02,cl[ci%3]);
+    }
+    if(S.extras.led)bx(g,secW-0.06,0.012,0.015,sx,y-0.02,D/2-0.1,mt.led);
+   });
    var ns2=S.steps.shelves;
-   for(var sh2=0;sh2<Math.min(2,ns2);sh2++)bx(g,secW-0.02,0.016,D-0.04,sx,H-0.35-sh2*0.3,0,mt.carc);
+   for(var sh2=0;sh2<Math.min(2,ns2);sh2++){
+    var sy2=H-0.35-sh2*0.3;
+    bx(g,secW-0.02,0.016,D-0.04,sx,sy2,0,mt.carc);
+    bx(g,Math.min(0.34,secW-0.12),0.05,0.26,sx,sy2+0.035,0.03,mt.cloth2);
+    bx(g,Math.min(0.29,secW-0.12),0.05,0.23,sx,sy2+0.086,0.03,mt.cloth1);
+    if(sh2===0)bx(g,0.24,0.19,0.1,sx+Math.min(0.3,secW/3),sy2+0.1,0.02,mt.leather);
+    if(S.extras.led)bx(g,secW-0.06,0.012,0.015,sx,sy2+0.2,D/2-0.1,mt.led);
+   }
+   for(var sh3=0;sh3<4;sh3++){
+    bx(g,0.22,0.07,0.11,sx-secW/2+0.18+sh3*0.26,0.09,0.05,mt.shoe);
+   }
   }
  }
  if(S.extras.led)bx(g,len-0.06,0.015,0.02,len/2,H-0.06,D/2-0.08,mt.led);
