@@ -25,3 +25,23 @@
     setTimeout(fix,800); setTimeout(fix,2500);
   } else setTimeout(fix,1200);
 })();
+
+/* دفعة ٥ ديسمبر: صور شغل منفذ حقيقية بعتها صاحب الورشة */
+(function(){
+  var D=window.TD_DATA; if(!D)return;
+  D.real=D.real||{items:[],chunks:[]};
+  var more=[
+   {"cat":"مطبخ","img":"real-517","f":"realwork-4.js","title":"مطبخ بواجهات لامعة وأسطح جرانيت وأجهزة ستانلس"},
+   {"cat":"مطبخ","img":"real-516","f":"realwork-4.js","title":"مطبخ بواجهات بيضاء ووحدة خشب جوزي وباب زجاج مضاء"},
+   {"cat":"مطبخ","img":"real-518","f":"realwork-4.js","title":"وحدة مطبخ طويلة بإطار خشب وإضاءة ليد مخفية"},
+   {"cat":"مطبخ","img":"real-519","f":"realwork-4.js","title":"مطبخ بثلاجة ستانلس ووحدات علوية بإضاءة ليد"},
+   {"cat":"مطبخ","img":"real-520","f":"realwork-5.js","title":"مطبخ ممر بوحدات تخزين كاملة وليدات"},
+   {"cat":"دولاب","img":"real-521","f":"realwork-5.js","title":"دولاب بأبواب سحب زجاج ومرايا وأدراج خشب جوزي"},
+   {"cat":"دولاب","img":"real-522","f":"realwork-5.js","title":"دولاب ٤ درفات أبيض ببراويز وسطح خشب جوزي"},
+   {"cat":"غرفة نوم","img":"real-523","f":"realwork-5.js","title":"كومودينو أبيض بأدراج ومقابض خشب"},
+   {"cat":"دريسنج روم","img":"real-524","f":"realwork-6.js","title":"تسريحة بحائط مرآة دائرية بإضاءة ليد وأدراج"},
+   {"cat":"غرفة نوم","img":"real-525","f":"realwork-6.js","title":"غرفة نوم بسرير مبطّن وكومودينو وتجليد حائط"},
+   {"cat":"غرفة نوم","img":"real-526","f":"realwork-6.js","title":"غرفة نوم أطفال بسريرين ودولاب أبيض ومرآة"}
+  ];
+  D.real.items=more.concat(D.real.items);
+})();
