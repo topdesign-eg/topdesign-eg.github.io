@@ -104,11 +104,11 @@ details[open] summary::after{content:"\2303"}
 (function(){
   var WA="201017265996";
   var TYPES=[
-    {k:"kitchen",n:"مطبخ",ic:"K",units:3,w:60,h:90,d:60,sh:1,dr:1,front:"wood"},
-    {k:"wardrobe",n:"دولاب",ic:"W",units:3,w:60,h:240,d:60,sh:4,dr:1,front:"wood"},
-    {k:"dressing",n:"دريسنج",ic:"D",units:3,w:60,h:220,d:60,sh:3,dr:2,front:"glass"},
-    {k:"tv",n:"وحدة تلفزيون",ic:"T",units:3,w:80,h:45,d:40,sh:1,dr:1,front:"wood"},
-    {k:"bed",n:"سرير",ic:"B",units:1,w:160,h:45,d:200,sh:0,dr:0,front:"open"}
+    {k:"kitchen",n:"مطبخ",ic:"🍳",units:3,w:60,h:90,d:60,sh:1,dr:1,front:"wood"},
+    {k:"wardrobe",n:"دولاب",ic:"🚪",units:3,w:60,h:240,d:60,sh:4,dr:1,front:"wood"},
+    {k:"dressing",n:"دريسنج",ic:"👗",units:3,w:60,h:220,d:60,sh:3,dr:2,front:"glass"},
+    {k:"tv",n:"وحدة تلفزيون",ic:"📺",units:3,w:80,h:45,d:40,sh:1,dr:1,front:"wood"},
+    {k:"bed",n:"سرير",ic:"🛏️",units:1,w:160,h:45,d:200,sh:0,dr:0,front:"open"}
   ];
   var COLORS=[{k:"white",n:"أبيض",hex:0xf2efe9},{k:"wood",n:"خشب",hex:0xb07b46},{k:"gray",n:"رمادي",hex:0x9aa0a6}];
   var FRONTS=[{k:"wood",n:"خشب"},{k:"glass",n:"زجاج"},{k:"open",n:"مفتوح بدون أبواب"}];
@@ -164,16 +164,17 @@ details[open] summary::after{content:"\2303"}
   var cv=$("cv"),stage=$("stage");
   var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  var scene=new THREE.Scene();
-  var cam=new THREE.PerspectiveCamera(38,1,0.05,60);
+  var scene=new THREE.Scene();scene.background=new THREE.Color(0xf1ece3);
+  var cam=new THREE.PerspectiveCamera(36,1,0.05,60);
   scene.add(new THREE.HemisphereLight(0xffffff,0xcfc7ba,1.05));
   var dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(2.4,4,3);scene.add(dl);
   var dl2=new THREE.DirectionalLight(0xffffff,.35);dl2.position.set(-3,2,-2);scene.add(dl2);
   var root=new THREE.Group();scene.add(root);
-  var floor=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshStandardMaterial({color:0xe3dcd0,roughness:1}));
+  var wall=new THREE.Mesh(new THREE.PlaneGeometry(20,8),new THREE.MeshStandardMaterial({color:0xe8e1d5,roughness:1}));wall.position.set(0,4,-2.2);scene.add(wall);
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshStandardMaterial({color:0xd6cdbd,roughness:1}));
   floor.rotation.x=-Math.PI/2;floor.position.y=-0.002;scene.add(floor);
 
-  var yaw=-0.55, pitch=0.22, dragging=false, lx=0, ly=0, dist=4.6, M={};
+  var yaw=-0.5, pitch=0.14, dragging=false, lx=0, ly=0, dist=4.6, M={};
 
   function resize(){
     var r=stage.getBoundingClientRect();
@@ -198,8 +199,12 @@ details[open] summary::after{content:"\2303"}
     M.fabric=new THREE.MeshStandardMaterial({color:0xe9e3d8,roughness:1});
   }
   function box(w,h,d,mat,x,y,z){
-    var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-    m.position.set(x,y,z);root.add(m);return m;
+    var g=new THREE.BoxGeometry(w,h,d);
+    var m=new THREE.Mesh(g,mat);
+    m.position.set(x,y,z);root.add(m);
+    var eg=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x9c9285,transparent:true,opacity:.55}));
+    eg.position.set(x,y,z);root.add(eg);
+    return m;
   }
 
   function build(){
@@ -237,7 +242,7 @@ details[open] summary::after{content:"\2303"}
       if(S.type==="kitchen"){ box(W+0.02,0.04,D+0.03,M.counter,x,H+0.02,0) }
       if(S.type==="wardrobe"||S.type==="dressing"){ box(W,H,0.02,M.body,x,H/2,-D/2) }
     }
-    dist=Math.max(3.2,total*1.15+2.2);
+    dist=Math.max(2.6,total*0.95+1.6);
   }
 
   function placeCam(){
