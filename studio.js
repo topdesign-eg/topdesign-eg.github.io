@@ -258,7 +258,7 @@ function buildSummary(){
 
 /* ---------- 3D ---------- */
 var renderer,scene,camera,model=null;
-var yaw=-0.75,pitch=0.42,dist=4.5,target=new THREE.Vector3(0,0.9,0),spin=false;
+var yaw=-0.75,pitch=0.42,dist=4.5,fitDist=4.5,target=new THREE.Vector3(0,0.9,0),spin=false;
 var canvas=document.getElementById("cv");
 renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -525,6 +525,7 @@ function fitCamera(){
  var wid=Math.max(s.x,s.z), hei=s.y, dep=s.z;
  var dw=(wid/2)/Math.tan(hf), dh=(hei/2)/Math.tan(vf/2);
  dist=Math.max(2.2, Math.max(dw,dh)*1.45 + dep*0.45);
+ fitDist=dist;
  /* guarantee nothing is cropped: pull the camera back until every corner of the
     unit projects inside the canvas with a small margin (L/U kitchens are wide) */
  try{
@@ -572,14 +573,14 @@ canvas.addEventListener("pointermove",function(e){
   pts[e.pointerId]={x:e.clientX,y:e.clientY};
   p1=pts[keys[0]];p2=pts[keys[1]];
   var newD=Math.hypot(p1.x-p2.x,p1.y-p2.y);
-  if(oldD>0)dist=Math.max(1.2,Math.min(14,dist*oldD/newD));
+  if(oldD>0)dist=Math.max(fitDist*0.55,Math.min(14,dist*oldD/newD));
   return;
  }
  pts[e.pointerId]={x:e.clientX,y:e.clientY};
 });
 canvas.addEventListener("pointerup",function(e){delete pts[e.pointerId];});
 canvas.addEventListener("pointercancel",function(e){delete pts[e.pointerId];});
-canvas.addEventListener("wheel",function(e){e.preventDefault();dist=Math.max(1.2,Math.min(14,dist*(1+e.deltaY*0.001)));},{passive:false});
+canvas.addEventListener("wheel",function(e){e.preventDefault();dist=Math.max(fitDist*0.55,Math.min(14,dist*(1+e.deltaY*0.001)));},{passive:false});
 document.getElementById("angF").onclick=function(){yaw=0;pitch=0.25;};
 document.getElementById("angS").onclick=function(){yaw=Math.PI/2;pitch=0.25;};
 document.getElementById("angT").onclick=function(){pitch=1.3;};
@@ -781,7 +782,7 @@ document.getElementById("resetBtn").onclick=function(){
 };
 /* wa links */
 var waDef="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent("أهلاً توب ديزاين، عايز أعرف تفاصيل");
-document.getElementById("waTop").href=waDef;document.getElementById("waFloat").href=waDef;
+var _wt=document.getElementById("waTop");if(_wt)_wt.href=waDef;var _wf=document.getElementById("waFloat");if(_wf)_wf.href=waDef;
 
 function rebuildAll(){
  buildProductUI();buildShapeUI();buildDimsUI();buildMatUI();buildStepsUI();buildHandlesUI();
