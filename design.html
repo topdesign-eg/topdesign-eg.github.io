@@ -110,7 +110,7 @@ details[open] summary::after{content:"\2303"}
     {k:"tv",n:"وحدة تلفزيون",ic:"📺",units:3,w:80,h:45,d:40,sh:1,dr:1,front:"wood"},
     {k:"bed",n:"سرير",ic:"🛏️",units:1,w:160,h:45,d:200,sh:0,dr:0,front:"open"}
   ];
-  var COLORS=[{k:"white",n:"أبيض",hex:0xf2efe9},{k:"wood",n:"خشب",hex:0xb07b46},{k:"gray",n:"رمادي",hex:0x9aa0a6}];
+  var COLORS=[{k:"white",n:"أبيض",hex:0xf7f3ea},{k:"wood",n:"خشب",hex:0xa06b3a},{k:"gray",n:"رمادي",hex:0x8b9299}];
   var FRONTS=[{k:"wood",n:"خشب"},{k:"glass",n:"زجاج"},{k:"open",n:"مفتوح بدون أبواب"}];
   var S={type:null,units:3,w:60,sh:2,dr:1,front:"wood",color:"white"};
   var cfg=null;
@@ -163,15 +163,16 @@ details[open] summary::after{content:"\2303"}
 
   var cv=$("cv"),stage=$("stage");
   var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   var scene=new THREE.Scene();scene.background=new THREE.Color(0xf1ece3);
   var cam=new THREE.PerspectiveCamera(36,1,0.05,60);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xcfc7ba,1.05));
-  var dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(2.4,4,3);scene.add(dl);
-  var dl2=new THREE.DirectionalLight(0xffffff,.35);dl2.position.set(-3,2,-2);scene.add(dl2);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xb9b0a2,0.6));
+  var dl=new THREE.DirectionalLight(0xfff6e8,.55);dl.position.set(2.4,4,3);scene.add(dl);
+  var dl2=new THREE.DirectionalLight(0xffffff,.22);dl2.position.set(-3,2,-2);scene.add(dl2);
   var root=new THREE.Group();scene.add(root);
-  var wall=new THREE.Mesh(new THREE.PlaneGeometry(20,8),new THREE.MeshStandardMaterial({color:0xe8e1d5,roughness:1}));wall.position.set(0,4,-2.2);scene.add(wall);
-  var floor=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshStandardMaterial({color:0xd6cdbd,roughness:1}));
+  var wall=new THREE.Mesh(new THREE.PlaneGeometry(20,8),new THREE.MeshStandardMaterial({color:0xe2d8c8,roughness:1}));wall.position.set(0,4,-2.2);scene.add(wall);
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshStandardMaterial({color:0xc3b6a1,roughness:1}));
   floor.rotation.x=-Math.PI/2;floor.position.y=-0.002;scene.add(floor);
 
   var yaw=-0.5, pitch=0.14, dragging=false, lx=0, ly=0, dist=4.6, M={};
@@ -202,7 +203,7 @@ details[open] summary::after{content:"\2303"}
     var g=new THREE.BoxGeometry(w,h,d);
     var m=new THREE.Mesh(g,mat);
     m.position.set(x,y,z);root.add(m);
-    var eg=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x9c9285,transparent:true,opacity:.55}));
+    var eg=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x8a8074,transparent:true,opacity:.45}));
     eg.position.set(x,y,z);root.add(eg);
     return m;
   }
@@ -210,10 +211,13 @@ details[open] summary::after{content:"\2303"}
   function build(){
     if(!cfg)return;
     disposeAll();mats();
+    var shMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.08});
     var W=S.w/100,H=cfg.h/100,D=cfg.d/100;
     var total=S.units*W+(S.units-1)*0.01;
     var startX=-total/2;
     var isBed=(S.type==="bed");
+    var shadow=new THREE.Mesh(new THREE.PlaneGeometry(total+0.5,(isBed?D:cfg.d/100)+0.5),shMat);
+    shadow.rotation.x=-Math.PI/2;shadow.position.y=0.004;root.add(shadow);
     for(var i=0;i<S.units;i++){
       var x=startX+i*(W+0.01)+W/2;
       if(isBed){
@@ -287,6 +291,7 @@ details[open] summary::after{content:"\2303"}
     window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
   });
 
+  pickType("kitchen");
   resize();
   if(window.ResizeObserver){new ResizeObserver(resize).observe(stage)}
   setTimeout(resize,120);
