@@ -91,7 +91,7 @@ function ensure(c){
   if(loading[c]) return; loading[c]=1;
   (CHUNKS[c]||[]).forEach(function(f,i){
     var s=document.createElement("script"); s.src=f+"?v=1"; s.async=true;
-    if(i===(CHUNKS[c].length-1)) s.onload=fill;
+    s.onload=fill;
     document.head.appendChild(s);
   });
 }
