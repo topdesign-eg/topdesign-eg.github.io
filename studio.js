@@ -683,7 +683,7 @@ function unitWidthCm(){
  return Math.max(60,Math.round(Math.max(s.x,s.z)*100));
 }
 function composeOnRoom(cut,W,H){
- var c=document.createElement("canvas");c.width=W;c.height=H,g=c.getContext("2d");
+ var c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");
  var s=Math.max(W/roomImg.width,H/roomImg.height),dw=roomImg.width*s,dh=roomImg.height*s;
  g.drawImage(roomImg,(W-dw)/2,(H-dh)/2,dw,dh);
  var pxPerCm=W/Math.max(120,roomWallCm);
