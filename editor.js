@@ -504,6 +504,9 @@
     var tanV = Math.tan(21 * Math.PI / 180), tanH = tanV * (wpx / Math.max(1, hpx));
     var halfW = totalW / 2 + 0.3, halfH = Math.max(0.6, maxH * 0.62) + maxD2 * 0.35;
     var need = Math.max(halfW / Math.max(0.05, tanH), halfH / tanV) * 1.12;
+    var wingX = 0;
+    units.forEach(function (u) { if (isCorner(u)) wingX = Math.max(wingX, bayTotal(u) / 1000); });
+    need += wingX * 1.1;
     if (!userZoomed) dist = Math.max(2.2, need);
     document.getElementById("emptyState").hidden = units.length > 0;
     updateWa();
