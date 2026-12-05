@@ -11,7 +11,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
 .wrap{max-width:860px;margin:auto;padding:0 12px}
-.top{background:#241a10;color:#fff;padding:12px 0;position:sticky;top:0;z-index:20}
+.top{background:linear-gradient(120deg,#2a1d10,#3b2a17);color:#fff;padding:13px 0;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(36,26,16,.18)}
 .top .wrap{display:flex;align-items:center;gap:10px}
 .top b{font-size:17px;flex:1}
 .top .btn2{background:#3a2a1a;color:#e8dcc4;border:0;border-radius:9px;padding:7px 11px;font-size:12px;font-family:inherit;cursor:pointer}
@@ -28,13 +28,15 @@ button.sm{padding:7px 10px;font-size:12.5px;border-radius:9px}
 .tabs button{background:#f0e6d2;color:#5c5044;white-space:nowrap;font-size:12.5px;padding:8px 11px;border-radius:20px;font-weight:600}
 .tabs button.on{background:#241a10;color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px;margin:12px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center;box-shadow:0 3px 12px rgba(120,96,60,.07);position:relative;overflow:hidden}
+.stat:after{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#d8a63c,#a8751a)}
 .stat b{display:block;font-size:23px;color:var(--gold2);line-height:1.25}
 .stat span{font-size:12px;color:var(--ink2)}
 .stat em{display:block;font-size:11px;color:#9b8d7c;font-style:normal}
-h2{font-size:16px;margin:20px 0 8px}
+h2{font-size:16px;margin:22px 0 9px;display:flex;align-items:center;gap:8px}
+h2:before{content:'';width:4px;height:17px;border-radius:3px;background:linear-gradient(180deg,#d8a63c,#a8751a)}
 h3{font-size:14px;margin:14px 0 6px;color:#4a3f34}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin:9px 0;box-shadow:0 3px 12px rgba(120,96,60,.06)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .mut{color:var(--ink2);font-size:12.5px}
 .err{background:#fbe9e9;color:var(--red);border:1px solid #f0cccc;border-radius:10px;padding:9px 11px;font-size:13px;margin:8px 0;display:none}
@@ -48,7 +50,7 @@ th{color:var(--ink2);font-weight:600;font-size:12px}
 .bars .b s{text-decoration:none;font-size:10.5px;color:var(--ink2);white-space:nowrap}
 .bars .b u{text-decoration:none;font-size:11px;color:var(--gold2);font-weight:700}
 .seclist{display:grid;gap:9px;margin:10px 0}
-.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;gap:11px;align-items:center;box-shadow:0 3px 12px rgba(120,96,60,.06)}
 .sec .ic{width:38px;height:38px;border-radius:11px;background:#f4e9d6;display:grid;place-items:center;font-size:18px}
 .sec .tx{flex:1;min-width:0}
 .sec .tx b{display:block;font-size:14.5px}
@@ -58,6 +60,9 @@ th{color:var(--ink2);font-weight:600;font-size:12px}
 .thumbs figcaption{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:3px 4px;display:flex;justify-content:space-between;gap:3px;align-items:center}
 .thumbs figcaption button{background:rgba(255,255,255,.9);color:#5c1f1f;border-radius:6px;padding:2px 5px;font-size:10px;font-weight:700}
 .hid{opacity:.45}
+.done{display:flex;align-items:center;gap:9px;background:#e8f6ec;border:1px solid #bfe6cc;color:#14653a;border-radius:13px;padding:12px;margin-top:10px;font-size:14.5px}
+.tick{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1faa59;color:#fff;font-weight:700;font-size:16px;flex:none}
+.sheet .in{box-shadow:0 -8px 30px rgba(36,26,16,.25)}
 .filebtn{display:block;text-align:center;border:1.5px dashed var(--gold);border-radius:12px;padding:14px;color:var(--gold2);font-weight:700;background:#fdf7e9;cursor:pointer}
 .sheet{position:fixed;inset:0;background:rgba(24,18,12,.55);display:none;z-index:50;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
@@ -183,29 +188,9 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
     <section id="tab-set" class="hide">
       <h2 style="margin-top:10px">الرفع على الموقع</h2>
       <div class="card">
-        <p class="mut" style="margin-top:0">علشان ترفع صور بنفسك من اللوحة، محتاج مفتاح GitHub مرة واحدة بس. بيتحفظ على موبايلك إنت، ومش بيتبعت لأي حد.</p>
-        <label class="f">مفتاح GitHub (fine-grained token · Contents: Read and write)</label>
-        <input type="text" id="ghTok" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
-        <div class="row" style="margin-top:9px">
-          <button class="sm" onclick="saveTok()">حفظ المفتاح</button>
-          <button class="sm gh" onclick="testTok()">اختبار المفتاح</button>
-          <button class="sm gh" onclick="clearTok()">مسح</button>
-        </div>
-        <p class="mut" style="margin-bottom:0">لو مش عايز تعمل مفتاح: ابعت الصور على تليجرام وأنا أرفعها.</p>
+        <div class="row"><span class="tick" style="width:26px;height:26px;font-size:14px">✓</span><b>الرفع جاهز وشغال</b></div>
+        <p class="mut" style="margin-bottom:0">مفيش أي إعدادات مطلوبة منك. صورك بتتحفظ في حسابك على جوجل وبتظهر في القسم اللي تختاره بعد دقيقة.</p>
       </div>
-      <details class="card" style="background:#fff">
-        <summary style="font-weight:700;cursor:pointer;font-size:14px">إزاي أطلع مفتاح GitHub؟ (خطوة بخطوة)</summary>
-        <ol style="padding-inline-start:18px;font-size:13.5px;line-height:1.9;margin:10px 0">
-          <li>افتح الرابط ده من موبايلك: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
-          <li>في خانة <b>Token name</b> اكتب: <b>topdesign-upload</b></li>
-          <li>في <b>Expiration</b> اختار <b>1 year</b></li>
-          <li>في <b>Repository access</b> اختار <b>Only select repositories</b> وبعدين اختار <b>topdesign-eg/topdesign-eg.github.io</b></li>
-          <li>في <b>Permissions</b> → <b>Repository permissions</b> دوّر على <b>Contents</b> وخلّيها <b>Read and write</b></li>
-          <li>انزل تحت واضغط <b>Generate token</b>، وهتلاقي مفتاح بيبدأ بـ <b>github_pat_</b> — انسخه على طول (مش هيظهر تاني)</li>
-          <li>ارجع هنا، الصقه في الخانة اللي فوق، واضغط <b>حفظ المفتاح</b>، وبعدها <b>اختبار المفتاح</b></li>
-        </ol>
-        <p class="mut" style="margin-bottom:0">المفتاح بيتحفظ على موبايلك إنت بس ومش بيتبعت لأي حد. لو حسّيت إنه اتكشف، اعمله Revoke واعمل واحد جديد.</p>
-      </details>
       <h2>الباسوورد</h2>
       <div class="card">
         <label class="f">باسوورد جديد</label>
@@ -238,6 +223,7 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
     <button id="upGo" style="width:100%" onclick="doUpload()">ارفع على الموقع</button>
     <div class="bar"><i id="upBar"></i></div>
     <div class="prog" id="upProg"></div>
+    <div class="done hide" id="upDone"><span class="tick">✓</span><b id="upDoneTxt">تم رفع الصورة بنجاح</b></div>
   </div>
 </div>
 
@@ -269,7 +255,7 @@ function tryLogin(){
   var v=$('pw').value.trim(); if(!v)return;
   var saved=localStorage.getItem('td_pw_hash')||PASS_HASH;
   sha256(v).then(function(h){
-    if(h===saved){sessionStorage.setItem('tdadm','1');showApp();}
+    if(h===saved){sessionStorage.setItem('tdadm','1');sessionStorage.setItem('td_pw',v);showApp();}
     else{$('pwErr').style.display='block'}
   }).catch(function(){ if(v==='TopDesign2026'){sessionStorage.setItem('tdadm','1');showApp();} else {$('pwErr').style.display='block'} });
 }
@@ -278,7 +264,10 @@ function showApp(){
   $('gate').classList.add('hide');$('app').classList.remove('hide');$('outBtn').classList.remove('hide');
   loadAll();
 }
-(function(){var m=location.search.match(/[?&]k=([^&]+)/);if(m){try{if(decodeURIComponent(m[1])===TOKEN)sessionStorage.setItem('tdadm','1')}catch(e){}}})();
+(function(){var m=location.search.match(/[?&]k=([^&]+)/);if(!m)return;var v;try{v=decodeURIComponent(m[1])}catch(e){return}
+  sessionStorage.setItem('td_pw',v);
+  sha256(v).then(function(h){if(h===(localStorage.getItem('td_pw_hash')||PASS_HASH)){sessionStorage.setItem('tdadm','1');showApp();}}).catch(function(){});
+})();
 if(sessionStorage.getItem('tdadm'))showApp();
 $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
 
@@ -334,20 +323,23 @@ function loadSite(){
 }
 
 /* ---------- صور المالك ---------- */
-function ghHeaders(){
-  var t=localStorage.getItem('td_gh')||'';
-  return t?{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}:{'Accept':'application/vnd.github+json'};
-}
 function loadOwn(){
-  fetch('https://api.github.com/repos/'+REPO+'/contents/'+OWNER_FILE+'?ref='+BRANCH+'&t='+Date.now(),{headers:ghHeaders()})
-  .then(function(r){if(r.status===404)return null;if(!r.ok)throw 0;return r.json()})
-  .then(function(j){
-    if(!j){state.own=[];state.ownSha=null;renderOwn();return}
-    state.ownSha=j.sha;
-    var txt=decodeURIComponent(escape(atob((j.content||'').replace(/\n/g,''))));
-    try{state.own=(JSON.parse(txt).items)||[]}catch(e){state.own=[]}
+  fetch(WORKER+'?what=items&t='+Date.now()).then(function(r){return r.json()}).then(function(d){
+    state.own=((d&&d.items)||[]).map(function(x){
+      return {id:String(x.id),section:x.section||'',cat:x.cat||'',title:x.title||'',src:x.src||'',hidden:String(x.hidden)==='1'};
+    });
     renderOwn();renderSec();
   }).catch(function(){state.own=[];renderOwn()});
+}
+function toggleOwn(id){
+  var it=state.own.filter(function(o){return o.id===id})[0];if(!it)return;
+  var nh=!it.hidden;
+  fetch(WORKER,{method:'POST',headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({action:'itemhide',pw:(sessionStorage.getItem('td_pw')||''),id:id,hidden:nh})})
+    .then(function(r){return r.json()}).then(function(d){
+      if(d&&d.ok){it.hidden=nh;renderOwn();renderSec();ok(nh?'اتخفت':'اتظاهرت')}
+      else err('مش قادر أغيّرها دلوقتي');
+    }).catch(function(){err('مش قادر أغيّرها دلوقتي')});
 }
 
 /* ---------- حساب الزيارات ---------- */
@@ -579,59 +571,40 @@ function shrink(file,maxDim,q){
     }
   });
 }
-function ghPut(path,b64,msg,sha){
-  var body={message:msg,content:b64,branch:BRANCH};
-  if(sha)body.sha=sha;
-  return fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{
-    method:'PUT',
-    headers:(function(){var h=ghHeaders();h['Content-Type']='application/json';return h})(),
-    body:JSON.stringify(body)
-  }).then(function(r){
-    if(r.status===401||r.status===403)throw new Error('المفتاح مش مسموح له بالكتابة');
-    if(!r.ok)return r.text().then(function(t){throw new Error('GitHub '+r.status+' '+t.slice(0,120))});
-    return r.json();
-  });
-}
-function b64utf8(s){return btoa(unescape(encodeURIComponent(s)))}
-function saveOwn(msg){
-  var data={updated:new Date().toISOString(),items:state.own};
-  return ghPut(OWNER_FILE,b64utf8(JSON.stringify(data,null,1)),msg||'update owner items',state.ownSha).then(function(j){
-    if(j&&j.content&&j.content.sha)state.ownSha=j.content.sha;
-  });
+function apiUpload(section,cat,title,b64){
+  return fetch(WORKER,{method:'POST',headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({action:'upload',pw:(sessionStorage.getItem('td_pw')||''),section:section,cat:cat,title:title,name:'img',data:b64})})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(!d||!d.ok)throw new Error(d&&d.err==='pw'?'الباسوورد مش مقبول، سجّل خروج وادخل تاني':'السيرفر رفض الصورة');
+      return d;
+    });
 }
 function doUpload(){
   if(state.busy)return;
-  var tok=localStorage.getItem('td_gh');
-  if(!tok){err('محتاج تحط مفتاح GitHub الأول من تبويب الإعدادات');return}
   if(!state.files.length){err('اختار صورة الأول');return}
-  state.busy=true;$('upGo').disabled=true;$('upGo').style.opacity=.6;
-  var title=$('upTitle').value.trim();
-  var total=state.files.length,i=0;
+  state.busy=true;
+  var go=$('upGo');go.disabled=true;go.style.opacity=.55;go.textContent='بترفع…';
+  var title=$('upTitle').value.trim(), total=state.files.length, i=0, done=0;
+  $('upDone').classList.add('hide');
   function step(){
     if(i>=total){
-      state.busy=false;$('upGo').disabled=false;$('upGo').style.opacity=1;
-      $('upProg').textContent='خلصت ✓ اترفعت '+total+' صورة';
-      ok('اترفعت '+total+' صورة');
-      renderOwn();renderSec();
-      setTimeout(closeUp,1400);
+      state.busy=false;go.disabled=false;go.style.opacity=1;go.textContent='ارفع على الموقع';
+      $('upBar').style.width='100%';
+      $('upProg').textContent='';
+      $('upDone').classList.remove('hide');
+      $('upDoneTxt').textContent='تم رفع الصورة بنجاح';
+      if(total>1)$('upDoneTxt').textContent='تم رفع '+total+' صور بنجاح';
+      loadOwn();renderSec();
       return;
     }
     var f=state.files[i];
-    $('upProg').textContent='برفع '+(i+1)+' من '+total+'…';
-    shrink(f,1600,0.82).then(function(b64){
-      var name='uploads/own-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6)+'.jpg';
-      return ghPut(name,b64,'upload '+name).then(function(){
-        state.own.unshift({
-          id:'own-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
-          section:state.sec,cat:state.cat||'',title:title||'',
-          src:name,hidden:false,ts:new Date().toISOString()
-        });
-        return saveOwn('add '+name);
-      });
-    }).then(function(){
-      i++;$('upBar').style.width=Math.round(i/total*100)+'%';step();
-    }).catch(function(e){
-      state.busy=false;$('upGo').disabled=false;$('upGo').style.opacity=1;
+    $('upProg').textContent='بترفع صورة '+(i+1)+' من '+total+'…';
+    $('upBar').style.width=Math.round(i/total*100)+'%';
+    shrink(f,1600,0.82).then(function(b64){return apiUpload(state.sec,state.cat,title,b64)})
+    .then(function(){i++;step();})
+    .catch(function(e){
+      state.busy=false;go.disabled=false;go.style.opacity=1;go.textContent='ارفع على الموقع';
       $('upProg').textContent='';
       err('الرفع وقف: '+(e&&e.message?e.message:'مشكلة في الاتصال'));
     });
@@ -640,21 +613,6 @@ function doUpload(){
 }
 
 /* ---------- إعدادات ---------- */
-function saveTok(){
-  var v=$('ghTok').value.trim();if(!v)return;
-  localStorage.setItem('td_gh',v);ok('اتحفظ المفتاح على الجهاز ده');loadOwn();
-}
-function clearTok(){localStorage.removeItem('td_gh');$('ghTok').value='';ok('اتمسح المفتاح')}
-function testTok(){
-  var t=localStorage.getItem('td_gh');if(!t){err('مفيش مفتاح محفوظ');return}
-  fetch('https://api.github.com/repos/'+REPO,{headers:ghHeaders()}).then(function(r){
-    if(r.status===401)throw new Error('المفتاح غلط');
-    return r.json();
-  }).then(function(j){
-    if(j.permissions&&j.permissions.push===false)err('المفتاح شغال بس مش مسموح له يكتب — عدّل الصلاحية لـ Contents: Read and write');
-    else ok('المفتاح شغال ✓');
-  }).catch(function(e){err('المفتاح مش شغال: '+e.message)});
-}
 function changePw(){
   var v=$('npw').value.trim();if(v.length<6){err('خلي الباسوورد 6 حروف على الأقل');return}
   sha256(v).then(function(h){localStorage.setItem('td_pw_hash',h);$('npw').value='';ok('اتغير الباسوورد على الجهاز ده')});
