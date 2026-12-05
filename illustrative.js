@@ -1,7 +1,13 @@
 (function(){
-var CATS=[["kitchen", "مطابخ"], ["dressing", "دريسنج روم"], ["wardrobe", "دواليب"]];
-var CHUNKS={"kitchen": ["illus-kitchen-1.js", "illus-kitchen-2.js"], "dressing": ["illus-dressing-1.js", "illus-dressing-2.js"], "wardrobe": ["illus-wardrobe-1.js"]};
+var CATS=[["kitchen", "مطابخ"], ["dressing", "دريسنج روم"], ["wardrobe", "دواليب"], ["bedroom", "غرف نوم"], ["living", "ريسبشن وليفنج"]];
+var CHUNKS={"kitchen": ["illus-kitchen-1.js", "illus-kitchen-2.js"], "dressing": ["illus-dressing-1.js", "illus-dressing-2.js"], "wardrobe": ["illus-wardrobe-1.js"], "bedroom": ["illus-bedroom-1.js", "illus-bedroom-2.js", "illus-bedroom-3.js"], "living": ["illus-living-1.js", "illus-living-2.js", "illus-living-3.js"]};
 var ITEMS=[
+{code:"IL-01",c:"living",t:"غرفة معيشة بكنب أحمر وكريمي",k:"il-01"},
+{code:"IL-02",c:"living",t:"غرفة معيشة بكنبة منحنية كريمي",k:"il-02"},
+{code:"IL-03",c:"living",t:"كنبة بوكليه منفردة",k:"il-03"},
+{code:"IL-04",c:"bedroom",t:"غرفة نوم بدولاب بمرايا",k:"il-04"},
+{code:"IL-05",c:"bedroom",t:"غرفة نوم بإضاءة دافئة",k:"il-05"},
+{code:"IL-06",c:"bedroom",t:"غرفة نوم بإضاءة دافئة ٢",k:"il-06"},
 {code:"IL-07",c:"kitchen",t:"مطبخ خشب جوز بجزيرة",k:"il-07"},
 {code:"IL-08",c:"kitchen",t:"مطبخ أبيض صغير في شقة",k:"il-08"},
 {code:"IL-09",c:"kitchen",t:"مطبخ رمادي مطفي على شكل U",k:"il-09"},
@@ -24,7 +30,21 @@ var ITEMS=[
 {code:"IL-26",c:"wardrobe",t:"دولاب بضلف مرايا",k:"il-26"},
 {code:"IL-27",c:"wardrobe",t:"دولاب بأدراج داخلية",k:"il-27"},
 {code:"IL-28",c:"wardrobe",t:"دولاب مدخل صغير",k:"il-28"},
-{code:"IL-29",c:"wardrobe",t:"دولاب بضلف خشب مطبوع",k:"il-29"}
+{code:"IL-29",c:"wardrobe",t:"دولاب بضلف خشب مطبوع",k:"il-29"},
+{code:"IL-30",c:"bedroom",t:"غرفة نوم رئيسية بسرير منجد",k:"il-30"},
+{code:"IL-31",c:"bedroom",t:"غرفة نوم صغيرة بسرير تخزين",k:"il-31"},
+{code:"IL-32",c:"bedroom",t:"غرفة نوم بسرير خشب",k:"il-32"},
+{code:"IL-33",c:"bedroom",t:"غرفة نوم بستائر كتان",k:"il-33"},
+{code:"IL-34",c:"bedroom",t:"غرفة نوم بكومودينو ودولاب مدمج",k:"il-34"},
+{code:"IL-35",c:"bedroom",t:"غرفة نوم بألوان ترابية",k:"il-35"},
+{code:"IL-36",c:"bedroom",t:"غرفة نوم برأس سرير رمادي",k:"il-36"},
+{code:"IL-37",c:"living",t:"ريسبشن بكنبة كحلي",k:"il-37"},
+{code:"IL-38",c:"living",t:"ريسبشن صغير بشوفون ومرآة",k:"il-38"},
+{code:"IL-39",c:"living",t:"ريسبشن بكنبة بيج ووحدة شاشة",k:"il-39"},
+{code:"IL-40",c:"living",t:"ريسبشن مفتوح على السفرة",k:"il-40"},
+{code:"IL-41",c:"living",t:"ركنة L رمادية",k:"il-41"},
+{code:"IL-42",c:"living",t:"ريسبشن بكنبة جلد بني",k:"il-42"},
+{code:"IL-43",c:"living",t:"ريسبشن بإضاءة دافئة",k:"il-43"}
 ];
 var PAGE=24,cur="all",shown=PAGE,loading={};
 function $(id){return document.getElementById(id);}
