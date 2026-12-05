@@ -162,7 +162,7 @@ function buildStepsUI(){
   l.onclick=function(ev){ev.preventDefault();S.checks[id]=!S.checks[id];save();rebuildAll();};
   c.appendChild(l);
  });
- if(S.product==="dressing"||S.product==="wardrobe"){
+ if(S.product==="dressing"){
   if(S.doors===undefined)S.doors="none";
   var dw=el("div");dw.style.gridColumn="1/-1";dw.style.marginTop="12px";
   dw.appendChild(el("b","","الأبواب"));
@@ -286,10 +286,11 @@ function M(){ /* material set from state */
   counter:new THREE.MeshStandardMaterial({color:cHex,roughness:.25}),
   metal:new THREE.MeshStandardMaterial({color:0xb9b2a6,roughness:.35,metalness:.8}),
   black:new THREE.MeshStandardMaterial({color:0x14120f,roughness:.3}),
-  glass:new THREE.MeshStandardMaterial({color:0xd6ecf3,roughness:.04,metalness:.15,transparent:true,opacity:.34}),
+  glass:new THREE.MeshStandardMaterial({color:0x39424a,roughness:.05,metalness:.35,transparent:true,opacity:.38}),
+  frame:new THREE.MeshStandardMaterial({color:0x14120f,roughness:.45,metalness:.35}),
   led:new THREE.MeshBasicMaterial({color:0xffe6ad}),
-  refl:new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22}),
-  glassEdge:new THREE.MeshBasicMaterial({color:0xf2fbff,transparent:true,opacity:.75}),
+  refl:new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.14}),
+  glassEdge:new THREE.MeshBasicMaterial({color:0xdfeef2,transparent:true,opacity:.5}),
   dark:new THREE.MeshStandardMaterial({color:new THREE.Color(hex).multiplyScalar(.5),roughness:.6})};
 }
 function nameOfColorHex(id){for(var i=0;i<COLORS.length;i++)if(COLORS[i][0]===id)return COLORS[i][2];return "#e9e2d2";}
@@ -440,23 +441,27 @@ function addDoors(g,len,H,D,mt,kind){
   bx(g,secW-0.012,H-2*t-0.01,0.02,sx,H/2,D/2+0.012,mat);
   bx(g,0.02,0.16,0.03,sx+secW/2-0.09,H/2,D/2+0.03,mt.metal);
   if(kind==="glass"){
-   // visible aluminium frame around each pane
-   bx(g,0.045,H-2*t-0.01,0.034,sx-secW/2+0.024,H/2,D/2+0.016,mt.metal);
-   bx(g,0.045,H-2*t-0.01,0.034,sx+secW/2-0.024,H/2,D/2+0.016,mt.metal);
-   bx(g,secW-0.012,0.05,0.034,sx,H-t-0.03,D/2+0.016,mt.metal);
-   bx(g,secW-0.012,0.05,0.034,sx,t+0.03,D/2+0.016,mt.metal);
-   bx(g,secW-0.012,0.045,0.03,sx,H/2,D/2+0.016,mt.metal);
-   // thin bright edge so the pane reads as glass even on a flat view
-   bx(g,0.008,H-2*t-0.06,0.006,sx-secW/2+0.05,H/2,D/2+0.03,mt.glassEdge);
-   bx(g,0.008,H-2*t-0.06,0.006,sx+secW/2-0.05,H/2,D/2+0.03,mt.glassEdge);
-   bx(g,secW-0.11,0.008,0.006,sx,H-t-0.055,D/2+0.03,mt.glassEdge);
-   // diagonal reflection strip
-   var rf=bx(g,Math.min(secW*0.55,0.5),0.03,0.005,sx,H*0.68,D/2+0.032,mt.refl);
-   rf.rotation.z=0.62;
-   var rf2=bx(g,Math.min(secW*0.3,0.3),0.02,0.005,sx-secW*0.12,H*0.45,D/2+0.032,mt.refl);
-   rf2.rotation.z=0.62;
+   bx(g,0.032,H-2*t-0.01,0.032,sx-secW/2+0.018,H/2,D/2+0.017,mt.frame);
+   bx(g,0.032,H-2*t-0.01,0.032,sx+secW/2-0.018,H/2,D/2+0.017,mt.frame);
+   bx(g,secW-0.008,0.032,0.032,sx,H-t-0.022,D/2+0.017,mt.frame);
+   bx(g,secW-0.008,0.032,0.032,sx,t+0.022,D/2+0.017,mt.frame);
+   bx(g,secW-0.008,0.028,0.03,sx,H/2,D/2+0.017,mt.frame);
+   bx(g,0.006,H-2*t-0.07,0.005,sx-secW/2+0.036,H/2,D/2+0.032,mt.glassEdge);
+   bx(g,0.006,H-2*t-0.07,0.005,sx+secW/2-0.036,H/2,D/2+0.032,mt.glassEdge);
+   bx(g,secW-0.1,0.006,0.005,sx,H-t-0.045,D/2+0.032,mt.glassEdge);
+   var rf=bx(g,Math.min(secW*0.5,0.45),0.026,0.004,sx,H*0.66,D/2+0.034,mt.refl);
+   rf.rotation.z=0.6;
    bx(g,secW-0.012,0.04,0.03,sx,H-0.04,D/2+0.014,mt.carc);
    bx(g,secW-0.012,0.04,0.03,sx,0.04,D/2+0.014,mt.carc);
+  }
+ }
+ if(kind==="glass"){
+  bx(g,0.018,H-0.34,0.018,-len/2+0.075,H/2,D/2-0.055,mt.led);
+  bx(g,0.018,H-0.34,0.018,len/2-0.075,H/2,D/2-0.055,mt.led);
+  bx(g,len-0.18,0.016,0.016,0,H-0.09,D/2-0.055,mt.led);
+  for(var k=1;k<S.steps.shelves;k++){
+   var sy=(H-0.2)*k/(S.steps.shelves+1)+0.1;
+   bx(g,len-0.2,0.012,0.012,0,sy+0.03,D/2-0.06,mt.led);
   }
  }
 }
