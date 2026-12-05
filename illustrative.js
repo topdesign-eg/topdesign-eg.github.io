@@ -1,6 +1,6 @@
 (function(){
-var CATS=[["kitchen", "مطابخ"], ["dressing", "دريسنج روم"], ["wardrobe", "دواليب"], ["bedroom", "غرف نوم"], ["living", "ريسبشن وليفنج"]];
-var CHUNKS={"kitchen": ["illus-kitchen-1.js", "illus-kitchen-2.js"], "dressing": ["illus-dressing-1.js", "illus-dressing-2.js"], "wardrobe": ["illus-wardrobe-1.js"], "bedroom": ["illus-bedroom-1.js", "illus-bedroom-2.js", "illus-bedroom-3.js"], "living": ["illus-living-1.js", "illus-living-2.js", "illus-living-3.js"]};
+var CATS=[["kitchen", "مطابخ"], ["dressing", "دريسنج روم"], ["wardrobe", "دواليب"], ["bedroom", "غرف نوم"], ["living", "ريسبشن وليفنج"], ["corner", "ركن وكنب"], ["tv", "وحدات تليفزيون"], ["dining", "سفرة"], ["desk", "مكاتب"], ["kids", "غرف أطفال"], ["library", "مكتبات ورفوف"], ["entry", "مداخل وأحذية"], ["bath", "وحدات حمام"]];
+var CHUNKS={"kitchen": ["illus-kitchen-1.js", "illus-kitchen-2.js"], "dressing": ["illus-dressing-1.js", "illus-dressing-2.js"], "wardrobe": ["illus-wardrobe-1.js"], "bedroom": ["illus-bedroom-1.js", "illus-bedroom-2.js", "illus-bedroom-3.js"], "living": ["illus-living-1.js", "illus-living-2.js", "illus-living-3.js"], "corner": ["illus-corner-1.js", "illus-corner-2.js"], "tv": ["illus-tv-1.js"], "dining": ["illus-dining-1.js", "illus-dining-2.js"], "desk": ["illus-desk-1.js"], "kids": ["illus-kids-1.js"], "library": ["illus-library-1.js"], "entry": ["illus-entry-1.js"], "bath": ["illus-bath-1.js"]};
 var ITEMS=[
 {code:"IL-01",c:"living",t:"غرفة معيشة بكنب أحمر وكريمي",k:"il-01"},
 {code:"IL-02",c:"living",t:"غرفة معيشة بكنبة منحنية كريمي",k:"il-02"},
@@ -44,7 +44,38 @@ var ITEMS=[
 {code:"IL-40",c:"living",t:"ريسبشن مفتوح على السفرة",k:"il-40"},
 {code:"IL-41",c:"living",t:"ركنة L رمادية",k:"il-41"},
 {code:"IL-42",c:"living",t:"ريسبشن بكنبة جلد بني",k:"il-42"},
-{code:"IL-43",c:"living",t:"ريسبشن بإضاءة دافئة",k:"il-43"}
+{code:"IL-43",c:"living",t:"ريسبشن بإضاءة دافئة",k:"il-43"},
+{code:"IL-44",c:"corner",t:"ركنة كنب زاوية بيج",k:"il-44"},
+{code:"IL-45",c:"corner",t:"ركنة خشبية بترابيزة",k:"il-45"},
+{code:"IL-46",c:"corner",t:"ركنة رمادي بوسائد ملونة",k:"il-46"},
+{code:"IL-47",c:"corner",t:"ركنة صغيرة لشقة",k:"il-47"},
+{code:"IL-48",c:"corner",t:"ركنة بظهر خشب وتنجيد كتان",k:"il-48"},
+{code:"IL-49",c:"tv",t:"وحدة شاشة خشب معلقة",k:"il-49"},
+{code:"IL-50",c:"tv",t:"وحدة شاشة كاملة الحائط",k:"il-50"},
+{code:"IL-51",c:"tv",t:"وحدة شاشة رمادية بفتحات",k:"il-51"},
+{code:"IL-52",c:"tv",t:"وحدة شاشة بإضاءة خلفية",k:"il-52"},
+{code:"IL-53",c:"tv",t:"وحدة شاشة خشب أسود ومرآة",k:"il-53"},
+{code:"IL-54",c:"dining",t:"سفرة خشب ٦ كراسي",k:"il-54"},
+{code:"IL-55",c:"dining",t:"سفرة بيضاء برخام",k:"il-55"},
+{code:"IL-56",c:"dining",t:"سفرة صغيرة لشقة",k:"il-56"},
+{code:"IL-57",c:"dining",t:"سفرة بكراسي منجدة",k:"il-57"},
+{code:"IL-58",c:"dining",t:"سفرة ركنة على الحيطة",k:"il-58"},
+{code:"IL-59",c:"dining",t:"سفرة خشب داكن بإضاءة تعليق",k:"il-59"},
+{code:"IL-60",c:"desk",t:"مكتب خشب في غرفة نوم",k:"il-60"},
+{code:"IL-61",c:"desk",t:"مكتب بأرفف فوقه",k:"il-61"},
+{code:"IL-62",c:"desk",t:"مكتب عمل في زاوية الغرفة",k:"il-62"},
+{code:"IL-69",c:"kids",t:"غرفة أولاد سرير تخت",k:"il-69"},
+{code:"IL-70",c:"kids",t:"غرفة أطفال مشتركة سريرين",k:"il-70"},
+{code:"IL-71",c:"kids",t:"غرفة أطفال بمكتب وأرفف",k:"il-71"},
+{code:"IL-72",c:"kids",t:"غرفة بيبي بسرير ودولاب",k:"il-72"},
+{code:"IL-73",c:"library",t:"مكتبة أرفف كاملة الحائط",k:"il-73"},
+{code:"IL-74",c:"library",t:"مكتبة في الريسبشن",k:"il-74"},
+{code:"IL-75",c:"library",t:"مكتبة بدرج وأرفف مفتوحة",k:"il-75"},
+{code:"IL-76",c:"entry",t:"مدخل شقة بجزامة ومرآة",k:"il-76"},
+{code:"IL-77",c:"entry",t:"مدخل بوحدة تعليق",k:"il-77"},
+{code:"IL-78",c:"entry",t:"مدخل خشب فاتح بأدراج",k:"il-78"},
+{code:"IL-79",c:"bath",t:"وحدة حمام خشب مقاوم",k:"il-79"},
+{code:"IL-80",c:"bath",t:"وحدة حمام أبيض بمرمر",k:"il-80"}
 ];
 var PAGE=24,cur="all",shown=PAGE,loading={};
 function $(id){return document.getElementById(id);}
