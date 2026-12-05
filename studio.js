@@ -269,7 +269,7 @@ var ledA=new THREE.PointLight(0xffcf8f,0,3);scene.add(ledA);
 var ledB=new THREE.PointLight(0xffcf8f,0,3);scene.add(ledB);
 var ground=new THREE.Mesh(new THREE.PlaneGeometry(26,26),new THREE.MeshStandardMaterial({color:0xd8cbb2,roughness:.96,transparent:true,alphaMap:radialTex("rgba(255,255,255,1)","rgba(255,255,255,.82)"),depthWrite:false}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-0.002;ground.receiveShadow=true;scene.add(ground);
-var contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.12,alphaMap:radialTex("rgba(255,255,255,.95)","rgba(255,255,255,.35)"),depthWrite:false}));
+var contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.10,alphaMap:radialTex("rgba(255,255,255,.9)","rgba(255,255,255,.16)"),depthWrite:false}));
 contact.rotation.x=-Math.PI/2;contact.position.y=0.002;scene.add(contact);
 
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -635,7 +635,7 @@ function rebuild3D(){
   ledB.position.set(ka-0.45,1.34,kb/2);ledB.distance=2.7;ledB.intensity=(S.extras.led&&S.shape!=="I")?0.3:0;
  }
  try{var bb0=new THREE.Box3().setFromObject(model),sz=bb0.getSize(new THREE.Vector3()),ct=bb0.getCenter(new THREE.Vector3());
-  contact.position.set(ct.x,0.002,ct.z);contact.scale.set(Math.max(sz.x,1.6)*1.02,Math.max(sz.z,1.6)*1.02,1);}catch(e){}
+  contact.position.set(ct.x,0.002,ct.z);contact.scale.set(Math.max(sz.x,1.3)*0.80,Math.max(sz.z,1.3)*0.80,1);}catch(e){}
  fitCamera();
 }
 function fitCamera(){
