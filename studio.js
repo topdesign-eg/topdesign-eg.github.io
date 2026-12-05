@@ -82,7 +82,7 @@ function buildProductUI(){
  Object.keys(PRODUCTS).forEach(function(p){
   var o=el("div","opt"+(S.product===p?" on":""),"<b>"+PRODUCTS[p].name+"</b>");
   o.onclick=function(){S.product=p;S.shape=Object.keys(PRODUCTS[p].shapes)[0];
-   if(p==="kitchen"){S.shape="L";} if(p==="dressing"){S.shape="U";}
+   if(p==="kitchen"){S.shape="L";} if(p==="dressing"){S.shape="L";}
    var V={kitchen:[-0.75,0.38],dressing:[-1.15,0.40]};
    yaw=V[p][0];pitch=V[p][1];
    save();rebuildAll();};
@@ -622,12 +622,12 @@ function rebuild3D(){
  hemi.intensity=dress?0.55:0.22;
  if(dress){
   var da=S.dims.a/100;
-  ledA.position.set(-da/4,1.5,0.28);ledA.distance=3.6;ledA.intensity=S.extras.led?0.95:0;
-  ledB.position.set(da/4,1.5,0.28);ledB.distance=3.6;ledB.intensity=S.extras.led?0.95:0;
+  ledA.position.set(-da/4,1.5,0.28);ledA.distance=3.6;ledA.intensity=S.extras.led?0.8:0;
+  ledB.position.set(da/4,1.5,0.28);ledB.distance=3.6;ledB.intensity=S.extras.led?0.8:0;
  }else{
   var ka=S.dims.a/100,kb=(S.dims.b||220)/100;
-  ledA.position.set(ka/2,1.3,0.12);ledA.distance=2.6;ledA.intensity=S.extras.led?0.6:0;
-  ledB.position.set(ka-0.45,1.3,kb/2);ledB.distance=2.6;ledB.intensity=(S.extras.led&&S.shape!=="I")?0.6:0;
+  ledA.position.set(ka/2,1.34,0.02);ledA.distance=2.1;ledA.intensity=S.extras.led?0.45:0;
+  ledB.position.set(ka-0.45,1.34,kb/2);ledB.distance=2.1;ledB.intensity=(S.extras.led&&S.shape!=="I")?0.45:0;
  }
  try{var bb0=new THREE.Box3().setFromObject(model),sz=bb0.getSize(new THREE.Vector3()),ct=bb0.getCenter(new THREE.Vector3());
   contact.position.set(ct.x,0.002,ct.z);contact.scale.set(Math.max(sz.x,1.6)*1.02,Math.max(sz.z,1.6)*1.02,1);}catch(e){}
@@ -643,7 +643,7 @@ function fitCamera(){
  var hf=Math.atan(Math.tan(vf/2)*asp);
  var wid=Math.max(s.x,s.z), hei=s.y, dep=s.z;
  var dw=(wid/2)/Math.tan(hf), dh=(hei/2)/Math.tan(vf/2);
- dist=Math.max(1.4, Math.max(dw,dh)*0.86 + dep*0.18);
+ dist=Math.max(1.3, Math.max(dw,dh)*0.8 + dep*0.16);
  fitDist=dist;
  /* guarantee nothing is cropped: pull the camera back until every corner of the
     unit projects inside the canvas with a small margin (L/U kitchens are wide) */
@@ -652,7 +652,7 @@ function fitCamera(){
   if(W>0&&H>0){
    for(var guard=0;guard<24;guard++){
     placeCam();camera.updateMatrixWorld(true);
-    if(bboxFits(bb,W,H,4))break;
+    if(bboxFits(bb,W,H,2))break;
     dist*=1.05;
    }
   }
