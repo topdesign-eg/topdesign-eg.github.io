@@ -119,10 +119,7 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
   <div class="sec"><h2><span class="n">1</span> نوع المنتج</h2><div class="opts" id="oProduct"></div></div>
   <div class="sec"><h2><span class="n">2</span> الشكل</h2><div class="opts" id="oShape"></div></div>
   <div class="sec"><h2><span class="n">3</span> المقاسات <span style="font-size:12px;color:var(--ink2);font-weight:600">(بالسنتيمتر)</span></h2><div class="dims" id="oDims"></div></div>
-  <div class="sec"><h2><span class="n">4</span> خامة الواجهات</h2><div class="opts" id="oMat"></div>
-    <h2 style="margin-top:18px">اللون</h2><div class="swatches" id="oColor"></div>
-    <div id="counterWrap" style="display:none"><h2 style="margin-top:18px">سطح العمل (كاونتر)</h2><div class="opts" id="oCounter"></div></div>
-  </div>
+  <div class="sec" id="counterSec" style="display:none"><h2><span class="n">4</span> سطح العمل (كاونتر)</h2><div class="opts" id="oCounter"></div></div>
   <div class="sec"><h2><span class="n">5</span> التقسيمات الداخلية</h2><div class="steppers" id="oSteps"></div><div class="checks" id="oChecks" style="margin-top:10px"></div></div>
   <div class="sec"><h2><span class="n">6</span> المقابض والإضافات</h2><div class="opts" id="oHandles"></div><div class="checks" id="oExtras" style="margin-top:12px"></div></div>
 
@@ -164,7 +161,7 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
 
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="studio.js?v=20261205i"></script>
+<script src="studio.js?v=20261205j"></script>
 <script>
 (function(){
  var viewer=document.getElementById('viewerBox');
