@@ -75,6 +75,7 @@ var S=defState(),REF=null;
 try{var sv=JSON.parse(localStorage.getItem("td3d")||"null");if(sv&&sv.S){S=sv.S;REF=sv.ref;}}catch(e){}
 if(!PRODUCTS[S.product]||!PRODUCTS[S.product].shapes[S.shape]){var _d=defState();S.product=_d.product;S.shape=_d.shape;S.dims=_d.dims;}
 if(!COLORS.filter(function(c){return c[0]===S.color;}).length)S.color="walnut";
+S.material="hpl";S.color="walnut";
 if(!S.bays||!S.bays.length)S.bays=[defBay(),defBay(),defBay()];
 if(S.selBay==null||S.selBay<0||S.selBay>=S.bays.length)S.selBay=0;
 if(!REF)REF="TD-"+Date.now().toString(36).toUpperCase().slice(-5);
@@ -120,27 +121,26 @@ function buildDimsUI(){
   rng.appendChild(inp);rng.appendChild(val);box.appendChild(rng);w.appendChild(box);
  });
 }
+function renumberSecs(){
+ var n=0;
+ [].forEach.call(document.querySelectorAll(".sec"),function(sec){
+  if(sec.style.display==="none")return;
+  n++;var b=sec.querySelector("h2 .n");if(b)b.textContent=n;
+ });
+}
 function buildMatUI(){
- var w=document.getElementById("oMat");w.innerHTML="";
- MATS.forEach(function(m){
-  var o=el("div","opt"+(S.material===m[0]?" on":""),"<b>"+m[1]+"</b><span>"+m[2]+"</span>");
-  o.onclick=function(){S.material=m[0];save();rebuildAll();};
-  w.appendChild(o);
- });
- var c=document.getElementById("oColor");c.innerHTML="";
- COLORS.forEach(function(col){
-  var s=el("div","sw"+(S.color===col[0]?" on":""),"<i style=\"background-image:url("+woodSwatch(col[0])+");background-size:cover\"></i><span>"+col[1]+"</span>");
-  s.onclick=function(){S.color=col[0];save();rebuildAll();};
-  c.appendChild(s);
- });
- var cw=document.getElementById("counterWrap");
- cw.style.display=S.product==="kitchen"?"block":"none";
- var oc=document.getElementById("oCounter");oc.innerHTML="";
- COUNTERS.forEach(function(col){
-  var o=el("div","opt"+(S.counter===col[0]?" on":""),"<b>"+col[1]+"</b>");
-  o.onclick=function(){S.counter=col[0];save();rebuildAll();};
-  oc.appendChild(o);
- });
+ /* الشكل ثابت على الجوز وخامة HPL — مفيش اختيار خامات ولا ألوان في الواجهة */
+ S.material="hpl";S.color="walnut";
+ var cs=document.getElementById("counterSec");
+ if(cs)cs.style.display=(S.product==="kitchen")?"block":"none";
+ var oc=document.getElementById("oCounter");if(oc){oc.innerHTML="";
+  COUNTERS.forEach(function(col){
+   var o=el("div","opt"+(S.counter===col[0]?" on":""),"<b>"+col[1]+"</b>");
+   o.onclick=function(){S.counter=col[0];save();rebuildAll();};
+   oc.appendChild(o);
+  });
+ }
+ renumberSecs();
 }
 function buildStepsUI(){
  var w=document.getElementById("oSteps");w.innerHTML="";
@@ -511,6 +511,9 @@ function M(){ /* material set from state */
   leather:new THREE.MeshStandardMaterial({color:0x5a3a26,roughness:.7}),
   shoe:new THREE.MeshStandardMaterial({color:0x2b2723,roughness:.6}),
   sel:new THREE.MeshBasicMaterial({color:0xd9a441,toneMapped:false})};
+ out.carc.envMapIntensity=0;out.carc.roughness=Math.max(.92,out.carc.roughness||0);out.carc.metalness=0;
+ out.dark.envMapIntensity=0;out.dark.roughness=.94;out.dark.metalness=0;
+ out.front.envMapIntensity=.18;
  MATC[_mk]=out;return out;
 }
 function nameOfColorHex(id){return woodOf(id)[2];}
