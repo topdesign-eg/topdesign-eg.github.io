@@ -274,6 +274,8 @@ $('tabs').addEventListener('click',function(e){
   ['home','visits','sec','orders','studio','set'].forEach(function(t){$('tab-'+t).classList.toggle('hide',t!==b.dataset.t)});
   window.scrollTo({top:0,behavior:'smooth'});
 });
+function goTab(t){var b=document.querySelector('.tabs button[data-t="'+t+'"]');if(b)b.click()}
+if(location.hash){setTimeout(function(){goTab(location.hash.replace('#',''))},400)}
 
 /* ---------- API ---------- */
 function apiGet(qs,cb){
