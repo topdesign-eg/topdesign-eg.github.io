@@ -425,7 +425,7 @@ function M(){ /* material set from state */
   return new THREE.MeshStandardMaterial({map:t2,normalMap:n2,roughnessMap:r2,normalScale:new THREE.Vector2(.5,.5),
    color:mul,roughness:roughK||rough,metalness:S.material==="acrylic"?.1:.03,envMapIntensity:.45});
  }
- var front=woodMat(0xffffff,0),front2=woodMat(0xffffff,.37),carc=woodMat(0xd0c4b0,.19,.7);
+ var front=woodMat(0xffffff,0),front2=woodMat(0xffffff,.37),carc=woodMat(0xb3a48c,.19,.78);
  var cHex="1f1d1b";for(var ci=0;ci<COUNTERS.length;ci++)if(COUNTERS[ci][0]===S.counter)cHex=COUNTERS[ci][2].slice(1);
  cHex=parseInt(cHex,16);
  var out={front:front,front2:front2,carc:carc,
@@ -618,7 +618,7 @@ function rebuild3D(){
  else buildKitchen(model,mt);
  scene.add(model);
  var dress=S.product==="dressing";
- fillL.intensity=dress?0.85:0;
+ fillL.intensity=dress?0.5:0;
  hemi.intensity=dress?0.4:0.22;
  if(dress){
   var da=S.dims.a/100;
@@ -643,7 +643,7 @@ function fitCamera(){
  var hf=Math.atan(Math.tan(vf/2)*asp);
  var wid=Math.max(s.x,s.z), hei=s.y, dep=s.z;
  var dw=(wid/2)/Math.tan(hf), dh=(hei/2)/Math.tan(vf/2);
- dist=Math.max(1.3, Math.max(dw,dh)*0.8 + dep*0.16);
+ dist=Math.max(1.2, Math.max(dw,dh)*0.74 + dep*0.15);
  fitDist=dist;
  /* guarantee nothing is cropped: pull the camera back until every corner of the
     unit projects inside the canvas with a small margin (L/U kitchens are wide) */
