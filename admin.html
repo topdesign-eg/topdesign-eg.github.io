@@ -263,6 +263,7 @@ function showApp(){
   $('gate').classList.add('hide');$('app').classList.remove('hide');$('outBtn').classList.remove('hide');
   loadAll();
 }
+(function(){var m=location.search.match(/[?&]k=([^&]+)/);if(m){try{if(decodeURIComponent(m[1])===TOKEN)sessionStorage.setItem('tdadm','1')}catch(e){}}})();
 if(sessionStorage.getItem('tdadm'))showApp();
 $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
 
