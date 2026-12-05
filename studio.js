@@ -59,16 +59,24 @@ var CHECKS={
 };
 var EXTRAS=[["led","إضاءة LED مخفية"],["softclose","مفصلات وسكك سوفت كلوز"],["glassEx","أرفف زجاج"]];
 
+/* ---------- dressing bays ---------- */
+var DOORW=0.50; /* عرض الدرفة الواحدة بالمتر */
+function defBay(){return {doors:2,shelves:2,drawers:2,rails:2};}
+function bayW(b){return ((b&&b.doors)||2)*DOORW;}
+function baysTotal(list){var t=0,i;for(i=0;i<(list||[]).length;i++)t+=bayW(list[i]);return t;}
+
 /* ---------- state ---------- */
 function defState(){return {product:"kitchen",shape:"L",dims:{a:300,b:220,c:260,w:240,h:260,d:60},
  material:"hpl",color:"walnut",counter:"granite",
  steps:{shelves:3,drawers:3,rails:2},
  checks:{uppers:true,tall:false,island:false,glass:false,shoes:false,mirror:false,backdrop:true,ledtv:true},
- handles:"bar",doors:"none",extras:{led:true,softclose:true,glassEx:false}};}
+ handles:"bar",doors:"none",extras:{led:true,softclose:true,glassEx:false},bays:[defBay(),defBay(),defBay()],selBay:0};}
 var S=defState(),REF=null;
 try{var sv=JSON.parse(localStorage.getItem("td3d")||"null");if(sv&&sv.S){S=sv.S;REF=sv.ref;}}catch(e){}
 if(!PRODUCTS[S.product]||!PRODUCTS[S.product].shapes[S.shape]){var _d=defState();S.product=_d.product;S.shape=_d.shape;S.dims=_d.dims;}
 if(!COLORS.filter(function(c){return c[0]===S.color;}).length)S.color="walnut";
+if(!S.bays||!S.bays.length)S.bays=[defBay(),defBay(),defBay()];
+if(S.selBay==null||S.selBay<0||S.selBay>=S.bays.length)S.selBay=0;
 if(!REF)REF="TD-"+Date.now().toString(36).toUpperCase().slice(-5);
 var saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem("td3d",JSON.stringify({S:S,ref:REF}));document.getElementById("savedNote").style.display="block";}catch(e){}},400);}
@@ -136,6 +144,7 @@ function buildMatUI(){
 }
 function buildStepsUI(){
  var w=document.getElementById("oSteps");w.innerHTML="";
+ if(S.product==="dressing"){buildBayUI(w);}else{
  STEPS[S.product].forEach(function(st){
   var id=st[0],label=st[1],min=st[2],max=st[3];
   if(S.steps[id]===undefined)S.steps[id]=st[4];
@@ -148,6 +157,7 @@ function buildStepsUI(){
   pm.appendChild(minus);pm.appendChild(v);pm.appendChild(plus);
   row.appendChild(pm);w.appendChild(row);
  });
+ }
  var c=document.getElementById("oChecks");c.innerHTML="";
  CHECKS[S.product].forEach(function(ch){
   var id=ch[0];
@@ -170,6 +180,47 @@ function buildStepsUI(){
   });
   dw.appendChild(row);c.appendChild(dw);
  }
+}
+function buildBayUI(w){
+ var bays=S.bays||(S.bays=[defBay(),defBay(),defBay()]);
+ if(S.selBay==null||S.selBay<0||S.selBay>=bays.length)S.selBay=0;
+ var row=el("div","stp","<b>عدد الباكيات</b>");
+ var pm=el("div","pm");
+ var mn=el("button","","−"),vn=el("span","v",bays.length),pl=el("button","","+");
+ mn.onclick=function(){if(bays.length>1){bays.pop();if(S.selBay>=bays.length)S.selBay=bays.length-1;save();buildStepsUI();rebuild3D();buildSummary();buildWarn();}};
+ pl.onclick=function(){if(bays.length<6){bays.push(defBay());save();buildStepsUI();rebuild3D();buildSummary();buildWarn();}};
+ pm.appendChild(mn);pm.appendChild(vn);pm.appendChild(pl);row.appendChild(pm);w.appendChild(row);
+ var chips=el("div");chips.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px";
+ bays.forEach(function(b,i){
+  var c=el("button","",("باكيه "+(i+1))+"<small style=\"display:block;font-size:11px;opacity:.75\">"+(b.doors==1?"درفة":"درفتین")+"</small>");
+  c.style.cssText="flex:0 0 auto;padding:7px 13px;border-radius:12px;border:1px solid "+(i===S.selBay?"#c9a227":"#e6ddc9")+";background:"+(i===S.selBay?"#fff6df":"#fff")+";font-family:inherit;font-size:14px;color:#4a3a1c;cursor:pointer";
+  c.onclick=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();S.selBay=i;save();buildStepsUI();rebuild3D();};
+  chips.appendChild(c);
+ });
+ w.appendChild(chips);
+ var b=bays[S.selBay];
+ var ttl=el("div","","<b>بتعدّل باكيه "+(S.selBay+1)+"</b> — عرضه "+Math.round(bayW(b)*100)+" سم");
+ ttl.style.cssText="margin:12px 0 2px;font-size:15px;color:#3a2f1b";
+ w.appendChild(ttl);
+ [["shelves","أرفف",0,6],["drawers","أدراج",0,4],["rails","علاقات",0,2]].forEach(function(st){
+  var id=st[0],label=st[1],mi2=st[2],mx=st[3];
+  if(b[id]==null)b[id]=0;
+  var r=el("div","stp","<b>"+label+"</b>");
+  var p2=el("div","pm");
+  var a=el("button","","−"),vv=el("span","v",b[id]),z=el("button","","+");
+  a.onclick=function(){if(b[id]>mi2){b[id]--;vv.textContent=b[id];save();rebuild3D();buildSummary();}};
+  z.onclick=function(){if(b[id]<mx){b[id]++;vv.textContent=b[id];save();rebuild3D();buildSummary();}};
+  p2.appendChild(a);p2.appendChild(vv);p2.appendChild(z);r.appendChild(p2);w.appendChild(r);
+ });
+ var dr=el("div");dr.style.cssText="margin:12px 0 2px";
+ dr.appendChild(el("b","","عدد درفات الباكيه"));
+ var orow=el("div","opts");orow.style.marginTop="8px";
+ [[2,"درفتین (باكيه كبيرة)"],[1,"درفة واحدة (باكيه صغيرة)"]].forEach(function(d){
+  var o=el("div","opt"+(b.doors===d[0]?" on":""),"<b>"+d[1]+"</b><span>"+Math.round(d[0]*DOORW*100)+" سم</span>");
+  o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();b.doors=d[0];save();buildStepsUI();rebuild3D();buildSummary();buildWarn();};
+  orow.appendChild(o);
+ });
+ dr.appendChild(orow);w.appendChild(dr);
 }
 function buildHandlesUI(){
  var w=document.getElementById("oHandles");w.innerHTML="";
@@ -201,6 +252,8 @@ function validate(){
  if(S.product==="dressing"){
   if(S.checks.island&&Math.min(d.a,d.b||999,d.c||999)<240)w.push("جزيرة الأدراج محتاجة ممر حواليها 80 سم على الأقل — ممكن مش تليق في المقاس ده.");
   if(d.d<50)w.push("العمق أقل من 50 سم — مناسب للأرفف بس، مش لعلاقات الهدوم.");
+  var tw=baysTotal(S.bays)*100;
+  if(tw>d.a+1)w.push("عرض الباكيات "+Math.round(tw)+" سم أكبر من طول الحائط "+d.a+" سم — قلل باكيه أو خلي بعضها درفة واحدة.");
  }
  return w;
 }
@@ -215,6 +268,14 @@ function dimText(){
  return DIMS[S.product][S.shape].map(function(d){return d[1]+": "+S.dims[d[0]]+" سم"}).join("، ");
 }
 function partsText(){
+ if(S.product==="dressing"){
+  var bs=S.bays||[],out=[];
+  bs.forEach(function(b,i){
+   var q=[];if(b.shelves)q.push(b.shelves+" أرفف");if(b.drawers)q.push(b.drawers+" أدراج");if(b.rails)q.push(b.rails+" علاقات");
+   out.push("باكيه "+(i+1)+" ("+(b.doors==1?"درفة":"درفتین")+"): "+(q.join("، ")||"فاضية"));
+  });
+  return out.join(" | ");
+ }
  var p=[];
  STEPS[S.product].forEach(function(st){if(S.steps[st[0]]>0)p.push(S.steps[st[0]]+" "+st[1]);});
  CHECKS[S.product].forEach(function(ch){if(S.checks[ch[0]])p.push(ch[1]);});
@@ -229,6 +290,7 @@ function summaryLines(){
   "المقاسات: "+dimText(),
   "خامة الواجهات: "+nameOf(MATS,S.material)+" — اللون: "+nameOf(COLORS,S.color)];
  if(S.product==="kitchen")L.push("سطح العمل: "+nameOf(COUNTERS,S.counter));
+ if(S.product==="dressing")L.push("عدد الباكيات: "+((S.bays||[]).length)+" — إجمالي العرض: "+Math.round(baysTotal(S.bays)*100)+" سم");
  L.push("التقسيمات: "+partsText());
  if(S.product==="dressing"&&S.doors)L.push("الأبواب: "+(S.doors==="glass"?"زجاج شفاف":S.doors==="wood"?"خشب مقفول":"من غير أبواب"));
  L.push("المقابض: "+nameOf(HANDLES,S.handles));
@@ -447,7 +509,8 @@ function M(){ /* material set from state */
   cloth2:new THREE.MeshStandardMaterial({color:0xa8a094,roughness:.95}),
   cloth3:new THREE.MeshStandardMaterial({color:0x6d7a86,roughness:.95}),
   leather:new THREE.MeshStandardMaterial({color:0x5a3a26,roughness:.7}),
-  shoe:new THREE.MeshStandardMaterial({color:0x2b2723,roughness:.6})};
+  shoe:new THREE.MeshStandardMaterial({color:0x2b2723,roughness:.6}),
+  sel:new THREE.MeshBasicMaterial({color:0xd9a441,toneMapped:false})};
  MATC[_mk]=out;return out;
 }
 function nameOfColorHex(id){return woodOf(id)[2];}
@@ -597,15 +660,111 @@ function addDoors(g,len,H,D,mt,kind){
   }
  }
 }
+function doorPanels(g,x0,len,H,D,mt,kind,n){
+ var t=0.018,mat=(kind==="glass")?mt.glass:mt.front,pw=len/n,i;
+ for(i=0;i<n;i++){
+  var px=x0+pw*(i+0.5);
+  bx(g,pw-0.012,H-2*t-0.01,0.02,px,H/2,D/2+0.012,mat);
+  bx(g,0.02,0.16,0.03,px+pw/2-0.09,H/2,D/2+0.03,mt.metal);
+  if(kind==="glass"){
+   bx(g,0.032,H-2*t-0.01,0.032,px-pw/2+0.018,H/2,D/2+0.017,mt.frame);
+   bx(g,0.032,H-2*t-0.01,0.032,px+pw/2-0.018,H/2,D/2+0.017,mt.frame);
+   bx(g,pw-0.008,0.032,0.032,px,H-t-0.022,D/2+0.017,mt.frame);
+   bx(g,pw-0.008,0.032,0.032,px,t+0.022,D/2+0.017,mt.frame);
+   bx(g,pw-0.008,0.028,0.03,px,H/2,D/2+0.017,mt.frame);
+  }
+ }
+}
+function buildBay(g,x0,len,H,D,mt,bay,idx,selected){
+ var t=0.018,c=x0+len/2,iw=len-2*t,i;
+ bx(g,t,H,D,x0+t/2,H/2,0,mt.carc);
+ bx(g,t,H,D,x0+len-t/2,H/2,0,mt.carc);
+ bx(g,len,t,D,c,H-t/2,0,mt.carc);
+ bx(g,len,t,D,c,t/2,0,mt.carc);
+ bx(g,len-0.02,0.09,D-0.05,c,-0.045,-0.02,mt.dark);
+ bx(g,len-0.012,H,0.006,c,H/2,-D/2+0.003,mt.dark);
+ var nd=Math.max(0,bay.drawers|0),ns=Math.max(0,bay.shelves|0),nr=Math.max(0,bay.rails|0);
+ var lastY=0;
+ for(i=0;i<nd;i++){
+  var dy=0.15+i*0.2;
+  if(dy+0.09>H-0.45)break;
+  bx(g,iw-0.02,0.17,0.015,c,dy,D/2-0.02,i%2?mt.front2:mt.front);
+  handlesFor(g,c-(iw-0.02)/2,iw-0.02,dy,D/2-0.005,1,mt);
+  lastY=dy;
+ }
+ var railYs=(nr>=2)?[H-0.6,H-1.2]:[H-0.6];
+ var baseY=nd?Math.min(lastY+0.18,H-0.55):0.10;
+ var shelfTop=nr>0?Math.max(baseY+0.35,railYs[railYs.length-1]-0.30):(H-0.14);
+ for(i=0;i<ns;i++){
+  var sy=baseY+(shelfTop-baseY)*(i+1)/(ns+1);
+  bx(g,iw-0.01,0.016,D-0.04,c,sy,0,mt.carc);
+  if(i%2===0&&nr===0){
+   bx(g,Math.min(0.32,iw-0.14),0.05,0.26,c,sy+0.035,0.03,mt.cloth2);
+   bx(g,Math.min(0.28,iw-0.14),0.05,0.23,c,sy+0.086,0.03,mt.cloth1);
+  }
+ }
+ if(nr>0){
+  var ys=railYs;
+  ys.forEach(function(y){
+   cyl(g,0.012,iw-0.02,c,y,0,mt.metal,Math.PI/2);
+   var nCl=Math.max(2,Math.round(iw/0.12)),cw=(iw-0.1)/nCl,cl=[mt.cloth1,mt.cloth2,mt.cloth3];
+   for(var ci=0;ci<nCl;ci++){
+    var cxp=c-iw/2+0.05+cw*(ci+0.5),ch=0.74+((ci*37+idx*11)%21)/100;
+    bx(g,cw*0.9,0.02,0.03,cxp,y-0.05,0.02,mt.metal);
+    bx(g,cw*0.84,ch,0.055,cxp,y-0.06-ch/2,0.02,cl[ci%3]);
+   }
+   if(S.extras.led)ledBar(g,iw-0.06,c,y-0.03,D/2-0.1,0,mt);
+  });
+  if(nd===0){
+   var nSh=Math.max(1,Math.min(4,Math.floor(iw/0.28)));
+   for(i=0;i<nSh;i++)bx(g,0.2,0.07,0.11,c-iw/2+0.15+i*0.26,0.09,0.05,mt.shoe);
+  }
+ }
+ if(S.extras.led)ledBar(g,len-0.09,c,H-0.08,D/2-0.09,0,mt);
+ if(S.doors==="glass"||S.doors==="wood")doorPanels(g,x0,len,H,D,mt,S.doors,Math.max(1,bay.doors|0));
+ if(selected){
+  var tw=0.024,zf=D/2+0.03;
+  bx(g,len,tw,tw,c,H-t,zf,mt.sel);
+  bx(g,len,tw,tw,c,t+0.02,zf,mt.sel);
+  bx(g,tw,H-2*t,tw,x0+t/2+0.006,H/2,zf,mt.sel);
+  bx(g,tw,H-2*t,tw,x0+len-t/2-0.006,H/2,zf,mt.sel);
+ }
+}
+function buildRun(g,bays,H,D,mt,limit,selIdx,tag){
+ var x=0,i;
+ for(i=0;i<bays.length;i++){
+  var w=bayW(bays[i]);
+  if(limit&&x+w>limit+0.02)break;
+  var bg=new THREE.Group();
+  buildBay(bg,0,w,H,D,mt,bays[i],i,i===selIdx);
+  bg.position.set(x,0,0);
+  if(tag)bg.userData.bayIndex=i;
+  g.add(bg);x+=w;
+ }
+ if(limit&&limit-x>0.38){
+  var fg=new THREE.Group();
+  buildBay(fg,0,limit-x,H,D,mt,{doors:1,shelves:2,drawers:0,rails:1},98,false);
+  fg.position.set(x,0,0);g.add(fg);x=limit;
+ }
+ return x;
+}
 function buildDressing(g,mt){
  var H=2.4,D=S.dims.d/100;
- var a=S.dims.a/100,b=(S.dims.b||240)/100,c=(S.dims.c||240)/100,rails=S.steps.rails;
- var uA=openUnit(a,H,D,mt,rails);addDoors(uA,a,H,D,mt,S.doors);uA.position.set(-a/2,0,-D/2);g.add(uA);
+ var bays=(S.bays&&S.bays.length)?S.bays:[defBay(),defBay(),defBay()];
+ var a=baysTotal(bays)||S.dims.a/100;
+ var b=(S.dims.b||240)/100,c=(S.dims.c||240)/100;
+ var uA=new THREE.Group();
+ buildRun(uA,bays,H,D,mt,0,S.selBay,true);
+ uA.position.set(-a/2,0,-D/2);g.add(uA);
  if(S.shape==="L"||S.shape==="U"){
-  var uB=openUnit(b,H,D,mt,rails);addDoors(uB,b,H,D,mt,S.doors);uB.rotation.y=-Math.PI/2;uB.position.set(a/2-D/2,0,0.001);g.add(uB);
+  var uB=new THREE.Group();
+  buildRun(uB,bays,H,D,mt,b,-1,false);
+  uB.rotation.y=-Math.PI/2;uB.position.set(a/2-D/2,0,0.001);g.add(uB);
  }
  if(S.shape==="U"){
-  var uC=openUnit(c,H,D,mt,rails);addDoors(uC,c,H,D,mt,S.doors);uC.rotation.y=Math.PI;uC.position.set(a/2-D,0,b+0.001);g.add(uC);
+  var uC=new THREE.Group();
+  buildRun(uC,bays,H,D,mt,c,-1,false);
+  uC.rotation.y=Math.PI;uC.position.set(a/2-D,0,b+0.001);g.add(uC);
  }
  if(S.checks.island&&Math.min(a,S.shape==="U"?b:(b||999))>=2.4){
   bx(g,1.0,0.85,0.5,0,0.425,Math.max(0.6,b*0.3),mt.carc);
@@ -684,7 +843,8 @@ function resize(){
 window.addEventListener("resize",resize);
 /* orbit */
 var pts={};
-canvas.addEventListener("pointerdown",function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+var tapS={};
+canvas.addEventListener("pointerdown",function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};tapS[e.pointerId]={x:e.clientX,y:e.clientY,t:Date.now()};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener("pointermove",function(e){
  if(!pts[e.pointerId])return;
  var keys=Object.keys(pts);
@@ -702,9 +862,32 @@ canvas.addEventListener("pointermove",function(e){
  }
  pts[e.pointerId]={x:e.clientX,y:e.clientY};
 });
-canvas.addEventListener("pointerup",function(e){delete pts[e.pointerId];});
+canvas.addEventListener("pointerup",function(e){
+ delete pts[e.pointerId];
+ var st=tapS[e.pointerId];delete tapS[e.pointerId];
+ if(st&&S.product==="dressing"){
+  var mv=Math.hypot(e.clientX-st.x,e.clientY-st.y);
+  if(mv<9&&Date.now()-st.t<800){
+   var bi=pickBay(e.clientX,e.clientY);
+   if(bi!=null&&bi!==98){if(bi!==S.selBay){S.selBay=bi;save();}buildStepsUI();rebuild3D();buildSummary();}
+  }
+ }
+});
 canvas.addEventListener("pointercancel",function(e){delete pts[e.pointerId];});
 canvas.addEventListener("wheel",function(e){e.preventDefault();dist=Math.max(fitDist*0.55,Math.min(14,dist*(1+e.deltaY*0.001)));},{passive:false});
+var rayP=new THREE.Raycaster(),rayV=new THREE.Vector2();
+function pickBay(cx,cy){
+ if(!model)return null;
+ var r=canvas.getBoundingClientRect();
+ rayV.x=((cx-r.left)/r.width)*2-1;rayV.y=-((cy-r.top)/r.height)*2+1;
+ rayP.setFromCamera(rayV,camera);
+ var hits=rayP.intersectObjects(model.children,true);
+ for(var i=0;i<hits.length;i++){
+  var o=hits[i].object;
+  while(o){if(o.userData&&o.userData.bayIndex!==undefined)return o.userData.bayIndex;o=o.parent;}
+ }
+ return null;
+}
 function loop(){
  requestAnimationFrame(loop);
  if(spin)yaw+=0.006;
