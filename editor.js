@@ -491,10 +491,17 @@
       scene.add(wallMesh);
     }
     var hasUppers = units.some(function (u) { return (u.y || 0) > 0; });
-    ty = hasUppers ? 0.95 : 0.45;
+    var maxH = 0.9, maxD2 = 0.6;
+    units.forEach(function (u) {
+      if (u.cat === "panel") return;
+      var hh = ((u.h || 0) + (u.y || 0)) / 1000, dd = (u.d || 0) / 1000;
+      if (hh > maxH) maxH = hh;
+      if (dd > maxD2) maxD2 = dd;
+    });
+    ty = hasUppers ? 0.95 : Math.max(0.4, Math.min(0.85, maxH * 0.5));
     var wpx = canvas.clientWidth || 390, hpx = canvas.clientHeight || 700;
     var tanV = Math.tan(21 * Math.PI / 180), tanH = tanV * (wpx / Math.max(1, hpx));
-    var halfW = totalW / 2 + 0.25, halfH = hasUppers ? 1.25 : 0.65;
+    var halfW = totalW / 2 + 0.3, halfH = Math.max(0.6, maxH * 0.62) + maxD2 * 0.35;
     var need = Math.max(halfW / Math.max(0.05, tanH), halfH / tanV) * 1.12;
     if (!userZoomed) dist = Math.max(2.2, need);
     document.getElementById("emptyState").hidden = units.length > 0;
