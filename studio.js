@@ -61,14 +61,14 @@ var EXTRAS=[["led","إضاءة LED مخفية"],["softclose","مفصلات وس�
 
 /* ---------- state ---------- */
 function defState(){return {product:"kitchen",shape:"L",dims:{a:300,b:220,c:260,w:240,h:260,d:60},
- material:"hpl",color:"offwhite",counter:"granite",
+ material:"hpl",color:"walnut",counter:"granite",
  steps:{shelves:3,drawers:3,rails:2},
  checks:{uppers:true,tall:false,island:false,glass:false,shoes:false,mirror:false,backdrop:true,ledtv:true},
  handles:"bar",doors:"none",extras:{led:true,softclose:true,glassEx:false}};}
 var S=defState(),REF=null;
 try{var sv=JSON.parse(localStorage.getItem("td3d")||"null");if(sv&&sv.S){S=sv.S;REF=sv.ref;}}catch(e){}
 if(!PRODUCTS[S.product]||!PRODUCTS[S.product].shapes[S.shape]){var _d=defState();S.product=_d.product;S.shape=_d.shape;S.dims=_d.dims;}
-if(!COLORS.filter(function(c){return c[0]===S.color;}).length)S.color="oak";
+if(!COLORS.filter(function(c){return c[0]===S.color;}).length)S.color="walnut";
 if(!REF)REF="TD-"+Date.now().toString(36).toUpperCase().slice(-5);
 var saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem("td3d",JSON.stringify({S:S,ref:REF}));document.getElementById("savedNote").style.display="block";}catch(e){}},400);}
@@ -279,15 +279,18 @@ function shadeHex(hex,f){
  var r=Math.round(parseInt(h.slice(0,2),16)*f),g=Math.round(parseInt(h.slice(2,4),16)*f),b=Math.round(parseInt(h.slice(4,6),16)*f);
  return "#"+("0"+r.toString(16)).slice(-2)+("0"+g.toString(16)).slice(-2)+("0"+b.toString(16)).slice(-2);
 }
+var DEEPF={walnut:.40,teak:.48,wenge:.34,oak:.56,beech:.52,ash:.62};
+var GRAINB={walnut:1.6,teak:1.35,wenge:1.45,oak:1.2,beech:1.2,ash:1.1};
 function woodOf(id){
  var w=null;
  for(var i=0;i<COLORS.length;i++)if(COLORS[i][0]===id){w=COLORS[i];break;}
  if(!w)w=COLORS[0];
- if(!w[3])w=[w[0],w[1],w[2],shadeHex(w[2],0.58)];
+ if(!w[3])w=[w[0],w[1],w[2],shadeHex(w[2],DEEPF[w[0]]||0.58)];
  return w;
 }
-function grainCanvas(base,dark,seed,size){
+function grainCanvas(base,dark,seed,size,bo){
  var N=size||256,c=document.createElement("canvas");c.width=c.height=N;
+ var bo=bo||1.15;
  var g=c.getContext("2d"),rnd=mulberry(seed||7);
  g.fillStyle=base;g.fillRect(0,0,N,N);
  for(var b=0;b<12;b++){
@@ -302,12 +305,12 @@ function grainCanvas(base,dark,seed,size){
   var x=rnd()*N,y=0,xx=x;
   g.beginPath();g.moveTo(xx,0);
   while(y<N){y+=9+rnd()*26;xx+=(rnd()-.5)*4.5;g.lineTo(xx,y);}
-  g.strokeStyle=dark;g.globalAlpha=0.05+rnd()*0.15;g.lineWidth=0.5+rnd()*1.9;g.stroke();
+  g.strokeStyle=dark;g.globalAlpha=(0.05+rnd()*0.15)*bo;g.lineWidth=0.5+rnd()*1.9;g.stroke();
  }
  g.globalAlpha=1;
  for(var k=0;k<1400;k++){
   g.fillStyle=rnd()>.5?dark:"#ffffff";
-  g.globalAlpha=0.02+rnd()*0.05;
+  g.globalAlpha=(0.02+rnd()*0.05)*bo;
   g.fillRect(rnd()*N,rnd()*N,1+rnd()*1.6,2+rnd()*6);
  }
  g.globalAlpha=1;
@@ -317,7 +320,7 @@ var TEXC={},SWC={};
 function woodTex(id){
  if(TEXC[id])return TEXC[id];
  var w=woodOf(id);
- var cv=grainCanvas(w[2],w[3],w[0].length*97+13,256);
+ var cv=grainCanvas(w[2],w[3],w[0].length*97+13,256,GRAINB[w[0]]);
  var t=new THREE.CanvasTexture(cv);
  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4.4,4.4);
  if(THREE.sRGBEncoding)t.encoding=THREE.sRGBEncoding;
@@ -326,7 +329,7 @@ function woodTex(id){
 function woodSwatch(id){
  if(SWC[id])return SWC[id];
  var w=woodOf(id);
- SWC[id]=grainCanvas(w[2],w[3],w[0].length*97+13,96).toDataURL("image/jpeg",0.82);
+ SWC[id]=grainCanvas(w[2],w[3],w[0].length*97+13,96,GRAINB[w[0]]).toDataURL("image/jpeg",0.82);
  return SWC[id];
 }
 
@@ -359,7 +362,7 @@ var MAPC={};
 function woodMaps(id){
  if(MAPC[id])return MAPC[id];
  var w=woodOf(id),seed=w[0].length*97+13;
- var base=grainCanvas(w[2],w[3],seed,256);
+ var base=grainCanvas(w[2],w[3],seed,256,GRAINB[w[0]]);
  var nm=normalFromCanvas(base,2.2,128);
  var rg=roughFromCanvas(base,0.32,0.62,128);
  var o={};
