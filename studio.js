@@ -78,7 +78,7 @@ function buildProductUI(){
   var o=el("div","opt"+(S.product===p?" on":""),"<b>"+PRODUCTS[p].name+"</b>");
   o.onclick=function(){S.product=p;S.shape=Object.keys(PRODUCTS[p].shapes)[0];
    if(p==="kitchen"){S.shape="L";} if(p==="dressing"){S.shape="U";}
-   var V={kitchen:[-0.75,0.42],dressing:[-1.15,0.55]};
+   var V={kitchen:[-0.75,0.38],dressing:[-1.15,0.40]};
    yaw=V[p][0];pitch=V[p][1];
    save();rebuildAll();};
   w.appendChild(o);
@@ -242,7 +242,7 @@ function buildSummary(){
 
 /* ---------- 3D ---------- */
 var renderer,scene,camera,model=null;
-var yaw=-0.75,pitch=0.42,dist=4.5,fitDist=4.5,target=new THREE.Vector3(0,0.9,0),spin=false;
+var yaw=-0.75,pitch=0.38,dist=4.5,fitDist=4.5,target=new THREE.Vector3(0,0.9,0),spin=false;
 var canvas=document.getElementById("cv");
 renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -250,12 +250,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 scene=new THREE.Scene();
 scene.background=new THREE.Color(0xf7f1e4);
 camera=new THREE.PerspectiveCamera(42,1,0.05,100);
-var hemi=new THREE.HemisphereLight(0xfff6e6,0x8a7a63,0.75);scene.add(hemi);
+var hemi=new THREE.HemisphereLight(0xfff6e6,0x9a8a72,0.9);scene.add(hemi);
+scene.add(new THREE.AmbientLight(0xffffff,0.14));
 var dir=new THREE.DirectionalLight(0xfff2dd,0.95);dir.position.set(3,6,4);dir.castShadow=true;
 dir.shadow.mapSize.set(1024,1024);dir.shadow.camera.left=-5;dir.shadow.camera.right=5;dir.shadow.camera.top=5;dir.shadow.camera.bottom=-5;
 scene.add(dir);
 var dir2=new THREE.DirectionalLight(0xdde6ff,0.3);dir2.position.set(-4,3,-3);scene.add(dir2);
-var ground=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshStandardMaterial({color:0xe9e0cd,roughness:.95}));
+var ground=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshStandardMaterial({color:0xe0d5c0,roughness:.95}));
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 
 function M(){ /* material set from state */
@@ -439,17 +440,17 @@ function fitCamera(){
  var hf=Math.atan(Math.tan(vf/2)*asp);
  var wid=Math.max(s.x,s.z), hei=s.y, dep=s.z;
  var dw=(wid/2)/Math.tan(hf), dh=(hei/2)/Math.tan(vf/2);
- dist=Math.max(2.2, Math.max(dw,dh)*1.45 + dep*0.45);
+ dist=Math.max(1.6, Math.max(dw,dh)*1.06 + dep*0.25);
  fitDist=dist;
  /* guarantee nothing is cropped: pull the camera back until every corner of the
     unit projects inside the canvas with a small margin (L/U kitchens are wide) */
  try{
   var W=(canvas&&canvas.clientWidth)||0, H=(canvas&&canvas.clientHeight)||0;
   if(W>0&&H>0){
-   for(var guard=0;guard<14;guard++){
+   for(var guard=0;guard<24;guard++){
     placeCam();camera.updateMatrixWorld(true);
-    if(bboxFits(bb,W,H,8))break;
-    dist*=1.07;
+    if(bboxFits(bb,W,H,6))break;
+    dist*=1.05;
    }
   }
  }catch(e){}
