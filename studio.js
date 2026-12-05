@@ -407,8 +407,8 @@ function glowTex(){
 function ledBar(g,len,x,y,z,ry,mt){
  var m=bx(g,len,0.034,0.034,0,0,0,mt.led);m.position.set(x,y,z);if(ry)m.rotation.y=ry;
  if(!ry){
-  var q=new THREE.Mesh(new THREE.PlaneGeometry(len+0.06,0.3),
-   new THREE.MeshBasicMaterial({map:glowTex(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.95,toneMapped:false}));
+  var q=new THREE.Mesh(new THREE.PlaneGeometry(len+0.06,0.42),
+   new THREE.MeshBasicMaterial({map:glowTex(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.8,toneMapped:false}));
   q.rotation.x=-Math.PI/2;q.position.set(x,y-0.075,z+0.01);g.add(q);
  }
  return m;
@@ -618,16 +618,16 @@ function rebuild3D(){
  else buildKitchen(model,mt);
  scene.add(model);
  var dress=S.product==="dressing";
- fillL.intensity=dress?1.6:0;
- hemi.intensity=dress?0.55:0.22;
+ fillL.intensity=dress?0.85:0;
+ hemi.intensity=dress?0.4:0.22;
  if(dress){
   var da=S.dims.a/100;
-  ledA.position.set(-da/4,1.5,0.28);ledA.distance=3.6;ledA.intensity=S.extras.led?0.8:0;
-  ledB.position.set(da/4,1.5,0.28);ledB.distance=3.6;ledB.intensity=S.extras.led?0.8:0;
+  ledA.position.set(-da/4,1.5,0.28);ledA.distance=3.6;ledA.intensity=S.extras.led?0.65:0;
+  ledB.position.set(da/4,1.5,0.28);ledB.distance=3.6;ledB.intensity=S.extras.led?0.65:0;
  }else{
   var ka=S.dims.a/100,kb=(S.dims.b||220)/100;
-  ledA.position.set(ka/2,1.34,0.02);ledA.distance=2.1;ledA.intensity=S.extras.led?0.45:0;
-  ledB.position.set(ka-0.45,1.34,kb/2);ledB.distance=2.1;ledB.intensity=(S.extras.led&&S.shape!=="I")?0.45:0;
+  ledA.position.set(ka/2,1.34,0.02);ledA.distance=2.7;ledA.intensity=S.extras.led?0.3:0;
+  ledB.position.set(ka-0.45,1.34,kb/2);ledB.distance=2.7;ledB.intensity=(S.extras.led&&S.shape!=="I")?0.3:0;
  }
  try{var bb0=new THREE.Box3().setFromObject(model),sz=bb0.getSize(new THREE.Vector3()),ct=bb0.getCenter(new THREE.Vector3());
   contact.position.set(ct.x,0.002,ct.z);contact.scale.set(Math.max(sz.x,1.6)*1.02,Math.max(sz.z,1.6)*1.02,1);}catch(e){}
