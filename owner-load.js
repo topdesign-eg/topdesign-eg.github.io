@@ -1,23 +1,39 @@
 /* توب ديزاين — صور المالك المرفوعة من لوحة التحكم
-   بتقرا العناصر من سكربت جوجل وبتضيفها جوه الأقسام على الموقع. */
+   بتقرا العناصر من سكربت جوجل وبتضيفها جوه الأقسام بنفس شكل كروت الموقع. */
 (function () {
   var W = 'https://td-proxy.muhammadalsadiqibrahim.workers.dev/';
-  var WA = 'https://wa.me/201017265996?text=' + encodeURIComponent('عايز تفاصيل عن الشغل ده');
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-    });
+  function waLink(title) {
+    return 'https://wa.me/201017265996?text=' +
+      encodeURIComponent('عايز تفاصيل عن: ' + (title || 'الشغل ده'));
   }
 
-  function card(it) {
-    var f = document.createElement('figure');
-    f.className = 'card own-card';
+  function makeCard(it, grid) {
+    var base = grid.querySelector('.card');
+    var f;
+    if (base) {
+      f = base.cloneNode(true);
+    } else {
+      f = document.createElement('article');
+      f.className = 'card';
+      f.innerHTML = '<div class="ph"><span class="tag real">شغل منفذ</span><img></div>' +
+        '<div class="t"><b></b><span class="c"></span><a class="wbtn" target="_blank" rel="noopener"></a></div>';
+    }
+    f.removeAttribute('data-rid');
     f.setAttribute('data-own', it.id);
-    f.innerHTML =
-      '<img loading="lazy" decoding="async" alt="' + esc(it.title || 'شغل توب ديزاين') + '" src="' + esc(it.src) + '">' +
-      '<figcaption><b>' + esc(it.title || 'شغل منفذ') + '</b>' +
-      '<a class="wbtn" target="_blank" rel="noopener" href="' + WA + '">اطلب تفاصيل</a></figcaption>';
+
+    var img = f.querySelector('img');
+    if (img) {
+      img.removeAttribute('srcset');
+      img.setAttribute('src', it.src);
+      img.setAttribute('alt', (it.title || 'شغل توب ديزاين') + ' — شغل منفذ من توب ديزاين');
+    }
+    var b = f.querySelector('.t b');
+    if (b) b.textContent = it.title || 'شغل منفذ';
+    var c = f.querySelector('.t .c');
+    if (c) c.textContent = 'من ورشة توب ديزاين';
+    var a = f.querySelector('.wbtn');
+    if (a) a.setAttribute('href', waLink(it.title));
     return f;
   }
 
@@ -26,7 +42,7 @@
     if (!el || !list.length) return;
     list.forEach(function (it) {
       if (document.querySelector('[data-own="' + it.id + '"]')) return;
-      el.appendChild(card(it));
+      el.appendChild(makeCard(it, el));
     });
   }
 
@@ -46,7 +62,6 @@
   }
 
   function start() {
-    // بنستنى لحد ما app.js يرسم الشبكات
     var tries = 0;
     (function wait() {
       var g = document.getElementById('realGrid') || document.getElementById('wsGrid');
