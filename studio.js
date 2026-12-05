@@ -503,6 +503,7 @@ function buildTV(g,mt){
  }
 }
 function rebuild3D(){
+ try{resize();}catch(e){}
  if(model){scene.remove(model);model.traverse(function(o){if(o.geometry)o.geometry.dispose();});}
  model=new THREE.Group();
  var mt=M();
@@ -517,8 +518,13 @@ function fitCamera(){
  var bb=new THREE.Box3().setFromObject(model);
  var c=bb.getCenter(new THREE.Vector3()),s=bb.getSize(new THREE.Vector3());
  target.copy(c);
- var m=Math.max(s.x,s.y,s.z);
- dist=Math.max(2.4,m*1.8);
+ /* fit the whole unit inside the frame at any width (390px phones included) */
+ var asp=(camera&&camera.aspect)||1;
+ var vf=(camera?camera.fov:42)*Math.PI/180;
+ var hf=Math.atan(Math.tan(vf/2)*asp);
+ var wid=Math.max(s.x,s.z), hei=s.y, dep=s.z;
+ var dw=(wid/2)/Math.tan(hf), dh=(hei/2)/Math.tan(vf/2);
+ dist=Math.max(2.2, Math.max(dw,dh)*1.45 + dep*0.45);
 }
 function placeCam(){
  var cp=Math.cos(pitch),sp=Math.sin(pitch);
