@@ -239,6 +239,16 @@ details[open] summary::after{content:"\2303"}
         }
       } else {
         var mat=(S.front==="glass")?M.glass:M.wood;
+        if(S.front==="glass"){
+          for(var gs=1;gs<=S.sh;gs++){
+            var gy=(H/(S.sh+1))*gs;
+            box(insW-0.03,0.02,D-0.08,M.inner,x,gy,0);
+          }
+          for(var gd=1;gd<=S.dr;gd++){
+            var gdh=0.18, gy0=0.06+(gd-1)*(gdh+0.03);
+            box(insW-0.05,gdh,0.02,M.inner,x,gy0+gdh/2,D/2-0.06);
+          }
+        }
         box(insW,insH,0.03,mat,x,H/2,D/2+0.015);
         if(S.front==="glass"){box(insW,0.03,0.05,M.frame,x,H-0.03,D/2+0.02);box(insW,0.03,0.05,M.frame,x,0.03,D/2+0.02)}
         box(0.02,0.16,0.03,M.frame,x+insW/2-0.06,H/2,D/2+0.05);
