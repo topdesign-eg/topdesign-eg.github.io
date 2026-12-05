@@ -286,7 +286,7 @@ function M(){ /* material set from state */
   counter:new THREE.MeshStandardMaterial({color:cHex,roughness:.25}),
   metal:new THREE.MeshStandardMaterial({color:0xb9b2a6,roughness:.35,metalness:.8}),
   black:new THREE.MeshStandardMaterial({color:0x14120f,roughness:.3}),
-  glass:new THREE.MeshStandardMaterial({color:0xcfe0e8,roughness:.1,metalness:.2,transparent:true,opacity:.45}),
+  glass:new THREE.MeshStandardMaterial({color:0xdfeef2,roughness:.05,metalness:.1,transparent:true,opacity:.2}),
   led:new THREE.MeshBasicMaterial({color:0xffe6ad}),
   dark:new THREE.MeshStandardMaterial({color:new THREE.Color(hex).multiplyScalar(.5),roughness:.6})};
 }
