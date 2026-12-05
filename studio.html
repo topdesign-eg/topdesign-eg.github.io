@@ -30,8 +30,6 @@ body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:
 .viewer{position:sticky;top:var(--hh,62px);z-index:29;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 26px -14px rgba(122,92,46,.55),0 8px 30px #7a5c2e14;margin:12px 0}
 #cv{display:block;width:100%;height:340px;touch-action:none;background:linear-gradient(#fdfbf6,#f3ecdd)}
 .vhint{text-align:center;font-size:12px;color:var(--ink2);padding:6px 10px 10px}
-.vrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px 12px}
-.vrow .btn{padding:7px 14px;font-size:13px}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
 .sec h2{font-size:18px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 .sec h2 .n{background:var(--gold);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
@@ -94,11 +92,9 @@ body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:
 .stepnav .dots i.done{background:#cbb27e}
 body{padding-bottom:20px}
 body.kbd #cv{height:110px}
-body.kbd .vhint,body.kbd .vrow{display:none}
+body.kbd .vhint{display:none}
 html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
 @media(max-width:479px){.dims{grid-template-columns:1fr}}
-.vtgl{position:absolute;top:10px;left:10px;z-index:5;background:#fffffff0;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink2)}
-.viewer.mini #cv,.viewer.mini .vhint,.viewer.mini .vrow{display:none}
 @media(max-width:719px){#cv{height:190px}.opt{min-height:64px;padding:16px 10px}.opt b{font-size:16px}.stp button{width:44px;height:44px}.sw{width:64px}.sw i{width:52px;height:52px}.chk{min-height:56px;padding:14px}.chk b{font-size:14px}.dim .val{font-size:15px;padding:8px 6px}.dim input[type=range]{height:28px}}
 </style>
 </head>
@@ -116,15 +112,8 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
   <div class="disc" style="display:block;text-align:center;margin-top:10px">تصميم مبدئي للمعاينة، مش رسومات تصنيع — التنفيذ بيبدأ بعد اعتماد مهندس توب ديزاين ومعاينة المكان</div>
 
   <div class="viewer" id="viewerBox">
-    <button class="vtgl" id="vTgl" type="button">طي المعاينة</button>
     <canvas id="cv"></canvas>
     <div class="vhint">اسحب عشان تلف التصميم · قرّب وبعّد بإيديك أو بالعجلة</div>
-    <div class="vrow">
-      <button class="btn ghost" id="angF">واجهة</button>
-      <button class="btn ghost" id="angS">جانبي</button>
-      <button class="btn ghost" id="angT">من فوق</button>
-      <button class="btn ghost" id="spinBtn">تدوير تلقائي</button>
-    </div>
   </div>
 
   <div class="sec"><h2><span class="n">1</span> نوع المنتج</h2><div class="opts" id="oProduct"></div></div>
@@ -175,11 +164,10 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
 
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="studio.js?v=20261205p"></script>
+<script src="studio.js?v=20261205q"></script>
 <script>
 (function(){
  var viewer=document.getElementById('viewerBox');
- var vt=document.getElementById('vTgl');
  var head=document.querySelector('.top');
  function setHH(){if(head){document.documentElement.style.setProperty('--hh',head.offsetHeight+'px');}}
  setHH();window.addEventListener('resize',setHH);window.addEventListener('load',setHH);
@@ -191,10 +179,6 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
  }
  if(vv){vv.addEventListener('resize',kbdCheck);vv.addEventListener('scroll',kbdCheck);}
  window.addEventListener('resize',kbdCheck);
- vt.onclick=function(){
-  viewer.classList.toggle('mini');
-  vt.textContent=viewer.classList.contains('mini')?'عرض المعاينة 3D':'طي المعاينة';
- };
  // اختيار المنتج: يبني كل خصائصه تحت المعاينة الثابتة ويرجع لفوق الخصائص
  document.addEventListener('click',function(ev){
   var o=ev.target.closest?ev.target.closest('#oProduct .opt'):null;
