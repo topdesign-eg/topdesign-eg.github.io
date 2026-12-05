@@ -281,6 +281,7 @@ function shadeHex(hex,f){
 }
 var DEEPF={walnut:.40,teak:.48,wenge:.34,oak:.56,beech:.52,ash:.62};
 var GRAINB={walnut:1.6,teak:1.35,wenge:1.45,oak:1.2,beech:1.2,ash:1.1};
+var FRONTT={walnut:0xe4d5c2,wenge:0xf0e8de,teak:0xf0e4d6};
 function woodOf(id){
  var w=null;
  for(var i=0;i<COLORS.length;i++)if(COLORS[i][0]===id){w=COLORS[i];break;}
@@ -428,7 +429,8 @@ function M(){ /* material set from state */
   return new THREE.MeshStandardMaterial({map:t2,normalMap:n2,roughnessMap:r2,normalScale:new THREE.Vector2(.5,.5),
    color:mul,roughness:roughK||rough,metalness:S.material==="acrylic"?.1:.03,envMapIntensity:.45});
  }
- var front=woodMat(0xffffff,0),front2=woodMat(0xffffff,.37),carc=woodMat(0xb3a48c,.19,.78);
+ var wt=FRONTT[w[0]]||0xffffff;
+ var front=woodMat(wt,0),front2=woodMat(wt,.37),carc=woodMat(0xb3a48c,.19,.78);
  var cHex="1f1d1b";for(var ci=0;ci<COUNTERS.length;ci++)if(COUNTERS[ci][0]===S.counter)cHex=COUNTERS[ci][2].slice(1);
  cHex=parseInt(cHex,16);
  var out={front:front,front2:front2,carc:carc,
