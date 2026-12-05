@@ -799,9 +799,9 @@ function wireRoomUI(){
  var px=document.getElementById("posX");if(px)px.oninput=function(){roomPosX=(+this.value||50)/100;redraw();};
  var py=document.getElementById("posY");if(py)py.oninput=function(){roomPosY=(+this.value||88)/100;redraw();};
  var d=document.getElementById("dlRoom");
- if(d)d.onclick=function(){document.getElementById("dlSheet").style.display="none";exportSet(true);};
+ if(d)d.onclick=function(){document.getElementById("dlSheet").style.display="none";window.TDROOM.export(true);};
  var p=document.getElementById("dlPlain");
- if(p)p.onclick=function(){document.getElementById("dlSheet").style.display="none";exportSet(false);};
+ if(p)p.onclick=function(){document.getElementById("dlSheet").style.display="none";window.TDROOM.export(false);};
  var c=document.getElementById("dlCancel");
  if(c)c.onclick=function(){document.getElementById("dlSheet").style.display="none";};
 }
