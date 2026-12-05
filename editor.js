@@ -38,8 +38,8 @@
     { id: "tower", g: "مطبخ أرضي", ic: "🔥", name: "برج فرن طويل", w: 600, h: 2100, d: 570, doors: 1, shelves: 2, drawers: 1, plinth: 100 },
     { id: "washer", g: "مطبخ أرضي", ic: "🧺", name: "وحدة غسالة", w: 650, h: 850, d: 600, doors: 0, shelves: 1, plinth: 0 },
     { id: "base-open", g: "مطبخ أرضي", ic: "📦", name: "وحدة أرضية مفتوحة أرفف", w: 800, h: 900, d: 570, doors: 0, shelves: 3, plinth: 100 },
-    { id: "corner-r", g: "مطبخ أرضي", ic: "📐", name: "ركنة مطبخ يمين", w: 900, h: 900, d: 570, doors: 2, shelves: 1, plinth: 100, wing: 600 },
-    { id: "corner-l", g: "مطبخ أرضي", ic: "📐", name: "ركنة مطبخ شمال", w: 900, h: 900, d: 570, doors: 2, shelves: 1, plinth: 100, wing: 600 },
+    { id: "corner-r", g: "مطبخ أرضي", ic: "📐", name: "ركنة مطبخ يمين", w: 900, h: 900, d: 570, doors: 2, shelves: 1, plinth: 100, wing: 1400 },
+    { id: "corner-l", g: "مطبخ أرضي", ic: "📐", name: "ركنة مطبخ شمال", w: 900, h: 900, d: 570, doors: 2, shelves: 1, plinth: 100, wing: 1400 },
     { id: "upper", g: "مطبخ علوي", ic: "📦", name: "دولاب علوي", w: 800, h: 720, d: 320, doors: 2, shelves: 1, y: 1400 },
     { id: "corner-up", g: "مطبخ علوي", ic: "📐", name: "ركنة علوية L", w: 600, h: 720, d: 320, doors: 2, shelves: 1, y: 1400, wing: 600 },
     { id: "trays", g: "مطبخ علوي", ic: "🍽️", name: "صفاية / مطبقية", w: 800, h: 720, d: 300, doors: 0, shelves: 2, y: 1400 },
@@ -253,9 +253,10 @@
   function isDesk(u) { return u.cat === "desk" || u.cat === "desk-drw" || u.cat === "desk-shelf"; }
   function isFurniture(u) { return isBed(u) || isTable(u) || isStool(u) || isDesk(u); }
   function isCorner(u) { return u.cat === "corner" || u.cat === "corner-up" || u.cat === "corner-r" || u.cat === "corner-l"; }
+  function bayTotal(u) { return Math.max(200, Math.max(300, (+u.wing) || 900) - (u.d || 570)); }
   function ensureBays(u) {
     if (!isCorner(u)) return null;
-    var wing = Math.max(300, (+u.wing) || 900);
+    var wing = bayTotal(u);
     if (!u.bays || !u.bays.length) {
       u.bays = [{ len: wing, doors: u.doors || 0, shelves: u.shelves || 0, drawers: u.drawers || 0, rails: 0 }];
     }
@@ -417,7 +418,7 @@
       if (isCorner(u)) {
         var W2 = Math.max(D + 0.1, ((+u.wing) || 900) / 1000);
         var b3 = baysOf(u), sumLen = b3.reduce(function (s2, b) { return s2 + b.len; }, 0) / 1000;
-        var sc = sumLen > 0 ? W2 / sumLen : 1, zc0 = -D / 2, sgn = (u.cat === "corner-l") ? -1 : 1;
+        var sc = 1, zc0 = D / 2, sgn = (u.cat === "corner-l") ? -1 : 1;
         var xw = sgn * (-W / 2 + D / 2), fx = sgn * (-W / 2 + D + T / 2 + 0.001);
         b3.forEach(function (b) {
           var L = Math.max(0.15, (b.len / 1000) * sc), zc = zc0 + L / 2;
@@ -730,17 +731,17 @@
             else bArr[i2][k2] = Math.max(0, Math.min(8, v2));
           });
           var sSum = bArr.reduce(function (s2, b) { return s2 + b.len; }, 0);
-          if (sSum >= 300 && sSum <= 4000) u.wing = sSum;
+          if (sSum >= 200 && sSum <= 4000) u.wing = sSum + (u.d || 570);
         }
         var pbn = document.getElementById("pBayN"), needRerender = false;
         if (pbn && bArr) {
           var want = Math.max(1, Math.min(6, +pbn.value | 0));
           if (want !== bArr.length) {
-            var oldB = bArr.slice(), even = Math.round(((u.wing || 900) / want) / 10) * 10, nb2 = [], qi;
+            var oldB = bArr.slice(), even = Math.round((bayTotal(u) / want) / 10) * 10, nb2 = [], qi;
             for (qi = 0; qi < want; qi++) {
               nb2.push({ len: even, doors: oldB[qi] ? oldB[qi].doors : 0, shelves: oldB[qi] ? oldB[qi].shelves : 0, drawers: oldB[qi] ? oldB[qi].drawers : 0, rails: oldB[qi] ? oldB[qi].rails : 0 });
             }
-            nb2[want - 1].len = Math.max(200, even + ((u.wing || 900) - even * want));
+            nb2[want - 1].len = Math.max(200, even + (bayTotal(u) - even * want));
             u.bays = nb2; needRerender = true;
           }
         }
