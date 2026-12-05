@@ -227,32 +227,33 @@ details[open] summary::after{content:"\2303"}
         box(W,0.9,0.08,M.wood,x,0.45,-(D/2)+0.04);
         continue;
       }
-      box(W,H,D,M.body,x,H/2,0);
-      var insW=Math.max(W-0.06,0.1), insH=Math.max(H-0.06,0.1);
-      if(S.front==="open"){
-        for(var s=1;s<=S.sh;s++){
-          var yy=(H/(S.sh+1))*s;
-          box(insW-0.02,0.025,D-0.06,M.shelf,x,yy,0.01);
-        }
-        for(var dr=1;dr<=S.dr;dr++){
-          var dh=0.18, y0=0.06+(dr-1)*(dh+0.03);
-          box(insW-0.04,dh,0.02,M.shelf,x,y0+dh/2,D/2-0.02);
-        }
-      } else {
-        var mat=(S.front==="glass")?M.glass:M.wood;
+      var T=0.02, backZ=-D/2+T/2, shelfZ=T/2, innerD=D-T-0.02;
+      box(W,H,T,M.body,x,H/2,backZ);
+      box(T,H,D,M.body,x-W/2+T/2,H/2,0);
+      box(T,H,D,M.body,x+W/2-T/2,H/2,0);
+      box(W,T,D,M.body,x,H-T/2,0);
+      box(W,T,D,M.body,x,T/2,0);
+      var insW=Math.max(W-2*T-0.01,0.05), insH=Math.max(H-2*T-0.01,0.05);
+      for(var s=1;s<=S.sh;s++){
+        var yy=0.06+((H-0.16)/(S.sh+1))*s;
+        box(insW,0.025,innerD,M.shelf,x,yy,shelfZ);
+      }
+      for(var dr=1;dr<=S.dr;dr++){
+        var dh=0.17, y0=0.05+(dr-1)*(dh+0.04);
+        box(insW,dh,innerD-0.04,M.shelf,x,y0+dh/2,shelfZ);
+        box(insW,dh-0.012,0.02,M.wood,x,y0+dh/2,D/2-0.012);
+        box(0.07,0.014,0.02,M.frame,x,y0+dh/2,D/2+0.002);
+      }
+      if(S.front!=="open"){
+        var doorMat=(S.front==="glass")?M.glass:M.wood;
+        box(W-0.02,insH,0.02,doorMat,x,H/2,D/2+0.012);
         if(S.front==="glass"){
-          for(var gs=1;gs<=S.sh;gs++){
-            var gy=(H/(S.sh+1))*gs;
-            box(insW-0.03,0.025,D-0.1,M.shelf,x,gy,0);
-          }
-          for(var gd=1;gd<=S.dr;gd++){
-            var gdh=0.18, gy0=0.06+(gd-1)*(gdh+0.03);
-            box(insW-0.05,gdh,0.02,M.shelf,x,gy0+gdh/2,D/2-0.06);
-          }
+          box(W-0.02,0.045,0.035,M.frame,x,H-0.035,D/2+0.014);
+          box(W-0.02,0.045,0.035,M.frame,x,0.035,D/2+0.014);
+          box(0.035,insH,0.035,M.frame,x-W/2+0.025,H/2,D/2+0.014);
+          box(0.035,insH,0.035,M.frame,x+W/2-0.025,H/2,D/2+0.014);
         }
-        box(insW,insH,0.03,mat,x,H/2,D/2+0.015);
-        if(S.front==="glass"){box(insW,0.03,0.05,M.frame,x,H-0.03,D/2+0.02);box(insW,0.03,0.05,M.frame,x,0.03,D/2+0.02)}
-        box(0.02,0.16,0.03,M.frame,x+insW/2-0.06,H/2,D/2+0.05);
+        box(0.018,0.14,0.025,M.frame,x+W/2-0.075,H/2,D/2+0.032);
       }
       if(S.type==="kitchen"){ box(W+0.02,0.04,D+0.03,M.counter,x,H+0.02,0) }
       if(S.type==="wardrobe"||S.type==="dressing"){ box(W,H,0.02,M.body,x,H/2,-D/2) }
