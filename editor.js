@@ -112,7 +112,7 @@
       p(u.name, Math.max(W, H), Math.min(W, H), 1, T, u.codePanel || "-", /M$/.test(u.codePanel || ""));
       return P;
     }
-    if (u.cat === "corner" || u.cat === "corner-up") {
+    if (isCorner(u)) {
       // الركنة: صندوق رئيسي W×D + جناح (wing-D)×D على الاتجاه التاني
       var wingW = Math.max(D + 100, (+u.wing) || 900) - D;
       p("جنب يمين", H, D, 1, T, codeSide, groove);
@@ -193,8 +193,9 @@
     return P;
   }
   /* ============ باكيات الركنة المستقلة ============ */
+  function isCorner(u) { return isCorner(u) || u.cat === "corner-r" || u.cat === "corner-l"; }
   function ensureBays(u) {
-    if (u.cat !== "corner" && u.cat !== "corner-up") return null;
+    if (!isCorner(u)) return null;
     var wing = Math.max(300, (+u.wing) || 900);
     if (!u.bays || !u.bays.length) {
       u.bays = [{ len: wing, doors: u.doors || 0, shelves: u.shelves || 0, drawers: u.drawers || 0, rails: 0 }];
@@ -299,13 +300,14 @@
         var fh = (H - (drawers + 1) * 0.002) / drawers, fy = 0.002 + fh / 2 + i * (fh + 0.002);
         g.add(box(W - 0.004, fh, T, dc, 0, fy, D / 2 + T / 2 + 0.001));
       }
-      if (u.cat === "corner" || u.cat === "corner-up") {
+      if (isCorner(u)) {
         var W2 = Math.max(D + 0.1, ((+u.wing) || 900) / 1000);
         var b3 = baysOf(u), sumLen = b3.reduce(function (s2, b) { return s2 + b.len; }, 0) / 1000;
-        var sc = sumLen > 0 ? W2 / sumLen : 1, zc0 = -D / 2, xw = -W / 2 + D / 2, fx = -W / 2 + D + T / 2 + 0.001;
+        var sc = sumLen > 0 ? W2 / sumLen : 1, zc0 = -D / 2, sgn = (u.cat === "corner-l") ? -1 : 1;
+        var xw = sgn * (-W / 2 + D / 2), fx = sgn * (-W / 2 + D + T / 2 + 0.001);
         b3.forEach(function (b) {
           var L = Math.max(0.15, (b.len / 1000) * sc), zc = zc0 + L / 2;
-          g.add(box(T, H, L - T, cc, -W / 2 + T / 2, H / 2, zc));
+          g.add(box(T, H, L - T, cc, sgn * (-W / 2 + T / 2), H / 2, zc));
           g.add(box(D - T, T, Math.max(0.05, L - T), cc, xw, T / 2, zc));
           g.add(box(D - T, T, Math.max(0.05, L - T), cc, xw, H - T / 2, zc));
           g.add(box(D - T, H - 2 * T, T, cc, xw, H / 2, zc0 + T / 2));
@@ -390,7 +392,7 @@
     var totalQty = 0, band = 0;
     units.forEach(function (u) {
       lines.push("- " + u.name + ": " + u.w + "×" + u.h + (u.d ? "×" + u.d : "") + " مم");
-      if (u.cat === "corner" || u.cat === "corner-up") baysOf(u).forEach(function (b, i2) { lines.push("   باكية " + (i2 + 1) + ": " + bayLine(b, i2)); });
+      if (isCorner(u)) baysOf(u).forEach(function (b, i2) { lines.push("   باكية " + (i2 + 1) + ": " + bayLine(b, i2)); });
       partsOf(u).forEach(function (p) { totalQty += p.qty; band += bandMeters(p); });
     });
     lines.push("عدد القطع: " + totalQty + " · شريط حواف تقديري: " + band.toFixed(1) + " م");
@@ -466,7 +468,7 @@
     lib: function () {
       var els = units.map(function (u) {
         var sub = "";
-        if (u.cat === "corner" || u.cat === "corner-up") {
+        if (isCorner(u)) {
           var bL = baysOf(u);
           sub = '<span style="display:block;font-size:11px;line-height:1.6;color:#6f6555;margin-top:3px">' +
             bL.map(function (b, i2) { return "باكية " + (i2 + 1) + ": " + bayLine(b, i2); }).join(" · ") + "</span>";
@@ -541,10 +543,10 @@
         extraRows += '<div class="row"><label>عدد الضلف</label><input type="number" id="pDoors" min="0" max="4" value="' + (u.doors || 0) + '"></div>' +
           '<div class="row"><label>عدد الأرفف</label><input type="number" id="pShelves" min="0" max="8" value="' + (u.shelves || 0) + '"></div>' +
           '<div class="row"><label>ارتفاع عن الأرض (مم)</label><input type="number" id="pY" min="0" max="2400" step="10" value="' + (u.y || 0) + '"></div>';
-        if (u.cat === "base" || u.cat === "sink" || u.cat === "drawers" || u.cat === "oven" || u.cat === "corner") {
+        if (u.cat === "base" || u.cat === "sink" || u.cat === "drawers" || u.cat === "oven" || isCorner(u)) {
           extraRows += '<div class="row"><label>كعب / سوكلو (مم، 0 بدون)</label><input type="number" id="pPlinth" min="0" max="200" step="10" value="' + (u.plinth || 0) + '"></div>';
         }
-        if (u.cat === "corner" || u.cat === "corner-up") {
+        if (isCorner(u)) {
           extraRows += '<div class="row"><label>طول جناح الركنة (مم)</label><input type="number" id="pWing" min="300" max="2000" step="10" value="' + (u.wing || 900) + '"></div>' +
             '<div class="row"><label>عدد باكيات الحيطة الجانبية</label><input type="number" id="pBayN" min="1" max="6" step="1" value="' + baysOf(u).length + '"></div>';
         }
@@ -558,7 +560,7 @@
       }
       var advRows = (u.cat !== "panel" ? '<div class="row"><label>الظهر</label><select id="pGroove"><option value="1"' + (groove ? " selected" : "") + '>مفحار (فحر في الجناب)</option><option value="0"' + (!groove ? " selected" : "") + '>لطش (من بره)</option></select></div>' : "") + codeRows;
       var bayHtml = "";
-      if (u.cat === "corner" || u.cat === "corner-up") {
+      if (isCorner(u)) {
         var bq = baysOf(u), btot = bq.reduce(function (s2, b) { return s2 + b.len; }, 0);
         bayHtml = '<div class="sect"><b id="bayTot">باكيات الحيطة الجانبية (' + bq.length + ') — إجمالي ' + btot + ' مم</b>' +
           bq.map(function (b, i) {
@@ -593,7 +595,7 @@
         var pp = document.getElementById("pPlinth"); if (pp) u.plinth = Math.max(0, Math.min(200, +pp.value | 0));
         var pw2 = document.getElementById("pWing"); if (pw2) u.wing = Math.max(300, Math.min(2000, +pw2.value | 0));
         var bayEls = sheetBody.querySelectorAll("[data-bay]");
-        var bArr = (u.cat === "corner" || u.cat === "corner-up") ? baysOf(u) : null;
+        var bArr = (isCorner(u)) ? baysOf(u) : null;
         if (bayEls.length && bArr) {
           bayEls.forEach(function (el) {
             var i2 = +el.dataset.i, k2 = el.dataset.bay; if (!bArr[i2]) return;
@@ -683,7 +685,7 @@
       var lines = ["ملخص مشروع «" + projectName + "» من محرر توب ديزاين:"];
       units.forEach(function (u) {
         lines.push("- " + u.name + ": " + u.w + "×" + u.h + (u.d ? "×" + u.d : "") + " مم");
-        if (u.cat === "corner" || u.cat === "corner-up") baysOf(u).forEach(function (b, i2) { lines.push("   باكية " + (i2 + 1) + ": " + bayLine(b, i2)); });
+        if (isCorner(u)) baysOf(u).forEach(function (b, i2) { lines.push("   باكية " + (i2 + 1) + ": " + bayLine(b, i2)); });
       });
       lines.push("عدد القطع: " + totalQty + " · شريط حواف تقديري: " + band.toFixed(1) + " م");
       lines.push("ملحوظة: يلزم اعتماد فني قبل القص.");
@@ -704,7 +706,7 @@
       w: c.w, h: c.h, d: c.d, doors: c.doors, shelves: c.shelves, drawers: c.drawers || 0,
       mat: defaults.mat, color: defaults.color, groove: true, notes: "", y: c.y || 0,
       plinth: c.plinth || 0, handle: "none", wing: c.wing || 0,
-      bays: (c.id === "corner" || c.id === "corner-up") ? [{ len: c.wing || 900, doors: c.doors || 0, shelves: c.shelves || 0, drawers: 0, rails: 0 }] : null
+      bays: (c.id === "corner" || c.id === "corner-up" || c.id === "corner-r" || c.id === "corner-l") ? [{ len: c.wing || 900, doors: c.doors || 0, shelves: c.shelves || 0, drawers: 0, rails: 0 }] : null
     };
     for (var k in over) u[k] = over[k];
     return u;
