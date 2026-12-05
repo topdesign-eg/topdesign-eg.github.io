@@ -256,6 +256,7 @@ var dir=new THREE.DirectionalLight(0xfff2dd,0.95);dir.position.set(3,6,4);dir.ca
 dir.shadow.mapSize.set(1024,1024);dir.shadow.camera.left=-5;dir.shadow.camera.right=5;dir.shadow.camera.top=5;dir.shadow.camera.bottom=-5;
 scene.add(dir);
 var dir2=new THREE.DirectionalLight(0xdde6ff,0.3);dir2.position.set(-4,3,-3);scene.add(dir2);
+var fillL=new THREE.PointLight(0xfff3e0,0,9);fillL.position.set(0,2.1,0.8);scene.add(fillL);
 var ground=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshStandardMaterial({color:0xe0d5c0,roughness:.95}));
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 
@@ -428,6 +429,7 @@ function rebuild3D(){
  if(S.product==="dressing")buildDressing(model,mt);
  else buildKitchen(model,mt);
  scene.add(model);
+ fillL.intensity=S.product==="dressing"?0.7:0;
  fitCamera();
 }
 function fitCamera(){
