@@ -723,11 +723,13 @@ function buildBay(g,x0,len,H,D,mt,bay,idx,selected){
  if(S.extras.led)ledBar(g,len-0.09,c,H-0.08,D/2-0.09,0,mt);
  if(S.doors==="glass"||S.doors==="wood")doorPanels(g,x0,len,H,D,mt,S.doors,Math.max(1,bay.doors|0));
  if(selected){
-  var tw=0.024,zf=D/2+0.03;
+  var tw=0.035,zf=D/2+0.03;
   bx(g,len,tw,tw,c,H-t,zf,mt.sel);
   bx(g,len,tw,tw,c,t+0.02,zf,mt.sel);
   bx(g,tw,H-2*t,tw,x0+t/2+0.006,H/2,zf,mt.sel);
   bx(g,tw,H-2*t,tw,x0+len-t/2-0.006,H/2,zf,mt.sel);
+  var fl=new THREE.Mesh(new THREE.PlaneGeometry(len-0.04,0.26),new THREE.MeshBasicMaterial({color:0xd9a441,transparent:true,opacity:.42,toneMapped:false,depthWrite:false}));
+  fl.rotation.x=-Math.PI/2;fl.position.set(c,0.004,D/2+0.15);g.add(fl);
  }
 }
 function buildRun(g,bays,H,D,mt,limit,selIdx,tag){
@@ -758,12 +760,12 @@ function buildDressing(g,mt){
  uA.position.set(-a/2,0,-D/2);g.add(uA);
  if(S.shape==="L"||S.shape==="U"){
   var uB=new THREE.Group();
-  buildRun(uB,bays,H,D,mt,b,-1,false);
+  buildRun(uB,bays,H,D,mt,b,-1,true);
   uB.rotation.y=-Math.PI/2;uB.position.set(a/2-D/2,0,0.001);g.add(uB);
  }
  if(S.shape==="U"){
   var uC=new THREE.Group();
-  buildRun(uC,bays,H,D,mt,c,-1,false);
+  buildRun(uC,bays,H,D,mt,c,-1,true);
   uC.rotation.y=Math.PI;uC.position.set(a/2-D,0,b+0.001);g.add(uC);
  }
  if(S.checks.island&&Math.min(a,S.shape==="U"?b:(b||999))>=2.4){
@@ -1060,6 +1062,7 @@ function exportSet(withRoom){
   },i*700);
  });
 }
+window.__TD={pick:function(x,y){return pickBay(x,y);},bay:function(){return S.selBay;},bays:function(){return S.bays;}};
 window.TDROOM={set:function(url,cb){var im=new Image();im.onload=function(){roomImg=im;showRoomPanel(true);if(cb)cb();};im.src=url;},
  compose:drawRoomPreview,export:exportSet,views:function(){return VIEWS.length}};
 
