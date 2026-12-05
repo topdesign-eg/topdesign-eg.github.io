@@ -1,6 +1,6 @@
 (function(){
-var CATS=[["kitchen", "مطابخ"], ["dressing", "دريسنج روم"], ["wardrobe", "دواليب"], ["bedroom", "غرف نوم"], ["living", "ريسبشن وليفنج"], ["corner", "ركن وكنب"], ["tv", "وحدات تليفزيون"], ["dining", "سفرة"], ["desk", "مكاتب"], ["kids", "غرف أطفال"], ["library", "مكتبات ورفوف"], ["entry", "مداخل وأحذية"], ["bath", "وحدات حمام"]];
-var CHUNKS={"kitchen": ["illus-kitchen-1.js", "illus-kitchen-2.js"], "dressing": ["illus-dressing-1.js", "illus-dressing-2.js"], "wardrobe": ["illus-wardrobe-1.js"], "bedroom": ["illus-bedroom-1.js", "illus-bedroom-2.js", "illus-bedroom-3.js"], "living": ["illus-living-1.js", "illus-living-2.js", "illus-living-3.js"], "corner": ["illus-corner-1.js", "illus-corner-2.js"], "tv": ["illus-tv-1.js"], "dining": ["illus-dining-1.js", "illus-dining-2.js"], "desk": ["illus-desk-1.js"], "kids": ["illus-kids-1.js"], "library": ["illus-library-1.js"], "entry": ["illus-entry-1.js"], "bath": ["illus-bath-1.js"]};
+var CATS=[["kitchen", "مطابخ"], ["dressing", "دريسنج روم"], ["wardrobe", "دواليب"], ["bedroom", "غرف نوم"], ["living", "ريسبشن وليفنج"], ["corner", "ركن وكنب"], ["tv", "وحدات تليفزيون"], ["dining", "سفرة"], ["desk", "مكاتب"], ["tables", "ترابيزات"], ["kids", "غرف أطفال"], ["library", "مكتبات ورفوف"], ["entry", "مداخل وأحذية"], ["bath", "وحدات حمام"]];
+var CHUNKS={"kitchen": ["illus-kitchen-1.js", "illus-kitchen-2.js"], "dressing": ["illus-dressing-1.js", "illus-dressing-2.js"], "wardrobe": ["illus-wardrobe-1.js"], "bedroom": ["illus-bedroom-1.js", "illus-bedroom-2.js", "illus-bedroom-3.js"], "living": ["illus-living-1.js", "illus-living-2.js", "illus-living-3.js"], "corner": ["illus-corner-1.js", "illus-corner-2.js"], "tv": ["illus-tv-1.js"], "dining": ["illus-dining-1.js", "illus-dining-2.js"], "desk": ["illus-desk-1.js"], "tables": ["illus-tables-1.js", "illus-tables-2.js"], "kids": ["illus-kids-1.js", "illus-kids-2.js"], "library": ["illus-library-1.js"], "entry": ["illus-entry-1.js"], "bath": ["illus-bath-1.js"]};
 var ITEMS=[
 {code:"IL-01",c:"living",t:"غرفة معيشة بكنب أحمر وكريمي",k:"il-01"},
 {code:"IL-02",c:"living",t:"غرفة معيشة بكنبة منحنية كريمي",k:"il-02"},
@@ -64,6 +64,12 @@ var ITEMS=[
 {code:"IL-60",c:"desk",t:"مكتب خشب في غرفة نوم",k:"il-60"},
 {code:"IL-61",c:"desk",t:"مكتب بأرفف فوقه",k:"il-61"},
 {code:"IL-62",c:"desk",t:"مكتب عمل في زاوية الغرفة",k:"il-62"},
+{code:"IL-63",c:"desk",t:"مكتب أطفال للدراسة",k:"il-63"},
+{code:"IL-64",c:"tables",t:"ترابيزة قهوة خشب",k:"il-64"},
+{code:"IL-65",c:"tables",t:"ترابيزة قابلة للفرد",k:"il-65"},
+{code:"IL-66",c:"tables",t:"ترابيزة جانبية بدرج",k:"il-66"},
+{code:"IL-67",c:"tables",t:"ترابيزة وسط خشب وحديد",k:"il-67"},
+{code:"IL-68",c:"kids",t:"غرفة أطفال بنات بيج وروز",k:"il-68"},
 {code:"IL-69",c:"kids",t:"غرفة أولاد سرير تخت",k:"il-69"},
 {code:"IL-70",c:"kids",t:"غرفة أطفال مشتركة سريرين",k:"il-70"},
 {code:"IL-71",c:"kids",t:"غرفة أطفال بمكتب وأرفف",k:"il-71"},
