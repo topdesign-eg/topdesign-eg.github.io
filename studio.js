@@ -252,18 +252,18 @@ var canvas=document.getElementById("cv");
 renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 if(THREE.sRGBEncoding)renderer.outputEncoding=THREE.sRGBEncoding;
-if(THREE.ACESFilmicToneMapping){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.98;}
+if(THREE.ACESFilmicToneMapping){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.9;}
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 scene=new THREE.Scene();
 scene.background=new THREE.Color(0xf7f1e4);
 camera=new THREE.PerspectiveCamera(42,1,0.05,100);
 scene.environment=makeEnv();
-var hemi=new THREE.HemisphereLight(0xfff6e6,0x9a8a72,0.34);scene.add(hemi);
+var hemi=new THREE.HemisphereLight(0xfff3df,0x8d7d66,0.22);scene.add(hemi);
 scene.add(new THREE.AmbientLight(0xffffff,0.14));
-var dir=new THREE.DirectionalLight(0xfff2dd,0.95);dir.position.set(3,6,4);dir.castShadow=true;
+var dir=new THREE.DirectionalLight(0xffeed6,1.15);dir.position.set(3,6,4);dir.castShadow=true;
 dir.shadow.mapSize.set(1024,1024);dir.shadow.camera.left=-5;dir.shadow.camera.right=5;dir.shadow.camera.top=5;dir.shadow.camera.bottom=-5;
 scene.add(dir);
-var dir2=new THREE.DirectionalLight(0xdde6ff,0.22);dir2.position.set(-4,3,-3);scene.add(dir2);
+var dir2=new THREE.DirectionalLight(0xd6e2ff,0.18);dir2.position.set(-4,3,-3);scene.add(dir2);
 var fillL=new THREE.PointLight(0xfff3e0,0,9);fillL.position.set(0,2.1,0.8);scene.add(fillL);
 var ground=new THREE.Mesh(new THREE.PlaneGeometry(26,26),new THREE.MeshStandardMaterial({color:0xd8cbb2,roughness:.96,transparent:true,alphaMap:radialTex("rgba(255,255,255,1)","rgba(255,255,255,.82)"),depthWrite:false}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-0.002;ground.receiveShadow=true;scene.add(ground);
@@ -317,7 +317,7 @@ function woodTex(id){
  var w=woodOf(id);
  var cv=grainCanvas(w[2],w[3],w[0].length*97+13,256);
  var t=new THREE.CanvasTexture(cv);
- t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.7,1.7);
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.6,2.6);
  if(THREE.sRGBEncoding)t.encoding=THREE.sRGBEncoding;
  TEXC[id]=t;return t;
 }
@@ -365,7 +365,7 @@ function woodMaps(id){
  o.normal=new THREE.CanvasTexture(nm);
  o.rough=new THREE.CanvasTexture(rg);
  ["map","normal","rough"].forEach(function(k){
-  var t=o[k];t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.7,1.7);
+  var t=o[k];t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.6,2.6);
   if(k==="map"&&THREE.sRGBEncoding)t.encoding=THREE.sRGBEncoding;
  });
  o.base=base;
@@ -400,10 +400,10 @@ function M(){ /* material set from state */
  var rough=.45;for(var i=0;i<MATS.length;i++)if(MATS[i][0]===S.material)rough=MATS[i][3];
  function woodMat(mul,off,roughK){
   var t2=mp.map.clone(),n2=mp.normal.clone(),r2=mp.rough.clone();
-  [t2,n2,r2].forEach(function(t){t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.7,1.7);t.offset.set(off,off*0.6);});
+  [t2,n2,r2].forEach(function(t){t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.6,2.6);t.offset.set(off,off*0.6);});
   if(THREE.sRGBEncoding)t2.encoding=THREE.sRGBEncoding;
-  return new THREE.MeshStandardMaterial({map:t2,normalMap:n2,roughnessMap:r2,normalScale:new THREE.Vector2(.55,.55),
-   color:mul,roughness:roughK||rough,metalness:S.material==="acrylic"?.1:.03,envMapIntensity:.85});
+  return new THREE.MeshStandardMaterial({map:t2,normalMap:n2,roughnessMap:r2,normalScale:new THREE.Vector2(.35,.35),
+   color:mul,roughness:roughK||rough,metalness:S.material==="acrylic"?.1:.03,envMapIntensity:.45});
  }
  var front=woodMat(0xffffff,0),front2=woodMat(0xffffff,.37),carc=woodMat(0xd0c4b0,.19,.7);
  var cHex="1f1d1b";for(var ci=0;ci<COUNTERS.length;ci++)if(COUNTERS[ci][0]===S.counter)cHex=COUNTERS[ci][2].slice(1);
@@ -613,7 +613,7 @@ function fitCamera(){
  var hf=Math.atan(Math.tan(vf/2)*asp);
  var wid=Math.max(s.x,s.z), hei=s.y, dep=s.z;
  var dw=(wid/2)/Math.tan(hf), dh=(hei/2)/Math.tan(vf/2);
- dist=Math.max(1.6, Math.max(dw,dh)*1.06 + dep*0.25);
+ dist=Math.max(1.5, Math.max(dw,dh)*0.98 + dep*0.2);
  fitDist=dist;
  /* guarantee nothing is cropped: pull the camera back until every corner of the
     unit projects inside the canvas with a small margin (L/U kitchens are wide) */
