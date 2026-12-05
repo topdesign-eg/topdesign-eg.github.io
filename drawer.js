@@ -3,6 +3,7 @@
   if (window.__tdDrawer) return;
   window.__tdDrawer = 1;
   var GOLD = "#b8912f", DARK = "#1f1c17";
+  var LOGO = "data:image/webp;base64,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";
   var LINKS = [
     { t: "الرئيسية", h: "/", i: "🏠" },
     { t: "التصميمات", h: "/#products", i: "🖼️" },
@@ -46,7 +47,8 @@
     + ".tdw-l a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:12px;color:#1b1712;text-decoration:none;font-size:15px;font-weight:600}"
     + ".tdw-l a:active{background:rgba(246,239,221,.75)}"
     + ".tdw-l a i{font-style:normal;width:26px;height:26px;border-radius:9px;background:rgba(247,239,219,.85);display:flex;align-items:center;justify-content:center;font-size:14px}"
-    + "@media(min-width:900px){.tdw-btn{top:14px;left:auto;right:14px;width:44px;height:44px}}";
+    + "header.top{padding-left:56px}"
+    + "@media(min-width:900px){.tdw-btn{top:14px;left:auto;right:14px;width:44px;height:44px}header.top{padding-left:0}}";
   var st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);
@@ -76,9 +78,8 @@
 
   function open() {
     document.body.appendChild(ov); document.body.appendChild(pn);
-    var lg = document.getElementById("logoSm") || document.getElementById("logoLg");
     var li = pn.querySelector(".tdw-logo");
-    if (li && lg && lg.src) { li.src = lg.src; } else if (li) { li.style.display = "none"; }
+    if (li && !li.getAttribute("src")) { li.src = LOGO; }
     ov.classList.add("on"); pn.classList.add("on");
     document.documentElement.style.overflow = "hidden";
   }
