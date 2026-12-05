@@ -525,6 +525,27 @@ function fitCamera(){
  var wid=Math.max(s.x,s.z), hei=s.y, dep=s.z;
  var dw=(wid/2)/Math.tan(hf), dh=(hei/2)/Math.tan(vf/2);
  dist=Math.max(2.2, Math.max(dw,dh)*1.45 + dep*0.45);
+ /* guarantee nothing is cropped: pull the camera back until every corner of the
+    unit projects inside the canvas with a small margin (L/U kitchens are wide) */
+ try{
+  var W=(canvas&&canvas.clientWidth)||0, H=(canvas&&canvas.clientHeight)||0;
+  if(W>0&&H>0){
+   for(var guard=0;guard<14;guard++){
+    placeCam();camera.updateMatrixWorld(true);
+    if(bboxFits(bb,W,H,8))break;
+    dist*=1.07;
+   }
+  }
+ }catch(e){}
+}
+function bboxFits(bb,W,H,m){
+ var v=new THREE.Vector3(),mx=m/W*2,my=m/H*2;
+ for(var i=0;i<8;i++){
+  v.set(i&1?bb.max.x:bb.min.x,i&2?bb.max.y:bb.min.y,i&4?bb.max.z:bb.min.z);
+  v.project(camera);
+  if(v.x<-1+mx||v.x>1-mx||v.y<-1+my||v.y>1-my)return false;
+ }
+ return true;
 }
 function placeCam(){
  var cp=Math.cos(pitch),sp=Math.sin(pitch);
