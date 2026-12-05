@@ -510,7 +510,8 @@ function M(){ /* material set from state */
   cloth3:new THREE.MeshStandardMaterial({color:0x6d7a86,roughness:.95}),
   leather:new THREE.MeshStandardMaterial({color:0x5a3a26,roughness:.7}),
   shoe:new THREE.MeshStandardMaterial({color:0x2b2723,roughness:.6}),
-  sel:new THREE.MeshBasicMaterial({color:0xd9a441,toneMapped:false})};
+  sel:new THREE.MeshBasicMaterial({color:0xd9a441,toneMapped:false}),
+  inner:new THREE.MeshStandardMaterial({color:0xd9d0c2,roughness:.97,metalness:0,envMapIntensity:0})};
  out.carc.envMapIntensity=0;out.carc.roughness=Math.max(.92,out.carc.roughness||0);out.carc.metalness=0;
  out.dark.envMapIntensity=0;out.dark.roughness=.94;out.dark.metalness=0;
  out.front.envMapIntensity=.18;
@@ -685,7 +686,7 @@ function buildBay(g,x0,len,H,D,mt,bay,idx,selected){
  bx(g,len,t,D,c,H-t/2,0,mt.carc);
  bx(g,len,t,D,c,t/2,0,mt.carc);
  bx(g,len-0.02,0.09,D-0.05,c,-0.045,-0.02,mt.dark);
- bx(g,len-0.012,H,0.006,c,H/2,-D/2+0.003,mt.dark);
+ bx(g,len-0.012,H,0.006,c,H/2,-D/2+0.003,mt.inner);
  var nd=Math.max(0,bay.drawers|0),ns=Math.max(0,bay.shelves|0),nr=Math.max(0,bay.rails|0);
  var lastY=0;
  for(i=0;i<nd;i++){
