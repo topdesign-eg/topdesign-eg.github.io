@@ -335,59 +335,111 @@
       var pw = Math.max(u.w, u.h) / 1000, ph = Math.min(u.w, u.h) / 1000;
       g.add(box(pw, Math.max(T, 0.008), ph, cc, 0, 0.02, 0));
     } else if (isBed(u)) {
-      var legY = 0.28;
-      g.add(box(W, H, 0.04, cc, 0, H / 2, -D / 2 + 0.02));
-      g.add(box(W - 0.02, 0.03, D - 0.06, cc, 0, legY + 0.015, 0));
-      g.add(box(0.03, 0.16, D - 0.06, cc, -W / 2 + 0.015, legY - 0.02, 0));
-      g.add(box(0.03, 0.16, D - 0.06, cc, W / 2 - 0.015, legY - 0.02, 0));
-      g.add(box(0.06, legY, 0.06, cc, -W / 2 + 0.05, legY / 2, -D / 2 + 0.05));
-      g.add(box(0.06, legY, 0.06, cc, W / 2 - 0.05, legY / 2, -D / 2 + 0.05));
-      g.add(box(0.06, legY, 0.06, cc, -W / 2 + 0.05, legY / 2, D / 2 - 0.05));
-      g.add(box(0.06, legY, 0.06, cc, W / 2 - 0.05, legY / 2, D / 2 - 0.05));
-      var slN = Math.max(1, u.slats || 12), sk;
-      for (sk = 0; sk < slN; sk++) {
-        var sz = -D / 2 + 0.12 + sk * ((D - 0.24) / Math.max(1, slN - 1));
-        g.add(box(W - 0.1, 0.015, 0.05, cc, 0, legY + 0.035, sz));
+      var fab = 0xcdbfa8, fab2 = 0xb9ab93, metalC = 0x8f8f94;
+      var frameTop = 0.30, railH = 0.16;
+      var hbThick = 0.09;
+      // headboard مبطّن
+      g.add(box(W, H - 0.1, hbThick, fab, 0, 0.1 + (H - 0.1) / 2, -D / 2 + hbThick / 2));
+      g.add(box(W + 0.04, 0.06, hbThick + 0.02, cc, 0, H - 0.03, -D / 2 + hbThick / 2));
+      var tN = Math.max(3, Math.round(W / 0.22)), tk;
+      for (tk = 1; tk < tN; tk++) {
+        g.add(box(0.008, H - 0.22, 0.01, fab2, -W / 2 + tk * (W / tN), 0.1 + (H - 0.1) / 2, -D / 2 + hbThick + 0.003));
       }
-      g.add(box(W - 0.12, 0.2, D - 0.16, 0xefe9dc, 0, legY + 0.13, 0));
+      // أرجل الرأس (طويلة) وأرجل القدم
+      g.add(box(0.07, H, 0.07, cc, -W / 2 + 0.035, H / 2, -D / 2 + 0.035));
+      g.add(box(0.07, H, 0.07, cc, W / 2 - 0.035, H / 2, -D / 2 + 0.035));
+      g.add(box(0.06, frameTop - 0.02, 0.06, cc, -W / 2 + 0.03, (frameTop - 0.02) / 2, D / 2 - 0.03));
+      g.add(box(0.06, frameTop - 0.02, 0.06, cc, W / 2 - 0.03, (frameTop - 0.02) / 2, D / 2 - 0.03));
+      // جنبات الإطار + قدم السرير
+      g.add(box(0.04, railH, D - hbThick, cc, -W / 2 + 0.02, frameTop - railH / 2 + 0.06, hbThick / 2));
+      g.add(box(0.04, railH, D - hbThick, cc, W / 2 - 0.02, frameTop - railH / 2 + 0.06, hbThick / 2));
+      g.add(box(W, 0.22, 0.04, cc, 0, 0.28, D / 2 - 0.02));
+      // الشرائح (باينة جنب المرتبة)
+      var slN = Math.max(2, u.slats || 12), sk;
+      for (sk = 0; sk < slN; sk++) {
+        var sz = -D / 2 + hbThick + 0.05 + sk * ((D - hbThick - 0.12) / Math.max(1, slN - 1));
+        g.add(box(W - 0.08, 0.02, 0.06, 0xc9a56f, 0, frameTop + 0.02, sz));
+      }
+      // المرتبة
+      var mTop = frameTop + 0.03;
+      g.add(box(W - 0.1, 0.2, D - hbThick - 0.06, 0xf3efe6, 0, mTop + 0.1, hbThick / 2 - 0.0));
+      g.add(box(W - 0.095, 0.012, D - hbThick - 0.055, 0xe2dac9, 0, mTop + 0.1, hbThick / 2));
+      g.add(box(W - 0.1, 0.03, D - hbThick - 0.06, 0xf8f5ee, 0, mTop + 0.215, hbThick / 2));
+      // مخدات
+      var pN = W > 1300 ? 2 : 1, pk, pwid = (W - 0.2) / pN - 0.06;
+      for (pk = 0; pk < pN; pk++) {
+        var px0 = -W / 2 + 0.1 + (pk + 0.5) * ((W - 0.2) / pN);
+        g.add(box(Math.min(0.62, pwid), 0.12, 0.36, 0xffffff, px0, mTop + 0.28, -D / 2 + hbThick + 0.24));
+      }
+      // بطانية
+      g.add(box(W - 0.16, 0.035, D * 0.5, fab2, 0, mTop + 0.235, D / 2 - D * 0.25 - 0.04));
       if (u.cat === "bed-drawer") {
         var dN2 = u.drawers || 2, dk;
         for (dk = 0; dk < dN2; dk++) {
           var dwf = (W - 0.14) / dN2;
-          g.add(box(dwf, 0.16, 0.02, dc, -W / 2 + 0.07 + dwf / 2 + dk * dwf, 0.11, D / 2 - 0.01));
+          var dxp = -W / 2 + 0.07 + dwf / 2 + dk * dwf;
+          g.add(box(dwf - 0.01, 0.16, 0.022, dc, dxp, 0.17, D / 2 + 0.0));
+          g.add(box(0.14, 0.014, 0.014, metalC, dxp, 0.2, D / 2 + 0.018));
         }
       }
     } else if (isTable(u)) {
-      g.add(box(W, 0.035, D, cc, 0, H - 0.0175, 0));
+      var topT = 0.04, apH = 0.1, lg = 0.07;
+      g.add(box(W, topT, D, cc, 0, H - topT / 2, 0));
+      g.add(box(W - 0.01, 0.012, D - 0.01, dc, 0, H - topT - 0.006, 0));
+      // إطار تحت السطح
+      g.add(box(W - 0.2, apH, 0.02, cc, 0, H - topT - apH / 2, D / 2 - 0.1));
+      g.add(box(W - 0.2, apH, 0.02, cc, 0, H - topT - apH / 2, -D / 2 + 0.1));
+      g.add(box(0.02, apH, D - 0.2, cc, W / 2 - 0.1, H - topT - apH / 2, 0));
+      g.add(box(0.02, apH, D - 0.2, cc, -W / 2 + 0.1, H - topT - apH / 2, 0));
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (p2) {
-        g.add(box(0.07, H - 0.035, 0.07, cc, p2[0] * (W / 2 - 0.09), (H - 0.035) / 2, p2[1] * (D / 2 - 0.09)));
+        var lx = p2[0] * (W / 2 - 0.1), lz = p2[1] * (D / 2 - 0.1);
+        g.add(box(lg, H - topT, lg, cc, lx, (H - topT) / 2, lz));
+        g.add(box(lg + 0.012, 0.02, lg + 0.012, dc, lx, 0.01, lz));
       });
-      g.add(box(W - 0.25, 0.08, 0.02, cc, 0, H - 0.08, D / 2 - 0.09));
-      g.add(box(W - 0.25, 0.08, 0.02, cc, 0, H - 0.08, -D / 2 + 0.09));
+      // رباط سفلي بين الرجلين
+      g.add(box(0.04, 0.04, D - 0.2, dc, 0, 0.22, 0));
     } else if (isStool(u)) {
-      g.add(box(W, 0.04, D, cc, 0, H - 0.02, 0));
+      var seatT = 0.05;
+      g.add(box(W, seatT, D, 0x7b5a3c, 0, H - seatT / 2, 0));
+      g.add(box(W - 0.03, 0.02, D - 0.03, cc, 0, H - seatT - 0.01, 0));
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (p2) {
-        g.add(box(0.05, H - 0.04, 0.05, cc, p2[0] * (W / 2 - 0.06), (H - 0.04) / 2, p2[1] * (D / 2 - 0.06)));
+        g.add(box(0.04, H - seatT, 0.04, cc, p2[0] * (W / 2 - 0.045), (H - seatT) / 2, p2[1] * (D / 2 - 0.045)));
       });
-      g.add(box(W - 0.1, 0.03, 0.03, cc, 0, H * 0.35, D / 2 - 0.06));
-      g.add(box(W - 0.1, 0.03, 0.03, cc, 0, H * 0.35, -D / 2 + 0.06));
+      g.add(box(W - 0.09, 0.025, 0.025, 0x8f8f94, 0, H * 0.32, D / 2 - 0.045));
+      g.add(box(W - 0.09, 0.025, 0.025, 0x8f8f94, 0, H * 0.32, -D / 2 + 0.045));
+      g.add(box(0.025, 0.025, D - 0.09, 0x8f8f94, W / 2 - 0.045, H * 0.32, 0));
+      g.add(box(0.025, 0.025, D - 0.09, 0x8f8f94, -W / 2 + 0.045, H * 0.32, 0));
     } else if (isDesk(u)) {
-      g.add(box(W, 0.035, D, cc, 0, H - 0.0175, 0));
-      g.add(box(0.025, H - 0.035, D - 0.05, cc, -W / 2 + 0.0125, (H - 0.035) / 2, 0));
-      g.add(box(0.025, H - 0.035, D - 0.05, cc, W / 2 - 0.0125, (H - 0.035) / 2, 0));
-      g.add(box(W - 0.06, H * 0.45, 0.02, cc, 0, H * 0.62, -D / 2 + 0.03));
-      if (u.cat === "desk-drw") {
-        var ddN = u.drawers || 3, dk2;
-        for (dk2 = 0; dk2 < ddN; dk2++) {
-          var fh4 = (H - 0.06) / ddN;
-          g.add(box(W * 0.4, fh4 - 0.02, 0.02, dc, W * 0.24, 0.03 + fh4 * dk2 + fh4 / 2, D / 2 - 0.01));
+      var dT = 0.035, metalD = 0x8f8f94, hasPed = (u.cat === "desk-drw");
+      g.add(box(W, dT, D, cc, 0, H - dT / 2, 0));
+      g.add(box(W - 0.01, 0.01, D - 0.01, dc, 0, H - dT - 0.005, 0));
+      var pedW = hasPed ? Math.min(0.5, W * 0.36) : 0.025;
+      // الجنب اليسار (رجل)
+      g.add(box(0.025, H - dT, D - 0.06, cc, -W / 2 + 0.0125 + 0.02, (H - dT) / 2, -0.01));
+      // ظهر ساتر للركب
+      g.add(box(W - pedW - 0.07, H * 0.38, 0.018, dc, -pedW / 2, H - dT - H * 0.19, -D / 2 + 0.05));
+      if (hasPed) {
+        var px = W / 2 - pedW / 2 - 0.02, dN3 = u.drawers || 3, dk3;
+        g.add(box(pedW, H - dT, D - 0.06, cc, px, (H - dT) / 2, -0.01));
+        var fh5 = (H - dT - 0.04) / dN3;
+        for (dk3 = 0; dk3 < dN3; dk3++) {
+          var fy5 = 0.02 + fh5 * dk3 + fh5 / 2;
+          g.add(box(pedW - 0.02, fh5 - 0.012, 0.02, dc, px, fy5, D / 2 - 0.04 + 0.01));
+          g.add(box(Math.min(0.16, pedW * 0.5), 0.014, 0.014, metalD, px, fy5 + fh5 * 0.25, D / 2 - 0.01));
         }
+      } else {
+        g.add(box(0.025, H - dT, D - 0.06, cc, W / 2 - 0.0125 - 0.02, (H - dT) / 2, -0.01));
+        // درج رفيع تحت السطح
+        g.add(box(W * 0.4, 0.09, 0.02, dc, 0, H - dT - 0.06, D / 2 - 0.04));
+        g.add(box(0.14, 0.014, 0.014, metalD, 0, H - dT - 0.055, D / 2 - 0.02));
       }
       if (u.cat === "desk-shelf") {
-        g.add(box(0.025, 0.7, D - 0.12, cc, -W / 2 + 0.0125, H + 0.35, 0));
-        g.add(box(0.025, 0.7, D - 0.12, cc, W / 2 - 0.0125, H + 0.35, 0));
-        g.add(box(W - 0.06, 0.025, D - 0.12, cc, 0, H + 0.7, 0));
-        g.add(box(W - 0.06, 0.025, D - 0.12, cc, 0, H + 0.42, 0));
+        var hd = Math.max(0.2, D * 0.45), hz = -D / 2 + hd / 2 + 0.01, hh2 = 0.7;
+        g.add(box(0.022, hh2, hd, cc, -W / 2 + 0.011 + 0.02, H + hh2 / 2, hz));
+        g.add(box(0.022, hh2, hd, cc, W / 2 - 0.011 - 0.02, H + hh2 / 2, hz));
+        g.add(box(W - 0.04, 0.022, hd, cc, 0, H + hh2, hz));
+        g.add(box(W - 0.08, 0.022, hd - 0.01, cc, 0, H + hh2 * 0.5, hz));
+        g.add(box(W - 0.04, hh2, 0.01, dc, 0, H + hh2 / 2, -D / 2 + 0.015));
       }
     } else {
       g.add(box(T, H, D, cc, -W / 2 + T / 2, H / 2, 0));
@@ -425,7 +477,8 @@
           g.add(box(T, H, L - T, cc, sgn * (-W / 2 + T / 2), H / 2, zc));
           g.add(box(D - T, T, Math.max(0.05, L - T), cc, xw, T / 2, zc));
           g.add(box(D - T, T, Math.max(0.05, L - T), cc, xw, H - T / 2, zc));
-          g.add(box(D - T, H - 2 * T, T, cc, xw, H / 2, zc0 + T / 2));
+          var openBay = !((b.doors || 0) + (b.drawers || 0));
+          g.add(box(D - T, H - 2 * T, T, openBay ? new THREE.Color(cc).multiplyScalar(0.62).getHex() : cc, xw, H / 2, zc0 + T / 2));
           var sN = b.shelves || 0, si;
           for (si = 0; si < sN; si++) {
             var sy = (H - 2 * T) * (si + 1) / (sN + 1) + T;
@@ -435,13 +488,19 @@
           for (si = 0; si < dN; si++) {
             var dwd = (L - (dN + 1) * 0.002) / dN;
             g.add(box(T, H - 0.004, Math.max(0.03, dwd), dc, fx, H / 2, zc0 + 0.002 + dwd / 2 + si * (dwd + 0.002)));
+            g.add(box(0.014, 0.18, 0.012, 0x8f8f94, fx + T / 2 + 0.01, H * 0.55, zc0 + 0.002 + dwd / 2 + si * (dwd + 0.002) + (dwd / 2 - 0.04)));
           }
           var rN = b.drawers || 0;
           for (si = 0; si < rN; si++) {
             var fh3 = (H - (rN + 1) * 0.002) / rN;
-            g.add(box(T, Math.max(0.03, fh3), Math.max(0.05, L - 0.004), dc, fx, 0.002 + fh3 / 2 + si * (fh3 + 0.002), zc));
+            g.add(box(T, Math.max(0.03, fh3 - 0.012), Math.max(0.05, L - 0.004), dc, fx, 0.002 + fh3 / 2 + si * (fh3 + 0.002), zc));
+            g.add(box(0.014, 0.014, Math.min(0.2, L * 0.4), 0x8f8f94, fx + T / 2 + 0.01, 0.002 + fh3 * 0.65 + si * (fh3 + 0.002), zc));
           }
-          if (b.rails) g.add(box(0.03, 0.03, Math.max(0.05, L - 2 * T), 0x9a9aa0, xw, H - 0.12, zc));
+          if (b.rails) {
+            g.add(box(0.03, 0.03, Math.max(0.05, L - 2 * T), 0x9a9aa0, xw, H - 0.12, zc));
+            var hgN = Math.max(2, Math.floor(L / 0.07)), hk, hcols = [0xd9d2c4, 0x6f7f8f, 0xa8616a, 0xcbb892, 0x4f5b4a];
+            for (hk = 0; hk < hgN; hk++) g.add(box(0.2, H * 0.5, 0.025, hcols[hk % hcols.length], xw, H - 0.14 - H * 0.25, zc - L / 2 + 0.04 + hk * ((L - 0.08) / Math.max(1, hgN - 1))));
+          }
           zc0 += L;
         });
       }
@@ -495,7 +554,7 @@
     var maxH = 0.9, maxD2 = 0.6;
     units.forEach(function (u) {
       if (u.cat === "panel") return;
-      var hh = ((u.h || 0) + (u.y || 0)) / 1000, dd = (u.d || 0) / 1000;
+      var hh = ((u.h || 0) + (u.y || 0) + (u.cat === "desk-shelf" ? 720 : 0)) / 1000, dd = (u.d || 0) / 1000;
       if (hh > maxH) maxH = hh;
       if (dd > maxD2) maxD2 = dd;
     });
