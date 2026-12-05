@@ -631,7 +631,7 @@ document.getElementById("sendWa").addEventListener("click",function(ev){
  });
 });
 /* ---------- room composite + 3-view export ---------- */
-var roomImg=null, roomWallCm=400, roomPosX=0.5, roomPosY=0.88, roomLive=false;
+var roomImg=null, roomWallCm=400, roomPosX=0.5, roomPosY=0.82, roomLive=false;
 var rAlpha=null;
 function ensureAlpha(){
  if(!rAlpha){
@@ -661,10 +661,13 @@ function renderView(v,W,H){
  var r=ensureAlpha();r.setSize(W,H,false);
  var oAsp=camera.aspect,oDist=dist,oYaw=yaw,oPitch=pitch,oBg=scene.background,gb=ground.visible;
  ground.visible=false;scene.background=null;
+ var hid=[];
+ scene.children.forEach(function(o){if(o!==model&&!o.isLight&&o!==ground){hid.push([o,o.visible]);o.visible=false;}});
  camera.aspect=W/H;camera.updateProjectionMatrix();
  yaw=v.y;pitch=v.p;dist=frameFit(W,H,v.z);placeCam();
  r.render(scene,camera);
  var box=screenBox(W,H);
+ hid.forEach(function(h){h[0].visible=h[1];});
  ground.visible=gb;scene.background=oBg;
  camera.aspect=oAsp;camera.updateProjectionMatrix();yaw=oYaw;pitch=oPitch;dist=oDist;placeCam();
  return {canvas:r.domElement,box:box};
@@ -687,7 +690,7 @@ function composeOnRoom(cut,W,H){
  var s=Math.max(W/roomImg.width,H/roomImg.height),dw=roomImg.width*s,dh=roomImg.height*s;
  g.drawImage(roomImg,(W-dw)/2,(H-dh)/2,dw,dh);
  var pxPerCm=W/Math.max(120,roomWallCm);
- var targetW=Math.min(W*1.15,Math.max(W*0.18,unitWidthCm()*pxPerCm));
+ var targetW=Math.min(W*0.95,Math.max(W*0.18,unitWidthCm()*pxPerCm));
  var targetH=targetW*cut.height/cut.width;
  var x=W*roomPosX-targetW/2,y=H*roomPosY-targetH;
  g.save();g.globalAlpha=0.16;g.fillStyle="#000";g.beginPath();
