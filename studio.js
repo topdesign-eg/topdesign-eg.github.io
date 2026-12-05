@@ -271,7 +271,19 @@ var contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMater
 contact.rotation.x=-Math.PI/2;contact.position.y=0.002;scene.add(contact);
 
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function woodOf(id){for(var i=0;i<COLORS.length;i++)if(COLORS[i][0]===id)return COLORS[i];return COLORS[0];}
+function shadeHex(hex,f){
+ var h=String(hex||"#c9a678").replace("#","");
+ if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+ var r=Math.round(parseInt(h.slice(0,2),16)*f),g=Math.round(parseInt(h.slice(2,4),16)*f),b=Math.round(parseInt(h.slice(4,6),16)*f);
+ return "#"+("0"+r.toString(16)).slice(-2)+("0"+g.toString(16)).slice(-2)+("0"+b.toString(16)).slice(-2);
+}
+function woodOf(id){
+ var w=null;
+ for(var i=0;i<COLORS.length;i++)if(COLORS[i][0]===id){w=COLORS[i];break;}
+ if(!w)w=COLORS[0];
+ if(!w[3])w=[w[0],w[1],w[2],shadeHex(w[2],0.58)];
+ return w;
+}
 function grainCanvas(base,dark,seed,size){
  var N=size||256,c=document.createElement("canvas");c.width=c.height=N;
  var g=c.getContext("2d"),rnd=mulberry(seed||7);
