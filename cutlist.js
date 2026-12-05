@@ -668,10 +668,14 @@
         hardware.hingePairs * (s.hingePrice || 0) + hardware.slideSets * (s.slidePrice || 0) + hardware.slidingKits * (s.slidingKitPrice || 0) +
         hardware.rods * (s.rodPrice || 0) + hardware.shelfPins * (s.pinPrice || 0) + hardware.handles * (s.handlePrice || 0);
     }
+    var wasteAreaMm = Math.max(0, stockArea - totalArea), wastePctAll = stockArea ? wasteAreaMm * 100 / stockArea : 0;
+    var reusable = 0;
+    results.forEach(function (result) { result.sheets.forEach(function (sheet) { (sheet.free || []).forEach(function (r) { if (r.w >= 300 && r.h >= 300) reusable++; }); }); });
+    var wasteValue = (boardPriced && wastePctAll > 0) ? (bodySheets * s.sheetPrice + backSheets * (s.backSheetPrice || 0)) * wastePctAll / 100 : null;
     $("summary").innerHTML = metric("أنواع قطع بالقائمة", parts.length) +
       metric("إجمالي القطع", parts.reduce(function (sum, part) { return sum + intIn(part.qty, 0, 999); }, 0)) +
       metric("قطع لا تلائم الألواح", unplaced.length) +
-      metric("ألواح مطلوبة", totalSheets) + metric("استغلال الألواح", utilization.toFixed(1) + "٪") +
+      metric("ألواح مطلوبة", totalSheets) + metric("استغلال الألواح", utilization.toFixed(1) + "٪") + metric("مساحة الهالك", (wasteAreaMm / 1000000).toFixed(2) + " م²") + metric("نسبة الهالك", wastePctAll.toFixed(1) + "٪") + metric("بقايا صالحة لإعادة الاستخدام", reusable) + metric("قيمة الهالك", wasteValue === null ? "أدخل سعر اللوح" : wasteValue.toLocaleString("ar-EG", { maximumFractionDigits: 0 }) + " ج.م") +
       metric("شريط الحافة + الهدر", edgeLength.toFixed(2) + " م") +
       metric("مفصلات / أزواج", hardware.hingePairs) + metric("أطقم سحّاب الأدراج", hardware.slideSets) +
       (hardware.slidingKits ? metric("أطقم جرار", hardware.slidingKits) : "") +
