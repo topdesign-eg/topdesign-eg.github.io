@@ -2,7 +2,7 @@
 (function(){
   var D=window.TD_DATA; if(!D)return;
   D.real=D.real||{items:[],chunks:[]};
-  var real=[{"cat":"دريسنج روم","img":"real-501","f":"realwork-dressing-1.js"},{"cat":"دريسنج روم","img":"real-502","f":"realwork-dressing-1.js"},{"cat":"دريسنج روم","img":"real-503","f":"realwork-dressing-1.js"},{"cat":"دريسنج روم","img":"real-504","f":"realwork-dressing-1.js"},{"cat":"دريسنج روم","img":"real-505","f":"realwork-dressing-1.js"}];
+  var real=[{"cat":"دريسنج روم","img":"real-501","f":"realwork-dressing-1.js","title":"دريسنج روم أبواب زجاج سوداء وإضاءة LED"},{"cat":"دريسنج روم","img":"real-502","f":"realwork-dressing-1.js","title":"دريسنج روم زجاج أسود مطفي"},{"cat":"دريسنج روم","img":"real-503","f":"realwork-dressing-1.js","title":"دريسنج روم زجاج وإضاءة داخلية"},{"cat":"دريسنج روم","img":"real-504","f":"realwork-dressing-1.js","title":"دريسنج روم زجاج أسود ورفوف خشب"},{"cat":"دريسنج روم","img":"real-505","f":"realwork-dressing-1.js","title":"دريسنج روم زجاج أسود بقواطع ألمونيوم"}];
   D.real.items=real.concat(D.real.items);
   // map the workshop photos already listed in data.js to the image keys in realwork-dressing-1.js
   D.items.forEach(function(it){var m=/^rw-dress-0(\d)$/.exec(it.img||'');if(m){it.img='real-50'+m[1];it.f='realwork-dressing-1.js';}});
