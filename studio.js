@@ -169,7 +169,7 @@ function buildStepsUI(){
   var row=el("div","opts");row.style.marginTop="8px";
   [["none","من غير باب","مفتوح بالكامل"],["glass","باب زجاج","شفاف والرفوف باينة"],["wood","باب خشب","مقفول بنفس اللون"]].forEach(function(d){
    var o=el("div","opt"+(S.doors===d[0]?" on":""),"<b>"+d[1]+"</b><span>"+d[2]+"</span>");
-   o.onclick=function(){S.doors=d[0];save();[].forEach.call(row.children,function(x){x.classList.toggle('on',x===o);});rebuild3D();buildSummary();};
+   o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();S.doors=d[0];save();[].forEach.call(row.children,function(x){x.classList.toggle('on',x===o);});rebuild3D();buildSummary();};
    row.appendChild(o);
   });
   dw.appendChild(row);c.appendChild(dw);
