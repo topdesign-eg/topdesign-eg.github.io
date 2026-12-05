@@ -600,7 +600,7 @@ document.getElementById("roomPhotos").addEventListener("change",function(ev){
  fl.forEach(function(f){
   if(roomFiles.length>=7)return;
   if(!/^image\//.test(f.type))return;
-  downscale(f,1600,function(file){roomFiles.push(file);renderThumbs();});
+  downscale(f,1600,function(file){roomFiles.push(file);renderThumbs();if(!roomImg){var im=new Image();im.onload=function(){roomImg=im;showRoomPanel(true);};im.src=URL.createObjectURL(file);}});
  });
  ev.target.value="";
 });
@@ -630,6 +630,111 @@ document.getElementById("sendWa").addEventListener("click",function(ev){
   });
  });
 });
+/* ---------- room composite + 3-view export ---------- */
+var roomImg=null, roomWallCm=400, roomPosX=0.5, roomPosY=0.88, roomLive=false;
+var rAlpha=null;
+function ensureAlpha(){
+ if(!rAlpha){
+  rAlpha=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  rAlpha.setPixelRatio(1);
+  rAlpha.shadowMap.enabled=true;rAlpha.shadowMap.type=THREE.PCFSoftShadowMap;
+ }
+ return rAlpha;
+}
+function screenBox(W,H){
+ var bb=new THREE.Box3().setFromObject(model);var v=new THREE.Vector3(),xs=[],ys=[];
+ for(var i=0;i<8;i++){
+  v.set(i&1?bb.max.x:bb.min.x,i&2?bb.max.y:bb.min.y,i&4?bb.max.z:bb.min.z);v.project(camera);
+  xs.push((v.x*0.5+0.5)*W);ys.push((-v.y*0.5+0.5)*H);
+ }
+ return {x0:Math.min.apply(null,xs),x1:Math.max.apply(null,xs),y0:Math.min.apply(null,ys),y1:Math.max.apply(null,ys)};
+}
+function frameFit(W,H,zoom){
+ var bb=new THREE.Box3().setFromObject(model);
+ var s=bb.getSize(new THREE.Vector3());
+ var vf=camera.fov*Math.PI/180,asp=W/H,hf=Math.atan(Math.tan(vf/2)*asp);
+ var wid=Math.max(s.x,s.z),hei=s.y;
+ var dw=(wid/2)/Math.tan(hf),dh=(hei/2)/Math.tan(vf/2);
+ return Math.max(2.2,(Math.max(dw,dh)*1.3+wid*0.25))/(zoom||1);
+}
+function renderView(v,W,H){
+ var r=ensureAlpha();r.setSize(W,H,false);
+ var oAsp=camera.aspect,oDist=dist,oYaw=yaw,oPitch=pitch,oBg=scene.background,gb=ground.visible;
+ ground.visible=false;scene.background=null;
+ camera.aspect=W/H;camera.updateProjectionMatrix();
+ yaw=v.y;pitch=v.p;dist=frameFit(W,H,v.z);placeCam();
+ r.render(scene,camera);
+ var box=screenBox(W,H);
+ ground.visible=gb;scene.background=oBg;
+ camera.aspect=oAsp;camera.updateProjectionMatrix();yaw=oYaw;pitch=oPitch;dist=oDist;placeCam();
+ return {canvas:r.domElement,box:box};
+}
+function cropTo(cv,box,W,H,outW){
+ var bw=Math.max(1,box.x1-box.x0),bh=Math.max(1,box.y1-box.y0),pad=Math.round(bw*0.02);
+ var sx=Math.max(0,Math.floor(box.x0-pad)),sy=Math.max(0,Math.floor(box.y0-pad));
+ var sw=Math.min(W-sx,Math.ceil(bw+pad*2)),sh=Math.min(H-sy,Math.ceil(bh+pad*2));
+ var k=outW/sw,c=document.createElement("canvas");
+ c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+ c.getContext("2d").drawImage(cv,sx,sy,sw,sh,0,0,c.width,c.height);
+ return c;
+}
+function unitWidthCm(){
+ var bb=new THREE.Box3().setFromObject(model),s=bb.getSize(new THREE.Vector3());
+ return Math.max(60,Math.round(Math.max(s.x,s.z)*100));
+}
+function composeOnRoom(cut,W,H){
+ var c=document.createElement("canvas");c.width=W;c.height=H,g=c.getContext("2d");
+ var s=Math.max(W/roomImg.width,H/roomImg.height),dw=roomImg.width*s,dh=roomImg.height*s;
+ g.drawImage(roomImg,(W-dw)/2,(H-dh)/2,dw,dh);
+ var pxPerCm=W/Math.max(120,roomWallCm);
+ var targetW=Math.min(W*1.15,Math.max(W*0.18,unitWidthCm()*pxPerCm));
+ var targetH=targetW*cut.height/cut.width;
+ var x=W*roomPosX-targetW/2,y=H*roomPosY-targetH;
+ g.save();g.globalAlpha=0.16;g.fillStyle="#000";g.beginPath();
+ g.ellipse(W*roomPosX,y+targetH,targetW*0.45,Math.max(4,targetH*0.045),0,0,Math.PI*2);g.fill();g.restore();
+ g.drawImage(cut,x,y,targetW,targetH);
+ return c;
+}
+var VIEWS=[{k:"wageha",y:0,p:0.25,z:1},{k:"ganbi",y:Math.PI/2,p:0.25,z:1},{k:"wide",y:0.62,p:0.3,z:0.8}];
+function drawRoomPreview(){
+ var cv=document.getElementById("roomCv");if(!cv||!roomImg)return;
+ var W=720,H=Math.round(720*roomImg.height/roomImg.width);
+ var v=VIEWS[0];
+ var rv=renderView(v,1080,1350);
+ var cut=cropTo(rv.canvas,rv.box,1080,1350,720);
+ var out=composeOnRoom(cut,W,H);
+ cv.width=W;cv.height=H;cv.getContext("2d").drawImage(out,0,0);
+}
+function showRoomPanel(on){
+ var p=document.getElementById("roomPrev");if(p)p.style.display=on?"block":"none";
+ if(on)drawRoomPreview();
+}
+function exportSet(withRoom){
+ var out=document.getElementById("dlOut"),strip=document.getElementById("dlStrip");
+ if(out)out.style.display="block";
+ if(strip)strip.innerHTML="";
+ VIEWS.forEach(function(v,i){
+  setTimeout(function(){
+   var rv=renderView(v,1080,1350);
+   var cut=cropTo(rv.canvas,rv.box,1080,1350,900);
+   var img;
+   if(withRoom&&roomImg){
+    img=composeOnRoom(cut,1400,Math.round(1400*roomImg.height/roomImg.width));
+   }else{
+    img=document.createElement("canvas");img.width=1080;img.height=1350;
+    var g=img.getContext("2d");g.fillStyle="#f7f1e4";g.fillRect(0,0,1080,1350);
+    var k=Math.min(980/cut.width,1160/cut.height),w=cut.width*k,h=cut.height*k;
+    g.drawImage(cut,(1080-w)/2,(1350-h)/2,w,h);
+   }
+   var url=img.toDataURL("image/png");
+   var a=document.createElement("a");a.href=url;a.download=REF+"-"+v.k+".png";document.body.appendChild(a);a.click();a.remove();
+   if(strip){var d=document.createElement("div");d.className="shot";d.innerHTML='<img src="'+url+'" alt="'+v.k+'"><span>'+({wageha:"واجهة",ganbi:"جانب",wide:"زاوية واسعة"})[v.k]+'</span>';strip.appendChild(d);}
+  },i*700);
+ });
+}
+window.TDROOM={set:function(url,cb){var im=new Image();im.onload=function(){roomImg=im;showRoomPanel(true);if(cb)cb();};im.src=url;},
+ compose:drawRoomPreview,export:exportSet,views:function(){return VIEWS.length}};
+
 /* screenshots */
 function snap(y,p,name){
  var oy=yaw,op=pitch;
@@ -639,9 +744,8 @@ function snap(y,p,name){
  var a=document.createElement("a");a.href=url;a.download=name;a.click();
 }
 document.getElementById("dlImgs").onclick=function(){
- snap(0,0.25,REF+"-wageha.png");
- setTimeout(function(){snap(Math.PI/2,0.25,REF+"-ganbi.png")},350);
- setTimeout(function(){snap(0.6,1.25,REF+"-fo2.png")},700);
+ var sh=document.getElementById("dlSheet");
+ if(sh){sh.style.display="flex";var rb=document.getElementById("dlRoom");if(rb)rb.disabled=!roomImg;var rn=document.getElementById("dlRoomNote");if(rn)rn.textContent=roomImg?"":"ارفع صورة المكان الأول من الزرار اللي فوق";}
 };
 /* reset */
 document.getElementById("resetBtn").onclick=function(){
@@ -683,3 +787,19 @@ if(TD_API){
  postTD({action:"hit",page:"studio",ref2:String(document.referrer||"").slice(0,200)});
 }
 })();
+
+/* room panel + download sheet wiring */
+function wireRoomUI(){
+ var t=null;
+ function redraw(){clearTimeout(t);t=setTimeout(drawRoomPreview,120);}
+ var wc=document.getElementById("wallCm");if(wc)wc.oninput=function(){roomWallCm=+this.value||400;redraw();};
+ var px=document.getElementById("posX");if(px)px.oninput=function(){roomPosX=(+this.value||50)/100;redraw();};
+ var py=document.getElementById("posY");if(py)py.oninput=function(){roomPosY=(+this.value||88)/100;redraw();};
+ var d=document.getElementById("dlRoom");
+ if(d)d.onclick=function(){document.getElementById("dlSheet").style.display="none";exportSet(true);};
+ var p=document.getElementById("dlPlain");
+ if(p)p.onclick=function(){document.getElementById("dlSheet").style.display="none";exportSet(false);};
+ var c=document.getElementById("dlCancel");
+ if(c)c.onclick=function(){document.getElementById("dlSheet").style.display="none";};
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wireRoomUI);else wireRoomUI();
