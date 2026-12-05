@@ -611,8 +611,7 @@ function openUnit(len,H,D,mt,rails){
     for(var ci=0;ci<nCl;ci++){
      var cxp=sx-secW/2+0.08+cw*(ci+0.5),ch=0.74+((ci*37)%21)/100;
      bx(g,cw*0.9,0.02,0.03,cxp,y-0.05,0.02,mt.metal);
-     bx(g,cw*0.84,ch,0.055,cxp,y-0.06-ch/2,0.02,cl[ci%3]);
-    }
+     }
     if(S.extras.led)ledBar(g,secW-0.08,sx,y-0.03,D/2-0.1,0,mt);
    });
    var ns2=S.steps.shelves;
@@ -704,8 +703,6 @@ function buildBay(g,x0,len,H,D,mt,bay,idx,selected){
   var sy=baseY+(shelfTop-baseY)*(i+1)/(ns+1);
   bx(g,iw-0.01,0.016,D-0.04,c,sy,0,mt.carc);
   if(i%2===0&&nr===0){
-   bx(g,Math.min(0.32,iw-0.14),0.05,0.26,c,sy+0.035,0.03,mt.cloth2);
-   bx(g,Math.min(0.28,iw-0.14),0.05,0.23,c,sy+0.086,0.03,mt.cloth1);
   }
  }
  if(nr>0){
