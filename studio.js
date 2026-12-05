@@ -713,7 +713,7 @@ function buildBay(g,x0,len,H,D,mt,bay,idx,selected){
    for(var ci=0;ci<nCl;ci++){
     var cxp=c-iw/2+0.05+cw*(ci+0.5),ch=0.74+((ci*37+idx*11)%21)/100;
     bx(g,cw*0.9,0.02,0.03,cxp,y-0.05,0.02,mt.metal);
-    bx(g,cw*0.84,ch,0.055,cxp,y-0.06-ch/2,0.02,cl[ci%3]);
+    
    }
    if(S.extras.led)ledBar(g,iw-0.06,c,y-0.03,D/2-0.1,0,mt);
   });
