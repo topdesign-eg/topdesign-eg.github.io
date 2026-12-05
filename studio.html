@@ -93,7 +93,7 @@ body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:
 .stepnav .dots i.on{background:var(--gold);transform:scale(1.3)}
 .stepnav .dots i.done{background:#cbb27e}
 body{padding-bottom:20px}
-html{overflow-x:clip}
+html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
 @media(max-width:479px){.dims{grid-template-columns:1fr}}
 .vtgl{position:absolute;top:10px;left:10px;z-index:5;background:#fffffff0;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink2)}
 .viewer.mini #cv,.viewer.mini .vhint,.viewer.mini .vrow{display:none}
@@ -171,7 +171,7 @@ html{overflow-x:clip}
   <div class="foot">توب ديزاين — تصنيع وتركيب مطابخ ودريسنج روم وكل الأثاث الخشب · عمريط - أبو حماد، الشرقية · <a href="/">ارجع للموقع</a></div>
 </div>
 
-<a id="waFloat" target="_blank" rel="noopener" style="position:fixed;bottom:96px;left:14px;z-index:40;background:var(--wa);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #1faa5966" aria-label="واتساب">
+<a id="waFloat" target="_blank" rel="noopener" style="position:fixed;bottom:16px;left:14px;z-index:40;background:var(--wa);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #1faa5966" aria-label="واتساب">
 <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5 13.9c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -194,7 +194,7 @@ html{overflow-x:clip}
   setTimeout(function(){
    var s=document.querySelectorAll('.wrap > .sec')[1];
    if(!s)return;
-   var y=s.getBoundingClientRect().top+window.pageYOffset-viewer.offsetHeight-10;
+   var y=s.getBoundingClientRect().top+window.pageYOffset-(head?head.offsetHeight:0)-viewer.offsetHeight-10;
    window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
   },340);
  },true);
