@@ -33,10 +33,11 @@
     + ".tdw-ov.on{opacity:1;pointer-events:auto}"
     + ".tdw{position:fixed;top:0;right:0;height:100%;width:84%;max-width:330px;background:#fffdf8;z-index:9999;transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.18);font-family:inherit}"
     + ".tdw.on{transform:translateX(0)}"
-    + ".tdw-h{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #eee6d6;background:linear-gradient(180deg,#fffdf8,#faf4e6)}"
-    + ".tdw-h b{font-size:17px;color:" + DARK + ";letter-spacing:.3px}"
-    + ".tdw-h b em{font-style:normal;color:" + GOLD + "}"
-    + ".tdw-x{width:34px;height:34px;border-radius:10px;border:1px solid #e6dcc6;background:#fff;color:" + DARK + ";font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}"
+    + ".tdw-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 12px;border-bottom:1px solid rgba(184,145,47,.5);background:linear-gradient(180deg,#272119,#191510)}"
+    + ".tdw-hc{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}"
+    + ".tdw-logo{height:36px;width:auto;max-width:120px;border-radius:10px;background:#fffdf8;padding:2px 7px;display:block}"
+    + ".tdw-tag{font-size:11px;color:#d8c9a9;font-weight:600;letter-spacing:.2px;white-space:nowrap}"
+    + ".tdw-x{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,253,248,.35);background:rgba(255,253,248,.08);color:#f6efdf;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}"
     + ".tdw-soc{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:14px 8px 12px;border-bottom:1px solid #eee6d6;background:#fffdf8}"
     + ".tdw-soc a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#4a443a;font-size:11px;font-weight:700;padding:0}"
     + ".tdw-soc a span.c{width:46px;height:46px;border-radius:50%;background:#f5efe2;border:1px solid #ece2cd;display:flex;align-items:center;justify-content:center;transition:transform .15s}"
@@ -67,7 +68,7 @@
     return '<a href="' + s.h + '" target="_blank" rel="noopener" aria-label="' + s.t + '"><span class="c">' + SVG[s.s] + "</span><span>" + s.t + "</span></a>";
   }).join("");
   pn.innerHTML =
-    '<div class="tdw-h"><b>توب <em>ديزاين</em></b><button class="tdw-x" type="button" aria-label="إغلاق">✕</button></div>' +
+    '<div class="tdw-h"><div class="tdw-hc"><img class="tdw-logo" alt="توب ديزاين"><span class="tdw-tag">زور صفحاتنا على السوشيال ميديا</span></div><button class="tdw-x" type="button" aria-label="إغلاق">✕</button></div>' +
     '<div class="tdw-soc">' + soc + "</div>" +
     '<div class="tdw-l">' +
     LINKS.map(function (l) { return '<a href="' + l.h + '"><i>' + l.i + "</i>" + l.t + "</a>"; }).join("") +
@@ -75,6 +76,9 @@
 
   function open() {
     document.body.appendChild(ov); document.body.appendChild(pn);
+    var lg = document.getElementById("logoSm") || document.getElementById("logoLg");
+    var li = pn.querySelector(".tdw-logo");
+    if (li && lg && lg.src) { li.src = lg.src; } else if (li) { li.style.display = "none"; }
     ov.classList.add("on"); pn.classList.add("on");
     document.documentElement.style.overflow = "hidden";
   }
