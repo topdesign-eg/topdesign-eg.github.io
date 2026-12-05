@@ -194,7 +194,8 @@ details[open] summary::after{content:"\2303"}
     M.body=new THREE.MeshStandardMaterial({color:base,roughness:.75,metalness:.05});
     M.inner=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9});
     M.wood=new THREE.MeshStandardMaterial({color:base,roughness:.6});
-    M.glass=new THREE.MeshPhysicalMaterial({color:0xbfd8d6,roughness:.08,metalness:0,transparent:true,opacity:.34,side:THREE.DoubleSide});
+    M.glass=new THREE.MeshPhysicalMaterial({color:0xa9c6c2,roughness:.05,metalness:0,transparent:true,opacity:.22,side:THREE.DoubleSide});
+    M.shelf=new THREE.MeshStandardMaterial({color:0xd7cbb6,roughness:.85});
     M.frame=new THREE.MeshStandardMaterial({color:0x2f2a25,roughness:.5,metalness:.2});
     M.counter=new THREE.MeshStandardMaterial({color:0x2f2a25,roughness:.35,metalness:.15});
     M.fabric=new THREE.MeshStandardMaterial({color:0xe9e3d8,roughness:1});
@@ -242,11 +243,11 @@ details[open] summary::after{content:"\2303"}
         if(S.front==="glass"){
           for(var gs=1;gs<=S.sh;gs++){
             var gy=(H/(S.sh+1))*gs;
-            box(insW-0.03,0.02,D-0.08,M.inner,x,gy,0);
+            box(insW-0.03,0.025,D-0.1,M.shelf,x,gy,0);
           }
           for(var gd=1;gd<=S.dr;gd++){
             var gdh=0.18, gy0=0.06+(gd-1)*(gdh+0.03);
-            box(insW-0.05,gdh,0.02,M.inner,x,gy0+gdh/2,D/2-0.06);
+            box(insW-0.05,gdh,0.02,M.shelf,x,gy0+gdh/2,D/2-0.06);
           }
         }
         box(insW,insH,0.03,mat,x,H/2,D/2+0.015);
