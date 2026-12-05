@@ -193,7 +193,7 @@
     return P;
   }
   /* ============ باكيات الركنة المستقلة ============ */
-  function isCorner(u) { return isCorner(u) || u.cat === "corner-r" || u.cat === "corner-l"; }
+  function isCorner(u) { return u.cat === "corner" || u.cat === "corner-up" || u.cat === "corner-r" || u.cat === "corner-l"; }
   function ensureBays(u) {
     if (!isCorner(u)) return null;
     var wing = Math.max(300, (+u.wing) || 900);
