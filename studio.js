@@ -499,10 +499,10 @@ function M(){ /* material set from state */
   counter:new THREE.MeshStandardMaterial({color:cHex,roughness:.22,metalness:.05}),
   metal:new THREE.MeshStandardMaterial({color:0x9d968a,roughness:.26,metalness:.9}),
   black:new THREE.MeshStandardMaterial({color:0x14120f,roughness:.3}),
-  glass:new THREE.MeshStandardMaterial({color:0x39424a,roughness:.05,metalness:.35,transparent:true,opacity:.38}),
+  glass:new THREE.MeshStandardMaterial({color:0xcfe9f0,roughness:.02,metalness:0,transparent:true,opacity:.17,depthWrite:false}),
   frame:new THREE.MeshStandardMaterial({color:0x14120f,roughness:.45,metalness:.35}),
   led:new THREE.MeshBasicMaterial({color:0xfff0c4,toneMapped:false}),
-  refl:new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.14}),
+  refl:new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.42,depthWrite:false}),
   glassEdge:new THREE.MeshBasicMaterial({color:0xdfeef2,transparent:true,opacity:.5}),
   dark:new THREE.MeshStandardMaterial({color:new THREE.Color(parseInt(w[2].slice(1),16)).multiplyScalar(.5),roughness:.6}),
   cloth1:new THREE.MeshStandardMaterial({color:0x8d8375,roughness:.95}),
@@ -650,6 +650,7 @@ function addDoors(g,len,H,D,mt,kind){
    bx(g,secW-0.1,0.006,0.005,sx,H-t-0.045,D/2+0.032,mt.glassEdge);
    var rf=bx(g,Math.min(secW*0.5,0.45),0.026,0.004,sx,H*0.66,D/2+0.034,mt.refl);
    rf.rotation.z=0.6;
+   var rf2=bx(g,Math.min(secW*0.3,0.28),0.014,0.004,sx+0.06,H*0.58,D/2+0.034,mt.refl);rf2.rotation.z=0.6;
    bx(g,secW-0.012,0.04,0.03,sx,H-0.04,D/2+0.014,mt.carc);
    bx(g,secW-0.012,0.04,0.03,sx,0.04,D/2+0.014,mt.carc);
   }
