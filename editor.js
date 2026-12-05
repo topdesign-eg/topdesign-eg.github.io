@@ -64,7 +64,17 @@
     { id: "tv3", g: "وحدات خاصة", ic: "📺", name: "وحدة شاشة ٣ أدراج", w: 1600, h: 500, d: 400, doors: 0, shelves: 0, drawers: 3 },
     { id: "tv4", g: "وحدات خاصة", ic: "📺", name: "وحدة شاشة ٢ متر ٤ درفات", w: 2000, h: 500, d: 400, doors: 4, shelves: 1 },
     { id: "dresser", g: "وحدات خاصة", ic: "🪞", name: "تسريحة / كومود", w: 1000, h: 750, d: 450, doors: 0, shelves: 0, drawers: 3 },
-    { id: "panel", g: "وحدات خاصة", ic: "▭", name: "لوح حر", w: 600, h: 400, d: 0, doors: 0, shelves: 0 }
+    { id: "panel", g: "وحدات خاصة", ic: "▭", name: "لوح حر", w: 600, h: 400, d: 0, doors: 0, shelves: 0 },
+    { id: "bed", g: "سراير", ic: "🛏️", name: "سرير فردي ١٠٠ سم", w: 1000, h: 950, d: 2000, doors: 0, shelves: 0, slats: 12 },
+    { id: "bed160", g: "سراير", ic: "🛏️", name: "سرير مزدوج ١٦٠ سم", w: 1600, h: 1000, d: 2000, doors: 0, shelves: 0, slats: 14 },
+    { id: "bed-drawer", g: "سراير", ic: "🛏️", name: "سرير بأدراج تخزين", w: 1600, h: 1000, d: 2000, doors: 0, shelves: 0, slats: 14, drawers: 2 },
+    { id: "table", g: "طاولات ومكاتب", ic: "🍽️", name: "ترابيزة سفرة ١٤٠ سم", w: 1400, h: 750, d: 900, doors: 0, shelves: 0 },
+    { id: "table-lg", g: "طاولات ومكاتب", ic: "🍽️", name: "ترابيزة سفرة ١٨٠ سم", w: 1800, h: 750, d: 950, doors: 0, shelves: 0 },
+    { id: "stool", g: "طاولات ومكاتب", ic: "🪑", name: "كرسي بار عالي", w: 400, h: 750, d: 400, doors: 0, shelves: 0 },
+    { id: "stool-low", g: "طاولات ومكاتب", ic: "🪑", name: "كرسي بار قصير", w: 380, h: 650, d: 380, doors: 0, shelves: 0 },
+    { id: "desk", g: "طاولات ومكاتب", ic: "🗄️", name: "مكتب ١٤٠ سم", w: 1400, h: 750, d: 600, doors: 0, shelves: 0 },
+    { id: "desk-drw", g: "طاولات ومكاتب", ic: "🗄️", name: "مكتب بأدراج", w: 1400, h: 750, d: 600, doors: 0, shelves: 0, drawers: 3 },
+    { id: "desk-shelf", g: "طاولات ومكاتب", ic: "📚", name: "مكتب بأرفف علوية", w: 1200, h: 750, d: 600, doors: 0, shelves: 2 }
   ];
 
   /* ============ الحالة ============ */
@@ -110,6 +120,50 @@
     }
     if (u.cat === "panel") {
       p(u.name, Math.max(W, H), Math.min(W, H), 1, T, u.codePanel || "-", /M$/.test(u.codePanel || ""));
+      return P;
+    }
+    if (isBed(u)) {
+      p("ظهر السرير", W, H, 1, T, codeDoor, false);
+      p("قاعدة السرير", W - 60, D - 60, 1, T, "I", false);
+      p("جنب السرير", D - 50, 180, 2, T, "I", false);
+      p("شريحة سرير", W - 70, 60, u.slats || 12, T, "-", false);
+      p("رجل سرير", 280, 60, 4, T, "I", false);
+      if (u.cat === "bed-drawer") {
+        var bdn = u.drawers || 2, bdk;
+        for (bdk = 0; bdk < bdn; bdk++) {
+          p("واجهة درج سرير " + (bdk + 1), 170, (W - 120) / bdn, 1, T, codeDoor, false);
+          p("جانب درج سرير " + (bdk + 1), D - 140, 140, 2, T, "IM", true);
+        }
+      }
+      return P;
+    }
+    if (isTable(u)) {
+      p("سطح الترابيزة", W, D, 1, T, codeDoor, false);
+      p("رجل ترابيزة", H - 35, 70, 4, T, "I", false);
+      p("كمرة ترابيزة", W - 200, 90, 2, T, "I", false);
+      return P;
+    }
+    if (isStool(u)) {
+      p("قعدة الكرسي", W, D, 1, T, codeDoor, false);
+      p("رجل كرسي", H - 40, 50, 4, T, "I", false);
+      p("حلقة قدم", W - 80, 30, 2, T, "I", false);
+      return P;
+    }
+    if (isDesk(u)) {
+      p("سطح المكتب", W, D, 1, T, codeDoor, false);
+      p("جنب المكتب", H - 35, D - 40, 2, T, "I", false);
+      p("لوح خلفي", W - 50, Math.round(H / 2), 1, T, "I", false);
+      if (u.cat === "desk-drw") {
+        var ddn = u.drawers || 3, ddk;
+        for (ddk = 0; ddk < ddn; ddk++) {
+          p("واجهة درج مكتب " + (ddk + 1), Math.round((H - 40) / ddn) - 6, 420, 1, T, codeDoor, false);
+          p("جانب درج مكتب " + (ddk + 1), D - 120, 140, 2, T, "IM", true);
+        }
+      }
+      if (u.cat === "desk-shelf") {
+        p("جنب الرفوف", 700, D - 100, 2, T, "I", false);
+        p("رف علوي", W - 50, D - 100, Math.max(1, u.shelves || 2), T, "I", false);
+      }
       return P;
     }
     if (isCorner(u)) {
@@ -193,6 +247,11 @@
     return P;
   }
   /* ============ باكيات الركنة المستقلة ============ */
+  function isBed(u) { return u.cat === "bed" || u.cat === "bed160" || u.cat === "bed-drawer"; }
+  function isTable(u) { return u.cat === "table" || u.cat === "table-lg"; }
+  function isStool(u) { return u.cat === "stool" || u.cat === "stool-low"; }
+  function isDesk(u) { return u.cat === "desk" || u.cat === "desk-drw" || u.cat === "desk-shelf"; }
+  function isFurniture(u) { return isBed(u) || isTable(u) || isStool(u) || isDesk(u); }
   function isCorner(u) { return u.cat === "corner" || u.cat === "corner-up" || u.cat === "corner-r" || u.cat === "corner-l"; }
   function ensureBays(u) {
     if (!isCorner(u)) return null;
@@ -274,6 +333,61 @@
     if (u.cat === "panel") {
       var pw = Math.max(u.w, u.h) / 1000, ph = Math.min(u.w, u.h) / 1000;
       g.add(box(pw, Math.max(T, 0.008), ph, cc, 0, 0.02, 0));
+    } else if (isBed(u)) {
+      var legY = 0.28;
+      g.add(box(W, H, 0.04, cc, 0, H / 2, -D / 2 + 0.02));
+      g.add(box(W - 0.02, 0.03, D - 0.06, cc, 0, legY + 0.015, 0));
+      g.add(box(0.03, 0.16, D - 0.06, cc, -W / 2 + 0.015, legY - 0.02, 0));
+      g.add(box(0.03, 0.16, D - 0.06, cc, W / 2 - 0.015, legY - 0.02, 0));
+      g.add(box(0.06, legY, 0.06, cc, -W / 2 + 0.05, legY / 2, -D / 2 + 0.05));
+      g.add(box(0.06, legY, 0.06, cc, W / 2 - 0.05, legY / 2, -D / 2 + 0.05));
+      g.add(box(0.06, legY, 0.06, cc, -W / 2 + 0.05, legY / 2, D / 2 - 0.05));
+      g.add(box(0.06, legY, 0.06, cc, W / 2 - 0.05, legY / 2, D / 2 - 0.05));
+      var slN = Math.max(1, u.slats || 12), sk;
+      for (sk = 0; sk < slN; sk++) {
+        var sz = -D / 2 + 0.12 + sk * ((D - 0.24) / Math.max(1, slN - 1));
+        g.add(box(W - 0.1, 0.015, 0.05, cc, 0, legY + 0.035, sz));
+      }
+      g.add(box(W - 0.12, 0.2, D - 0.16, 0xefe9dc, 0, legY + 0.13, 0));
+      if (u.cat === "bed-drawer") {
+        var dN2 = u.drawers || 2, dk;
+        for (dk = 0; dk < dN2; dk++) {
+          var dwf = (W - 0.14) / dN2;
+          g.add(box(dwf, 0.16, 0.02, dc, -W / 2 + 0.07 + dwf / 2 + dk * dwf, 0.11, D / 2 - 0.01));
+        }
+      }
+    } else if (isTable(u)) {
+      g.add(box(W, 0.035, D, cc, 0, H - 0.0175, 0));
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (p2) {
+        g.add(box(0.07, H - 0.035, 0.07, cc, p2[0] * (W / 2 - 0.09), (H - 0.035) / 2, p2[1] * (D / 2 - 0.09)));
+      });
+      g.add(box(W - 0.25, 0.08, 0.02, cc, 0, H - 0.08, D / 2 - 0.09));
+      g.add(box(W - 0.25, 0.08, 0.02, cc, 0, H - 0.08, -D / 2 + 0.09));
+    } else if (isStool(u)) {
+      g.add(box(W, 0.04, D, cc, 0, H - 0.02, 0));
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (p2) {
+        g.add(box(0.05, H - 0.04, 0.05, cc, p2[0] * (W / 2 - 0.06), (H - 0.04) / 2, p2[1] * (D / 2 - 0.06)));
+      });
+      g.add(box(W - 0.1, 0.03, 0.03, cc, 0, H * 0.35, D / 2 - 0.06));
+      g.add(box(W - 0.1, 0.03, 0.03, cc, 0, H * 0.35, -D / 2 + 0.06));
+    } else if (isDesk(u)) {
+      g.add(box(W, 0.035, D, cc, 0, H - 0.0175, 0));
+      g.add(box(0.025, H - 0.035, D - 0.05, cc, -W / 2 + 0.0125, (H - 0.035) / 2, 0));
+      g.add(box(0.025, H - 0.035, D - 0.05, cc, W / 2 - 0.0125, (H - 0.035) / 2, 0));
+      g.add(box(W - 0.06, H * 0.45, 0.02, cc, 0, H * 0.62, -D / 2 + 0.03));
+      if (u.cat === "desk-drw") {
+        var ddN = u.drawers || 3, dk2;
+        for (dk2 = 0; dk2 < ddN; dk2++) {
+          var fh4 = (H - 0.06) / ddN;
+          g.add(box(W * 0.4, fh4 - 0.02, 0.02, dc, W * 0.24, 0.03 + fh4 * dk2 + fh4 / 2, D / 2 - 0.01));
+        }
+      }
+      if (u.cat === "desk-shelf") {
+        g.add(box(0.025, 0.7, D - 0.12, cc, -W / 2 + 0.0125, H + 0.35, 0));
+        g.add(box(0.025, 0.7, D - 0.12, cc, W / 2 - 0.0125, H + 0.35, 0));
+        g.add(box(W - 0.06, 0.025, D - 0.12, cc, 0, H + 0.7, 0));
+        g.add(box(W - 0.06, 0.025, D - 0.12, cc, 0, H + 0.42, 0));
+      }
     } else {
       g.add(box(T, H, D, cc, -W / 2 + T / 2, H / 2, 0));
       g.add(box(T, H, D, cc, W / 2 - T / 2, H / 2, 0));
@@ -539,7 +653,11 @@
         ? '<div class="row"><label>كود الشريط</label><select id="pCodeP">' + codeOptions(u.codePanel || "-") + "</select></div>"
         : '<div class="row"><label>شريط الجناب</label><select id="pCodeS">' + codeOptions(u.codeSide || (groove ? "OM" : "O")) + '</select></div><div class="row"><label>شريط القاعدة/السقف</label><select id="pCodeB">' + codeOptions(u.codeBase || (groove ? "IIM" : "II")) + '</select></div>' + (u.doors ? '<div class="row"><label>شريط الضلف</label><select id="pCodeD">' + codeOptions(u.codeDoor || "O") + "</select></div>" : "");
       var extraRows = "";
-      if (u.cat !== "panel") {
+      if (isFurniture(u)) {
+        extraRows += '<div class="row"><label>ارتفاع عن الأرض (مم)</label><input type="number" id="pY" min="0" max="2400" step="10" value="' + (u.y || 0) + '"></div>';
+        if (isBed(u)) extraRows += '<div class="row"><label>عدد الشرائح</label><input type="number" id="pSlats" min="4" max="30" step="1" value="' + (u.slats || 12) + '"></div>';
+      }
+      if (u.cat !== "panel" && !isFurniture(u)) {
         extraRows += '<div class="row"><label>عدد الضلف</label><input type="number" id="pDoors" min="0" max="4" value="' + (u.doors || 0) + '"></div>' +
           '<div class="row"><label>عدد الأرفف</label><input type="number" id="pShelves" min="0" max="8" value="' + (u.shelves || 0) + '"></div>' +
           '<div class="row"><label>ارتفاع عن الأرض (مم)</label><input type="number" id="pY" min="0" max="2400" step="10" value="' + (u.y || 0) + '"></div>';
@@ -620,6 +738,7 @@
           }
         }
         var ph2 = document.getElementById("pHandle"); if (ph2) u.handle = ph2.value;
+        var psl = document.getElementById("pSlats"); if (psl) u.slats = Math.max(4, Math.min(30, +psl.value | 0));
         u.notes = document.getElementById("pNotes").value;
         rebuild(); dirty();
         if (needRerender) { var sc0 = sheetBody.scrollTop; RENDER.props(); sheetBody.scrollTop = sc0; return; }
@@ -705,7 +824,7 @@
       id: "u" + nextId++, cat: c.id, name: c.name + " " + (units.filter(function (x) { return x.cat === c.id; }).length + 1),
       w: c.w, h: c.h, d: c.d, doors: c.doors, shelves: c.shelves, drawers: c.drawers || 0,
       mat: defaults.mat, color: defaults.color, groove: true, notes: "", y: c.y || 0,
-      plinth: c.plinth || 0, handle: "none", wing: c.wing || 0,
+      plinth: c.plinth || 0, handle: "none", wing: c.wing || 0, slats: c.slats || 0,
       bays: (c.id === "corner" || c.id === "corner-up" || c.id === "corner-r" || c.id === "corner-l") ? [{ len: c.wing || 900, doors: c.doors || 0, shelves: c.shelves || 0, drawers: 0, rails: 0 }] : null
     };
     for (var k in over) u[k] = over[k];
