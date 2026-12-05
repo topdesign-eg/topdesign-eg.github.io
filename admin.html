@@ -449,8 +449,9 @@ function secCount(k){
 function renderSec(){
   $('secList').innerHTML=SECTIONS.map(function(s){
     var c=secCount(s.k),own=state.own.filter(function(o){return o.section===s.k&&!o.hidden}).length;
+    var cnt=(s.k==='workshop')?'صور من داخل الورشة':(num(c)+' صورة في الموقع');
     return '<div class="sec"><div class="ic">'+s.ic+'</div><div class="tx"><b>'+s.n+'</b>'+
-      '<span class="mut">'+num(c)+' صورة في الموقع'+(own?' · '+num(own)+' من رفعك':'')+'</span></div>'+
+      '<span class="mut">'+cnt+(own?' · '+num(own)+' من رفعك':'')+'</span></div>'+
       (s.up?'<button class="sm" onclick="openUp(\''+s.k+'\')">رفع صور</button>':'<span class="tag">قريبًا</span>')+'</div>';
   }).join('');
   var cats=(window.TD_DATA&&window.TD_DATA.cats)||[];
