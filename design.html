@@ -106,7 +106,7 @@ details[open] summary::after{content:"\2303"}
   var TYPES=[
     {k:"kitchen",n:"مطبخ",ic:"🍳",units:3,w:60,h:90,d:60,sh:1,dr:1,front:"wood"},
     {k:"wardrobe",n:"دولاب",ic:"🚪",units:3,w:60,h:240,d:60,sh:4,dr:1,front:"wood"},
-    {k:"dressing",n:"دريسنج",ic:"👗",units:3,w:60,h:220,d:60,sh:3,dr:2,front:"glass"},
+    {k:"dressing",n:"دريسنج",ic:"👗",units:3,w:60,h:220,d:60,sh:4,dr:2,front:"open"},
     {k:"tv",n:"وحدة تلفزيون",ic:"📺",units:3,w:80,h:45,d:40,sh:1,dr:1,front:"wood"},
     {k:"bed",n:"سرير",ic:"🛏️",units:1,w:160,h:45,d:200,sh:0,dr:0,front:"open"}
   ];
@@ -232,11 +232,11 @@ details[open] summary::after{content:"\2303"}
       if(S.front==="open"){
         for(var s=1;s<=S.sh;s++){
           var yy=(H/(S.sh+1))*s;
-          box(insW-0.02,0.018,D-0.05,M.inner,x,yy,0.01);
+          box(insW-0.02,0.025,D-0.06,M.shelf,x,yy,0.01);
         }
         for(var dr=1;dr<=S.dr;dr++){
           var dh=0.18, y0=0.06+(dr-1)*(dh+0.03);
-          box(insW-0.04,dh,0.02,M.inner,x,y0+dh/2,D/2-0.02);
+          box(insW-0.04,dh,0.02,M.shelf,x,y0+dh/2,D/2-0.02);
         }
       } else {
         var mat=(S.front==="glass")?M.glass:M.wood;
