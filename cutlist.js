@@ -727,6 +727,67 @@
     var link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); link.download = "top-design-cutlist.csv"; link.click();
     setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
   }
+
+  function csvParse(text) {
+    var rows = [], row = [], cell = "", q = false, i, c;
+    text = String(text || "").replace(/^\uFEFF/, "");
+    for (i = 0; i < text.length; i++) {
+      c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (c !== "\r") cell += c;
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function importCsvText(text) {
+    var rows = csvParse(text), hi = -1, i, j;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].some(function (c) { return /الطول/.test(String(c)); })) { hi = i; break; }
+    }
+    if (hi < 0) { showMessage("الملف مافيهوش صف عناوين فيه «الطول مم». نزّل CSV من نفس الصفحة، املأه، وارجع ارفعه.", true); return 0; }
+    var head = rows[hi].map(function (c) { return String(c).trim(); });
+    function col(re) { for (var k = 0; k < head.length; k++) { if (re.test(head[k])) return k; } return -1; }
+    var ci = { name: col(/اسم/), len: col(/الطول/), wid: col(/العرض/), qty: col(/الكمية/), th: col(/السُمك|السمك/), code: col(/كود/) };
+    if (ci.len < 0 || ci.wid < 0) { showMessage("محتاج عمودين على الأقل: الطول مم والعرض مم.", true); return 0; }
+    var st = settings(), added = 0, skipped = 0;
+    for (i = hi + 1; i < rows.length; i++) {
+      var row = rows[i];
+      if (!row || !row.length) continue;
+      var L = num(String(row[ci.len] || "").replace(/[^\d.]/g, "")), Wd = num(String(row[ci.wid] || "").replace(/[^\d.]/g, ""));
+      if (!L || !Wd) { skipped++; continue; }
+      var nm = ci.name >= 0 ? String(row[ci.name] || "").trim() : "";
+      var q = ci.qty >= 0 ? intIn(String(row[ci.qty] || "1").replace(/[^\d]/g, ""), 1, 999) : 1;
+      var th = ci.th >= 0 ? num(String(row[ci.th] || "").replace(/[^\d.]/g, "")) : st.bodyThickness;
+      var code = ci.code >= 0 ? String(row[ci.code] || "").trim() : "-";
+      parts.push({ id: nextId++, name: nm || ("قطعة مستوردة " + (added + 1)), length: Math.round(L), width: Math.round(Wd), qty: q || 1, thickness: th || st.bodyThickness, code: CODE_MAP[code] ? code : "-" });
+      added++;
+    }
+    renderParts(); persist(); packAndRender();
+    $("results").hidden = false;
+    showMessage("اتضاف " + added + " قطعة من الملف" + (skipped ? (" · اتجاهل " + skipped + " صف من غير مقاسات") : ""), added === 0);
+    return added;
+  }
+  function csvImport() {
+    var inp = document.getElementById("csvFile");
+    if (!inp) {
+      inp = document.createElement("input");
+      inp.type = "file"; inp.id = "csvFile"; inp.accept = ".csv,text/csv,.txt"; inp.style.display = "none";
+      inp.addEventListener("change", function () {
+        var f = inp.files && inp.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () { importCsvText(String(reader.result || "")); inp.value = ""; };
+        reader.readAsText(f, "utf-8");
+      });
+      document.body.appendChild(inp);
+    }
+    inp.click();
+  }
   function excelDownload() {
     if (!parts.length) return;
     var info = projectInfo(), s = settings();
@@ -841,7 +902,7 @@
     $("generate").onclick = generate;
     $("repack").onclick = packAndRender;
     $("addPart").onclick = function () { addPart(); $("results").hidden = false; renderParts(); packAndRender(); };
-    $("csv").onclick = csvDownload; $("excel").onclick = excelDownload; $("print").onclick = function () { window.print(); };
+    $("csv").onclick = csvDownload; $("csvImport").onclick = csvImport; $("excel").onclick = excelDownload; $("print").onclick = function () { window.print(); };
     $("labels").onclick = printLabels;
     var pieceDlg = $("pieceDlg");
     if (pieceDlg) {
