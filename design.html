@@ -242,10 +242,21 @@ details[open] summary::after{content:"\2303"}
       if(S.type==="kitchen"){ box(W+0.02,0.04,D+0.03,M.counter,x,H+0.02,0) }
       if(S.type==="wardrobe"||S.type==="dressing"){ box(W,H,0.02,M.body,x,H/2,-D/2) }
     }
-    dist=Math.max(2.6,total*0.95+1.6);
+
+  }
+
+  function fit(){
+    var fovY=cam.fov*Math.PI/180;
+    var H=cfg?cfg.h/100:1;
+    var total=S.units*(S.w/100)+(S.units-1)*0.01;
+    var dW=(total/2)/(Math.tan(fovY/2)*Math.max(cam.aspect,0.45));
+    var dH=(H/2)/Math.tan(fovY/2);
+    dist=Math.max(dW,dH)*1.22+((cfg?cfg.d/100:0.6)/2);
+    dist=Math.max(dist,1.8);
   }
 
   function placeCam(){
+    fit();
     var hh=cfg?cfg.h/100:1;
     cam.position.set(Math.sin(yaw)*dist*Math.cos(pitch),Math.sin(pitch)*dist+hh/2+0.25,Math.cos(yaw)*dist*Math.cos(pitch));
     cam.lookAt(0,hh/2,0);
