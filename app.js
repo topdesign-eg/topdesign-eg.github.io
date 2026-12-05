@@ -158,7 +158,7 @@
   var RW=D.real||{items:[],chunks:[]},rshown=PAGE,rcat="all";
   if(!RW.items.length){var rsec=$("realwork");if(rsec)rsec.style.display="none"}
   var rcounts={};RW.items.forEach(function(it){if(it.cat)rcounts[it.cat]=(rcounts[it.cat]||0)+1});
-  var rseq={};RW.items.forEach(function(it,ix){var k=it.cat||"";rseq[k]=(rseq[k]||0)+1;it._ix=ix;it._name=(it.cat||"شغل منفذ")+" "+rseq[k];it._code="RW-"+it.img.replace(/^real-/,"")});
+  var rseq={};RW.items.forEach(function(it,ix){var k=it.cat||"";rseq[k]=(rseq[k]||0)+1;it._ix=ix;it._name=it.title||((it.cat||"شغل منفذ")+" "+rseq[k]);it._code="RW-"+it.img.replace(/^real-/,"")});
   var rcats=Object.keys(rcounts).sort(function(a,b){return rcounts[b]-rcounts[a]});
   function rlist(){return rcat==="all"?RW.items:RW.items.filter(function(it){return it.cat===rcat})}
   function renderRChips(){
