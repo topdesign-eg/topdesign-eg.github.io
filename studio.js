@@ -307,50 +307,63 @@ function handlesFor(g,x0,width,y,z,count,mt){
 }
 
 function buildWardrobe(g,mt){
- var W=S.dims.w/100,H=S.dims.h/100,D=S.dims.d/100,t=0.018;
- bx(g,t,H,D,-W/2+t/2,H/2,0,mt.carc);bx(g,t,H,D,W/2-t/2,H/2,0,mt.carc);
- bx(g,W,t,D,0,H-t/2,0,mt.carc);bx(g,W,t,D,0,t/2,0,mt.carc);
- bx(g,W,H,0.006,0,H/2,-D/2+0.003,mt.dark);
+ var W=S.dims.w/100,H=S.dims.h/100,D=S.dims.d/100,t=0.018,pl=0.08;
+ /* قاعدة غاطسة (بلينث) */
+ bx(g,W-0.09,pl,D-0.07,0,pl/2,-0.02,mt.dark);
+ var b=new THREE.Group();b.position.y=pl;g.add(b);
+ bx(b,t,H,D,-W/2+t/2,H/2,0,mt.carc);bx(b,t,H,D,W/2-t/2,H/2,0,mt.carc);
+ bx(b,W,t,D,0,H-t/2,0,mt.carc);bx(b,W,t,D,0,t/2,0,mt.carc);
+ bx(b,W,H,0.006,0,H/2,-D/2+0.003,mt.dark);
  var nSec=W>2.0?3:(W>1.2?2:1),secW=(W-2*t)/nSec;
  for(var s=0;s<nSec;s++){
   var sx=-W/2+t+secW*s+secW/2;
-  if(s>0)bx(g,t,H-2*t,D-0.02,-W/2+t+secW*s,H/2,0,mt.carc);
+  if(s>0)bx(b,t,H-2*t,D-0.02,-W/2+t+secW*s,H/2,0,mt.carc);
   if(s===0){
    var nd=S.steps.drawers,dh=0.19;
    for(var dr=0;dr<nd;dr++){
-    bx(g,secW-0.05,dh,0.015,sx,0.14+dr*(dh+0.02),D/2-0.02,mt.front);
-    handlesFor(g,sx-(secW-0.05)/2,secW-0.05,0.14+dr*(dh+0.02),D/2-0.005,1,mt);
+    bx(b,secW-0.05,dh,0.015,sx,0.14+dr*(dh+0.02),D/2-0.02,mt.front);
+    handlesFor(b,sx-(secW-0.05)/2,secW-0.05,0.14+dr*(dh+0.02),D/2-0.005,1,mt);
    }
    var baseY=0.14+nd*(dh+0.02)+0.06;
    var ns=S.steps.shelves;
    for(var sh=0;sh<ns;sh++){
     var yy=baseY+(H-0.1-baseY)*(sh+1)/(ns+1);
-    bx(g,secW-0.02,0.016,D-0.06,sx,yy,0,mt.carc);
+    bx(b,secW-0.02,0.016,D-0.06,sx,yy,0,mt.carc);
    }
   }else{
    var nr=S.steps.rails,railYs=nr===1?[1.68]:(s===1&&nr>=2?[1.72,0.95]:[1.68]);
    if(nr===3&&s===2)railYs=[1.68];
    railYs.forEach(function(ry){
-    if(ry<H-0.15)cyl(g,0.012,secW-0.05,sx,ry,0,mt.metal,Math.PI/2);
-    for(var hgr=0;hgr<3;hgr++)bx(g,0.02,0.24,0.02,sx-secW/4+hgr*secW/4,ry-0.14,0,mt.glass);
+    if(ry<H-0.15)cyl(b,0.012,secW-0.05,sx,ry,0,mt.metal,Math.PI/2);
+    for(var hgr=0;hgr<3;hgr++)bx(b,0.02,0.24,0.02,sx-secW/4+hgr*secW/4,ry-0.14,0,mt.glass);
    });
    if(S.checks.shoes&&s===nSec-1){
-    for(var q=0;q<2;q++){var sl=bx(g,secW-0.04,0.014,D-0.15,sx,0.25+q*0.22,0.02,mt.carc);sl.rotation.x=-0.35;}
+    for(var q=0;q<2;q++){var sl=bx(b,secW-0.04,0.014,D-0.15,sx,0.25+q*0.22,0.02,mt.carc);sl.rotation.x=-0.35;}
    }
   }
  }
- if(S.extras.led)bx(g,W-0.08,0.015,0.02,0,H-0.05,D/2-0.08,mt.led);
- if(S.checks.mirror)bx(g,0.5,1.4,0.01,-W/2+t+0.26,1.1,-D/2+0.015,mt.glass);
- /* doors */
+ if(S.extras.led)bx(b,W-0.08,0.015,0.02,0,H-0.05,D/2-0.08,mt.led);
+ if(S.checks.mirror)bx(b,0.5,1.4,0.01,-W/2+t+0.26,1.1,-D/2+0.015,mt.glass);
+ /* وش الباب: إطار غاطس + بروفيل معدني على الحرف + مقبض */
+ function panel(cx,cz,w,h,lead){
+  var th=0.022,m=0.07,gw=0.011;
+  bx(b,w,h,th,cx,H/2,cz,mt.front);
+  bx(b,gw,h-2*m,th+0.008,cx-(w/2-m),H/2,cz+0.002,mt.carc);
+  bx(b,gw,h-2*m,th+0.008,cx+(w/2-m),H/2,cz+0.002,mt.carc);
+  bx(b,w-2*m,gw,th+0.008,cx,H-m,cz+0.002,mt.carc);
+  bx(b,w-2*m,gw,th+0.008,cx,m,cz+0.002,mt.carc);
+  bx(b,0.015,h-0.012,th+0.010,cx+lead*(w/2-0.0075),H/2,cz+0.001,mt.metal);
+  if(S.handles==="bar")cyl(b,0.011,Math.min(0.55,h*0.34),cx+lead*(w/2-0.055),H*0.52,cz+0.03,mt.metal,0);
+  else if(S.handles==="knob"){var sp=new THREE.Mesh(new THREE.SphereGeometry(0.019,14,12),mt.metal);sp.position.set(cx+lead*(w/2-0.055),H*0.55,cz+0.032);b.add(sp);}
+ }
  if(S.shape==="sliding"){
-  bx(g,W/2+0.03,H-0.02,0.02,-W/4-0.01,H/2,D/2+0.012,mt.front);
-  bx(g,W/2+0.03,H-0.02,0.02,W/4+0.01,H/2,D/2+0.036,mt.front);
+  var np=W>2.9?3:2,pw=W/np+0.022;
+  for(var i=0;i<np;i++){
+   panel(-W/2+(i+0.5)*(W/np),D/2+0.014+(i%2?0.028:0),pw,H-0.02,(i%2?-1:1));
+  }
  }else{
   var ndr=Math.max(2,Math.round(W/0.55)),dw=W/ndr;
-  for(var i=0;i<ndr;i++){
-   bx(g,dw-0.006,H-0.02,0.02,-W/2+dw*i+dw/2,H/2,D/2+0.012,mt.front);
-   handlesFor(g,-W/2+dw*i,dw,1.05,D/2+0.035,1,mt);
-  }
+  for(var j=0;j<ndr;j++)panel(-W/2+(j+0.5)*dw,D/2+0.014,dw-0.008,H-0.02,(j%2?-1:1));
  }
 }
 function runBase(len,mt,withUp){
