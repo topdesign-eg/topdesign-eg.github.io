@@ -150,9 +150,21 @@ body{padding-bottom:86px}
         <label class="btn ghost" style="width:100%;justify-content:center;padding:14px;min-height:52px" for="roomPhotos">ارفق صور المكان من موبايلك <span id="photoCount" style="color:var(--wa2)"></span></label>
         <input id="roomPhotos" type="file" accept="image/*" multiple style="display:none">
         <div id="photoThumbs"></div>
+        <p class="note" style="margin-top:8px">الزرار ده بياخد صورة المكان من موبايلك (أوضة فاضية أو حوائط بس). الاستوديو بيحط التصميم اللي اخترته بمقاساته جوه صورتك، وتقدر تظبط عرض الحائط ومكان التصميم، وتحمّل الصورة بالتصميم. ده تركيب للتصميم على صورتك، مش صورة AI، والإضاءة والظل مش هيكونوا زي الصورة.</p>
+        <div id="roomPrev" style="display:none;margin-top:12px;background:#fffdf8;border:1px solid #eee6d6;border-radius:14px;padding:12px">
+          <b style="display:block;margin-bottom:8px">التصميم جوه صورتك</b>
+          <canvas id="roomCv" style="width:100%;border-radius:12px;display:block;background:#eee"></canvas>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px">عرض الحائط في الصورة: <input id="wallCm" type="number" inputmode="numeric" value="400" style="width:82px;padding:6px 8px;border:1px solid #e0d6c2;border-radius:8px;text-align:center"> سم</div>
+          <div style="margin-top:8px;font-size:13px">مكان التصميم يمين/شمال <input id="posX" type="range" min="15" max="85" value="50" style="width:100%"></div>
+          <div style="font-size:13px">ارتفاع التصميم <input id="posY" type="range" min="55" max="98" value="88" style="width:100%"></div>
+        </div>
       </div>
       <div class="cta">
         <button class="btn gold" id="dlImgs">تحميل 3 صور للتصميم</button>
+        <div id="dlOut" style="display:none;margin-top:10px">
+          <div id="dlStrip" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div>
+          <p class="note" style="margin-top:6px">لو التحميل ماشتغلش على موبايلك، اضغط مطوّل على الصورة واحفظها.</p>
+        </div>
         <a class="btn wa" id="sendWa" target="_blank" rel="noopener">إرسال التصميم لتوب ديزاين</a>
       </div>
       <p class="note">على الموبايل: صور التصميم وصور المكان بتتشارك مباشرة في واتساب مع الملخص والرقم المرجعي. على الكمبيوتر: الواتساب بيفتح بالملخص النصي، وتحمل صور التصميم من الزرار اللي فوق وترفقها. السعر بيتحدد بعد المراجعة والمعاينة، ومفيش أي التزام.</p>
@@ -168,7 +180,7 @@ body{padding-bottom:86px}
 
 <div class="stepnav"><button class="btn ghost" id="prevBtn" type="button">السابق</button><div class="dots" id="stepDots"></div><button class="btn gold" id="nextBtn" type="button">التالي</button></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="studio.js?v=20261205h"></script>
+<script src="studio.js?v=20261205i"></script>
 <script>
 (function(){
  var secs=[].slice.call(document.querySelectorAll('.wrap > .sec'));
@@ -205,5 +217,15 @@ body{padding-bottom:86px}
 })();
 </script>
 <script src="drawer.js?v=20261205-2"></script>
+<div id="dlSheet" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(20,17,12,.55);align-items:flex-end;justify-content:center">
+  <div style="background:#fffdf8;width:100%;max-width:420px;border-radius:18px 18px 0 0;padding:16px 16px 22px">
+    <b style="display:block;font-size:16px;margin-bottom:4px">تحميل صور التصميم</b>
+    <p class="note" style="margin:0 0 12px">3 صور واضحة: واجهة، جانب، وزاوية واسعة. تحبهم إزاي؟</p>
+    <button class="btn gold" id="dlRoom" style="width:100%;margin-bottom:8px">مع غرفتي — التصميم جوه صورتك</button>
+    <div id="dlRoomNote" class="note" style="margin:-4px 0 10px;text-align:center"></div>
+    <button class="btn ghost" id="dlPlain" style="width:100%;margin-bottom:8px">التصميم فقط من غير الغرفة</button>
+    <button class="btn ghost" id="dlCancel" style="width:100%">إلغاء</button>
+  </div>
+</div>
 </body>
 </html>
