@@ -492,7 +492,7 @@ function M(){ /* material set from state */
    color:mul,roughness:roughK||rough,metalness:S.material==="acrylic"?.1:.03,envMapIntensity:.45});
  }
  var wt=FRONTT[w[0]]||0xffffff;
- var front=woodMat(wt,0),front2=woodMat(wt,.37),carc=woodMat(0xb3a48c,.19,.78);
+ var front=woodMat(wt,0),front2=woodMat(wt,.37),carc=woodMat(wt,.19,.96),innerW=woodMat(wt,.62,.97);
  var cHex="1f1d1b";for(var ci=0;ci<COUNTERS.length;ci++)if(COUNTERS[ci][0]===S.counter)cHex=COUNTERS[ci][2].slice(1);
  cHex=parseInt(cHex,16);
  var out={front:front,front2:front2,carc:carc,
@@ -511,8 +511,9 @@ function M(){ /* material set from state */
   leather:new THREE.MeshStandardMaterial({color:0x5a3a26,roughness:.7}),
   shoe:new THREE.MeshStandardMaterial({color:0x2b2723,roughness:.6}),
   sel:new THREE.MeshBasicMaterial({color:0xd9a441,toneMapped:false}),
-  inner:new THREE.MeshStandardMaterial({color:0xd9d0c2,roughness:.97,metalness:0,envMapIntensity:0})};
- out.carc.envMapIntensity=0;out.carc.roughness=Math.max(.92,out.carc.roughness||0);out.carc.metalness=0;
+  inner:innerW};
+ out.carc.envMapIntensity=0;out.carc.roughness=Math.max(.94,out.carc.roughness||0);out.carc.metalness=0;
+ out.inner.envMapIntensity=0;out.inner.roughness=Math.max(.95,out.inner.roughness||0);out.inner.metalness=0;
  out.dark.envMapIntensity=0;out.dark.roughness=.94;out.dark.metalness=0;
  out.front.envMapIntensity=.18;
  MATC[_mk]=out;return out;
@@ -685,7 +686,7 @@ function buildBay(g,x0,len,H,D,mt,bay,idx,selected){
  bx(g,t,H,D,x0+len-t/2,H/2,0,mt.carc);
  bx(g,len,t,D,c,H-t/2,0,mt.carc);
  bx(g,len,t,D,c,t/2,0,mt.carc);
- bx(g,len-0.02,0.09,D-0.05,c,-0.045,-0.02,mt.dark);
+ bx(g,len-0.02,0.09,D-0.05,c,-0.045,-0.02,mt.carc);
  bx(g,len-0.012,H,0.006,c,H/2,-D/2+0.003,mt.inner);
  var nd=Math.max(0,bay.drawers|0),ns=Math.max(0,bay.shelves|0),nr=Math.max(0,bay.rails|0);
  var lastY=0;
