@@ -574,7 +574,7 @@ function buildKitchen(g,mt){
   var rB=run(b);rB.rotation.y=-Math.PI/2;rB.position.set(a-0.6,0,0.001);g.add(rB);
  }
  if(S.shape==="U"){
-  var rC=run(c);rC.rotation.y=Math.PI;rC.position.set(a,0,b+0.001);g.add(rC);
+ var rC=run(c);rC.rotation.y=Math.PI/2;rC.position.set(0.001,0,c+0.001);g.add(rC);
  }
  if(S.checks.island&&S.shape!=="I"){
   var ix=Math.max(1.4,(a-1.0)/2),iz=S.shape==="L"?Math.max(1.3,b*0.45):Math.max(1.3,b/2);
