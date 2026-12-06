@@ -38,10 +38,10 @@
   }, true);
 })();
 
-/* ---- price badges: price on every product image ---- */
+/* ---- price under image + product sheet ---- */
 (function(){
  if(window.__pbInit)return; window.__pbInit=1;
- var DEF='السعر بيتحدد حسب المقاس';
+ var PHONE='201017265996',DEF='السعر بيتحدد حسب المقاس';
  var PR={kitchen:'المتر من 7,500 لـ9,500 جنيه',dressing:'المتر من 6,200 لـ8,900 جنيه',bedrooms:'تبدأ من 84,000 جنيه',kids:'تبدأ من 50,000 جنيه',living:'تبدأ من 69,000 جنيه',corners:'تبدأ من 58,000 جنيه',dining:'تبدأ من 87,000 جنيه'};
  var PAGES={kitchens:'kitchen',dressing:'dressing',bedrooms:'bedrooms',kids:'kids',living:'living',corners:'corners',dining:'dining'};
  function byText(t){
@@ -52,40 +52,138 @@
   if(t.indexOf('سفرة')>=0||t.indexOf('سفره')>=0)return 'dining';
   if(t.indexOf('أركان')>=0||t.indexOf('اركان')>=0||t.indexOf('ركن')>=0||t.indexOf('انتريه')>=0)return 'corners';
   if(t.indexOf('نوم')>=0)return 'bedrooms';
-  if(t.indexOf('ريسيبشن')>=0||t.indexOf('ليفينج')>=0||t.indexOf('صالون')>=0)return 'living';
+  if(t.indexOf('ريسيبشن')>=0||t.indexOf('ريسبشن')>=0||t.indexOf('ليفينج')>=0||t.indexOf('ليفنج')>=0||t.indexOf('صالون')>=0)return 'living';
   return 'other';
  }
- function pageKey(){
-  var p=(location.pathname.split('/').pop()||'').replace('.html','');
-  return PAGES[p]||'';
+ function pk(){var p=(location.pathname.split('/').pop()||'').replace('.html','');return PAGES[p]||'';}
+ function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+ function info(el){
+  var o={el:el};
+  var img=el.querySelector('img');
+  o.src=img?img.getAttribute('src'):'';
+  if(el.classList.contains('card')){
+   var b=el.querySelector('.t b'),c=el.querySelector('.c'),g=el.querySelector('.tag');
+   o.title=b?b.textContent:(img?img.alt:'');
+   var ct=c?c.textContent:'';
+   o.cat=ct.split('·')[0].trim();
+   o.tag=g?g.textContent:'';
+   o.k=pk()||byText(ct);
+  }else{
+   var kt=el.querySelector('.ktag');
+   o.title=img?img.alt:'';
+   o.tag=kt?kt.textContent:'تصميم توضيحي';
+   var h=document.querySelector('h1');
+   o.cat=h?h.textContent.trim():'';
+   o.k=pk()||'other';
+  }
+  o.price=PR[o.k]||DEF;
+  o.real=o.tag.indexOf('منفذ')>=0;
+  o.desc=o.real?'شغل منفذ من توب ديزاين.':'بنفصّله على مقاس مكانك بالخامات والألوان اللي تختارها.';
+  return o;
  }
  function css(){
   if(document.getElementById('pbCss'))return;
   var st=document.createElement('style');st.id='pbCss';
-  st.textContent='.pbadge{position:absolute;right:8px;left:auto;bottom:8px;z-index:3;background:#fff;color:#221c17;border:1px solid #e2cf9f;border-radius:99px;padding:5px 11px;font-family:inherit;font-size:12px;font-weight:800;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.15);direction:rtl;pointer-events:none;max-width:calc(100% - 16px);white-space:normal;text-align:center}@media(max-width:520px){.pbadge{font-size:11px;padding:4px 9px;bottom:6px;right:6px;left:auto}}';
+  st.textContent=
+  '.pprice{padding:2px 0 6px;direction:rtl;text-align:right}.pprice b{display:block;color:#8a6a1f;font-size:15px;font-weight:800;line-height:1.5}.pprice span{display:block;color:#6b6257;font-size:12.5px;line-height:1.6;margin-top:2px}'+
+  'figure.kcard>.pprice{padding:10px 12px 12px;background:#fff}'+
+  '#pdpB{position:fixed;inset:0;background:rgba(20,16,10,.55);z-index:9998;opacity:0;pointer-events:none;transition:opacity .25s}#pdpB.on{opacity:1;pointer-events:auto}'+
+  '#pdp{position:fixed;left:0;right:0;bottom:0;top:26px;z-index:9999;background:#fff;border-radius:22px 22px 0 0;overflow-y:auto;overscroll-behavior:contain;transform:translateY(105%);transition:transform .3s ease;direction:rtl;font-family:inherit;color:#221c17;-webkit-overflow-scrolling:touch}#pdp.on{transform:translateY(0)}'+
+  '#pdp .gr{position:sticky;top:0;z-index:4;background:#fff;height:34px;display:flex;align-items:center;justify-content:center;border-radius:22px 22px 0 0}#pdp .gr i{width:42px;height:5px;border-radius:9px;background:#d8d2c6}'+
+  '#pdp .x{position:absolute;inset-inline-start:12px;top:3px;width:30px;height:30px;border-radius:50%;border:0;background:#f1ece2;font-size:16px;line-height:30px;color:#221c17;cursor:pointer;padding:0}'+
+  '#pdp .pi{padding:0 14px}#pdp .big{width:100%;display:block;border-radius:16px;max-height:62vh;object-fit:cover;background:#f4f0e8}'+
+  '#pdp .tg{display:inline-block;margin:14px 0 6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#f1ece2;color:#5b5347}#pdp .tg.real{background:#e6f3e4;color:#25602a}'+
+  '#pdp h2{font-size:19px;line-height:1.6;margin:2px 0 6px}#pdp .pp{font-size:22px;font-weight:800;color:#8a6a1f;line-height:1.5}'+
+  '#pdp .ds{font-size:14.5px;line-height:2;color:#4f483d;margin:8px 0}'+
+  '#pdp ul.f{list-style:none;margin:12px 0;padding:14px;background:#faf6ec;border:1px solid #eadfc4;border-radius:14px}#pdp ul.f li{font-size:14px;line-height:2;color:#4f483d}#pdp ul.f li:before{content:"✓ ";color:#25602a;font-weight:800}'+
+  '#pdp .nt{font-size:12.5px;color:#6b6257;margin:6px 0 4px}'+
+  '#pdp .bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;border-top:1px solid #eadfc4;padding:10px 14px calc(10px + env(safe-area-inset-bottom));margin:16px -14px 0}#pdp .bar b{flex:1;font-size:15px;color:#8a6a1f;line-height:1.4}#pdp .bar a{background:#25d366;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:12px 18px;font-size:15px;white-space:nowrap}'+
+  '#pdp h3{font-size:16px;margin:20px 0 10px}#pdp .sm{display:flex;gap:10px;overflow-x:auto;padding:0 0 18px;scroll-snap-type:x proximity}#pdp .mc{flex:0 0 160px;scroll-snap-align:start;border:1px solid #eadfc4;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer}#pdp .mc img{width:100%;height:120px;object-fit:cover;display:block;background:#f4f0e8}#pdp .mc div{padding:8px 10px 10px}#pdp .mc b{display:block;font-size:13px;line-height:1.5;color:#221c17}#pdp .mc span{display:block;font-size:12px;color:#8a6a1f;font-weight:700;margin-top:3px;line-height:1.5}';
   document.head.appendChild(st);
  }
- function add(el,key){
-  if(!el||el.getAttribute('data-pb'))return;
-  el.setAttribute('data-pb','1');
-  if(getComputedStyle(el).position==='static')el.style.position='relative';
-  var s=document.createElement('span');
-  s.className='pbadge';
-  s.textContent=PR[key]||DEF;
-  el.appendChild(s);
- }
- function run(){
-  css();
-  var pk=pageKey();
-  var cards=document.querySelectorAll('.card');
-  for(var i=0;i<cards.length;i++){
-   var c=cards[i],ph=c.querySelector('.ph');if(!ph)continue;
-   var cc=c.querySelector('.c');
-   add(ph,pk||byText(cc?cc.textContent:''));
+ function decorate(){
+  var els=document.querySelectorAll('.card,figure.kcard');
+  for(var i=0;i<els.length;i++){
+   var el=els[i];
+   if(el.getAttribute('data-pp'))continue;
+   var img=el.querySelector('img');if(!img)continue;
+   el.setAttribute('data-pp','1');
+   var o=info(el);
+   var d=document.createElement('div');d.className='pprice';
+   d.innerHTML='<b>'+esc(o.price)+'</b><span>'+esc(o.desc)+'</span>';
+   if(el.classList.contains('card')){
+    var t=el.querySelector('.t'),w=t&&t.querySelector('.wbtn');
+    if(t){if(w)t.insertBefore(d,w);else t.appendChild(d);}
+   }else el.appendChild(d);
   }
-  var figs=document.querySelectorAll('figure.kcard');
-  for(var j=0;j<figs.length;j++)add(figs[j],pk||'other');
  }
+ var sh,bd,pc,isOpen=false,list=[];
+ function build(){
+  if(sh)return;
+  bd=document.createElement('div');bd.id='pdpB';
+  sh=document.createElement('div');sh.id='pdp';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');
+  document.body.appendChild(bd);document.body.appendChild(sh);
+  bd.addEventListener('click',function(){close(true)});
+  var y0=null,dy=0;
+  sh.addEventListener('touchstart',function(e){if(sh.scrollTop<=0){y0=e.touches[0].clientY;dy=0;}else y0=null;},{passive:true});
+  sh.addEventListener('touchmove',function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0&&sh.scrollTop<=0){sh.style.transition='none';sh.style.transform='translateY('+dy+'px)';}},{passive:true});
+  sh.addEventListener('touchend',function(){if(y0===null)return;sh.style.transition='';sh.style.transform='';if(dy>110)close(true);y0=null;dy=0;},{passive:true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)close(true)});
+  window.addEventListener('popstate',function(){if(isOpen)close(false)});
+ }
+ function fill(el){
+  var o=info(el);
+  var wa='https://wa.me/'+PHONE+'?text='+encodeURIComponent('عايز تفاصيل عن: '+o.title);
+  var sim=[];var same=[],other=[];
+  list.forEach(function(x){if(x===el)return;var oi=info(x);(oi.k===o.k?same:other).push(x)});
+  sim=same.concat(other).slice(0,10);
+  var h='<div class="gr"><button type="button" class="x" aria-label="إغلاق">✕</button><i></i></div><div class="pi">'+
+   '<img class="big" alt="'+esc(o.title)+'" src="'+esc(o.src)+'">'+
+   '<span class="tg'+(o.real?' real':'')+'">'+esc(o.tag)+'</span>'+
+   '<h2>'+esc(o.title)+'</h2><div class="pp">'+esc(o.price)+'</div>'+
+   '<p class="ds">'+esc(o.desc)+(o.cat?' القسم: '+esc(o.cat)+'.':'')+'</p>'+
+   '<ul class="f"><li>ضمان 5 سنين على التصنيع والتركيب</li><li>تنفيذ من 15 لـ 20 يوم من اعتماد التصميم</li><li>تصميم على مقاس مكانك بالخامات والألوان اللي تختارها</li><li>توصيل وتركيب لكل المحافظات</li></ul>'+
+   '<div class="nt">السعر النهائي بيتحدد بعد المعاينة والمقاسات والخامات.</div>'+
+   '<div class="bar"><b>'+esc(o.price)+'</b><a target="_blank" rel="noopener" href="'+wa+'">كلمنا على واتساب</a></div>';
+  if(sim.length){
+   h+='<h3>منتجات مشابهة</h3><div class="sm">'+sim.map(function(x,i){var oi=info(x);return '<div class="mc" data-i="'+i+'"><img alt="'+esc(oi.title)+'" src="'+esc(oi.src)+'"><div><b>'+esc(oi.title)+'</b><span>'+esc(oi.price)+'</span></div></div>'}).join('')+'</div>';
+  }
+  h+='</div>';
+  sh.innerHTML=h;
+  sh.scrollTop=0;
+  sh.querySelector('.x').addEventListener('click',function(){close(true)});
+  var mcs=sh.querySelectorAll('.mc');
+  for(var i=0;i<mcs.length;i++)(function(i){mcs[i].addEventListener('click',function(){fill(sim[i])})})(i);
+ }
+ function open(el){
+  build();
+  list=[].slice.call(document.querySelectorAll('.card,figure.kcard')).filter(function(x){return x.querySelector('img')});
+  fill(el);
+  if(!isOpen){
+   isOpen=true;
+   try{history.pushState({pdp:1},'')}catch(e){}
+   document.body.style.overflow='hidden';
+   bd.classList.add('on');
+   requestAnimationFrame(function(){requestAnimationFrame(function(){sh.classList.add('on')})});
+  }
+ }
+ function close(viaBtn){
+  if(!isOpen)return;
+  isOpen=false;
+  sh.classList.remove('on');bd.classList.remove('on');
+  document.body.style.overflow='';
+  if(viaBtn&&history.state&&history.state.pdp){try{history.back()}catch(e){}}
+ }
+ document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#pdp'))return;
+  var el=t.closest('.card,figure.kcard');
+  if(!el||t.closest('a,button'))return;
+  if(!el.querySelector('img'))return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  open(el);
+ },true);
+ function run(){css();decorate();}
  run();
  setTimeout(run,700);setTimeout(run,1800);setTimeout(run,3500);setTimeout(run,6000);
  try{
