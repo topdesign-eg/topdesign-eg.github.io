@@ -214,7 +214,7 @@
  var bar=document.createElement('div');bar.className='tdann';bar.setAttribute('aria-label','معلومات الورشة');
  bar.innerHTML='<div>'+one+one+'</div>';
  document.body.insertBefore(bar,document.body.firstChild);
- if(p==='index'){
+ if(false){
   var tries=0;
   (function build(){
    var btns=document.querySelectorAll('#catRow .catc');
@@ -232,4 +232,68 @@
    if(top&&top.parentNode)top.parentNode.insertBefore(w,top.nextSibling);
   })();
  }
+})();
+
+/* ---- site-wide layout: circles strip, 4-icon bottom bar, drawer accordion ---- */
+(function(){
+ if(window.__tdLay)return;window.__tdLay=1;
+ var p=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+ if(/^(studio|privacy|terms|cutlist|404|admin|editor|about)$/.test(p))return;
+ var CATS=[['kitchen','مطابخ','kitchens'],['dressing','دريسنج روم','dressing'],['bedroom','غرف نوم','bedrooms'],['living','ريسبشن وليفنج','living'],['dining','سفرة','dining'],['corner','ركن وكنب','corners'],['tv','وحدات تلفزيون','tv-units'],['wardrobe','دواليب','wardrobes'],['desk','مكاتب','desks'],['tables','ترابيزات',''],['kids','غرف أطفال','kids'],['library','مكتبات ورفوف','library'],['entry','مداخل وأحذية','entry'],['bath','وحدات حمام','bath']];
+ var isIdx=(p==='index');
+ function href(c){return c[2]?'/'+c[2]+'.html':'/#products'}
+ function cover(k){try{return (window.TD_COVERS||{})[k]||''}catch(e){return ''}}
+ var st=document.createElement('style');
+ st.textContent='.cats-sec{display:none!important}'+
+ '.tdacc{margin:0 0 6px;border-bottom:1px solid rgba(184,145,47,.25)}.tdacc-h{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;padding:13px 10px;font:inherit;font-size:15px;font-weight:800;color:#1b1712;cursor:pointer}.tdacc-h:after{content:"⌄";font-size:18px;transition:transform .2s}.tdacc.open .tdacc-h:after{transform:rotate(180deg)}.tdacc-b{display:none;padding:0 4px 8px}.tdacc.open .tdacc-b{display:block}.tdacc-b a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;color:#1b1712;text-decoration:none;font-size:14.5px;font-weight:600}.tdacc-b a img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#f4f0e8}.tdw-help{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(184,145,47,.35);background:rgba(255,252,245,.9)}.tdw-help span{display:block;font-size:12px;color:#6b5f52}.tdw-help b{display:block;font-size:16px;color:#1b1712;direction:ltr;text-align:right}.tdw-help a{width:44px;height:44px;border-radius:50%;background:#dd940e;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px}'+
+ '.tdcats button.on img{border-color:#dd940e}.bnav{display:flex!important}.bnav a svg{display:block;margin:0 auto 2px}';
+ document.head.appendChild(st);
+ function strip(){
+  if(document.querySelector('.tdcats'))return;
+  var w=document.createElement('div');w.className='tdcats';
+  CATS.forEach(function(c){
+   var b=document.createElement('button');b.type='button';
+   if(c[2]===p)b.className='on';
+   b.innerHTML='<img alt="" src="'+cover(c[0])+'"><span>'+c[1]+'</span>';
+   b.addEventListener('click',function(){
+    if(isIdx){var o=document.querySelector('#catRow .catc[data-k="'+c[0]+'"]');if(o){o.click();return;}}
+    location.href=href(c);
+   });
+   w.appendChild(b);
+  });
+  var top=document.querySelector('header.top,.top,.topbar,header');
+  if(top&&top.parentNode)top.parentNode.insertBefore(w,top.nextSibling);else document.body.insertBefore(w,document.body.children[1]||null);
+  [].forEach.call(w.querySelectorAll('img'),function(i){});
+ }
+ function refreshImgs(){
+  var w=document.querySelector('.tdcats');if(!w)return;
+  [].forEach.call(w.querySelectorAll('button'),function(b,i){var im=b.querySelector('img');if(im&&!im.getAttribute('src'))im.src=cover(CATS[i][0]);});
+ }
+ function bnav(){
+  var n=document.querySelector('.bnav');
+  if(!n){n=document.createElement('nav');n.className='bnav';n.setAttribute('aria-label','قائمة سفلية');document.body.appendChild(n);}
+  if(n.getAttribute('data-td4'))return;n.setAttribute('data-td4','1');
+  var I={g:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h7v7h-7v-7z"/></svg>',h:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',c:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2 7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>',m:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>'};
+  var wa='https://wa.me/201017265996?text='+encodeURIComponent('أهلاً توب ديزاين، عايز أعرف تفاصيل');
+  n.innerHTML='<a href="#" data-menu="1">'+I.g+'الأقسام</a><a href="/">'+I.h+'الرئيسية</a><a href="/#realwork">'+I.c+'شغل منفذ</a><a href="'+wa+'" target="_blank" rel="noopener">'+I.m+'تواصل معنا</a>';
+  n.querySelector('[data-menu]').addEventListener('click',function(e){e.preventDefault();var b=document.querySelector('.tdw-btn');if(b)b.click();});
+ }
+ function drawer(){
+  var l=document.querySelector('.tdw-l'),pn=document.querySelector('.tdw');
+  if(!l||!pn||pn.getAttribute('data-acc'))return false;pn.setAttribute('data-acc','1');
+  var a=document.createElement('div');a.className='tdacc open';
+  a.innerHTML='<button type="button" class="tdacc-h">الأقسام</button><div class="tdacc-b">'+CATS.map(function(c){return '<a href="'+href(c)+'"><img alt="" src="'+cover(c[0])+'"><span>'+c[1]+'</span></a>'}).join('')+'</div>';
+  a.querySelector('.tdacc-h').addEventListener('click',function(){a.classList.toggle('open')});
+  l.insertBefore(a,l.firstChild);
+  var h=document.createElement('div');h.className='tdw-help';
+  h.innerHTML='<div><span>تحتاج مساعدة؟</span><b>01017265996</b></div><a href="tel:+201017265996" aria-label="اتصل بينا">☎</a>';
+  pn.appendChild(h);
+  return true;
+ }
+ function go(){strip();refreshImgs();bnav();drawer();
+  [].forEach.call(document.querySelectorAll('.tdacc-b img'),function(im,i){if(!im.getAttribute('src'))im.src=cover(CATS[i][0]);});
+ }
+ if(!isIdx&&!window.TD_COVERS){var s=document.createElement('script');s.src='/covers.js?v=20261204-daily4';s.onload=go;document.head.appendChild(s);}
+ var n=0,t=setInterval(function(){go();if(++n>20)clearInterval(t);},500);
+ go();
 })();
