@@ -62,7 +62,7 @@
  function css(){
   if(document.getElementById('pbCss'))return;
   var st=document.createElement('style');st.id='pbCss';
-  st.textContent='.pbadge{position:absolute;inset-inline-start:8px;bottom:8px;z-index:3;background:#fff;color:#221c17;border:1px solid #e2cf9f;border-radius:99px;padding:5px 11px;font-family:inherit;font-size:12px;font-weight:800;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.15);direction:rtl;pointer-events:none;max-width:calc(100% - 16px);white-space:normal;text-align:center}@media(max-width:520px){.pbadge{font-size:11px;padding:4px 9px;bottom:6px;inset-inline-start:6px}}';
+  st.textContent='.pbadge{position:absolute;right:8px;left:auto;bottom:8px;z-index:3;background:#fff;color:#221c17;border:1px solid #e2cf9f;border-radius:99px;padding:5px 11px;font-family:inherit;font-size:12px;font-weight:800;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.15);direction:rtl;pointer-events:none;max-width:calc(100% - 16px);white-space:normal;text-align:center}@media(max-width:520px){.pbadge{font-size:11px;padding:4px 9px;bottom:6px;right:6px;left:auto}}';
   document.head.appendChild(st);
  }
  function add(el,key){
