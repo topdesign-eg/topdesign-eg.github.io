@@ -1,5 +1,5 @@
 (function(){
-  var PHONE="201017265996",D=window.TD_DATA,PAGE=12,P0=8,$=function(i){return document.getElementById(i)};
+  var PHONE="201017265996",D=window.TD_DATA,PAGE=12,$=function(i){return document.getElementById(i)};
   var wa=function(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)};
   var L=window.TD_LOGO;
   $("logoSm").src=L.sm;$("logoLg").src=L.lg;$("logoFt").src=L.sm;
@@ -73,7 +73,7 @@
   var catCount={};D.items.forEach(function(i){catCount[i.cat]=(catCount[i.cat]||0)+1});
   $("catRow").innerHTML=D.cats.map(function(c){return '<button class="catc" type="button" data-k="'+c.key+'"><img loading="lazy" decoding="async" alt="'+c.name+'" src="'+window.TD_COVERS[c.key]+'"><span>'+c.name+'<em class="cc">'+(catCount[c.key]||0)+' موديل</em></span></button>'}).join("");
   $("footCats").innerHTML=D.cats.map(function(c){return '<a href="#products" data-k="'+c.key+'">'+c.name+'</a>'}).join("");
-  var cur="all",kind="all",shown=P0,q="";
+  var cur="all",kind="all",shown=PAGE,q="";
   function list(){return D.items.filter(function(i){return (cur==="all"||i.cat===cur)&&(kind==="all"||i.kind===kind)&&(!q||(i.title+" "+name[i.cat]).indexOf(q)>-1)})}
   function filters(){
     $("filters").innerHTML=[{key:"all",name:"الكل"}].concat(D.cats).map(function(c){return '<button type="button" class="'+(c.key===cur?"on":"")+'" data-k="'+c.key+'">'+c.name+"</button>"}).join("");
@@ -92,13 +92,13 @@
     $("pTitle").textContent=cur==="all"?"التصميمات":name[cur];
     filters();
   }
-  function pick(k){cur=k;shown=P0;render()}
+  function pick(k){cur=k;shown=PAGE;render()}
   $("catRow").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b){pick(b.dataset.k);$("products").scrollIntoView()}});
   $("footCats").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)pick(b.dataset.k)});
   $("filters").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)pick(b.dataset.k)});
-  $("kinds").addEventListener("click",function(e){var b=e.target.closest("[data-kind]");if(b){kind=b.dataset.kind;shown=P0;render()}});
-  $("more").addEventListener("click",function(){shown=shown<PAGE?PAGE:shown+PAGE;render()});
-  $("q").addEventListener("input",function(e){q=e.target.value.trim();shown=P0;if(q)$("products").scrollIntoView();render()});
+  $("kinds").addEventListener("click",function(e){var b=e.target.closest("[data-kind]");if(b){kind=b.dataset.kind;shown=PAGE;render()}});
+  $("more").addEventListener("click",function(){shown+=PAGE;render()});
+  $("q").addEventListener("input",function(e){q=e.target.value.trim();shown=PAGE;if(q)$("products").scrollIntoView();render()});
   var dlg=$("dlg");
   var SITE="https://topdesign-eg.github.io/";
   function setShare(u,t){var full=SITE+u;
