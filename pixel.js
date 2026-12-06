@@ -801,7 +801,7 @@
 
 ;(function(){
  if(window.__tdFtL)return; window.__tdFtL=1;
- function css(){if(document.getElementById('tdFtCss'))return;var st=document.createElement('style');st.id='tdFtCss';st.textContent='.tdl-ft{display:flex;align-items:center;gap:9px;margin:0 0 10px}.tdl-ft img{width:40px;height:auto;display:block;flex:0 0 auto}.tdl-ft b{font-weight:900;font-size:19px;color:#dd940e;line-height:1.2}';document.head.appendChild(st);}
+ function css(){if(document.getElementById('tdFtCss'))return;var st=document.createElement('style');st.id='tdFtCss';st.textContent='.tdl-ft{display:flex;align-items:center;gap:10px;margin:0 0 12px}.tdl-ft img{width:48px;height:auto;display:block;flex:0 0 auto;filter:brightness(1.06)}.tdl-ft b{font-weight:900;font-size:19px;color:#dd940e;line-height:1.2}';document.head.appendChild(st);}
  function run(){
   var m=window.TD_MARK; if(!m)return false;
   var f=document.getElementById('logoFt'); if(!f)return false;
