@@ -297,3 +297,37 @@
  var n=0,t=setInterval(function(){go();if(++n>20)clearInterval(t);},500);
  go();
 })();
+
+;(function(){
+ if(window.__tdDrw)return;window.__tdDrw=1;
+ var p=location.pathname;if(/admin|editor|google/.test(p))return;
+ var SL=['kitchens','dressing','bedrooms','living','dining','corners','tv-units','wardrobes','desks','/#products','kids','library','entry','bath'];
+ var st=document.createElement('style');
+ st.textContent='.tdd-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100000;opacity:0;pointer-events:none;transition:opacity .25s}.tdd-bg.on{opacity:1;pointer-events:auto}'+
+ '.tdd{position:fixed;top:0;bottom:0;right:0;width:84%;max-width:340px;background:#fffaf2;z-index:100001;transform:translateX(105%);transition:transform .28s;display:flex;flex-direction:column;direction:rtl;font-family:inherit;box-shadow:-6px 0 24px rgba(0,0,0,.2)}.tdd.on{transform:none}'+
+ '.tdd-h{background:#dd940e;color:#fff;padding:16px 18px;font-weight:800;font-size:18px;display:flex;justify-content:space-between;align-items:center}.tdd-h button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}'+
+ '.tdd-b{flex:1;overflow:auto;padding:6px 0}.tdd-b a,.tdd-sum{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#2b2118;text-decoration:none;font-weight:700;font-size:16px;border-bottom:1px solid #efe3cf;background:none;border-left:0;border-right:0;border-top:0;width:100%;font-family:inherit;cursor:pointer}'+
+ '.tdd-sub{display:none;background:#fff}.tdd-sub.on{display:block}.tdd-sub a{font-weight:600;font-size:15px;padding:12px 30px;color:#5a4a36}.tdd-sum i{font-style:normal;transition:transform .2s}.tdd-sum.on i{transform:rotate(180deg)}'+
+ '.tdd-f{padding:14px 18px;border-top:1px solid #efe3cf;background:#fff}.tdd-f a{display:flex;align-items:center;justify-content:center;gap:8px;background:#dd940e;color:#fff;border-radius:12px;padding:13px;font-weight:800;font-size:17px;text-decoration:none;direction:ltr}';
+ document.head.appendChild(st);
+ function build(){
+  if(document.querySelector('.tdd'))return;
+  var names=[].map.call(document.querySelectorAll('.tdcats button span'),function(s){return s.textContent.trim();});
+  var subs=names.map(function(n,i){var s=SL[i];var h=s.charAt(0)==='/'?s:'/'+s+'.html';return '<a href="'+h+'">'+n+'</a>';}).join('');
+  var bg=document.createElement('div');bg.className='tdd-bg';
+  var d=document.createElement('aside');d.className='tdd';d.setAttribute('aria-label','القائمة');
+  d.innerHTML='<div class="tdd-h"><span>توب ديزاين</span><button type="button" aria-label="إغلاق">✕</button></div><div class="tdd-b"><a href="/">الرئيسية</a><button type="button" class="tdd-sum">الأقسام <i>▾</i></button><div class="tdd-sub">'+subs+'</div><a href="/#realwork">شغل منفذ</a></div><div class="tdd-f"><a href="tel:01017265996">📞 01017265996</a></div>';
+  document.body.appendChild(bg);document.body.appendChild(d);
+  function cl(){bg.classList.remove('on');d.classList.remove('on');}
+  bg.onclick=cl;d.querySelector('.tdd-h button').onclick=cl;
+  var sm=d.querySelector('.tdd-sum'),sb=d.querySelector('.tdd-sub');
+  sm.onclick=function(){sm.classList.toggle('on');sb.classList.toggle('on');};
+  [].forEach.call(d.querySelectorAll('.tdd-b a'),function(a){a.addEventListener('click',cl);});
+  window.__tdOpen=function(){sm.classList.add('on');sb.classList.add('on');bg.classList.add('on');d.classList.add('on');};
+ }
+ document.addEventListener('click',function(e){
+  var m=e.target.closest&&e.target.closest('[data-menu],.tdw-btn');
+  if(!m)return;e.preventDefault();e.stopImmediatePropagation();build();if(window.__tdOpen)window.__tdOpen();
+ },true);
+ var n=0,iv=setInterval(function(){if(document.querySelector('.tdcats')){build();clearInterval(iv);}if(++n>40)clearInterval(iv);},400);
+})();
