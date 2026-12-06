@@ -861,3 +861,15 @@ t.parentNode.insertBefore(c,t);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,900);
 }catch(e){}})();
+
+/* __tdCrumb: clear arrow separator in page breadcrumbs */
+(function(){try{
+var go=function(){try{
+var cr=document.querySelector('.crumb');
+if(!cr)return;
+var ns=[].slice.call(cr.childNodes);
+for(var i=0;i<ns.length;i++){if(ns[i].nodeType===3){ns[i].nodeValue=ns[i].nodeValue.replace(/[\u203A\/]/g,' \u2190 ');}}
+}catch(e){}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(go,800);
+}catch(e){}})();
