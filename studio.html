@@ -112,6 +112,58 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
     <p>اختار المنتج وعدّل كل خصائصه في صفحة واحدة، والمعاينة 3D ثابتة فوقك بتتغير مع كل تعديل</p>
   </div>
   <div class="disc" style="display:block;text-align:center;margin-top:10px">تصميم مبدئي للمعاينة، مش رسومات تصنيع — التنفيذ بيبدأ بعد اعتماد مهندس توب ديزاين ومعاينة المكان</div>
+<style>
+.whybox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.whybox h2{font-size:17px;font-weight:800;margin:0 0 10px}
+.whybox ul{margin:0;padding-inline-start:18px}
+.whybox li{font-size:14px;margin-bottom:7px;line-height:1.6}
+.whybox li b{font-weight:800}
+.tplbar{background:linear-gradient(180deg,#fdf6e4,#fff);border:1px solid #eed9a4;border-radius:18px;padding:14px 16px;margin:12px 0}
+.tplbar h2{font-size:16px;font-weight:800;margin:0 0 4px}
+.tplbar p{margin:0 0 10px;font-size:12.5px;color:var(--ink2)}
+.tplbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tplbtns button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:11px 6px;font:inherit;font-weight:800;font-size:13.5px;color:var(--ink);cursor:pointer;min-height:56px;line-height:1.25}
+.tplbtns button span{display:block;font-size:11px;font-weight:600;color:var(--ink2);margin-top:2px}
+.tplbtns button:active,.tplbtns button.on{border-color:var(--gold);background:#fdf6e4}
+@media(max-width:380px){.tplbtns{grid-template-columns:1fr 1fr}}
+</style>
+<section class="whybox">
+<h2>ليه تستخدم الاستوديو؟</h2>
+<ul>
+<li><b>بتشوف وحدة بمقاسك قبل ما تدفع.</b> تعدّل وتلف التصميم في ثانية، وتشوف النتيجة على طول.</li>
+<li><b>المقاس انت اللي بتحدده.</b> من 120 لـ 450 سم، والأدراج والأرفف والعلاقات والفرش بتتحكم فيها بنفسك.</li>
+<li><b>بتاخد 3 صور للتصميم وكود.</b> تبعتها على واتساب، والفريق بيرد عليك بالسعر بعد المعاينة.</li>
+<li><b>شغلك بيتحفظ على جهازك.</b> تقدر تكمّل في أي وقت من نفس الموبايل، من غير تسجيل ولا إيميل.</li>
+<li><b>مفيش التزام.</b> التصميم مبدئي للمعاينة، والتنفيذ بيبدأ بعد اعتماد مهندس توب ديزاين ومعاينة المكان.</li>
+</ul>
+</section>
+<div class="tplbar">
+<h2>ابدأ من قالب جاهز</h2>
+<p>القالب بيملا المقاسات والشكل — عدّل أي حاجة بعده.</p>
+<div class="tplbtns">
+<button id="tplL" type="button">مطبخ زاوية L<span>حوائط 320 × 240</span></button>
+<button id="tplU" type="button">مطبخ حرف U<span>260 × 280 × 220</span></button>
+<button id="tplD" type="button">دريسنج 3 متر<span>حائط واحد 300 سم</span></button>
+</div>
+</div>
+<script>
+(function(){
+ function pick(wrap,txt){var a=[].slice.call(document.querySelectorAll(wrap+" .opt"));for(var i=0;i<a.length;i++){if(a[i].textContent.indexOf(txt)>=0){a[i].click();return true;}}return false;}
+ function setDim(i,v){var b=document.querySelectorAll("#oDims .dim");if(!b[i])return;var inp=b[i].querySelector("input[type=range]");if(!inp)return;inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}));}
+ function apply(t){
+  if(t==="L"){pick("#oProduct","مطبخ");pick("#oShape","زاوية");setDim(0,320);setDim(1,240);}
+  if(t==="U"){pick("#oProduct","مطبخ");pick("#oShape","حرف U");setDim(0,260);setDim(1,280);setDim(2,220);}
+  if(t==="D"){pick("#oProduct","دريسنج");pick("#oShape","حائط واحد");setDim(0,300);}
+  var v=document.getElementById("viewerBox");if(v&&v.scrollIntoView)v.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ var map={tplL:"L",tplU:"U",tplD:"D"};
+ function wire(){var ok=0;for(var id in map){var b=document.getElementById(id);if(b&&!b.dataset.w){b.dataset.w="1";b.onclick=function(){for(var k in map){var e=document.getElementById(k);if(e)e.classList.remove("on");}this.classList.add("on");apply(map[this.id]);};ok++;}}return ok;}
+ function boot(n){if(wire()>=3)return;if(n>80)return;setTimeout(function(){boot(n+1);},250);}
+ window.addEventListener("load",function(){boot(0);});
+ boot(0);
+})();
+</script>
+
 
   <div class="viewer" id="viewerBox">
     <canvas id="cv"></canvas>
