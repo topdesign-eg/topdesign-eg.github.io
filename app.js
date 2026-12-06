@@ -1,5 +1,6 @@
 (function(){
   var PHONE="201017265996",D=window.TD_DATA,PAGE=12,$=function(i){return document.getElementById(i)};
+  var STATIC_N=6,STATIC_HTML=($("grid")&&$("grid").innerHTML)||"";
   var wa=function(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)};
   var L=window.TD_LOGO;
   $("logoSm").src=L.sm;$("logoLg").src=L.lg;$("logoFt").src=L.sm;
@@ -83,8 +84,11 @@
   function pad(n){return ("00"+n).slice(-3)}
   function render(){
     var l=list(),vis=l.slice(0,shown);
-    loadFiles(vis.map(function(i){return i.f})).then(function(){
-      $("grid").innerHTML=vis.map(function(i){var src=(window.TD_IMG||{})[i.img]||"";
+    var isDef=(cur==="all"&&kind==="all"&&!q);
+    var skip=isDef?Math.min(STATIC_N,vis.length):0;
+    var rest=vis.slice(skip);
+    loadFiles(rest.map(function(i){return i.f})).then(function(){
+      $("grid").innerHTML=(isDef?STATIC_HTML:"")+rest.map(function(i){var src=(window.TD_IMG||{})[i.img]||"";
         return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" decoding="async" width="600" height="585" alt="'+i.title+'" src="'+src+'"></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
       $("empty").hidden=l.length>0;
     });
@@ -120,7 +124,7 @@
     $("dc").textContent=it.kind==="real"?"شغل منفذ من توب ديزاين.":"بنفصّله على مقاس مكانك بالخامات والألوان اللي تختارها.";
     $("dwa").href=wa("عايز تفاصيل عن: "+it.title+" (كود TD-"+pad(it.id)+")");
     setShare("?p="+it.id,it.title);showDlg()}
-  $("grid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=D.items.filter(function(i){return i.id==c.dataset.id})[0];if(it)openDesign(it)});
+  $("grid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=D.items.filter(function(i){return i.id==c.dataset.id})[0];if(it)loadFiles([it.f]).then(function(){openDesign(it)})});
   $("dx").addEventListener("click",function(){dlg.close()});dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
   $("dprev").addEventListener("click",function(e){e.stopPropagation();navStepUI(-1)});
   $("dnext").addEventListener("click",function(e){e.stopPropagation();navStepUI(1)});
