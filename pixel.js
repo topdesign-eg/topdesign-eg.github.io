@@ -981,3 +981,13 @@ else{t.parentNode.appendChild(a);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,900);setTimeout(go,2200);
 }catch(e){}})();
+
+/* __tdStudioOff: keep the 3D kitchen studio out of the menus (page file stays, unlinked) */
+(function(){try{
+var go=function(){try{
+var els=document.querySelectorAll('a[data-studio],a[data-studiofoot]');
+for(var i=0;i<els.length;i++){var e=els[i];var p=e.parentNode;if(p&&p.tagName==='LI'&&p.children.length===1){p.parentNode.removeChild(p);}else{p.removeChild(e);}}
+}catch(e){}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(go,900);setTimeout(go,2200);
+}catch(e){}})();
