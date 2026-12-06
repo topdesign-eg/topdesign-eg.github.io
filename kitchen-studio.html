@@ -30,12 +30,12 @@
 <main class="layout">
 <section class="viewer"><div class="viewer-head"><strong>معاينة مطبخك ثلاثية الأبعاد</strong><span class="pill">تصميم مبدئي قابل للتخصيص</span></div><div class="canvas-wrap" id="stage"><div class="view-help">اسحب لتدوير المشهد • عجلة الماوس للتقريب</div></div><div class="viewer-foot"><span>المعاينة توضيحية وليست رسومات تصنيع نهائية</span><div class="actions"><button class="btn" id="reset">إعادة ضبط</button><button class="btn" id="homeView">زاوية البداية</button></div></div></section>
 <aside class="panel"><div class="steps"><i class="step active"></i><i class="step active"></i><i class="step active"></i><i class="step"></i></div><h2>خصص تفاصيل مطبخك</h2><p class="sub">غيّر الاختيارات وشاهد تأثيرها مباشرة على المعاينة.</p>
-<div class="field"><label>شكل المطبخ</label><div class="seg"><button class="active" data-layout="straight">مطبخ مستقيم</button><button data-layout="L">حرف L</button></div></div>
+<div class="field"><label>شكل المطبخ</label><div class="seg"><button class="active" data-layout="straight">مطبخ مستقيم</button><button data-layout="L">حرف L</button><button data-layout="U">حرف U</button><button data-layout="island">جزيرة</button><button data-layout="bar">بار</button></div></div>
 <div class="field"><label>طول الضلع الرئيسي <em id="lengthVal">300 سم</em></label><input id="length" type="range" min="180" max="600" step="10" value="300"></div>
 <div class="field"><label>طول الضلع الجانبي <em id="sideVal">180 سم</em></label><input id="side" type="range" min="120" max="350" step="10" value="180"></div>
 <div class="field"><label>ارتفاع الوحدات السفلية <em id="heightVal">90 سم</em></label><input id="height" type="range" min="80" max="100" step="5" value="90"></div>
 <div class="field"><label>عمق الوحدات <em id="depthVal">60 سم</em></label><input id="depth" type="range" min="50" max="70" step="5" value="60"></div>
-<div class="field"><label>لون الواجهة</label><div class="swatches" id="swatches"><button class="swatch active" title="جوزي" data-color="#79543a" style="background:#79543a"></button><button class="swatch" title="بيج" data-color="#c9b99f" style="background:#c9b99f"></button><button class="swatch" title="أوف وايت" data-color="#e6e0d5" style="background:#e6e0d5"></button><button class="swatch" title="رمادي" data-color="#777b7b" style="background:#777b7b"></button><button class="swatch" title="أسود مطفي" data-color="#343332" style="background:#343332"></button></div></div>
+<div class="field"><label>لون الواجهة</label><div class="swatches" id="swatches"><button class="swatch active" title="جوزي" data-color="#79543a" style="background:#79543a"></button><button class="swatch" title="بيج" data-color="#c9b99f" style="background:#c9b99f"></button><button class="swatch" title="أوف وايت" data-color="#e6e0d5" style="background:#e6e0d5"></button><button class="swatch" title="رمادي" data-color="#777b7b" style="background:#777b7b"></button><button class="swatch" title="أسود مطفي" data-color="#343332" style="background:#343332"></button><button class="swatch" title="أخضر سيج" data-color="#6f7f6a" style="background:#6f7f6a"></button><button class="swatch" title="كحلي" data-color="#33415c" style="background:#33415c"></button></div></div>
 <div class="field"><label>شكل التقسيم العلوي</label><select id="upper"><option value="yes">وحدات علوية كاملة</option><option value="none">بدون وحدات علوية</option><option value="hood">وحدات مع مساحة شفاط</option></select></div>
 <div class="field"><label>تفاصيل إضافية</label><div class="seg"><button class="active" id="handles">مقابض ظاهرة</button><button id="noHandles">بدون مقابض</button></div></div>
 <div class="notice">كل المقاسات والألوان هنا مبدئية لغرض التصور. فريق توب ديزاين بيراجع المقاسات الفعلية والخامات والتقسيمات قبل اعتماد عرض السعر والتصنيع.</div>
@@ -95,6 +95,25 @@ function buildRunZ(len,x0,z0){
  doorPanels(n,len,h-H0,H0,x0,z0,d,'z');
  box(kitchen,d+0.035,0.045,len+0.05,x0,H0+(h-H0)+0.0225,z0,counterMat);
 }
+function buildRunZR(len,x0,z0){
+ const h=cfg.height/100,d=cfg.depth/100,n=Math.max(2,Math.round(len/0.6));
+ box(kitchen,d-0.01,h-H0,len-0.02,x0,H0+(h-H0)/2,z0,M(cfg.color,.58));
+ box(kitchen,d-0.07,H0,len-0.05,x0,H0/2,z0,plinthMat);
+ const dw=len/n;
+ for(let i=0;i<n;i++){const off=-len/2+dw/2+i*dw;
+  box(kitchen,0.02,h-H0-0.06,dw-0.016,x0-d/2-0.011,H0+(h-H0)/2,z0+off,M(cfg.color,.42));
+  if(cfg.handles)box(kitchen,0.028,0.018,0.10,x0-d/2-0.03,H0+(h-H0)*0.8,z0+off-dw*0.22,handleMat);}
+ box(kitchen,d+0.035,0.045,len+0.05,x0,H0+(h-H0)+0.0225,z0,counterMat);
+}
+function buildIsland(w,x0,z0){
+ const h=cfg.height/100,d=0.9,n=Math.max(2,Math.round(w/0.6)),dw=w/n;
+ box(kitchen,w-0.02,h-H0,d-0.01,x0,H0+(h-H0)/2,z0,M(cfg.color,.58));
+ box(kitchen,w-0.05,H0,d-0.07,x0,H0/2,z0,plinthMat);
+ for(let i=0;i<n;i++){const off=-w/2+dw/2+i*dw;
+  box(kitchen,dw-0.016,h-H0-0.06,0.02,x0+off,H0+(h-H0)/2,z0+d/2+0.011,M(cfg.color,.42));
+  if(cfg.handles)box(kitchen,0.10,0.018,0.028,x0+off-dw*0.22,H0+(h-H0)*0.8,z0+d/2+0.03,handleMat);}
+ box(kitchen,w+0.06,0.05,d+0.10,x0,H0+(h-H0)+0.025,z0,counterMat);
+}
 function buildUppers(len,x0,z0,yBottom,axis){
  const uh=0.72,ud=0.34,n=Math.max(2,Math.round(len/0.65));
  if(axis==='x'){
@@ -118,7 +137,7 @@ function buildRoom(L,S){
 }
 function frame(){
  const L=cfg.length/100,S=cfg.side/100;
- const span=Math.max(L+(cfg.layout==='L'?S*0.7:0),2.4);
+ const span=Math.max(L+(cfg.layout==='L'?S*0.6:(cfg.layout==='U'?S*0.9:0))+((cfg.layout==='island'||cfg.layout==='bar')?0.9:0),2.4);
  const dist=span*1.35+2.2;
  camera.position.set(span*0.45,1.95,dist);
  controls.target.set(-span*0.02,1.0,Math.max(0.15,S*0.22));
@@ -130,20 +149,31 @@ function rebuild(){
  buildRoom(L,cfg.layout==='L'?S:0);
  buildRunX(L,0,0);
  if(cfg.layout==='L')buildRunZ(S,-L/2+d/2,S/2);
+ if(cfg.layout==='U'){buildRunZ(S,-L/2+d/2,S/2);buildRunZR(S,L/2-d/2,S/2);}
+ if(cfg.layout==='island'){buildIsland(L*0.6,0,d+1.05);}
+ if(cfg.layout==='bar'){buildBar(L*0.6,0,d+1.05);}
  if(cfg.upper!=='none'){
   const yB=H0+(h-H0)+0.55;
   buildUppers(L,0,0,yB,'x');
-  if(cfg.layout==='L')buildUppers(S,-L/2+d/2,S/2,yB,'z');
+  if(cfg.layout==='L'||cfg.layout==='U')buildUppers(S,-L/2+d/2,S/2,yB,'z');
   if(cfg.upper==='hood'){box(kitchen,0.7,0.42,0.42,0,yB+0.9,-0.05,M('#b9b3ab',.5));}
  }
 }
+function buildBar(w,x0,z0){
+ buildIsland(w,x0,z0);
+ const h=cfg.height/100;
+ box(kitchen,w+0.12,0.05,0.36,x0,h+0.30,z0+0.62,M('#8b6b4a',.45));
+ box(kitchen,w-0.10,h+0.02,0.10,x0,0.06,z0+0.44,M(cfg.color,.5));
+}
+const FORM={endpoint:'',fields:{name:'',phone:'',layout:'',length:'',side:'',height:'',depth:'',color:'',upper:'',handles:'',details:''}};
+function sendToForm(payload){try{if(!FORM.endpoint)return;const body=new URLSearchParams();for(const k in FORM.fields){const id=FORM.fields[k];if(id&&payload[k]!==undefined&&payload[k]!==null)body.append(id,String(payload[k]));}fetch(FORM.endpoint,{method:'POST',mode:'no-cors',body:body});}catch(e){}}
 const ranges=[['length','lengthVal','سم'],['side','sideVal','سم'],['height','heightVal','سم'],['depth','depthVal','سم']];
-function data(){return{configuration:{layout:cfg.layout==='L'?'حرف L':'مستقيم',mainLengthCm:cfg.length,sideLengthCm:cfg.layout==='L'?cfg.side:0,baseHeightCm:cfg.height,depthCm:cfg.depth,color:cfg.color,upper:cfg.upper,handles:cfg.handles},page:'kitchen-studio'}}
+function data(){return{configuration:{layout:cfg.layout==='L'?'حرف L':(cfg.layout==='U'?'حرف U':(cfg.layout==='island'?'جزيرة':(cfg.layout==='bar'?'بار':'مستقيم'))),mainLengthCm:cfg.length,sideLengthCm:cfg.layout==='L'?cfg.side:0,baseHeightCm:cfg.height,depthCm:cfg.depth,color:cfg.color,upper:cfg.upper,handles:cfg.handles},page:'kitchen-studio'}}
 function summary(){
  const names={'#79543a':'جوزي','#c9b99f':'بيج','#e6e0d5':'أوف وايت','#777b7b':'رمادي','#343332':'أسود مطفي'};
  const up=cfg.upper==='none'?'بدون وحدات علوية':(cfg.upper==='hood'?'وحدات مع مساحة شفاط':'وحدات علوية كاملة');
  const el=document.getElementById('summaryText');
- if(el)el.textContent=(cfg.layout==='L'?'مطبخ حرف L':'مطبخ مستقيم')+' • '+cfg.length+' سم'+(cfg.layout==='L'?' • ضلع '+cfg.side+' سم':'')+' • '+(names[cfg.color]||'لون مخصص')+' • '+up+' • '+(cfg.handles?'مقابض ظاهرة':'بدون مقابض');
+ if(el)el.textContent=(cfg.layout==='L'?'مطبخ حرف L':(cfg.layout==='U'?'مطبخ حرف U':(cfg.layout==='island'?'مطبخ بجزيرة':(cfg.layout==='bar'?'مطبخ ببار':'مطبخ مستقيم'))))+' • '+cfg.length+' سم'+(cfg.layout==='L'?' • ضلع '+cfg.side+' سم':'')+' • '+(names[cfg.color]||'لون مخصص')+' • '+up+' • '+(cfg.handles?'مقابض ظاهرة':'بدون مقابض');
 }
 function toast(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
 ranges.forEach(function(r){const el=document.getElementById(r[0]);if(!el)return;el.addEventListener('input',function(){cfg[r[0]]=+el.value;const o=document.getElementById(r[1]);if(o)o.textContent=el.value+' '+r[2];rebuild();summary()})});
@@ -161,6 +191,7 @@ const reqBtn=document.getElementById('request');if(reqBtn)reqBtn.onclick=functio
  if(d.configuration.sideLengthCm)lines.push('• طول الضلع الجانبي: '+d.configuration.sideLengthCm+' سم');
  lines.push('• ارتفاع الوحدات: '+d.configuration.baseHeightCm+' سم','• العمق: '+d.configuration.depthCm+' سم','• لون الواجهة: '+d.configuration.color,'• التقسيم العلوي: '+d.configuration.upper,'• المقابض: '+(d.configuration.handles?'ظاهرة':'بدون'));
  const msg=lines.join('\n')+'\n\nأرجو التواصل معي لاستكمال التفاصيل واعتماد المقاسات.';
+ sendToForm({name:'',phone:'',layout:d.configuration.layout,length:d.configuration.mainLengthCm,side:d.configuration.sideLengthCm,height:d.configuration.baseHeightCm,depth:d.configuration.depthCm,color:d.configuration.color,upper:d.configuration.upper,handles:d.configuration.handles?'ظاهرة':'بدون',details:msg});
  window.open('https://wa.me/201017265996?text='+encodeURIComponent(msg),'_blank');
 };
 const rst=document.getElementById('reset');if(rst)rst.onclick=function(){cfg={layout:'straight',length:300,side:180,height:90,depth:60,color:'#79543a',upper:'yes',handles:true};ranges.forEach(function(r){const el=document.getElementById(r[0]);if(el)el.value=cfg[r[0]];const o=document.getElementById(r[1]);if(o)o.textContent=cfg[r[0]]+' '+r[2]});document.querySelectorAll('[data-layout]').forEach(function(x){x.classList.toggle('active',x.dataset.layout==='straight')});document.querySelectorAll('.swatch').forEach(function(x){x.classList.toggle('active',x.dataset.color===cfg.color)});if(upSel)upSel.value='yes';if(hOn)hOn.classList.add('active');if(hOff)hOff.classList.remove('active');rebuild();summary()};
