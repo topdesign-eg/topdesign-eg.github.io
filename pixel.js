@@ -873,3 +873,25 @@ for(var i=0;i<ns.length;i++){if(ns[i].nodeType===3){ns[i].nodeValue=ns[i].nodeVa
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,800);
 }catch(e){}})();
+
+/* __tdCities: city pages links in the footer legal row on every page */
+(function(){try{
+var C=[["الزقازيق","zakazik.html"],["العاشر من رمضان","ashir-ramadan.html"],["أبو حماد","abu-hammad.html"],["بلبيس","bilbeis.html"]];
+var go=function(){
+try{
+if(document.querySelector('a[data-citylink]'))return;
+var links=[].slice.call(document.querySelectorAll('a')),t=null;
+for(var i=0;i<links.length;i++){var h=links[i].getAttribute('href')||'';if(h.indexOf('terms')>-1&&links[i].parentNode&&links[i].parentNode.className==='legal'){t=links[i];break}}
+if(!t)return;
+var p=t.parentNode;
+var lb=document.createElement('span');lb.setAttribute('data-citylabel','1');lb.textContent='المدن: ';
+p.insertBefore(lb,t);
+for(var k=0;k<C.length;k++){
+var a=document.createElement('a');a.setAttribute('href',C[k][1]);a.textContent=C[k][0];a.setAttribute('data-citylink','1');
+p.insertBefore(a,t);
+var sp=document.createElement('span');sp.textContent=' · ';p.insertBefore(sp,t);
+}
+}catch(e){}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(go,900);
+}catch(e){}})();
