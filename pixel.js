@@ -198,3 +198,38 @@
   window.__pbS=setTimeout(function(){window.__pbS=0;run();},400);
  },{passive:true});
 })();
+
+/* ---- announcement bar + category circles ---- */
+(function(){
+ if(window.__tdAnn)return;window.__tdAnn=1;
+ var p=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+ if(/^(studio|privacy|terms|cutlist|404|admin|editor|about)$/.test(p))return;
+ var st=document.createElement('style');
+ st.textContent='.tdann{background:#dd940e;color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:700;padding:8px 0;direction:ltr;position:relative;z-index:31}.tdann div{display:inline-block;white-space:nowrap;animation:tdm 26s linear infinite}.tdann span{display:inline-block;padding:0 22px;direction:rtl}.tdann span:after{content:"•";margin-inline-start:22px;opacity:.8}@keyframes tdm{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.tdann div{animation:none}}'+
+ '.tdcats{display:flex;gap:14px;overflow-x:auto;padding:12px 14px 6px;background:#fff;border-bottom:1px solid #eadfca;direction:rtl;scrollbar-width:none}.tdcats::-webkit-scrollbar{display:none}.tdcats button{flex:0 0 auto;width:68px;border:0;background:none;padding:0;text-align:center;font-family:inherit;cursor:pointer}.tdcats img{width:60px;height:60px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 4px;border:2px solid #f0dfb8;background:#f4f0e8}.tdcats span{display:block;font-size:12px;font-weight:700;color:#221c17;line-height:1.4}';
+ document.head.appendChild(st);
+ var msg='ورشة توب ديزاين في عمريط - أبو حماد، الشرقية';
+ var items=[msg,'ضمان 5 سنين على التصنيع والتركيب','تنفيذ من 15 لـ 20 يوم','تصميم على مقاس مكانك','توصيل وتركيب لـ 27 محافظة'];
+ var one=items.map(function(t){return '<span>'+t+'</span>'}).join('');
+ var bar=document.createElement('div');bar.className='tdann';bar.setAttribute('aria-label','معلومات الورشة');
+ bar.innerHTML='<div>'+one+one+'</div>';
+ document.body.insertBefore(bar,document.body.firstChild);
+ if(p==='index'){
+  var tries=0;
+  (function build(){
+   var btns=document.querySelectorAll('#catRow .catc');
+   if(!btns.length){if(++tries<30)setTimeout(build,500);return;}
+   if(document.querySelector('.tdcats'))return;
+   var w=document.createElement('div');w.className='tdcats';
+   btns.forEach(function(b){
+    var im=b.querySelector('img'),nm=(b.querySelector('span')||{}).firstChild;
+    var c=document.createElement('button');c.type='button';
+    c.innerHTML='<img alt="" src="'+(im?im.getAttribute('src'):'')+'"><span>'+(nm?nm.textContent:'')+'</span>';
+    c.addEventListener('click',function(){b.click()});
+    w.appendChild(c);
+   });
+   var top=document.querySelector('.top');
+   if(top&&top.parentNode)top.parentNode.insertBefore(w,top.nextSibling);
+  })();
+ }
+})();
