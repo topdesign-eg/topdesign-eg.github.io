@@ -34,6 +34,10 @@
 
   document.addEventListener('click', function (e) {
     if (!isWa(e.target)) return;
+    try { window.fbq('track', 'Lead'); } catch (err) {}
+  }, true);
+})();
+
 /* ---- price badges (per-image prices) ---- */
 (function(){
  if(window.__pbInit)return; window.__pbInit=1;
@@ -85,8 +89,4 @@
  run();
  var n=0,t=setInterval(function(){run();if(++n>25)clearInterval(t);},600);
  document.addEventListener('click',function(){setTimeout(run,400)},true);
-})();
-
-    try { window.fbq('track', 'Lead'); } catch (err) {}
-  }, true);
 })();
