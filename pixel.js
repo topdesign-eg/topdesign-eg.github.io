@@ -584,7 +584,7 @@
    var f=figs[i],im=f.querySelector('img');if(!im)continue;
    var n=(c.n||[])[i];if(!n)continue;
    if(im.getAttribute('data-nm')===n)continue;
-   im.setAttribute('data-nm',n);im.alt=n;
+   im.setAttribute('data-nm',n);im.alt=n;var r0=f.querySelector('.tdact');if(r0)r0._it=null;
    var d=f.querySelector('.tdn');
    if(!d){d=document.createElement('div');d.className='tdn';var pr=f.querySelector('.pprice');if(pr&&pr.parentNode===f)f.insertBefore(d,pr);else f.appendChild(d);}
    d.textContent=n;
