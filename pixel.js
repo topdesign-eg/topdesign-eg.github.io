@@ -732,6 +732,12 @@
    '<a href="/" class="'+(act==='h'?'on':'')+'">'+I.h+'<span>الرئيسية</span></a>'+
    '<a href="/#realwork" class="'+(act==='w'?'on':'')+'">'+I.w+'<span>شغل منفذ</span></a>'+
    '<a href="'+wa+'" target="_blank" rel="noopener">'+I.m+'<span>تواصل معنا</span></a>';
+  [].forEach.call(n.querySelectorAll('a'),function(a){
+   var col=a.classList.contains('on')?DK:GRY;
+   a.style.setProperty('color',col,'important');
+   var sv=a.querySelector('svg');if(sv){sv.style.setProperty('stroke',col,'important');sv.style.setProperty('fill','none','important');if(a.classList.contains('on')){sv.style.setProperty('fill',col,'important');sv.style.setProperty('fill-opacity','.16','important')}}
+   var sp=a.querySelector('span');if(sp){sp.style.setProperty('color',col,'important');sp.style.setProperty('font-weight',a.classList.contains('on')?'800':'600','important')}
+  });
   return true;
  }
 
