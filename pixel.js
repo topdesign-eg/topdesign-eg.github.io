@@ -844,4 +844,5 @@ if(document.getElementById('__tdWide'))return;
 var s=document.createElement('style');s.id='__tdWide';
 s.textContent='#realwork .grid{grid-template-columns:1fr !important;gap:14px !important}#realwork .card{width:100% !important;max-width:none !important;height:auto !important;max-height:none !important}#realwork .card .ph{height:min(64vw,260px) !important;aspect-ratio:auto !important;display:block !important}#realwork .card .wbtn{margin-top:6px !important;height:34px !important;font-size:12px !important}#realwork .card .ph img{width:100% !important;height:100% !important;object-fit:cover !important}#realwork .card .t{padding:14px 14px 12px !important}#realwork .card .t b{font-size:15px !important}#realwork .card .t .c{font-size:11px !important}#realwork .card .tdact{margin-top:8px !important}';
 document.head.appendChild(s);
+try{var wbs=document.querySelectorAll('#realwork .card .wbtn');for(var wi=0;wi<wbs.length;wi++){if(!wbs[wi].textContent.trim())wbs[wi].textContent='اطلب تفاصيل';}}catch(e){}
 }catch(e){}})();
