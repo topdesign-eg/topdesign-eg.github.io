@@ -583,6 +583,7 @@
   for(var i=0;i<figs.length;i++){
    var f=figs[i],im=f.querySelector('img');if(!im)continue;
    var n=(c.n||[])[i];if(!n)continue;
+   var r0=f.querySelector('.tdact');if(r0)r0._it=null;
    if(im.getAttribute('data-nm')===n)continue;
    im.setAttribute('data-nm',n);im.alt=n;var r0=f.querySelector('.tdact');if(r0)r0._it=null;
    var d=f.querySelector('.tdn');
