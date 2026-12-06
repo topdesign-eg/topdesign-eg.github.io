@@ -46,11 +46,11 @@
  var PAGES={kitchens:'kitchen',dressing:'dressing',bedrooms:'bedrooms',kids:'kids',living:'living',corners:'corners',dining:'dining'};
  function byText(t){
   t=t||'';
-  if(t.indexOf('مطبخ')>=0)return 'kitchen';
+  if(t.indexOf('مطبخ')>=0||t.indexOf('مطابخ')>=0)return 'kitchen';
   if(t.indexOf('دريسنج')>=0)return 'dressing';
   if(t.indexOf('أطفال')>=0||t.indexOf('اطفال')>=0)return 'kids';
   if(t.indexOf('سفرة')>=0||t.indexOf('سفره')>=0)return 'dining';
-  if(t.indexOf('أركان')>=0||t.indexOf('اركان')>=0||t.indexOf('انتريه')>=0)return 'corners';
+  if(t.indexOf('أركان')>=0||t.indexOf('اركان')>=0||t.indexOf('ركن')>=0||t.indexOf('انتريه')>=0)return 'corners';
   if(t.indexOf('نوم')>=0)return 'bedrooms';
   if(t.indexOf('ريسيبشن')>=0||t.indexOf('ليفينج')>=0||t.indexOf('صالون')>=0)return 'living';
   return 'other';
