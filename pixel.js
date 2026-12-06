@@ -924,3 +924,16 @@ var ld=function(){try{var s=document.createElement('script');s.src='gal-data.js'
 if(window.TD_GAL)run();else ld();
 setTimeout(run,1800);
 }catch(e){}})();
+
+/* __tdLead: WhatsApp / call click tracking (GA4 + Meta + TikTok when present) */
+(function(){try{
+document.addEventListener('click',function(e){
+try{
+var a=e.target&&e.target.closest?e.target.closest('a[href*="wa.me"], a[href^="tel:"]'):null;
+if(!a)return;
+var type=(a.getAttribute('href')||'').indexOf('tel:')===0?'call':'whatsapp';
+if(window.gtag)gtag('event','generate_lead',{method:type,page:location.pathname});
+if(window.fbq)fbq('track','Lead',{method:type});
+if(window.ttq)ttq.track('Contact',{method:type});
+}catch(_){}},true);
+}catch(e){}})();
