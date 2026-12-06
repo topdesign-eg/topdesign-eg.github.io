@@ -733,10 +733,17 @@
    '<a href="/#realwork" class="'+(act==='w'?'on':'')+'">'+I.w+'<span>شغل منفذ</span></a>'+
    '<a href="'+wa+'" target="_blank" rel="noopener">'+I.m+'<span>تواصل معنا</span></a>';
   [].forEach.call(n.querySelectorAll('a'),function(a){
-   var col=a.classList.contains('on')?DK:GRY;
+   var on=a.classList.contains('on'),col=on?DK:GRY,Q=String.fromCharCode(34);
    a.style.setProperty('color',col,'important');
-   var sv=a.querySelector('svg');if(sv){sv.style.setProperty('stroke',col,'important');sv.style.setProperty('fill','none','important');if(a.classList.contains('on')){sv.style.setProperty('fill',col,'important');sv.style.setProperty('fill-opacity','.16','important')}}
-   var sp=a.querySelector('span');if(sp){sp.style.setProperty('color',col,'important');sp.style.setProperty('font-weight',a.classList.contains('on')?'800':'600','important')}
+   var sv=a.querySelector('svg');
+   if(sv){
+    var mk=sv.outerHTML.replace('<svg ','<svg xmlns='+Q+'http://www.w3.org/2000/svg'+Q+' stroke='+Q+col+Q+' fill='+Q+(on?'rgba(176,108,5,.14)':'none')+Q+' stroke-width='+Q+'1.7'+Q+' ');
+    var w=document.createElement('span');
+    w.setAttribute('aria-hidden','true');
+    w.style.cssText='width:22px;height:22px;display:block;background-repeat:no-repeat;background-size:22px 22px;background-position:center;filter:none!important;background-image:url('+Q+'data:image/svg+xml;charset=utf8,'+encodeURIComponent(mk)+Q+')';
+    sv.parentNode.replaceChild(w,sv);
+   }
+   var sp=a.querySelector('span:not([aria-hidden])');if(sp){sp.style.setProperty('color',col,'important');sp.style.setProperty('font-weight',on?'800':'600','important')}
   });
   return true;
  }
