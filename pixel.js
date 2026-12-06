@@ -46,7 +46,7 @@
  var PAGES={kitchens:'kitchen',dressing:'dressing',bedrooms:'bedrooms',kids:'kids',living:'living',corners:'corners',dining:'dining'};
  function byText(t){
   t=t||'';
-  if(t.indexOf('مطبخ')>=0||t.indexOf('مطابخ')>=0)return 'kitchen';
+  if(t.indexOf('مطابخ')>=0||t.indexOf('مطبخ')>=0)return 'kitchen';
   if(t.indexOf('دريسنج')>=0)return 'dressing';
   if(t.indexOf('أطفال')>=0||t.indexOf('اطفال')>=0)return 'kids';
   if(t.indexOf('سفرة')>=0||t.indexOf('سفره')>=0)return 'dining';
@@ -62,7 +62,7 @@
  function css(){
   if(document.getElementById('pbCss'))return;
   var st=document.createElement('style');st.id='pbCss';
-  st.textContent='.pbadge{position:absolute;inset-inline-start:8px;bottom:8px;z-index:3;background:#fff;color:#221c17;border:1px solid #e2cf9f;border-radius:99px;padding:5px 11px;font-family:inherit;font-size:12px;font-weight:800;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.15);direction:rtl;pointer-events:none;max-width:calc(100% - 16px);white-space:normal}@media(max-width:520px){.pbadge{font-size:11px;padding:4px 9px;bottom:6px;inset-inline-start:6px}}';
+  st.textContent='.pbadge{position:absolute;inset-inline-start:8px;bottom:8px;z-index:3;background:#fff;color:#221c17;border:1px solid #e2cf9f;border-radius:99px;padding:5px 11px;font-family:inherit;font-size:12px;font-weight:800;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.15);direction:rtl;pointer-events:none;max-width:calc(100% - 16px);white-space:normal;text-align:center}@media(max-width:520px){.pbadge{font-size:11px;padding:4px 9px;bottom:6px;inset-inline-start:6px}}';
   document.head.appendChild(st);
  }
  function add(el,key){
@@ -87,6 +87,16 @@
   for(var j=0;j<figs.length;j++)add(figs[j],pk||'other');
  }
  run();
- var n=0,t=setInterval(function(){run();if(++n>25)clearInterval(t);},600);
- document.addEventListener('click',function(){setTimeout(run,400)},true);
+ setTimeout(run,700);setTimeout(run,1800);setTimeout(run,3500);setTimeout(run,6000);
+ try{
+  var mo=new MutationObserver(function(){
+   if(window.__pbT)return;
+   window.__pbT=setTimeout(function(){window.__pbT=0;run();},300);
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+ }catch(e){}
+ window.addEventListener('scroll',function(){
+  if(window.__pbS)return;
+  window.__pbS=setTimeout(function(){window.__pbS=0;run();},400);
+ },{passive:true});
 })();
