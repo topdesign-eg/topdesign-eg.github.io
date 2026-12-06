@@ -27,7 +27,7 @@
   var wsDone=false;
   function renderWs(){
     if(wsDone||!window.TD_WS)return;wsDone=true;
-    $("wsGrid").innerHTML=window.TD_WS.map(function(s,i){return '<figure><img loading="lazy" decoding="async" alt="من ورشة توب ديزاين" src="'+s+'"><figcaption>من داخل الورشة</figcaption></figure>'}).join("");
+    $("wsGrid").innerHTML=window.TD_WS.map(function(s,i){return '<figure><img loading="lazy" decoding="async" width="600" height="585" alt="من ورشة توب ديزاين" src="'+s+'"><figcaption>من داخل الورشة</figcaption></figure>'}).join("");
   }
 
   // gallery slides: a random mix of all site images on every visit (real work + designs + ads)
@@ -71,7 +71,7 @@
   var name={};D.cats.forEach(function(c){name[c.key]=c.name});
   $("nProd").textContent="+"+D.items.length;$("nReal").textContent="+"+((D.real&&D.real.items.length)||0);
   var catCount={};D.items.forEach(function(i){catCount[i.cat]=(catCount[i.cat]||0)+1});
-  $("catRow").innerHTML=D.cats.map(function(c){return '<button class="catc" type="button" data-k="'+c.key+'"><img loading="lazy" decoding="async" alt="'+c.name+'" src="'+window.TD_COVERS[c.key]+'"><span>'+c.name+'<em class="cc">'+(catCount[c.key]||0)+' موديل</em></span></button>'}).join("");
+  $("catRow").innerHTML=D.cats.map(function(c){return '<button class="catc" type="button" data-k="'+c.key+'"><img loading="lazy" decoding="async" width="600" height="585" alt="'+c.name+'" src="'+window.TD_COVERS[c.key]+'"><span>'+c.name+'<em class="cc">'+(catCount[c.key]||0)+' موديل</em></span></button>'}).join("");
   $("footCats").innerHTML=D.cats.map(function(c){return '<a href="#products" data-k="'+c.key+'">'+c.name+'</a>'}).join("");
   var cur="all",kind="all",shown=PAGE,q="";
   function list(){return D.items.filter(function(i){return (cur==="all"||i.cat===cur)&&(kind==="all"||i.kind===kind)&&(!q||(i.title+" "+name[i.cat]).indexOf(q)>-1)})}
@@ -85,7 +85,7 @@
     var l=list(),vis=l.slice(0,shown);
     loadFiles(vis.map(function(i){return i.f})).then(function(){
       $("grid").innerHTML=vis.map(function(i){var src=(window.TD_IMG||{})[i.img]||"";
-        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" decoding="async" alt="'+i.title+'" src="'+src+'"></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
+        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" decoding="async" width="600" height="585" alt="'+i.title+'" src="'+src+'"></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
       $("empty").hidden=l.length>0;
     });
     $("more").style.display=l.length>shown?"":"none";
@@ -142,7 +142,7 @@
     var vis=SOCV.slice(0,sshown);
     loadFiles(vis.map(function(it){return it.f})).then(function(){
       $("socialGrid").innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
-        return '<article class="card" data-sid="'+i+'"><div class="ph"><span class="tag gold">تصميم إعلان</span><img loading="lazy" decoding="async" alt="'+it.title+'" src="'+src+'"></div><div class="t"><b>'+it.title+'</b><span class="c">تصاميم السوشيال</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تصميم إعلان زي ده: "+it.title)+'">اطلب تصميم زيه</a></div></article>'}).join("");
+        return '<article class="card" data-sid="'+i+'"><div class="ph"><span class="tag gold">تصميم إعلان</span><img loading="lazy" decoding="async" width="600" height="585" alt="'+it.title+'" src="'+src+'"></div><div class="t"><b>'+it.title+'</b><span class="c">تصاميم السوشيال</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تصميم إعلان زي ده: "+it.title)+'">اطلب تصميم زيه</a></div></article>'}).join("");
       $("smore").hidden=SOC.items.length<=sshown;
     });
   }
@@ -175,7 +175,7 @@
       $("realGrid").innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
         var lab="من ورشة توب ديزاين · كود "+it._code;
         var alt=it._name+" — شغل منفذ من توب ديزاين";
-        return '<article class="card" data-rid="'+it._ix+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" decoding="async" alt="'+alt+'" src="'+src+'"></div><div class="t"><b>'+it._name+'</b><span class="c">'+lab+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+it._name+" (كود "+it._code+")")+'">اطلب زيه</a></div></article>'}).join("");
+        return '<article class="card" data-rid="'+it._ix+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" decoding="async" width="600" height="585" alt="'+alt+'" src="'+src+'"></div><div class="t"><b>'+it._name+'</b><span class="c">'+lab+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+it._name+" (كود "+it._code+")")+'">اطلب زيه</a></div></article>'}).join("");
       $("rmore").hidden=l.length<=rshown;
     });
   }
@@ -215,7 +215,7 @@
     loadFiles(files).then(function(){
       $("baGrid").innerHTML=BA.items.map(function(sr,si){
         return '<div class="ba-card"><h3>'+sr.title+'</h3><div class="ba-steps">'+sr.steps.map(function(st,ti){var src=(window.TD_IMG||{})[st.img]||"";
-          return '<figure class="ba-step" data-si="'+si+'" data-ti="'+ti+'"><img loading="lazy" decoding="async" alt="'+sr.title+' - '+st.label+'" src="'+src+'"><figcaption><i>'+(ti+1)+'</i>'+st.label+'</figcaption></figure>'}).join("")+'</div></div>'}).join("");
+          return '<figure class="ba-step" data-si="'+si+'" data-ti="'+ti+'"><img loading="lazy" decoding="async" width="600" height="585" alt="'+sr.title+' - '+st.label+'" src="'+src+'"><figcaption><i>'+(ti+1)+'</i>'+st.label+'</figcaption></figure>'}).join("")+'</div></div>'}).join("");
       renderBACompare();
     });
   }
@@ -239,7 +239,7 @@
         var tag=it.aisk?"تصميم اسكتش":it.design?"تصميم توضيحي":"اسكتش";
         var ttl=it.title||tag;
         var sub=it.aisk?"تصميم بالكمبيوتر · المقاسات استرشادية مش تنفيذية":"من تخطيطات توب ديزاين";
-        return '<article class="card" data-kid="'+i+'"><div class="ph"><span class="tag'+(it.design?"":" real")+'">'+tag+'</span><img loading="lazy" decoding="async" alt="'+ttl+' - تصميم اسكتش من توب ديزاين" src="'+src+'"></div><div class="t"><b>'+ttl+'</b><span class="c">'+sub+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تنفيذ تصميم زي: "+ttl)+'">اطلب تنفيذه</a></div></article>'}).join("");
+        return '<article class="card" data-kid="'+i+'"><div class="ph"><span class="tag'+(it.design?"":" real")+'">'+tag+'</span><img loading="lazy" decoding="async" width="600" height="585" alt="'+ttl+' - تصميم اسكتش من توب ديزاين" src="'+src+'"></div><div class="t"><b>'+ttl+'</b><span class="c">'+sub+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تنفيذ تصميم زي: "+ttl)+'">اطلب تنفيذه</a></div></article>'}).join("");
     });
   }
   function openSketch(it){
