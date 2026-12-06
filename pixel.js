@@ -837,3 +837,11 @@
  }
  var n=0,iv=setInterval(function(){ if(run()||++n>60)clearInterval(iv); },400);
 })();
+
+/* __tdWide: single real-work card fills the section width */
+(function(){try{
+if(document.getElementById('__tdWide'))return;
+var s=document.createElement('style');s.id='__tdWide';
+s.textContent='#realwork .grid{grid-template-columns:1fr !important;gap:14px !important}#realwork .card{width:100% !important;max-width:none !important}#realwork .card .ph{aspect-ratio:4/3 !important;height:auto !important}#realwork .card .ph img{width:100% !important;height:100% !important;object-fit:cover !important}#realwork .card .t{padding:14px 14px 12px !important}#realwork .card .t b{font-size:15px !important}#realwork .card .t .c{font-size:11px !important}#realwork .card .tdact{margin-top:8px !important}';
+document.head.appendChild(s);
+}catch(e){}})();
