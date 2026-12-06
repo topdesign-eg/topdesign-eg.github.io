@@ -950,3 +950,34 @@ window.gtag('js',new Date());
 window.gtag('config',ID);
 }
 }catch(e){}})();
+
+/* __tdStudio: link the 3D kitchen studio page from the section strip and the footer */
+(function(){try{
+var go=function(){try{
+var chips=document.querySelectorAll('.tdd-sub a');
+if(chips.length&&!document.querySelector('a[data-studio]')){
+var c=chips[chips.length-1].cloneNode(true);
+c.setAttribute('href','kitchen-studio.html');
+c.setAttribute('data-studio','1');
+c.textContent='صمّم مطبخك 3D';
+c.removeAttribute('aria-current');
+c.classList.remove('on');
+chips[chips.length-1].parentNode.appendChild(c);
+}
+var f=document.querySelector('footer.foot');
+if(f&&!f.querySelector('a[data-studiofoot]')){
+var ls=[].slice.call(f.querySelectorAll('a')),t=null;
+for(var i=0;i<ls.length;i++){if((ls[i].textContent||'').trim()==='مطابخ'){t=ls[i];break}}
+if(t){
+var a=document.createElement('a');
+a.setAttribute('href','kitchen-studio.html');
+a.setAttribute('data-studiofoot','1');
+a.textContent='صمّم مطبخك 3D';
+if(t.parentNode.tagName==='LI'){var li=document.createElement('li');li.appendChild(a);t.parentNode.parentNode.appendChild(li);}
+else{t.parentNode.appendChild(a);}
+}
+}
+}catch(e){}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(go,900);setTimeout(go,2200);
+}catch(e){}})();
