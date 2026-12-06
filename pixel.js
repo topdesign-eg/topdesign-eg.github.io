@@ -511,3 +511,10 @@
  var n=0,iv=setInterval(function(){hdr();scan();if(++n>30)clearInterval(iv);},500);
  scan();
 })();
+
+;(function(){
+ if(window.__tdBar)return;window.__tdBar=1;
+ var s=document.createElement('style');
+ s.textContent='#pdp .bar{flex-wrap:wrap;gap:8px;box-sizing:border-box;margin-inline:0;width:100%}#pdp .bar b{flex:1 1 100%;font-size:15px}#pdp .bar a,#pdp .bar .tdpc{flex:1 1 0;text-align:center;padding:12px 6px;font-size:14px;box-sizing:border-box}#pdp .bar .tdhr{order:3}';
+ document.head.appendChild(s);
+})();
