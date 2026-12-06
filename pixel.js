@@ -379,7 +379,7 @@
  var h=document.createElement('div');h.className='tdh';
  h.innerHTML='<div class="tdh-r"><div class="tdh-g"><button type="button" class="tdh-i" data-menu="1" aria-label="القائمة">'+I.m+'</button><button type="button" class="tdh-i tdh-sb" aria-label="بحث">'+I.s+'</button></div>'+
  '<a class="tdh-l" href="/" aria-label="توب ديزاين"><span style="font-weight:800;font-size:18px;color:#2b2118">توب ديزاين</span></a>'+
- '<div class="tdh-g e"><a class="tdh-i" href="'+wa+'" target="_blank" rel="noopener" aria-label="واتساب">'+I.w+'</a><a class="tdh-i" href="tel:01017265996" aria-label="اتصال">'+I.p+'</a></div></div>'+
+ '<div class="tdh-g e"></div></div>'+
  '<div class="tdh-s"><input type="search" placeholder="ابحث عن منتج أو قسم" aria-label="بحث"><div class="tdh-res"></div></div>';
  var o=document.querySelector('header.top,header.phead,header');
  if(o&&o.parentNode)o.parentNode.insertBefore(h,o);else document.body.insertBefore(h,document.body.children[1]||null);
