@@ -824,3 +824,16 @@
  st.textContent='figure.kcard>.pprice{padding:7px 12px 8px!important}.pprice .pl{font-size:9.5px!important;margin-bottom:1px!important}.pprice b{font-size:13px!important;line-height:1.3!important}.pprice b .pc{font-size:9.5px!important}figure.kcard .tdn{font-size:14px!important;line-height:1.45!important}figure.kcard>.tdact{padding:0 12px 10px!important;gap:6px!important;margin-top:7px!important;flex-wrap:nowrap!important}.tdact .ac{height:30px!important;min-height:30px!important;max-height:30px!important;padding:0 8px!important;font-size:12px!important;border-radius:9px!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important}.tdact .hr{width:30px!important;flex:0 0 30px!important;height:30px!important;min-height:30px!important;border-radius:9px!important}.tdact .hr svg{width:15px!important;height:15px!important}.card{display:flex!important;flex-direction:column!important;overflow:hidden!important}.card .t{display:flex!important;flex-direction:column!important;min-width:0!important}.card .wbtn{position:static!important;margin:7px 0 0!important;width:100%!important;box-sizing:border-box!important;height:30px!important;line-height:30px!important;font-size:12px!important;border-radius:9px!important;padding:0 8px!important;text-align:center!important}.card .tdact{padding:8px 10px 10px!important;gap:6px!important;margin:0!important;flex-wrap:nowrap!important}.card .pprice{padding:2px 0 4px!important}.card .pprice .pl{font-size:9.5px!important}.card .pprice b{font-size:13px!important;line-height:1.3!important;white-space:nowrap!important}.card .pprice b .pc{font-size:9.5px!important}';
  document.head.appendChild(st);
 })();
+
+;(function(){
+ if(window.__tdOrd)return; window.__tdOrd=1;
+ function sec(x){var hs=document.querySelectorAll('h2');for(var i=0;i<hs.length;i++){if((hs[i].textContent||'').trim()===x)return hs[i].closest('section')||hs[i].parentElement}return null}
+ function run(){
+  var d=sec('شغل منفذ'), g=sec('التصميمات');
+  if(!d||!g||!g.parentNode||d===g)return false;
+  if(d.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING)return true;
+  g.parentNode.insertBefore(d,g);
+  return true;
+ }
+ var n=0,iv=setInterval(function(){ if(run()||++n>60)clearInterval(iv); },400);
+})();
