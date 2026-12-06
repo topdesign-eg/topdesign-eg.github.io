@@ -351,3 +351,58 @@
  }
  var n=0,iv=setInterval(function(){fx();if(++n>20)clearInterval(iv);},700);
 })();
+
+;(function(){
+ if(window.__tdHdr)return;window.__tdHdr=1;
+ var P=location.pathname;if(/admin|editor|google/.test(P))return;
+ var SL=['kitchens','dressing','bedrooms','living','dining','corners','tv-units','wardrobes','desks','/#products','kids','library','entry','bath'];
+ var C='#bc9754';
+ var st=document.createElement('style');
+ st.textContent='header.top,header.phead{display:none!important}'+
+ '.tdh{position:sticky;top:0;z-index:95;background:#fff;border-bottom:1px solid #efe3cf;direction:ltr}'+
+ '.tdh-r{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;padding:0 8px}'+
+ '.tdh-g{display:flex;align-items:center;gap:2px}.tdh-g.e{justify-content:flex-end}'+
+ '.tdh-i{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;color:'+C+';text-decoration:none}'+
+ '.tdh-i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}'+
+ '.tdh-l{display:flex;align-items:center;justify-content:center}.tdh-l img{height:46px;width:auto;display:block}'+
+ '.tdh-s{display:none;padding:8px 12px 12px;background:#fff;direction:rtl;border-top:1px solid #f3e9d8;max-height:70vh;overflow:auto}.tdh-s.on{display:block}'+
+ '.tdh-s input{width:100%;box-sizing:border-box;border:1.5px solid '+C+';border-radius:12px;padding:11px 14px;font-size:16px;font-family:inherit;outline:0;background:#fffaf2}'+
+ '.tdh-res a,.tdh-res div{display:block;padding:12px 6px;border-bottom:1px solid #f1e6d3;color:#2b2118;text-decoration:none;font-weight:700;font-size:15px;cursor:pointer}.tdh-res small{display:block;font-weight:500;color:#8a7a62;font-size:12px;margin-top:2px}.tdh-res .no{color:#8a7a62;text-align:center;cursor:default}';
+ document.head.appendChild(st);
+ var I={m:'<svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',s:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',w:'<svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.8l1.2-1.3-1.8-.9-.8.6c-.7-.3-1.5-1.1-1.8-1.8l.6-.8-.9-1.8z"/></svg>',p:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'};
+ var wa='https://wa.me/201017265996?text='+encodeURIComponent('أهلاً توب ديزاين، عايز أعرف تفاصيل');
+ function norm(s){return (s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');}
+ function logo(cb){
+  if(window.TD_LOGO&&window.TD_LOGO.sm)return cb(window.TD_LOGO.sm);
+  var s=document.createElement('script');s.src='/logo.js?v=20261204-daily4';s.onload=function(){cb(window.TD_LOGO&&window.TD_LOGO.sm||'')};s.onerror=function(){cb('')};document.head.appendChild(s);
+ }
+ var h=document.createElement('div');h.className='tdh';
+ h.innerHTML='<div class="tdh-r"><div class="tdh-g"><button type="button" class="tdh-i" data-menu="1" aria-label="القائمة">'+I.m+'</button><button type="button" class="tdh-i tdh-sb" aria-label="بحث">'+I.s+'</button></div>'+
+ '<a class="tdh-l" href="/" aria-label="توب ديزاين"><span style="font-weight:800;font-size:18px;color:#2b2118">توب ديزاين</span></a>'+
+ '<div class="tdh-g e"><a class="tdh-i" href="'+wa+'" target="_blank" rel="noopener" aria-label="واتساب">'+I.w+'</a><a class="tdh-i" href="tel:01017265996" aria-label="اتصال">'+I.p+'</a></div></div>'+
+ '<div class="tdh-s"><input type="search" placeholder="ابحث عن منتج أو قسم" aria-label="بحث"><div class="tdh-res"></div></div>';
+ var o=document.querySelector('header.top,header.phead,header');
+ if(o&&o.parentNode)o.parentNode.insertBefore(h,o);else document.body.insertBefore(h,document.body.children[1]||null);
+ logo(function(src){if(src){var l=h.querySelector('.tdh-l');l.innerHTML='<img alt="توب ديزاين" src="'+src+'">';}});
+ var sp=h.querySelector('.tdh-s'),inp=sp.querySelector('input'),res=sp.querySelector('.tdh-res');
+ h.querySelector('.tdh-sb').onclick=function(){sp.classList.toggle('on');if(sp.classList.contains('on'))setTimeout(function(){inp.focus()},50);};
+ function run(){
+  var q=norm(inp.value.trim());res.innerHTML='';if(!q)return;
+  var out=[];
+  [].forEach.call(document.querySelectorAll('.tdcats button span'),function(s,i){
+   var n=s.textContent.trim();if(norm(n).indexOf(q)>=0){var u=SL[i];u=u.charAt(0)==='/'?u:'/'+u+'.html';out.push('<a href="'+u+'">'+n+'<small>قسم</small></a>');}
+  });
+  var seen={};
+  [].forEach.call(document.querySelectorAll('.card,figure.kcard'),function(c,i){
+   var t=(c.querySelector('.t b')||{}).textContent||(c.querySelector('img')||{}).alt||'';
+   t=t.replace(/\s*—\s*تصميم توضيحي$/,'').trim();
+   if(t&&!seen[t]&&norm(t).indexOf(q)>=0){seen[t]=1;out.push('<div data-i="'+i+'">'+t+'<small>منتج</small></div>');}
+  });
+  res.innerHTML=out.length?out.slice(0,12).join(''):'<div class="no">مفيش نتائج</div>';
+  [].forEach.call(res.querySelectorAll('[data-i]'),function(d){d.onclick=function(){
+   var c=document.querySelectorAll('.card,figure.kcard')[+d.getAttribute('data-i')];
+   sp.classList.remove('on');if(c){c.scrollIntoView({block:'center'});setTimeout(function(){c.click();},350);}
+  };});
+ }
+ inp.addEventListener('input',run);
+})();
