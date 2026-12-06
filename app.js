@@ -145,7 +145,7 @@
     var url=wa(m),done=false;
     function go(){if(done)return;done=true;location.href=url}
     try{
-      fetch(LEAD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:d.get("name")||"",phone:ph,service:d.get("type")||"",size:d.get("stage")||"",note:d.get("note")||"",page:location.pathname+location.hash,referrer:document.referrer||"direct"}),keepalive:true}).then(go,go);
+      fetch(LEAD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:d.get("name")||"",phone:"'"+ph,service:d.get("type")||"",size:d.get("stage")||"",note:d.get("note")||"",page:location.pathname+location.hash,referrer:document.referrer||"direct"}),keepalive:true}).then(go,go);
       setTimeout(go,1800);
     }catch(_){go()}
   });
