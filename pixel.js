@@ -937,3 +937,16 @@ if(window.fbq)fbq('track','Lead',{method:type});
 if(window.ttq)ttq.track('Contact',{method:type});
 }catch(_){}},true);
 }catch(e){}})();
+
+/* __tdGA: Google Analytics 4 (Top Design) */
+(function(){try{
+var ID='G-6WBESY4BHS';
+window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+if(!window.__tdGAinit){
+window.__tdGAinit=1;
+var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+window.gtag('js',new Date());
+window.gtag('config',ID);
+}
+}catch(e){}})();
