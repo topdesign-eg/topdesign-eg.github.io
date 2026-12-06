@@ -331,3 +331,23 @@
  },true);
  var n=0,iv=setInterval(function(){if(document.querySelector('.tdcats')){build();clearInterval(iv);}if(++n>40)clearInterval(iv);},400);
 })();
+
+;(function(){
+ if(window.__tdFix)return;window.__tdFix=1;
+ if(/admin|editor|google/.test(location.pathname))return;
+ var st=document.createElement('style');
+ st.textContent='.tdw-btn{display:none!important}header.top{padding-left:14px!important}';
+ document.head.appendChild(st);
+ var q=document.getElementById('q');if(q)q.setAttribute('placeholder','ابحث...');
+ var T=['مطابخ ودريسنج على مقاسك بالظبط'];
+ function fx(){
+  [].forEach.call(document.querySelectorAll('.gslide .gmeta b'),function(b){
+   if(/^تصميم\s+\d/.test(b.textContent.trim())){
+    b.textContent=T[0];
+    var im=b.closest('.gslide').querySelector('img');if(im)im.alt=T[0];
+    var tg=b.parentNode.querySelector('.tag');if(tg)tg.textContent='تصميم توضيحي';
+   }
+  });
+ }
+ var n=0,iv=setInterval(function(){fx();if(++n>20)clearInterval(iv);},700);
+})();
