@@ -895,3 +895,32 @@ var sp=document.createElement('span');sp.textContent=' · ';p.insertBefore(sp,t)
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,900);
 }catch(e){}})();
+
+/* __tdGal: append Drive-hosted illustrative design cards to each section gallery */
+(function(){try{
+var M={'/bath.html':'bath','/tv-units.html':'tv','/kitchens.html':'kitchen','/dressing.html':'dressing','/bedrooms.html':'bedroom','/living.html':'living','/dining.html':'dining'};
+var key=M[location.pathname];
+if(!key)return;
+var w=(key==='bath'||key==='tv')?800:800, h=(key==='bath'||key==='tv')?600:800;
+var run=function(){try{
+if(document.documentElement.getAttribute('data-tdgal'))return;
+if(!window.TD_GAL||!window.TD_GAL[key])return;
+var gal=document.getElementById('gal');if(!gal)return;
+var base=gal.querySelector('.kcard');if(!base)return;
+document.documentElement.setAttribute('data-tdgal','1');
+var arr=window.TD_GAL[key],frag=document.createDocumentFragment();
+for(var i=0;i<arr.length;i++){
+var id=arr[i][0],tt=arr[i][1];
+var c=base.cloneNode(true);
+c.removeAttribute('data-pp');
+var im=c.querySelector('img');
+if(im){im.setAttribute('src','https://lh3.googleusercontent.com/d/'+id+'=w800');im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('width',w);im.setAttribute('height',h);im.setAttribute('loading','lazy');im.setAttribute('decoding','async');im.removeAttribute('srcset');}
+var d=c.querySelector('.tdn');if(d)d.textContent=tt;
+frag.appendChild(c);
+}
+gal.appendChild(frag);
+}catch(e){}};
+var ld=function(){try{var s=document.createElement('script');s.src='gal-data.js';s.onload=function(){setTimeout(run,60)};document.head.appendChild(s);}catch(e){}};
+if(window.TD_GAL)run();else ld();
+setTimeout(run,1800);
+}catch(e){}})();
