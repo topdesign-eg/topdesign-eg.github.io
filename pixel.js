@@ -798,3 +798,22 @@
  window.addEventListener('load',function(){apply()});
  document.addEventListener('DOMContentLoaded',function(){apply()});
 })();
+
+;(function(){
+ if(window.__tdFtL)return; window.__tdFtL=1;
+ function css(){if(document.getElementById('tdFtCss'))return;var st=document.createElement('style');st.id='tdFtCss';st.textContent='.tdl-ft{display:flex;align-items:center;gap:9px;margin:0 0 10px}.tdl-ft img{width:40px;height:auto;display:block;flex:0 0 auto}.tdl-ft b{font-weight:900;font-size:19px;color:#dd940e;line-height:1.2}';document.head.appendChild(st);}
+ function run(){
+  var m=window.TD_MARK; if(!m)return false;
+  var f=document.getElementById('logoFt'); if(!f)return false;
+  if(f.getAttribute('data-lockup'))return true;
+  f.setAttribute('data-lockup','1');
+  f.removeAttribute('width');f.removeAttribute('height');
+  f.src=m; f.alt='توب ديزاين';
+  var w=document.createElement('div'); w.className='tdl-ft';
+  f.parentNode.insertBefore(w,f); w.appendChild(f);
+  var b=document.createElement('b'); b.textContent='توب ديزاين'; w.appendChild(b);
+  return true;
+ }
+ css();
+ var n=0,iv=setInterval(function(){ if(run()||++n>80)clearInterval(iv); },300);
+})();
