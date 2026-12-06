@@ -846,3 +846,18 @@ s.textContent='#realwork .grid{grid-template-columns:1fr !important;gap:14px !im
 document.head.appendChild(s);
 try{var wbs=document.querySelectorAll('#realwork .card .wbtn');for(var wi=0;wi<wbs.length;wi++){if(!wbs[wi].textContent.trim())wbs[wi].textContent='اطلب تفاصيل';}}catch(e){}
 }catch(e){}})();
+
+/* __tdAbout: add "من نحن" link to the footer legal row on every page */
+(function(){try{
+var go=function(){
+try{
+if(document.querySelector('a[data-aboutlink]'))return;
+var links=[].slice.call(document.querySelectorAll('a')),t=null;
+for(var i=0;i<links.length;i++){var h=links[i].getAttribute('href')||'';if(h.indexOf('terms')>-1&&links[i].parentNode&&links[i].parentNode.className==='legal'){t=links[i];break}}
+if(!t)return;
+var c=t.cloneNode(false);c.setAttribute('href','about.html');c.textContent='من نحن';c.setAttribute('data-aboutlink','1');
+t.parentNode.insertBefore(c,t);
+}catch(e){}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(go,900);
+}catch(e){}})();
