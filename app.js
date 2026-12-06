@@ -264,7 +264,14 @@
     var so=prm.get("s");if(so){var si=SOC.items.filter(function(i){return i.img===so})[0];if(si)loadFiles([si.f]).then(function(){go("social");openSocial(si)});return}
     var k=prm.get("k");if(k){var ki=SK.items.filter(function(i){return i.img===k})[0];if(ki)loadFiles([ki.f]).then(function(){go("sketches");openSketch(ki)})}
   })();
-  lazy("products",render);
+  function lazyNear(id,fn,margin){
+    var el=$(id);if(!el){fn();return}
+    if(!("IntersectionObserver" in window)){fn();return}
+    var fired=false;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!fired){fired=true;io.disconnect();fn()}})},{rootMargin:(margin||"200px")+" 0px"});
+    io.observe(el);
+  }
+  lazyNear("products",render,"200px");
   renderRChips();
   lazy("social",renderSocial);
   lazy("realwork",renderReal);
