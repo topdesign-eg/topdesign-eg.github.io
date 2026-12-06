@@ -264,7 +264,7 @@
     var so=prm.get("s");if(so){var si=SOC.items.filter(function(i){return i.img===so})[0];if(si)loadFiles([si.f]).then(function(){go("social");openSocial(si)});return}
     var k=prm.get("k");if(k){var ki=SK.items.filter(function(i){return i.img===k})[0];if(ki)loadFiles([ki.f]).then(function(){go("sketches");openSketch(ki)})}
   })();
-  render();
+  lazy("products",render);
   renderRChips();
   lazy("social",renderSocial);
   lazy("realwork",renderReal);
