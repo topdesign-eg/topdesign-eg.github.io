@@ -135,9 +135,21 @@
   var iv=$("iv");
   $("dimg").addEventListener("click",function(){if(swiped){swiped=false;return}$("ivimg").src=$("dimg").src;$("ivimg").alt=$("dimg").alt;if(iv.showModal)iv.showModal();else iv.setAttribute("open","")});
   iv.addEventListener("click",function(){iv.close()});
-  $("form").addEventListener("submit",function(e){e.preventDefault();var d=new FormData(e.target);
-    var m="أهلاً توب ديزاين\nالاسم: "+d.get("name")+"\nالمحافظة: "+d.get("gov")+"\nمحتاج: "+d.get("type")+"\nالوضع: "+d.get("stage")+"\nملاحظات: "+(d.get("note")||"-");window.open(wa(m),"_blank")});
-  // social media designs (تصاميم السوشيال): always designs, never شغل منفذ
+    var LEAD_URL="https://script.google.com/macros/s/AKfycbyvniZOwuGShdRRHRpqGfKrs_aCgHRbEQ5oJp1RlEMzGlAf2V4R1uBdRyWlhfe6KHZm/exec";
+  function egPhone(v){v=String(v||"").replace(/[^0-9+]/g,"");if(v.indexOf("+20")===0)v="0"+v.slice(3);else if(v.indexOf("0020")===0)v="0"+v.slice(4);else if(v.indexOf("20")===0&&v.length===12)v="0"+v.slice(2);return /^01[0125][0-9]{8}$/.test(v)?v:""}
+  $("form").addEventListener("submit",function(e){e.preventDefault();var f=e.target,d=new FormData(f);
+    var err=$("phoneErr"),pin=$("phone"),ph=egPhone(d.get("phone"));
+    if(!ph){if(err)err.style.display="block";if(pin){pin.setAttribute("aria-invalid","true");pin.focus()}return}
+    if(err)err.style.display="none";if(pin)pin.removeAttribute("aria-invalid");
+    var m="أهلاً توب ديزاين\nالاسم: "+d.get("name")+"\nرقم الموبايل: "+ph+"\nالمحافظة: "+d.get("gov")+"\nمحتاج: "+d.get("type")+"\nالوضع: "+d.get("stage")+"\nملاحظات: "+(d.get("note")||"-");
+    var url=wa(m),done=false;
+    function go(){if(done)return;done=true;location.href=url}
+    try{
+      fetch(LEAD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:d.get("name")||"",phone:ph,service:d.get("type")||"",size:d.get("stage")||"",note:d.get("note")||"",page:location.pathname+location.hash,referrer:document.referrer||"direct"}),keepalive:true}).then(go,go);
+      setTimeout(go,1800);
+    }catch(_){go()}
+  });
+// social media designs (تصاميم السوشيال): always designs, never شغل منفذ
   var SOC=D.social||{items:[],chunks:[]},sshown=PAGE;
   if(!SOC.items.length){var ssec=$("social");if(ssec)ssec.style.display="none"}
   var SOCV=SOC.items.slice().reverse();
