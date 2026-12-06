@@ -48,17 +48,124 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-const stage=document.getElementById('stage');const scene=new THREE.Scene();scene.background=new THREE.Color('#eeeae3');const camera=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(7,5.2,8);const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;stage.appendChild(renderer.domElement);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,1,0);controls.maxPolarAngle=Math.PI*.48;controls.minDistance=4;controls.maxDistance=18;
-scene.add(new THREE.HemisphereLight(0xffffff,0x8b8175,2));const light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(4,8,5);light.castShadow=true;scene.add(light);const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:'#d9d2c7',roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);const grid=new THREE.GridHelper(12,24,'#c9c1b5','#ded8cf');grid.position.y=-.025;scene.add(grid);
-const kitchen=new THREE.Group();scene.add(kitchen);let cfg={layout:'straight',length:300,side:180,height:90,depth:60,color:'#79543a',upper:'yes',handles:true};const mat=(color,rough=.68)=>new THREE.MeshStandardMaterial({color,roughness:rough});const counterMat=mat('#ded8ce',.28);const darkMat=mat('#3e3b37');function box(parent,w,h,d,x,y,z,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function clear(){while(kitchen.children.length){const o=kitchen.children.pop();if(o.geometry)o.geometry.dispose();if(o.material&&o.material.dispose)o.material.dispose();}}
-function buildRun(len,depth,frontZ,baseY,upper=false){const units=Math.max(2,Math.round(len/0.75)),unitW=len/units,base=upper?0.78:cfg.height/100;for(let i=0;i<units;i++){const x=-len/2+unitW/2+i*unitW;box(kitchen,unitW-0.012,base,depth,x,baseY+base/2,frontZ,mat(cfg.color));box(kitchen,unitW-0.025,base-0.035,0.018,x,baseY+base/2,frontZ+depth/2+0.012,mat(new THREE.Color(cfg.color).multiplyScalar(.84)));if(cfg.handles){box(kitchen,0.035,0.012,0.025,x+unitW*0.3,baseY+base*.57,frontZ+depth/2+0.03,darkMat)}}}
-function rebuild(){clear();const L=cfg.length/100,D=cfg.depth/100,H=cfg.height/100;const z=D/2;buildRun(L,D,z,H/2,false);box(kitchen,L,.045,D+.06,0,H+.025,z, counterMat);if(cfg.upper!=='none'){const upperH=.78,upperY=H+1.05;buildRun(L,D*.62,z,upperY,true);box(kitchen,L,.035,D*.62,0,upperY+1.05,z,counterMat);if(cfg.upper==='hood'){box(kitchen,.75,.55,.45,0,upperY+.5,z+.12,mat('#aaa69f'))}}
-if(cfg.layout==='L'){const S=cfg.side/100;const sideX=L/2-D/2;const n=Math.max(2,Math.round(S/.75)),uw=S/n;for(let i=0;i<n;i++){const zz=D/2+uw/2+i*uw;box(kitchen,D,.9,uw-.015,sideX-.0,.45,zz,mat(cfg.color));box(kitchen,D,.045,uw-.015,sideX,.925,zz,counterMat);if(cfg.handles)box(kitchen,.025,.012,.04,sideX-D/2-.02,.58,zz,darkMat)}if(cfg.upper!=='none'){for(let i=0;i<n;i++){const zz=D/2+uw/2+i*uw;box(kitchen,D*.62,.78,uw-.015,sideX-.1,H+1.44,zz,mat(cfg.color))}}}
-// backsplash and sink/hob visual accents
-box(kitchen,L,.62,.035,0,H+.34,-.02,mat('#d8d0c5',.85));box(kitchen,.75,.018,.48,-L*.22,H+.06,z,counterMat);box(kitchen,.7,.025,.42,L*.2,H+.06,z,mat('#292a29',.2));for(let i=0;i<4;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.12,.012,8,32),mat('#777875',.25));ring.rotation.x=Math.PI/2;ring.position.set(L*.2-.2+(i%2)*.4,H+.08,z);kitchen.add(ring)}controls.target.set(0,1.05,0);updateSummary()}
-function updateSummary(){document.getElementById('summaryText').textContent=`${cfg.layout==='L'?'مطبخ حرف L':'مطبخ مستقيم'} • ${cfg.length} سم • ${cfg.layout==='L'?'ضلع جانبي '+cfg.side+' سم • ':''}لون ${document.querySelector('.swatch.active')?.title||'مخصص'} • ${cfg.upper==='none'?'بدون وحدات علوية':cfg.upper==='hood'?'وحدات مع مساحة شفاط':'وحدات علوية كاملة'} • ${cfg.handles?'مقابض ظاهرة':'بدون مقابض'}`}
-const ranges=[['length','lengthVal','سم'],['side','sideVal','سم'],['height','heightVal','سم'],['depth','depthVal','سم']];ranges.forEach(([id,out,unit])=>document.getElementById(id).addEventListener('input',e=>{cfg[id]=+e.target.value;document.getElementById(out).textContent=cfg[id]+' '+unit;rebuild()}));document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{cfg.layout=b.dataset.layout;document.querySelectorAll('[data-layout]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('side').disabled=cfg.layout!=='L';rebuild()});document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{cfg.color=b.dataset.color;document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('active',x===b));rebuild()});document.getElementById('upper').onchange=e=>{cfg.upper=e.target.value;rebuild()};document.getElementById('handles').onclick=()=>{cfg.handles=true;document.getElementById('handles').classList.add('active');document.getElementById('noHandles').classList.remove('active');rebuild()};document.getElementById('noHandles').onclick=()=>{cfg.handles=false;document.getElementById('noHandles').classList.add('active');document.getElementById('handles').classList.remove('active');rebuild()};function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}function data(){return {brand:'Top Design',product:'Kitchen',createdAt:new Date().toISOString(),configuration:cfg,notice:'مقاسات وتصميم مبدئيان؛ يلزم اعتماد القياسات والخامات مع فريق توب ديزاين.'}}
-document.getElementById('save').onclick=()=>{localStorage.setItem('topdesign-kitchen-draft',JSON.stringify(data()));toast('تم حفظ التصميم على هذا الجهاز')};document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify(data(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='topdesign-kitchen-design.json';a.click();URL.revokeObjectURL(a.href);toast('تم تحميل ملف تفاصيل التصميم')};document.getElementById('request').onclick=()=>{const d=data();const msg=`مرحبًا توب ديزاين، أريد طلب عرض سعر للمطبخ التالي:\n${JSON.stringify(d.configuration,null,2)}\nأرجو التواصل معي لاستكمال التفاصيل واعتماد المقاسات.`;const phone='201017265996';if(!phone){navigator.clipboard?.writeText(msg);toast('تم تجهيز تفاصيل الطلب ونسخها. أضف رقم واتساب الرسمي قبل النشر.');return}window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank')};document.getElementById('reset').onclick=()=>{cfg={layout:'straight',length:300,side:180,height:90,depth:60,color:'#79543a',upper:'yes',handles:true};ranges.forEach(([id,out,unit])=>{document.getElementById(id).value=cfg[id];document.getElementById(out).textContent=cfg[id]+' '+unit});document.querySelectorAll('[data-layout]').forEach(x=>x.classList.toggle('active',x.dataset.layout==='straight'));document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('active',x.dataset.color===cfg.color));document.getElementById('upper').value='yes';document.getElementById('handles').classList.add('active');document.getElementById('noHandles').classList.remove('active');rebuild()};document.getElementById('homeView').onclick=()=>{camera.position.set(7,5.2,8);controls.target.set(0,1,0);controls.update()};const resize=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)});resize.observe(stage);function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}rebuild();animate();
+const stage=document.getElementById('stage');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#efece6');
+const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+stage.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;controls.minDistance=2.5;controls.maxDistance=22;
+scene.add(new THREE.HemisphereLight(0xffffff,0xa89c8e,1.15));
+const key=new THREE.DirectionalLight(0xfff4e6,2.0);key.position.set(4,6,5);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-7;key.shadow.camera.right=7;key.shadow.camera.top=7;key.shadow.camera.bottom=-7;key.shadow.camera.far=30;key.shadow.bias=-0.0005;scene.add(key);
+const fill=new THREE.DirectionalLight(0xffffff,.55);fill.position.set(-5,4,-2);scene.add(fill);
+const room=new THREE.Group();scene.add(room);const kitchen=new THREE.Group();scene.add(kitchen);
+const M=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:(r===undefined?.6:r),metalness:0});
+const counterMat=M('#f2ece2',.22),plinthMat=M('#33302c',.75),wallMat=M('#f5f1e9',.95),floorMat=M('#d9d0c3',.9),handleMat=M('#b28f5c',.3);
+function box(parent,w,h,d,x,y,z,m){const g=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);g.position.set(x,y,z);g.castShadow=true;g.receiveShadow=true;parent.add(g);return g}
+function clearGroup(g){while(g.children.length){const o=g.children.pop();if(o.geometry)o.geometry.dispose();}}
+let cfg={layout:'straight',length:300,side:180,height:90,depth:60,color:'#79543a',upper:'yes',handles:true};
+const H0=0.10;
+function doorPanels(count,len,height,y,x0,z,depth,axis){
+ const dw=len/count;
+ for(let i=0;i<count;i++){
+  const off=-len/2+dw/2+i*dw;
+  if(axis==='x'){
+   box(kitchen,dw-0.016,height-0.06,0.02,x0+off,y+height/2,z+depth/2+0.011,M(cfg.color,.42));
+   if(cfg.handles)box(kitchen,0.10,0.018,0.028,x0+off-dw*0.22,y+height*0.8,z+depth/2+0.03,handleMat);
+  }else{
+   box(kitchen,0.02,height-0.06,dw-0.016,x0+depth/2+0.011,y+height/2,z+off,M(cfg.color,.42));
+   if(cfg.handles)box(kitchen,0.028,0.018,0.10,x0+depth/2+0.03,y+height*0.8,z+off-dw*0.22,handleMat);
+  }
+ }
+}
+function buildRunX(len,x0,z0){
+ const h=cfg.height/100,d=cfg.depth/100,n=Math.max(2,Math.round(len/0.6));
+ box(kitchen,len-0.02,h-H0,d-0.01,x0,H0+(h-H0)/2,z0,M(cfg.color,.58));
+ box(kitchen,len-0.05,H0,d-0.07,x0,H0/2,z0,plinthMat);
+ doorPanels(n,len,h-H0,H0,x0,z0,d,'x');
+ box(kitchen,len+0.05,0.045,d+0.035,x0,H0+(h-H0)+0.0225,z0,counterMat);
+}
+function buildRunZ(len,x0,z0){
+ const h=cfg.height/100,d=cfg.depth/100,n=Math.max(2,Math.round(len/0.6));
+ box(kitchen,d-0.01,h-H0,len-0.02,x0,H0+(h-H0)/2,z0,M(cfg.color,.58));
+ box(kitchen,d-0.07,H0,len-0.05,x0,H0/2,z0,plinthMat);
+ doorPanels(n,len,h-H0,H0,x0,z0,d,'z');
+ box(kitchen,d+0.035,0.045,len+0.05,x0,H0+(h-H0)+0.0225,z0,counterMat);
+}
+function buildUppers(len,x0,z0,yBottom,axis){
+ const uh=0.72,ud=0.34,n=Math.max(2,Math.round(len/0.65));
+ if(axis==='x'){
+  box(kitchen,len-0.02,uh,ud,x0,yBottom+uh/2,z0-0.02,M(cfg.color,.58));
+  const dw=len/n;
+  for(let i=0;i<n;i++){const off=-len/2+dw/2+i*dw;box(kitchen,dw-0.016,uh-0.04,0.02,x0+off,yBottom+uh/2,z0-0.02+ud/2+0.011,M(cfg.color,.42));
+   if(cfg.handles)box(kitchen,0.10,0.018,0.028,x0+off,yBottom+0.09,z0-0.02+ud/2+0.03,handleMat);}
+ }else{
+  box(kitchen,ud,uh,len-0.02,x0-0.02,yBottom+uh/2,z0,M(cfg.color,.58));
+  const dw=len/n;
+  for(let i=0;i<n;i++){const off=-len/2+dw/2+i*dw;box(kitchen,0.02,uh-0.04,dw-0.016,x0-0.02+ud/2+0.011,yBottom+uh/2,z0+off,M(cfg.color,.42));
+   if(cfg.handles)box(kitchen,0.028,0.018,0.10,x0-0.02+ud/2+0.03,yBottom+0.09,z0+off,handleMat);}
+ }
+}
+function buildRoom(L,S){
+ clearGroup(room);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,24),floorMat);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;room.add(floor);
+ const wallH=2.75,wb=new THREE.Mesh(new THREE.PlaneGeometry(L+2.4,wallH),wallMat);wb.position.set(0,wallH/2,-0.02);wb.receiveShadow=true;room.add(wb);
+ const wl=new THREE.Mesh(new THREE.PlaneGeometry(Math.max(S+1.6,4),wallH),wallMat);wl.rotation.y=Math.PI/2;wl.position.set(-L/2-0.02,wallH/2,Math.max(S,1.2)/2);wl.receiveShadow=true;room.add(wl);
+ const sk=new THREE.Mesh(new THREE.BoxGeometry(L+2.4,0.09,0.02),M('#e6dfd3',.9));sk.position.set(0,0.045,-0.015);room.add(sk);
+}
+function frame(){
+ const L=cfg.length/100,S=cfg.side/100;
+ const dist=Math.max(3.4,L*1.05+S*0.35);
+ camera.position.set(L*0.62,1.72,dist*1.05);
+ controls.target.set(-L*0.06,0.95,Math.max(0.25,S*0.35));
+ controls.update();
+}
+function rebuild(){
+ clearGroup(kitchen);
+ const L=cfg.length/100,S=cfg.side/100,h=cfg.height/100,d=cfg.depth/100;
+ buildRoom(L,cfg.layout==='L'?S:0);
+ buildRunX(L,0,0);
+ if(cfg.layout==='L')buildRunZ(S,-L/2+d/2,S/2);
+ if(cfg.upper!=='none'){
+  const yB=H0+(h-H0)+0.55;
+  buildUppers(L,0,0,yB,'x');
+  if(cfg.layout==='L')buildUppers(S,-L/2+d/2,S/2,yB,'z');
+  if(cfg.upper==='hood'){box(kitchen,0.7,0.42,0.42,0,yB+0.9,-0.05,M('#b9b3ab',.5));}
+ }
+}
+const ranges=[['length','lengthVal','سم'],['side','sideVal','سم'],['height','heightVal','سم'],['depth','depthVal','سم']];
+function data(){return{configuration:{layout:cfg.layout==='L'?'حرف L':'مستقيم',mainLengthCm:cfg.length,sideLengthCm:cfg.layout==='L'?cfg.side:0,baseHeightCm:cfg.height,depthCm:cfg.depth,color:cfg.color,upper:cfg.upper,handles:cfg.handles},page:'kitchen-studio'}}
+function summary(){
+ const names={'#79543a':'جوزي','#c9b99f':'بيج','#e6e0d5':'أوف وايت','#777b7b':'رمادي','#343332':'أسود مطفي'};
+ const up=cfg.upper==='none'?'بدون وحدات علوية':(cfg.upper==='hood'?'وحدات مع مساحة شفاط':'وحدات علوية كاملة');
+ const el=document.getElementById('summaryText');
+ if(el)el.textContent=(cfg.layout==='L'?'مطبخ حرف L':'مطبخ مستقيم')+' • '+cfg.length+' سم'+(cfg.layout==='L'?' • ضلع '+cfg.side+' سم':'')+' • '+(names[cfg.color]||'لون مخصص')+' • '+up+' • '+(cfg.handles?'مقابض ظاهرة':'بدون مقابض');
+}
+function toast(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+ranges.forEach(function(r){const el=document.getElementById(r[0]);if(!el)return;el.addEventListener('input',function(){cfg[r[0]]=+el.value;const o=document.getElementById(r[1]);if(o)o.textContent=el.value+' '+r[2];rebuild();summary()})});
+document.querySelectorAll('[data-layout]').forEach(function(b){b.addEventListener('click',function(){cfg.layout=b.dataset.layout;document.querySelectorAll('[data-layout]').forEach(function(x){x.classList.toggle('active',x===b)});rebuild();summary()})});
+document.querySelectorAll('.swatch').forEach(function(sw){sw.addEventListener('click',function(){cfg.color=sw.dataset.color;document.querySelectorAll('.swatch').forEach(function(x){x.classList.toggle('active',x===sw)});rebuild();summary()})});
+const upSel=document.getElementById('upper');if(upSel)upSel.addEventListener('change',function(){cfg.upper=upSel.value;rebuild();summary()});
+const hOn=document.getElementById('handles'),hOff=document.getElementById('noHandles');
+if(hOn)hOn.addEventListener('click',function(){cfg.handles=true;hOn.classList.add('active');hOff.classList.remove('active');rebuild();summary()});
+if(hOff)hOff.addEventListener('click',function(){cfg.handles=false;hOff.classList.add('active');hOn.classList.remove('active');rebuild();summary()});
+const saveBtn=document.getElementById('save');if(saveBtn)saveBtn.onclick=function(){try{localStorage.setItem('topdesign-kitchen-draft',JSON.stringify(data()));toast('تم حفظ التصميم على هذا الجهاز')}catch(e){}};
+const expBtn=document.getElementById('export');if(expBtn)expBtn.onclick=function(){const blob=new Blob([JSON.stringify(data(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='topdesign-kitchen-design.json';a.click();URL.revokeObjectURL(a.href);toast('تم تحميل ملف تفاصيل التصميم')};
+const reqBtn=document.getElementById('request');if(reqBtn)reqBtn.onclick=function(){
+ const d=data();
+ const lines=['مرحبًا توب ديزاين، أريد طلب عرض سعر للمطبخ التالي:','• الشكل: '+d.configuration.layout,'• طول الضلع الرئيسي: '+d.configuration.mainLengthCm+' سم'];
+ if(d.configuration.sideLengthCm)lines.push('• طول الضلع الجانبي: '+d.configuration.sideLengthCm+' سم');
+ lines.push('• ارتفاع الوحدات: '+d.configuration.baseHeightCm+' سم','• العمق: '+d.configuration.depthCm+' سم','• لون الواجهة: '+d.configuration.color,'• التقسيم العلوي: '+d.configuration.upper,'• المقابض: '+(d.configuration.handles?'ظاهرة':'بدون'));
+ const msg=lines.join('\n')+'\n\nأرجو التواصل معي لاستكمال التفاصيل واعتماد المقاسات.';
+ window.open('https://wa.me/201017265996?text='+encodeURIComponent(msg),'_blank');
+};
+const rst=document.getElementById('reset');if(rst)rst.onclick=function(){cfg={layout:'straight',length:300,side:180,height:90,depth:60,color:'#79543a',upper:'yes',handles:true};ranges.forEach(function(r){const el=document.getElementById(r[0]);if(el)el.value=cfg[r[0]];const o=document.getElementById(r[1]);if(o)o.textContent=cfg[r[0]]+' '+r[2]});document.querySelectorAll('[data-layout]').forEach(function(x){x.classList.toggle('active',x.dataset.layout==='straight')});document.querySelectorAll('.swatch').forEach(function(x){x.classList.toggle('active',x.dataset.color===cfg.color)});if(upSel)upSel.value='yes';if(hOn)hOn.classList.add('active');if(hOff)hOff.classList.remove('active');rebuild();summary()};
+const homeBtn=document.getElementById('homeView');if(homeBtn)homeBtn.onclick=function(){frame()};
+const resize=new ResizeObserver(function(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)});resize.observe(stage);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}
+rebuild();summary();frame();animate();
 </script>
 </body></html>
