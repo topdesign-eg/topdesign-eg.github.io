@@ -178,6 +178,23 @@ function bandMeters(items){
   items.forEach(function(it){ if(it.mat==="carcass") m += (2*(it.w+it.h)/1000)*it.qty; });
   return Math.round(m*10)/10;
 }
+
+function drillSVG(w,h){
+  var maxW=300, sc=Math.min(1, maxW/w), W=Math.round(w*sc), H=Math.round(h*sc);
+  var out=[];
+  out.push('<svg viewBox="0 0 '+w+' '+h+'" width="'+W+'" height="'+H+'" style="background:#fffdf8;border:1px solid #e4ded5;border-radius:8px;max-width:100%">');
+  out.push('<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none" stroke="#c9bfae" stroke-width="4"/>');
+  var xs=[37,w-37];
+  for(var xi=0;xi<xs.length;xi++){
+    for(var y=100;y<=h-100;y+=32){
+      out.push('<circle cx="'+xs[xi]+'" cy="'+(h-y)+'" r="10" fill="#bc9754"/>');
+    }
+  }
+  out.push('<text x="'+(w/2)+'" y="'+(h/2)+'" font-size="'+Math.round(w/14)+'" fill="#8a7b5f" text-anchor="middle">'+w+' × '+h+' مم</text>');
+  out.push('</svg>');
+  return out.join('');
+}
+
 function esc(x){ return String(x).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
 function render(el){
   var S=(typeof window!=="undefined")?(window.TDGetState?window.TDGetState():window.S):null;
@@ -202,6 +219,14 @@ function render(el){
     g.items.forEach(function(it){ h.push('<tr><td>'+esc(it.name)+'</td><td>'+it.w+'</td><td>'+it.h+'</td><td>'+it.qty+'</td></tr>'); });
     h.push('</tbody></table>');
   });
+  var side=null;
+  r.groups.forEach(function(g){ g.items.forEach(function(it){ if(!side&&/جوان/.test(it.name)) side=it; }); });
+  if(side){
+    h.push('<h4 class="cuth">مخطط الثقوب — نظام ٣٢مم (جوان '+side.w+'×'+side.h+')</h4>');
+    h.push('<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">'+drillSVG(side.w,side.h)+
+      '<p class="cutnote" style="flex:1 1 180px;margin:0">فتحات ٥مم على مسافة ٣٢مم، وعلى ٣٧مم من الحرف الأمامي، وأول فتحة ١٠٠مم من أسفل وأعلى القطعة. الجدولة دي بتخلي الأرفف تتحرك كل ٣٢مم.</p></div>');
+  }
+  h.push('<button type="button" class="cutprintbtn" onclick="window.print()" style="margin-top:14px;background:#24211e;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">اطبع ورقة القص / احفظها PDF</button>');
   h.push('<p class="cutnote">المقاسات بالمليمتر على ألواح 244×122 سم، الشق 4مم، والهدر محسوب على مساحة الألواح المستخدمة. الحساب تقديري للتصميم الحالي وليس رسومات تنفيذ — الورشة تراجع المقاسات قبل القص.</p>');
   el.innerHTML=h.join("");
 }
