@@ -194,7 +194,7 @@ function assistantHTML(){
    '<label style="font-size:12px;color:#8a7b5f">الحائط أ (سم)<input id="asA" type="number" min="60" max="600" value="'+(S.dims.a||300)+'" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit"></label>'+
    '<label style="font-size:12px;color:#8a7b5f">الحائط ب (سم)<input id="asB" type="number" min="60" max="600" value="'+(S.dims.b||240)+'" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit"></label>'+
    '<label style="font-size:12px;color:#8a7b5f">عدد الأدراج<input id="asDr" type="number" min="0" max="6" value="'+((S.steps&&S.steps.drawers)||0)+'" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit"></label>'+
-   '<label style="font-size:12px;color:#8a7b5f">وحدات علوية<select id="asUp" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit">'+opt('1','أيوه',(S.checks&&S.checks.uppers)?1:0)+opt('0','لأ',(S.checks&&S.checks.uppers)?0:0)+'</select></label>'+
+   '<label style="font-size:12px;color:#8a7b5f">وحدات علوية<select id="asUp" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit">'+opt('1','أيوه',(S.checks&&S.checks.uppers)?1:2)+opt('0','لأ',(S.checks&&S.checks.uppers)?2:0)+'</select></label>'+
    '</div>'+
    '<button type="button" onclick="window.TDAssistGo(this)" style="margin-top:10px;background:#bc9754;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">اعمل التصميم بالأرقام</button>'+
    '<p class="cutnote" style="margin:8px 0 0">اكتب المقاسات الحقيقية للوحدة وهيتولد التصميم وورقة القص مع بعض.</p>'+
