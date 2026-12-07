@@ -77,12 +77,12 @@ h1{font-size:26px;margin:22px 0 6px}
 
 </main>
 <footer class="pfoot">توب ديزاين فيرنتشر — مطابخ ودرسينج روم وأثاث بتفصيل حسب الطلب · واتساب <a href="https://wa.me/201017265996" target="_blank" rel="noopener">01017265996</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط والضمان</a></footer>
-<script src="pixel.js?v=20261207-2" async></script>
+<script src="pixel.js?v=20261207-5" async></script>
 
 <script src="ig-codes.js?v=20261207-1"></script>
 <script>
 (function(){
- var MAP={'BH':'bath.html','TV':'tv-units.html','KT':'kitchens.html','DR':'dressing.html','BR':'bedrooms.html','LV':'living.html','DN':'dining.html'};
+ var MAP={'BH':'bath.html','TV':'tv-units.html','KT':'kitchens.html','DR':'dressing.html','BR':'bedrooms.html','LV':'living.html','DN':'dining.html','WD':'wardrobes.html','CN':'corners.html','DK':'desks.html','KD':'kids.html','LB':'library.html','EN':'entry.html'};
  function norm(v){return (v||'').trim().toUpperCase().replace(/\s+/g,'');}
  function msg(t){var m=document.getElementById('codeMsg');if(!m)return;m.textContent=t;m.style.display=t?'block':'none';}
  function go(){
@@ -92,8 +92,8 @@ h1{font-size:26px;margin:22px 0 6px}
   if(ig){ location.href='catalog.html#'+v; return; }
   var pre=v.split('-')[0];
   var page=MAP[pre];
-  if(page&&/^[A-Z]{2}-\d{2}$/.test(v)){ location.href=page+'#'+v; return; }
-  msg('الكود '+v+' مش موجود. الأكواد المتاحة بتبدأ بـ BH / TV / KT / DR / BR / LV / DN وبعدها رقم، زي BH-04.');
+  if(page&&/^[A-Z]{2}-[A-Z0-9]{1,4}$/.test(v)){ location.href=page+'#'+v; return; }
+  msg('الكود '+v+' مش موجود. الأكواد المتاحة بتبدأ بـ BH / TV / KT / DR / BR / LV / DN / WD / CN / DK / KD / LB / EN وبعدها رقم، زي BH-04.');
  }
  var b=document.getElementById('codeGo');
  if(b) b.addEventListener('click',go);
