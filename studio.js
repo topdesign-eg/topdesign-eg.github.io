@@ -299,11 +299,11 @@ function summaryLines(){
 }
 function TD_LINK(){try{var p=JSON.stringify({S:S,ref:REF});return location.origin+location.pathname+"#d="+btoa(unescape(encodeURIComponent(p))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}catch(e){return location.href;}}
 function msgText(){
- return "تصميم جديد من استوديو توب ديزاين\nرقم مرجعي: "+REF+"\n"+summaryLines().join("\n")+
+ return "تصميم جديد من استوديو توب ديزاين\nكود التصميم: "+REF+"\n"+summaryLines().join("\n")+
   "\nلينك التصميم: "+TD_LINK()+"\n\nملحوظة: تصميم مبدئي من الموقع يحتاج اعتماد مهندس توب ديزاين، والمقاسات النهائية بتتأكد بالمعاينة.";
 }
 function buildSummary(){
- document.getElementById("refCode").textContent="رقم مرجعي: "+REF;
+ document.getElementById("refCode").textContent="كود التصميم: "+REF;
  document.getElementById("sumList").innerHTML=summaryLines().map(function(l){return "<li>"+l+"</li>"}).join("");
  document.getElementById("sendWa").href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msgText()+"\nصور المكان هرفقها هنا في الشات.");
 }
