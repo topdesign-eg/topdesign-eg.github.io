@@ -298,7 +298,7 @@ function summaryLines(){
  return L;
 }
 function msgText(){
- return "تصميم جديد من استوديو توب ديزاين\nكود التصميم: "+REF+"\n"+summaryLines().join("\n")+"\nلينك التصميم: "+shareUrl()+\n
+ return "تصميم جديد من استوديو توب ديزاين\nرقم مرجعي: "+REF+"\n"+summaryLines().join("\n")+
   "\n\nملحوظة: تصميم مبدئي من الموقع يحتاج اعتماد مهندس توب ديزاين، والمقاسات النهائية بتتأكد بالمعاينة.";
 }
 function buildSummary(){
@@ -1122,8 +1122,7 @@ if(TD_API){
 }
 window.TDGetState=function(){return S;};
 window.TDApply=function(patch){try{if(!patch)return;Object.keys(patch).forEach(function(k){if(k==="dims"||k==="steps"||k==="checks"||k==="extras"){if(!S[k])S[k]={};Object.keys(patch[k]).forEach(function(dk){S[k][dk]=patch[k][dk];});}else{S[k]=patch[k];}});save();rebuildAll();}catch(e){}};
-function shareUrl(){try{var payload=JSON.stringify({S:S,ref:REF});var b=btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");return location.origin+location.pathname+"#d="+b;}catch(e){return location.href;}}
-window.TDSavePNG=function(){try{renderBlob(0,0.12,function(b){var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download="topdesign-"+REF+".png";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);if(a.parentNode)a.parentNode.removeChild(a);},1500);});}catch(e){}};
+window.TDGetRef=function(){return REF;};window.TDShareUrl=function(){return shareUrl();};
 })();
 
 /* room panel + download sheet wiring */
