@@ -179,6 +179,17 @@ function bandMeters(items){
   return Math.round(m*10)/10;
 }
 
+
+function shareLink(){
+  var S=(typeof window!=="undefined")?(window.TDGetState?window.TDGetState():window.S):null;
+  if(!S) return "";
+  try{
+    var payload=JSON.stringify({S:S,ref:null});
+    var b=btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    return location.origin+location.pathname+"#d="+b;
+  }catch(e){ return ""; }
+}
+
 function drillSVG(w,h){
   var maxW=300, sc=Math.min(1, maxW/w), W=Math.round(w*sc), H=Math.round(h*sc);
   var out=[];
@@ -226,6 +237,7 @@ function render(el){
     h.push('<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">'+drillSVG(side.w,side.h)+
       '<p class="cutnote" style="flex:1 1 180px;margin:0">فتحات ٥مم على مسافة ٣٢مم، وعلى ٣٧مم من الحرف الأمامي، وأول فتحة ١٠٠مم من أسفل وأعلى القطعة. الجدولة دي بتخلي الأرفف تتحرك كل ٣٢مم.</p></div>');
   }
+  h.push('<button type="button" onclick="window.TDCutShare(this)" style="margin-top:14px;margin-left:8px;background:#25d366;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">انسخ لينك التصميم</button>');
   h.push('<button type="button" class="cutprintbtn" onclick="window.print()" style="margin-top:14px;background:#24211e;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">اطبع ورقة القص / احفظها PDF</button>');
   h.push('<p class="cutnote">المقاسات بالمليمتر على ألواح 244×122 سم، الشق 4مم، والهدر محسوب على مساحة الألواح المستخدمة. الحساب تقديري للتصميم الحالي وليس رسومات تنفيذ — الورشة تراجع المقاسات قبل القص.</p>');
   el.innerHTML=h.join("");
@@ -246,6 +258,17 @@ function render(el){
  }
  setTimeout(ready,0); window.addEventListener("load",ready); document.addEventListener("DOMContentLoaded",ready);
 })();
+
+
+if(typeof window!=="undefined"){
+ window.TDCutShare=function(btn){
+  var link=shareLink();
+  if(!link){ if(btn) btn.textContent="مش متاح"; return; }
+  var done=function(){ if(btn){ var t=btn.textContent; btn.textContent="اتنسخ ✓"; setTimeout(function(){ btn.textContent="انسخ لينك التصميم"; },1800); } };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(done,function(){ window.prompt("لينك التصميم:",link); }); }
+  else window.prompt("لينك التصميم:",link);
+ };
+}
 
 if(typeof window!=="undefined"){ window.TDCut={compute:compute,render:render,bandMeters:bandMeters,kitchenPanels:kitchenPanels,dressingPanels:dressingPanels,nest:nest,group:group}; }
 if(typeof module!=="undefined"&&module.exports){ module.exports={compute:compute}; }
