@@ -1055,7 +1055,7 @@ function run(){
    var tdn=c.querySelector('.tdn');
    var nm=(tdn&&tdn.textContent)||(c.querySelector('img')&&c.querySelector('img').getAttribute('data-nm'))||'';
    if(!nm)continue;
-   var code=pre+'-'+pad(i+1);
+   var n=(window.__tdN||0);do{n++;var code=pre+'-'+pad(n);}while(document.getElementById(code));window.__tdN=n;
    c.setAttribute('data-code',code);
    c.setAttribute('id',code);
    var chip=document.createElement('span');
