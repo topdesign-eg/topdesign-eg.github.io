@@ -297,9 +297,10 @@ function summaryLines(){
  L.push("الإضافات: "+extrasText());
  return L;
 }
+function TD_LINK(){try{var p=JSON.stringify({S:S,ref:REF});return location.origin+location.pathname+"#d="+btoa(unescape(encodeURIComponent(p))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}catch(e){return location.href;}}
 function msgText(){
  return "تصميم جديد من استوديو توب ديزاين\nرقم مرجعي: "+REF+"\n"+summaryLines().join("\n")+
-  "\n\nملحوظة: تصميم مبدئي من الموقع يحتاج اعتماد مهندس توب ديزاين، والمقاسات النهائية بتتأكد بالمعاينة.";
+  "\nلينك التصميم: "+TD_LINK()+"\n\nملحوظة: تصميم مبدئي من الموقع يحتاج اعتماد مهندس توب ديزاين، والمقاسات النهائية بتتأكد بالمعاينة.";
 }
 function buildSummary(){
  document.getElementById("refCode").textContent="رقم مرجعي: "+REF;
