@@ -118,23 +118,26 @@ function nest(items){
   var W=SHEET_W-2*TRIM, H=SHEET_H-2*TRIM;
   var pieces=[];
   items.forEach(function(it){ for(var i=0;i<it.qty;i++) pieces.push({name:it.name,w:it.w,h:it.h}); });
-  pieces.sort(function(a,b){ return b.h-a.h || b.w-a.w; });
+  pieces.sort(function(a,b){ return (b.w*b.h)-(a.w*a.h) || b.h-a.h; });
   var sheets=[];
-  pieces.forEach(function(p){
-    var w=p.w, h=p.h, placed=false;
-    var alt=(w>h);
-    for(var si=0;si<sheets.length&&!placed;si++){
+  function tryPlace(p){
+    for(var si=0;si<sheets.length;si++){
       var sh=sheets[si];
-      for(var ri=0;ri<sh.rows.length&&!placed;ri++){
+      for(var ri=0;ri<sh.rows.length;ri++){
         var row=sh.rows[ri];
-        if(h<=row.h && row.x+w<=W){ row.items.push({name:p.name,w:w,h:h,x:row.x,y:row.y}); row.x+=w+KERF; placed=true; }
+        if(p.h<=row.h && row.x+p.w<=W){ row.items.push({name:p.name,w:p.w,h:p.h,x:row.x,y:row.y}); row.x+=p.w+KERF; return true; }
+        if(p.w<=row.h && row.x+p.h<=W){ row.items.push({name:p.name,w:p.h,h:p.w,x:row.x,y:row.y,rot:true}); row.x+=p.h+KERF; return true; }
       }
-      if(!placed && sh.y+h<=H){
-        var row2={y:sh.y,h:h,x:w+KERF,items:[{name:p.name,w:w,h:h,x:0,y:sh.y}]};
-        sh.rows.push(row2); sh.y+=h+KERF; placed=true;
-      }
+      if(sh.y+p.h<=H && p.w<=W){ sh.rows.push({y:sh.y,h:p.h,x:p.w+KERF,items:[{name:p.name,w:p.w,h:p.h,x:0,y:sh.y}]}); sh.y+=p.h+KERF; return true; }
+      if(sh.y+p.w<=H && p.h<=W){ sh.rows.push({y:sh.y,h:p.w,x:p.h+KERF,items:[{name:p.name,w:p.h,h:p.w,x:0,y:sh.y,rot:true}]}); sh.y+=p.w+KERF; return true; }
     }
-    if(!placed) sheets.push({rows:[{y:0,h:h,x:w+KERF,items:[{name:p.name,w:w,h:h,x:0,y:0}]}],y:h+KERF});
+    return false;
+  }
+  pieces.forEach(function(p){
+    if(tryPlace(p)) return;
+    var sh={rows:[],y:0}; sheets.push(sh);
+    if(p.w<=W && p.h<=H){ sh.rows.push({y:0,h:p.h,x:p.w+KERF,items:[{name:p.name,w:p.w,h:p.h,x:0,y:0}]}); sh.y=p.h+KERF; }
+    else { sh.rows.push({y:0,h:p.w,x:p.h+KERF,items:[{name:p.name,w:p.h,h:p.w,x:0,y:0,rot:true}]}); sh.y=p.w+KERF; }
   });
   return sheets;
 }
@@ -148,9 +151,16 @@ function compute(S){
     if(!byMat[key]) byMat[key]={mat:g.mat,t:g.t,items:[]};
     byMat[key].items.push(g);
   });
-  var out={groups:[],totals:{pieces:0,sheets:0,area:0,sheetArea:0}};
+  var out={groups:[],linear:[],totals:{pieces:0,sheets:0,area:0,sheetArea:0}};
+  var linearKeys={counter:1};
   Object.keys(byMat).forEach(function(key){
-    var g=byMat[key], sheets=nest(g.items);
+    var g=byMat[key];
+    if(linearKeys[g.mat]){
+      var len=0; g.items.forEach(function(it){ len+=(Math.max(it.w,it.h)*it.qty)/1000; });
+      out.linear.push({mat:g.mat,t:g.t,items:g.items,meters:Math.round(len*100)/100});
+      return;
+    }
+    var sheets=nest(g.items);
     var area=0; g.items.forEach(function(it){ area+=it.w*it.h*it.qty; });
     var sheetArea=sheets.length*SHEET_W*SHEET_H;
     out.groups.push({mat:g.mat,t:g.t,items:g.items,sheets:sheets,area:area,sheetArea:sheetArea,
@@ -162,10 +172,39 @@ function compute(S){
   return out;
 }
 
-if(typeof window!=="undefined"){ window.TDCut={compute:compute,kitchenPanels:kitchenPanels,dressingPanels:dressingPanels,nest:nest,group:group}; }
-if(typeof module!=="undefined"&&module.exports){ module.exports={compute:compute}; }
 
-/* ---------- auto init ---------- */
+function bandMeters(items){
+  var m=0;
+  items.forEach(function(it){ if(it.mat==="carcass") m += (2*(it.w+it.h)/1000)*it.qty; });
+  return Math.round(m*10)/10;
+}
+function esc(x){ return String(x).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+function render(el){
+  var S=(typeof window!=="undefined")?(window.TDGetState?window.TDGetState():window.S):null;
+  if(!el) return;
+  if(!S){ el.innerHTML='<p class="cutnote">مفيش تصميم محدد.</p>'; return; }
+  var r=compute(S), band=0;
+  r.groups.forEach(function(g){ band+=bandMeters(g.items); });
+  band=Math.round(band*10)/10;
+  var h=[];
+  h.push('<div class="cutsum">');
+  h.push('<div class="cutchip"><b>'+r.totals.pieces+'</b><span>قطعة</span></div>');
+  r.groups.forEach(function(g){
+    h.push('<div class="cutchip"><b>'+g.sheets.length+'</b><span>'+(g.mat==="back"?"لوح ظهر 4مم":"لوح "+(g.t===16?"16":"18")+"مم")+'</span></div>');
+  });
+  h.push('<div class="cutchip"><b>'+r.totals.waste+'%</b><span>هدر</span></div>');
+  h.push('<div class="cutchip"><b>'+band+'</b><span>متر شريط</span></div>');
+  h.push('</div>');
+  r.linear.forEach(function(l){ h.push('<p class="cutline">سطح العمل: <b>'+l.meters+' متر طول</b> × 60 سم — يتقص عند مورد السطح مش من لوح خشب.</p>'); });
+  r.groups.forEach(function(g){
+    h.push('<h4 class="cuth">'+(g.mat==="back"?"ألواح الظهر 4مم":"ألواح "+(g.t===16?"16":"18")+"مم")+' — '+g.sheets.length+' لوح · هدر '+g.waste+'%</h4>');
+    h.push('<table class="cuttab"><thead><tr><th>القطعة</th><th>العرض</th><th>الطول</th><th>العدد</th></tr></thead><tbody>');
+    g.items.forEach(function(it){ h.push('<tr><td>'+esc(it.name)+'</td><td>'+it.w+'</td><td>'+it.h+'</td><td>'+it.qty+'</td></tr>'); });
+    h.push('</tbody></table>');
+  });
+  h.push('<p class="cutnote">المقاسات بالمليمتر على ألواح 244×122 سم، الشق 4مم، والهدر محسوب على مساحة الألواح المستخدمة. الحساب تقديري للتصميم الحالي وليس رسومات تنفيذ — الورشة تراجع المقاسات قبل القص.</p>');
+  el.innerHTML=h.join("");
+}
 (function(){
  if(typeof window==="undefined") return;
  function ready(){
@@ -182,4 +221,7 @@ if(typeof module!=="undefined"&&module.exports){ module.exports={compute:compute
  }
  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",ready); else ready();
 })();
+
+if(typeof window!=="undefined"){ window.TDCut={compute:compute,render:render,bandMeters:bandMeters,kitchenPanels:kitchenPanels,dressingPanels:dressingPanels,nest:nest,group:group}; }
+if(typeof module!=="undefined"&&module.exports){ module.exports={compute:compute}; }
 })();
