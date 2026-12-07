@@ -180,6 +180,27 @@ function bandMeters(items){
 }
 
 
+
+function assistantHTML(){
+  var S=(window.TDGetState?window.TDGetState():window.S)||{dims:{},steps:{},checks:{}};
+  var opt=function(v,t,cur){return '<option value="'+v+'"'+(String(cur)===String(v)?' selected':'')+'>'+t+'</option>';};
+  var shapes=[['I','مستقيم'],['L','L'],['U','U']].map(function(s){return opt(s[0],s[1],S.shape);}).join('');
+  var prods=[['kitchen','مطبخ'],['dressing','دريسنج']].map(function(s){return opt(s[0],s[1],S.product);}).join('');
+  return '<div style="background:#faf6ee;border:1px solid #eee4d3;border-radius:14px;padding:12px;margin:0 0 14px">'+
+   '<b style="display:block;font-size:14px;margin-bottom:8px">المساعد بالأرقام</b>'+
+   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+   '<label style="font-size:12px;color:#8a7b5f">نوع الوحدة<select id="asProd" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit">'+prods+'</select></label>'+
+   '<label style="font-size:12px;color:#8a7b5f">الشكل<select id="asShape" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit">'+shapes+'</select></label>'+
+   '<label style="font-size:12px;color:#8a7b5f">الحائط أ (سم)<input id="asA" type="number" min="60" max="600" value="'+(S.dims.a||300)+'" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit"></label>'+
+   '<label style="font-size:12px;color:#8a7b5f">الحائط ب (سم)<input id="asB" type="number" min="60" max="600" value="'+(S.dims.b||240)+'" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit"></label>'+
+   '<label style="font-size:12px;color:#8a7b5f">عدد الأدراج<input id="asDr" type="number" min="0" max="6" value="'+((S.steps&&S.steps.drawers)||0)+'" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit"></label>'+
+   '<label style="font-size:12px;color:#8a7b5f">وحدات علوية<select id="asUp" style="width:100%;padding:8px;border:1px solid #e4ded5;border-radius:10px;font-family:inherit">'+opt('1','أيوه',(S.checks&&S.checks.uppers)?1:0)+opt('0','لأ',(S.checks&&S.checks.uppers)?0:0)+'</select></label>'+
+   '</div>'+
+   '<button type="button" onclick="window.TDAssistGo(this)" style="margin-top:10px;background:#bc9754;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">اعمل التصميم بالأرقام</button>'+
+   '<p class="cutnote" style="margin:8px 0 0">اكتب المقاسات الحقيقية للوحدة وهيتولد التصميم وورقة القص مع بعض.</p>'+
+  '</div>';
+}
+
 function shareLink(){
   var S=(typeof window!=="undefined")?(window.TDGetState?window.TDGetState():window.S):null;
   if(!S) return "";
@@ -215,6 +236,7 @@ function render(el){
   r.groups.forEach(function(g){ band+=bandMeters(g.items); });
   band=Math.round(band*10)/10;
   var h=[];
+  h.push(assistantHTML());
   h.push('<div class="cutsum">');
   h.push('<div class="cutchip"><b>'+r.totals.pieces+'</b><span>قطعة</span></div>');
   r.groups.forEach(function(g){
@@ -270,6 +292,22 @@ if(typeof window!=="undefined"){
  };
 }
 
+if(typeof window!=="undefined"){
+ window.TDAssistGo=function(btn){
+  try{
+   var v=function(id){var e=document.getElementById(id);return e?e.value:"";};
+   var patch={product:v("asProd"),shape:v("asShape"),
+     dims:{a:Number(v("asA"))||300,b:Number(v("asB"))||240},
+     steps:{drawers:Number(v("asDr"))||0},
+     checks:{uppers:v("asUp")==="1"}};
+   if(patch.product==="dressing"){ patch.dims.d=58; }
+   if(window.TDApply) window.TDApply(patch);
+   var el=document.getElementById("cutBody");
+   if(el&&window.TDCut) window.TDCut.render(el);
+   if(btn){ btn.textContent="اتعمل ✓"; setTimeout(function(){ btn.textContent="اعمل التصميم بالأرقام"; },1600); }
+  }catch(e){}
+ };
+}
 if(typeof window!=="undefined"){ window.TDCut={compute:compute,render:render,bandMeters:bandMeters,kitchenPanels:kitchenPanels,dressingPanels:dressingPanels,nest:nest,group:group}; }
 if(typeof module!=="undefined"&&module.exports){ module.exports={compute:compute}; }
 })();
