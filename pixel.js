@@ -1038,23 +1038,3 @@ var go=function(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,1500);setTimeout(go,3500);
 }catch(e){}})();
-
-/* __tdImgDim: lock intrinsic box for every image without width/height */
-(function(){try{
-var fix=function(){
- var imgs=document.querySelectorAll('img');
- for(var n=0;n<imgs.length;n++){
-  var i=imgs[n];
-  if(i.getAttribute('width')&&i.getAttribute('height'))continue;
-  var r=i.getBoundingClientRect();
-  var w=Math.round(r.width),h=Math.round(r.height);
-  if(!w||!h){if(i.naturalWidth&&i.naturalHeight){w=i.naturalWidth;h=i.naturalHeight;}else continue;}
-  i.setAttribute('width',w);i.setAttribute('height',h);
- }
-};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
-document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&(!t.getAttribute('width')||!t.getAttribute('height'))){
- var r=t.getBoundingClientRect();if(r.width&&r.height){t.setAttribute('width',Math.round(r.width));t.setAttribute('height',Math.round(r.height));}
-}},true);
-setTimeout(fix,1200);setTimeout(fix,3000);setTimeout(fix,6000);
-}catch(e){}})();
