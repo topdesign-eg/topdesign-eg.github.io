@@ -219,7 +219,7 @@ function render(el){
   host.addEventListener("change",function(){ clearTimeout(t); t=setTimeout(upd,350); },true);
   host.addEventListener("click",function(){ clearTimeout(t); t=setTimeout(upd,600); },true);
  }
- if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",ready); else ready();
+ setTimeout(ready,0); window.addEventListener("load",ready); document.addEventListener("DOMContentLoaded",ready);
 })();
 
 if(typeof window!=="undefined"){ window.TDCut={compute:compute,render:render,bandMeters:bandMeters,kitchenPanels:kitchenPanels,dressingPanels:dressingPanels,nest:nest,group:group}; }
