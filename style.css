@@ -343,3 +343,10 @@ a.chip:active{transform:scale(.96)}
 /* hero photo: keep the small card size (intrinsic height attr must not win) */
 .slide-vis img:first-child{height:auto}
 @media(max-width:760px){.slide-badge{display:none}}
+
+/* hero gallery slides: same small fixed height as the first slide, never full-screen */
+@media(max-width:760px){
+  .slide.gslide{height:240px;min-height:0;overflow:hidden}
+  .slide.gslide .gimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+  .slide.gslide .gmeta{padding:52px 14px 16px;gap:6px}
+}
