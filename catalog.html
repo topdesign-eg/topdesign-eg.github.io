@@ -42,6 +42,16 @@ h1{font-size:26px;margin:22px 0 6px}
 </div></header>
 <main class="wrap2">
 <h1>الكتالوج</h1>
+<div style="background:#fffdf8;border:1px solid #e4ded5;border-radius:16px;padding:14px;margin:0 0 18px">
+ <b style="display:block;font-size:15px;margin-bottom:6px">عندك كود تصميم؟</b>
+ <p style="font-size:12.5px;color:#8a7b5f;line-height:1.8;margin:0 0 10px">اكتب الكود اللي شفته على الانستجرام أو هنا (مثال: BH-04) ويفتحلك التصميم بصوته وتفاصيله.</p>
+ <div style="display:flex;gap:8px">
+  <input id="codeIn" type="text" placeholder="BH-04" dir="ltr" style="flex:1;padding:11px 12px;border:1px solid #e4ded5;border-radius:12px;font-family:inherit;font-size:15px;text-align:center;letter-spacing:1px">
+  <button id="codeGo" type="button" style="background:#bc9754;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">افتح</button>
+ </div>
+ <p id="codeMsg" style="font-size:12px;color:#c0392b;margin:8px 0 0;display:none"></p>
+</div>
+
 <p class="lead">كل أقسام توب ديزاين في صفحة واحدة. اختار القسم اللي يهمك وشوف التصميمات، وكل تصميم توضيحي بيتنفّذ على مقاس مكانك بعد المعاينة.</p>
 <div class="cgrid">
 <a class="cc" href="kitchens.html"><span class="cthumb"><img src="https://lh3.googleusercontent.com/d/1uFDpZftL2yXB1RhdkjlkLpgtZAjiuRe2=w600" alt="مطابخ — توب ديزاين" loading="lazy" width="600" height="450" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="cname">مطابخ</span><span class="cdesc">مطابخ على المقاس بكل الأشكال والخامات</span><span class="cgo">شوف التصميمات ←</span></a>
@@ -58,8 +68,61 @@ h1{font-size:26px;margin:22px 0 6px}
 <a class="cc" href="library.html"><span class="cthumb"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f1e9da;color:#a08a63;font-size:13px;font-weight:700">تصميمات القسم</div></span><span class="cname">مكتبات ورفوف</span><span class="cdesc">مكتبات ورفوف بتقسيمات مفتوحة وزجاج</span><span class="cgo">شوف التصميمات ←</span></a>
 <a class="cc" href="entry.html"><span class="cthumb"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f1e9da;color:#a08a63;font-size:13px;font-weight:700">تصميمات القسم</div></span><span class="cname">مداخل وأحذية</span><span class="cdesc">مداخل ووحدات أحذية ومرايا</span><span class="cgo">شوف التصميمات ←</span></a>
 </div>
+
+<section id="igSec" style="display:none;padding:0 0 26px">
+ <h2 style="font-size:20px;margin:22px 0 6px">تصميمات من الانستجرام</h2>
+ <p style="font-size:13px;color:#8a7b5f;line-height:1.9;margin:0 0 14px">نفس التصميمات اللي بتنزلها على الانستجرام، بكودها — اكتب الكود فوق أو دوس على التصميم.</p>
+ <div id="igGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px"></div>
+</section>
+
 </main>
 <footer class="pfoot">توب ديزاين فيرنتشر — مطابخ ودرسينج روم وأثاث بتفصيل حسب الطلب · واتساب <a href="https://wa.me/201017265996" target="_blank" rel="noopener">01017265996</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط والضمان</a></footer>
 <script src="pixel.js?v=20261206-1" async></script>
+
+<script src="ig-codes.js?v=20261207-1"></script>
+<script>
+(function(){
+ var MAP={'BH':'bath.html','TV':'tv-units.html','KT':'kitchens.html','DR':'dressing.html','BR':'bedrooms.html','LV':'living.html','DN':'dining.html'};
+ function norm(v){return (v||'').trim().toUpperCase().replace(/\s+/g,'');}
+ function msg(t){var m=document.getElementById('codeMsg');if(!m)return;m.textContent=t;m.style.display=t?'block':'none';}
+ function go(){
+  var v=norm(document.getElementById('codeIn').value);
+  if(!v){msg('');return;}
+  var ig=(window.TD_IG&&window.TD_IG[v])||null;
+  if(ig){ location.href='catalog.html#'+v; return; }
+  var pre=v.split('-')[0];
+  var page=MAP[pre];
+  if(page&&/^[A-Z]{2}-\d{2}$/.test(v)){ location.href=page+'#'+v; return; }
+  msg('الكود '+v+' مش موجود. الأكواد المتاحة بتبدأ بـ BH / TV / KT / DR / BR / LV / DN وبعدها رقم، زي BH-04.');
+ }
+ var b=document.getElementById('codeGo');
+ if(b) b.addEventListener('click',go);
+ var i=document.getElementById('codeIn');
+ if(i) i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go();}});
+ /* instagram designs */
+ try{
+  var IG=window.TD_IG||{};
+  var keys=Object.keys(IG);
+  if(keys.length){
+   document.getElementById('igSec').style.display='block';
+   var grid=document.getElementById('igGrid');
+   keys.forEach(function(k){
+    var d=IG[k]||{};
+    var a=document.createElement('a');
+    a.id=k;a.href=k;/* placeholder */a.setAttribute('data-ig','1');
+    a.style.cssText='display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e4ded5;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit';
+    a.innerHTML='<span style="display:block;aspect-ratio:4/3;background:#f1e9da;overflow:hidden">'+(d.img?'<img src="'+d.img+'" alt="'+(d.title||k)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">':'')+'</span>'+
+      '<span style="padding:10px 12px 4px;font-weight:800;font-size:13px;direction:ltr">'+k+'</span>'+
+      '<span style="padding:0 12px 12px;font-size:12px;color:#8a7b5f;line-height:1.7">'+(d.title||'تصميم من الانستجرام')+'</span>';
+    grid.appendChild(a);
+   });
+  }
+ }catch(e){}
+ if(location.hash){
+  var t=document.getElementById(location.hash.slice(1));
+  if(t&&t.scrollIntoView){t.scrollIntoView({block:'center'});t.style.outline='3px solid #bc9754';t.style.outlineOffset='3px';setTimeout(function(){t.style.outline='';},2600);}
+ }
+})();
+</script>
 </body>
 </html>
