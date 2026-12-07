@@ -1038,3 +1038,48 @@ var go=function(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,1500);setTimeout(go,3500);
 }catch(e){}})();
+
+/* __tdCodes: stable design codes + per-design WhatsApp request + deep link */
+(function(){try{
+var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN']};
+var m=M[location.pathname];if(!m)return;
+var pre=m[1];
+function pad(n){return ('0'+n).slice(-2);}
+function run(){
+ try{
+  var gal=document.getElementById('gal');if(!gal)return;
+  var cards=gal.querySelectorAll('.kcard');if(!cards.length)return;
+  for(var i=0;i<cards.length;i++){
+   var c=cards[i];
+   if(c.getAttribute('data-code'))continue;
+   var tdn=c.querySelector('.tdn');
+   var nm=(tdn&&tdn.textContent)||(c.querySelector('img')&&c.querySelector('img').getAttribute('data-nm'))||'';
+   if(!nm)continue;
+   var code=pre+'-'+pad(i+1);
+   c.setAttribute('data-code',code);
+   c.setAttribute('id',code);
+   var chip=document.createElement('span');
+   chip.className='tdcode';
+   chip.textContent='كود '+code;
+   chip.style.cssText='display:inline-block;margin:6px 0 0;padding:3px 9px;border:1px solid #e4ded5;border-radius:999px;background:#fffdf8;color:#8a7b5f;font-size:11px;font-weight:700;letter-spacing:.3px;direction:ltr';
+   if(tdn&&tdn.parentNode)tdn.parentNode.insertBefore(chip,tdn.nextSibling);else c.appendChild(chip);
+   var act=c.querySelector('.tdact');
+   var url=location.origin+location.pathname+'#'+code;
+   var msg='عايز تصميم زي: '+nm+'\nكود التصميم: '+code+'\nالمقاسات: على المقاس اللي يتحدد بعد المعاينة\nلينك التصميم: '+url;
+   var a=document.createElement('a');
+   a.className='wa';
+   a.href='https://wa.me/201017265996?text='+encodeURIComponent(msg);
+   a.target='_blank';a.rel='noopener';
+   a.textContent='اطلب زي ده';
+   a.style.cssText='display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#25d366;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;text-decoration:none;margin:6px 6px 0 0';
+   if(act)act.insertBefore(a,act.firstChild);else c.appendChild(a);
+  }
+  if(location.hash){
+   var t=document.getElementById(location.hash.slice(1));
+   if(t&&t.scrollIntoView){t.scrollIntoView({block:'center'});t.style.outline='3px solid #bc9754';t.style.outlineOffset='3px';setTimeout(function(){t.style.outline='';},2600);}
+  }
+ }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setTimeout(run,1500);setTimeout(run,3000);setTimeout(run,5000);
+}catch(e){}})();
