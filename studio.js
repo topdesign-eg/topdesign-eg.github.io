@@ -73,6 +73,8 @@ function defState(){return {product:"kitchen",shape:"L",dims:{a:300,b:220,c:260,
  handles:"bar",doors:"none",extras:{led:true,softclose:true,glassEx:false},bays:[defBay(),defBay(),defBay()],selBay:0};}
 var S=defState(),REF=null;
 try{var sv=JSON.parse(localStorage.getItem("td3d")||"null");if(sv&&sv.S){S=sv.S;REF=sv.ref;}}catch(e){}
+/* __tdHash: restore a shared design from the URL */
+try{var mh=(location.hash||"").match(/d=([A-Za-z0-9_\-]+)/);if(mh){var b64=mh[1].replace(/-/g,"+").replace(/_/g,"/");var js=decodeURIComponent(escape(atob(b64)));var hv=JSON.parse(js);if(hv&&hv.S){S=hv.S;if(hv.ref)REF=hv.ref;}}}catch(e){}
 if(!PRODUCTS[S.product]||!PRODUCTS[S.product].shapes[S.shape]){var _d=defState();S.product=_d.product;S.shape=_d.shape;S.dims=_d.dims;}
 if(!COLORS.filter(function(c){return c[0]===S.color;}).length)S.color="walnut";
 S.material="hpl";S.color="walnut";
