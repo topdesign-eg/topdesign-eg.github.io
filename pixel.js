@@ -996,7 +996,7 @@ setTimeout(go,900);setTimeout(go,2200);
 (function(){try{
 var go=function(){
  var links=[].slice.call(document.querySelectorAll('a[href="/kitchens.html"],a[href="kitchens.html"]'));
- if(links.length&&!document.querySelector('a[href="/catalog.html"],a[href="catalog.html"]')){
+ links=links.filter(function(a){return !!(a.closest("nav,header,footer,.menu,.sheet,.drawer")||/catalog\.html/.test(""));});if(links.length&&!document.querySelector('a[href="/catalog.html"],a[href="catalog.html"]')){
   var src=links[0], c=src.cloneNode(true);
   c.setAttribute('href','/catalog.html');
   var ic=src.querySelector('span[aria-hidden="true"]');
