@@ -190,7 +190,7 @@ function list(){return cur==="all"?ITEMS:ITEMS.filter(function(x){return x.c===c
 function ensure(c){
   if(loading[c]) return; loading[c]=1;
   (CHUNKS[c]||[]).forEach(function(f,i){
-    var s=document.createElement("script"); s.src=f+"?v=1"; s.async=true;
+    var s=document.createElement("script"); s.src=f+"?v=2"; s.async=true;
     s.onload=fill;
     document.head.appendChild(s);
   });
