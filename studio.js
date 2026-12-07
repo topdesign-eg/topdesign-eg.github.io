@@ -1120,6 +1120,7 @@ if(TD_API){
  });
  postTD({action:"hit",page:"studio",ref2:String(document.referrer||"").slice(0,200)});
 }
+window.TDGetState=function(){return S;};
 })();
 
 /* room panel + download sheet wiring */
