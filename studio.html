@@ -6,7 +6,21 @@
 <script>(function(){var m=location.search.match(/[?&]mw=(\d{3,4})/);if(m)document.querySelector('meta[name=viewport]').setAttribute('content','width='+m[1]);})()</script>
 <title>استوديو التصميم 3D | توب ديزاين - صمّم وحدتك بنفسك</title>
 <meta name="description" content="صمّم مطبخك أو دولابك أو دريسنج روم بنفسك: اختار الشكل والمقاسات والخامات والألوان وشوف النتيجة 3D، وابعت تصميمك لتوب ديزاين.">
-<link rel="canonical" href="https://topdesign-eg.github.io/studio.html">\n<meta property="og:title" content="استوديو التصميم 3D | صمّم مطبخك أو دريسنجك بنفسك - توب ديزاين">\n<meta property="og:description" content="صمّم مطبخك أو دولابك أو دريسنج روم بنفسك في 3D: اختار الشكل والمقاسات والخامات والألوان، شوف تصميمك قدامك، وابعته لتوب ديزاين على واتساب.">\n<meta property="og:type" content="website">\n<meta property="og:url" content="https://topdesign-eg.github.io/studio.html">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:site_name" content="توب ديزاين فيرنتشر">\n<meta property="og:image" content="https://lh3.googleusercontent.com/d/1Xcx473QMw2ycAIBc7wy0jMZCrnTFeJ8j=w1200">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="استوديو التصميم 3D من توب ديزاين">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="استوديو التصميم 3D | صمّم مطبخك أو دريسنجك بنفسك - توب ديزاين">\n<meta name="twitter:description" content="صمّم مطبخك أو دولابك أو دريسنج روم بنفسك في 3D وابعته لتوب ديزاين على واتساب.">\n<meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1Xcx473QMw2ycAIBc7wy0jMZCrnTFeJ8j=w1200">
+<link rel="canonical" href="https://topdesign-eg.github.io/studio.html">
+<meta property="og:title" content="استوديو التصميم 3D | صمّم مطبخك أو دريسنجك بنفسك - توب ديزاين">
+<meta property="og:description" content="صمّم مطبخك أو دولابك أو دريسنج روم بنفسك في 3D: اختار الشكل والمقاسات والخامات والألوان، شوف تصميمك قدامك، وابعته لتوب ديزاين على واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://topdesign-eg.github.io/studio.html">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="توب ديزاين فيرنتشر">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1Xcx473QMw2ycAIBc7wy0jMZCrnTFeJ8j=w1200">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="استوديو التصميم 3D من توب ديزاين">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="استوديو التصميم 3D | صمّم مطبخك أو دريسنجك بنفسك - توب ديزاين">
+<meta name="twitter:description" content="صمّم مطبخك أو دولابك أو دريسنج روم بنفسك في 3D وابعته لتوب ديزاين على واتساب.">
+<meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1Xcx473QMw2ycAIBc7wy0jMZCrnTFeJ8j=w1200">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="fonts.css">
@@ -97,7 +111,7 @@ body.kbd .vhint{display:none}
 html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
 @media(max-width:479px){.dims{grid-template-columns:1fr}}
 @media(max-width:719px){#cv{height:210px}.opt{min-height:64px;padding:16px 10px}.opt b{font-size:16px}.stp button{width:44px;height:44px}.sw{width:64px}.sw i{width:52px;height:52px}.chk{min-height:56px;padding:14px}.chk b{font-size:14px}.dim .val{font-size:15px;padding:8px 6px}.dim input[type=range]{height:28px}}
-#viewerBox{position:sticky;top:0;z-index:8;background:var(--bg,#fdfbf7);padding:6px 0 8px}
+#viewerBox{position:sticky;top:var(--stickyTop,62px);z-index:8;background:var(--bg,#fdfbf7);padding:6px 0 8px}
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script type="application/ld+json">
@@ -162,6 +176,7 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
  };
 })();
 </script>
+<div class="designWrap">
 <div class="viewer" id="viewerBox">
     <canvas id="cv"></canvas>
     <div class="vhint">اسحب عشان تلف التصميم · قرّب وبعّد بإيديك أو بالعجلة</div>
@@ -208,7 +223,9 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
   </div>
 
   
-<section class="tdsec" id="cutSec" style="padding:18px 16px 26px;background:#fffdf8;border-top:1px solid #eee4d3">
+</div><!-- /designWrap -->
+
+  <section class="tdsec" id="cutSec" style="padding:18px 16px 26px;background:#fffdf8;border-top:1px solid #eee4d3">
  <div style="max-width:1100px;margin:0 auto">
   <h2 style="font-size:20px;margin:0 0 6px">ورقة القص والمواصفات</h2>
   <p style="font-size:13px;color:#8a7b5f;line-height:1.9;margin:0 0 14px">بنحسب من التصميم اللي فوق: كل قطعة بمقاسها، عدد ألواح 244×122 المطلوبة، نسبة الهدر، ومتر الشريط اللاصق.</p>
@@ -279,5 +296,6 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
 </div>
 <script src="cutlist.js?v=20261207-9" defer></script>
 <script src="pixel.js?v=20261206-1" async></script>
+<script>(function(){function f(){var e=document.querySelector('.tdh'),h=e?e.getBoundingClientRect().height:0;if(h<1){var b=document.querySelector('header.top');if(b){h=b.getBoundingClientRect().height;if(h<1&&b.firstElementChild)h=b.firstElementChild.getBoundingClientRect().height;}}document.documentElement.style.setProperty('--stickyTop',Math.max(0,Math.round(h))+'px');}f();window.addEventListener('resize',f);window.addEventListener('load',f);var k=0,iv=setInterval(function(){f();if(++k>16)clearInterval(iv);},250);})();</script>
 </body>
 </html>
