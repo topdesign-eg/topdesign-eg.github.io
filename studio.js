@@ -1122,8 +1122,7 @@ if(TD_API){
 }
 window.TDGetState=function(){return S;};
 window.TDApply=function(patch){try{if(!patch)return;Object.keys(patch).forEach(function(k){if(k==="dims"||k==="steps"||k==="checks"||k==="extras"){if(!S[k])S[k]={};Object.keys(patch[k]).forEach(function(dk){S[k][dk]=patch[k][dk];});}else{S[k]=patch[k];}});save();rebuildAll();}catch(e){}};
-window.TDGetRef=function(){return REF;};window.TDShareUrl=function(){return shareUrl();};
-})();
+window.TDGetRef=function(){return REF;};})();
 
 /* room panel + download sheet wiring */
 function wireRoomUI(){
