@@ -991,3 +991,27 @@ for(var i=0;i<els.length;i++){var e=els[i];var p=e.parentNode;if(p&&p.tagName===
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,900);setTimeout(go,2200);
 }catch(e){}})();
+
+/* __tdCat: catalog page entry point */
+(function(){try{
+var go=function(){
+ var links=[].slice.call(document.querySelectorAll('a[href="/kitchens.html"],a[href="kitchens.html"]'));
+ if(links.length&&!document.querySelector('a[href="/catalog.html"],a[href="catalog.html"]')){
+  var src=links[0], c=src.cloneNode(true);
+  c.setAttribute('href','/catalog.html');
+  var ic=src.querySelector('span[aria-hidden="true"]');
+  c.textContent='';
+  if(ic)c.appendChild(ic.cloneNode(true));
+  c.appendChild(document.createTextNode(' الكتالوج'));
+  src.parentNode.insertBefore(c,src);
+ }
+ var f=document.querySelector('footer');
+ if(f&&!f.querySelector('a[href*="catalog"]')){
+  var a=document.createElement('a');a.setAttribute('href','catalog.html');a.textContent='الكتالوج';
+  a.style.cssText='display:inline-block;margin:6px 8px;font-weight:700;color:#bc9754;text-decoration:none';
+  f.appendChild(a);
+ }
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(go,1200);
+}catch(e){}})();
