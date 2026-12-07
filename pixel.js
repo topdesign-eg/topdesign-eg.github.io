@@ -1015,3 +1015,26 @@ var go=function(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,1200);
 }catch(e){}})();
+
+/* __tdA11y: accessible names for icon controls and dialogs */
+(function(){try{
+var go=function(){
+ document.querySelectorAll('[role="dialog"],[role="alertdialog"]').forEach(function(d){
+  if(!d.getAttribute('aria-label')&&!d.getAttribute('aria-labelledby')){
+   var t=d.querySelector('h1,h2,h3,h4,[class*="title"]');
+   d.setAttribute('aria-label',(t&&t.textContent.trim())||'نافذة');
+  }
+ });
+ var map={cart:'سلة المشتريات',basket:'سلة المشتريات',account:'حسابي',profile:'حسابي',search:'بحث',menu:'القائمة',whats:'واتساب',fav:'المفضلة',heart:'المفضلة',home:'الرئيسية',close:'إغلاق',phone:'اتصال',call:'اتصال'};
+ document.querySelectorAll('a,button').forEach(function(el){
+  if((el.textContent||'').trim())return;
+  if(el.getAttribute('aria-label')||el.getAttribute('title'))return;
+  var h=((el.getAttribute('href')||'')+' '+(el.className||'')+' '+(el.id||'')+' '+(el.getAttribute('data-act')||'')+' '+(el.getAttribute('aria-controls')||'')).toLowerCase();
+  var k=Object.keys(map).filter(function(k){return h.indexOf(k)>-1;})[0];
+  el.setAttribute('aria-label',k?map[k]:'زر');
+ });
+ document.querySelectorAll('img:not([alt])').forEach(function(i){i.setAttribute('alt','');});
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(go,1500);setTimeout(go,3500);
+}catch(e){}})();
