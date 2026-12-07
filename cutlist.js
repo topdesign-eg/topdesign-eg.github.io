@@ -238,6 +238,8 @@ function render(el){
   var h=[];
   h.push(assistantHTML());
   h.push('<div class="cutsum">');
+  var ref=(window.TDGetRef?window.TDGetRef():"");
+  if(ref){ h.push('<div class="cutchip"><b style="direction:ltr;font-size:15px">'+esc(ref)+'</b><span>كود التصميم</span></div>'); }
   h.push('<div class="cutchip"><b>'+r.totals.pieces+'</b><span>قطعة</span></div>');
   r.groups.forEach(function(g){
     h.push('<div class="cutchip"><b>'+g.sheets.length+'</b><span>'+(g.mat==="back"?"لوح ظهر 4مم":"لوح "+(g.t===16?"16":"18")+"مم")+'</span></div>');
@@ -260,6 +262,7 @@ function render(el){
       '<p class="cutnote" style="flex:1 1 180px;margin:0">فتحات ٥مم على مسافة ٣٢مم، وعلى ٣٧مم من الحرف الأمامي، وأول فتحة ١٠٠مم من أسفل وأعلى القطعة. الجدولة دي بتخلي الأرفف تتحرك كل ٣٢مم.</p></div>');
   }
   h.push('<button type="button" onclick="window.TDCutShare(this)" style="margin-top:14px;margin-left:8px;background:#25d366;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">انسخ لينك التصميم</button>');
+  h.push('<button type="button" onclick="window.TDSavePNG&&window.TDSavePNG()" style="margin-top:14px;margin-left:8px;background:#24211e;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">حمّل صورة التصميم (PNG)</button>');
   h.push('<button type="button" class="cutprintbtn" onclick="window.print()" style="margin-top:14px;background:#24211e;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">اطبع ورقة القص / احفظها PDF</button>');
   h.push('<p class="cutnote">المقاسات بالمليمتر على ألواح 244×122 سم، الشق 4مم، والهدر محسوب على مساحة الألواح المستخدمة. الحساب تقديري للتصميم الحالي وليس رسومات تنفيذ — الورشة تراجع المقاسات قبل القص.</p>');
   el.innerHTML=h.join("");
