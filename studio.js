@@ -313,7 +313,7 @@ var renderer,scene,camera,model=null;
 var yaw=-0.75,pitch=0.38,dist=4.5,fitDist=4.5,target=null,spin=false;
 var canvas=document.getElementById("cv");
 var hemi,dir,dir2,fillL,ledA,ledB,ground,contact;
-var tdVisible=true,tdStartIO=null;
+var tdVisible=true,tdStartIO=null,tdLast="",tdUntil=0;
 function tdInit3D(){
  target=new THREE.Vector3(0,0.9,0);
  rayP=new THREE.Raycaster();rayV=new THREE.Vector2();
@@ -849,6 +849,7 @@ function placeCam(){
 }
 function resize(){
  if(!renderer)return;
+ tdUntil=performance.now()+400;
  var w=canvas.clientWidth,h=canvas.clientHeight;
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
 }
@@ -903,8 +904,11 @@ function pickBay(cx,cy){
 function loop(){
  requestAnimationFrame(loop);
  if(!renderer||document.hidden)return;
- if(!tdVisible&&!spin)return;
- if(spin)yaw+=0.006;
+ if(spin){yaw+=0.006;tdUntil=performance.now()+120;}
+ var now=performance.now();
+ var sig=yaw.toFixed(4)+"|"+pitch.toFixed(4)+"|"+dist.toFixed(4)+"|"+canvas.clientWidth+"|"+(model?model.children.length:0);
+ if(now>tdUntil&&sig===tdLast)return;
+ tdLast=sig;
  placeCam();renderer.render(scene,camera);
 }
 /* render to blob */
