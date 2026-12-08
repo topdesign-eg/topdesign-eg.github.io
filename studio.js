@@ -316,6 +316,7 @@ var hemi,dir,dir2,fillL,ledA,ledB,ground,contact;
 var tdVisible=true,tdStartIO=null;
 function tdInit3D(){
  target=new THREE.Vector3(0,0.9,0);
+ rayP=new THREE.Raycaster();rayV=new THREE.Vector2();
  renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:"high-performance"});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  if(THREE.sRGBEncoding)renderer.outputEncoding=THREE.sRGBEncoding;
@@ -886,7 +887,7 @@ canvas.addEventListener("pointerup",function(e){
 });
 canvas.addEventListener("pointercancel",function(e){delete pts[e.pointerId];});
 canvas.addEventListener("wheel",function(e){e.preventDefault();dist=Math.max(fitDist*0.55,Math.min(14,dist*(1+e.deltaY*0.001)));},{passive:false});
-var rayP=new THREE.Raycaster(),rayV=new THREE.Vector2();
+var rayP,rayV;
 function pickBay(cx,cy){
  if(!model)return null;
  var r=canvas.getBoundingClientRect();
