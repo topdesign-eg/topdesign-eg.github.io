@@ -356,3 +356,5 @@ a.chip:active{transform:scale(.96)}
 /* reserve hero height so the slider does not grow after fonts/images load (CLS) */
 .slider{min-height:387px}
 @media(max-width:760px){.slider{min-height:282px}}
+
+@media(max-width:379px){.slider{min-height:348px}}
