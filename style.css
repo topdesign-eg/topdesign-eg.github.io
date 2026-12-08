@@ -358,3 +358,5 @@ a.chip:active{transform:scale(.96)}
 @media(max-width:760px){.slider{min-height:282px}}
 
 @media(max-width:379px){.slider{min-height:348px}}
+/* reserve-top: hold the space of the JS-injected bar/header/cats so the hero does not jump (CLS) */
+body:has(#catRow):not(:has(>.tdann)) .slider{margin-top:215px}
