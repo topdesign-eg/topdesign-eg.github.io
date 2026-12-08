@@ -363,3 +363,5 @@ body:has(#catRow):not(:has(>.tdann)) .slider{margin-top:215px}
 /* reserve-top-2: mobile hero offset is 61px, injected blocks total 215px -> reserve 154 */
 @media(max-width:999px){body:has(#catRow):not(:has(>.tdann)) .slider{margin-top:154px}}
 @media(min-width:1000px){body:has(#catRow):not(:has(>.tdann)) .slider{margin-top:0}}
+/* reserve-top-off: reserving the injected blocks did not lower CLS (PSI 0.361 vs 0.327 baseline), so it is switched off. Real fix is rendering those blocks in the HTML. */
+body:has(#catRow) .slider{margin-top:0}
