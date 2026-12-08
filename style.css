@@ -365,3 +365,5 @@ body:has(#catRow):not(:has(>.tdann)) .slider{margin-top:215px}
 @media(min-width:1000px){body:has(#catRow):not(:has(>.tdann)) .slider{margin-top:0}}
 /* reserve-top-off: reserving the injected blocks did not lower CLS (PSI 0.361 vs 0.327 baseline), so it is switched off. Real fix is rendering those blocks in the HTML. */
 body:has(#catRow) .slider{margin-top:0}
+/* cats-sec-hide: the old category strip is replaced by the injected circles row; hide it from first paint so the sections below stop jumping 201px */
+body:has(#catRow) .cats-sec{display:none!important}
