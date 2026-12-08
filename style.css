@@ -352,3 +352,7 @@ a.chip:active{transform:scale(.96)}
 }
 
 @media(max-width:760px){ .slide.gslide .gmeta{padding:14px 14px 16px} }
+
+/* reserve hero height so the slider does not grow after fonts/images load (CLS) */
+.slider{min-height:387px}
+@media(max-width:760px){.slider{min-height:282px}}
