@@ -76,8 +76,36 @@
 .sdots{min-height:16px}
 .slide-vis{min-height:180px}
 </style>
+<style>
+.tdann{background:#dd940e;color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:700;padding:8px 0;direction:ltr;position:relative;z-index:31}
+.tdann div{display:inline-block;white-space:nowrap;animation:tdm 26s linear infinite}
+.tdann span{display:inline-block;padding:0 22px;direction:rtl}
+.tdann span:after{content:"•";margin-inline-start:22px;opacity:.8}
+@keyframes tdm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tdann div{animation:none}}
+.tdcats{display:flex;gap:14px;overflow-x:auto;padding:12px 14px 6px;background:#fff;border-bottom:1px solid #eadfca;direction:rtl;scrollbar-width:none}
+.tdcats::-webkit-scrollbar{display:none}
+.tdcats button{flex:0 0 auto;width:68px;border:0;background:none;padding:0;text-align:center;font-family:inherit;cursor:pointer}
+.tdcats img{width:60px;height:60px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 4px;border:2px solid #f0dfb8;background:#f4f0e8}
+.tdcats span{display:block;font-size:12px;font-weight:700;color:#221c17;line-height:1.4}
+header.top{display:none!important}
+.tdh{position:sticky;top:0;z-index:95;background:#fff;border-bottom:1px solid #efe3cf;direction:ltr}
+.tdh-r{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;padding:0 8px}
+.tdh-g{display:flex;align-items:center;gap:2px}.tdh-g.e{justify-content:flex-end}
+.tdh-i{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;color:#bc9754;text-decoration:none}
+.tdh-i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tdh-l{display:flex;align-items:center;justify-content:center}.tdh-l img{height:46px;width:auto;display:block}
+.tdh-s{display:none;padding:8px 12px 12px;background:#fff;direction:rtl;border-top:1px solid #f3e9d8;max-height:70vh;overflow:auto}
+.tdh-s.on{display:block}
+.tdh-s input{width:100%;box-sizing:border-box;border:1.5px solid #bc9754;border-radius:12px;padding:11px 14px;font-size:16px;font-family:inherit;outline:0;background:#fffaf2}
+.tdh-res a,.tdh-res div{display:block;padding:12px 6px;border-bottom:1px solid #f1e6d3;color:#2b2118;text-decoration:none;font-weight:700;font-size:15px;cursor:pointer}
+.tdh-res small{display:block;font-weight:500;color:#8a7a62;font-size:12px;margin-top:2px}
+.tdh-res .no{color:#8a7a62;text-align:center;cursor:default}
+</style>
 </head>
 <body>
+<div class="tdann" aria-label="معلومات الورشة"><div><span>ورشة توب ديزاين في عمريط - أبو حماد، الشرقية</span><span>ضمان 5 سنين على التصنيع والتركيب</span><span>تنفيذ من 15 لـ 20 يوم</span><span>تصميم على مقاس مكانك</span><span>توصيل وتركيب لـ 27 محافظة</span><span>ورشة توب ديزاين في عمريط - أبو حماد، الشرقية</span><span>ضمان 5 سنين على التصنيع والتركيب</span><span>تنفيذ من 15 لـ 20 يوم</span><span>تصميم على مقاس مكانك</span><span>توصيل وتركيب لـ 27 محافظة</span></div></div>
+<div class="tdh"><div class="tdh-r"><div class="tdh-g"><button type="button" class="tdh-i" data-menu="1" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><button type="button" class="tdh-i tdh-sb" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div><a class="tdh-l" href="/" aria-label="توب ديزاين"><span style="font-weight:800;font-size:18px;color:#2b2118">توب ديزاين</span></a><div class="tdh-g e"></div></div><div class="tdh-s"><input type="search" placeholder="ابحث عن منتج أو قسم" aria-label="بحث"><div class="tdh-res"></div></div></div>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top"><img id="logoSm" width="46" height="46" alt="توب ديزاين"><span>توب ديزاين<small>Top Design Furniture</small></span></a>
@@ -90,6 +118,7 @@
       <span class="bl">فيسبوك</span></a>
   </div>
 </header>
+<div class="tdcats"><button type="button"><img alt=""><span>مطابخ</span></button><button type="button"><img alt=""><span>دريسنج روم</span></button><button type="button"><img alt=""><span>غرف نوم</span></button><button type="button"><img alt=""><span>ريسبشن وليفنج</span></button><button type="button"><img alt=""><span>سفرة</span></button><button type="button"><img alt=""><span>ركن وكنب</span></button><button type="button"><img alt=""><span>وحدات تلفزيون</span></button><button type="button"><img alt=""><span>دواليب</span></button><button type="button"><img alt=""><span>مكاتب</span></button><button type="button"><img alt=""><span>ترابيزات</span></button><button type="button"><img alt=""><span>غرف أطفال</span></button><button type="button"><img alt=""><span>مكتبات ورفوف</span></button><button type="button"><img alt=""><span>مداخل وأحذية</span></button><button type="button"><img alt=""><span>وحدات حمام</span></button></div>
 <noscript><div style="padding:22px;text-align:center;background:#fff;font-weight:700">الموقع محتاج JavaScript علشان يعرض المعرض. كلمنا مباشرة على واتساب: <span dir="ltr">01017265996</span></div></noscript>
 
 <section class="slider" id="top">
