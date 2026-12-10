@@ -213,9 +213,11 @@
  var msg='ورشة توب ديزاين في عمريط - أبو حماد، الشرقية';
  var items=[msg,'ضمان 5 سنين على التصنيع والتركيب','تنفيذ من 15 لـ 20 يوم','تصميم على مقاس مكانك','توصيل وتركيب لـ 27 محافظة'];
  var one=items.map(function(t){return '<span>'+t+'</span>'}).join('');
+ if(!document.querySelector('.tdann')){
  var bar=document.createElement('div');bar.className='tdann';bar.setAttribute('aria-label','معلومات الورشة');
  bar.innerHTML='<div>'+one+one+'</div>';
  document.body.insertBefore(bar,document.body.firstChild);
+ }
  if(false){
   var tries=0;
   (function build(){
@@ -251,7 +253,18 @@
  '.tdcats button.on img{border-color:#dd940e}.bnav{display:flex!important}.bnav a svg{display:block;margin:0 auto 2px}';
  document.head.appendChild(st);
  function strip(){
-  if(document.querySelector('.tdcats'))return;
+  var w0=document.querySelector('.tdcats');
+  if(w0){
+   [].forEach.call(w0.querySelectorAll('button'),function(b,i){
+    if(b.getAttribute('data-tdb'))return;b.setAttribute('data-tdb','1');
+    b.addEventListener('click',function(){
+     var c=CATS[i];if(!c)return;
+     if(isIdx){var o=document.querySelector('#catRow .catc[data-k="'+c[0]+'"]');if(o){o.click();return;}}
+     location.href=href(c);
+    });
+   });
+   return;
+  }
   var w=document.createElement('div');w.className='tdcats';
   CATS.forEach(function(c){
    var b=document.createElement('button');b.type='button';
@@ -378,13 +391,16 @@
   if(window.TD_LOGO&&window.TD_LOGO.sm)return cb(window.TD_LOGO.sm);
   var s=document.createElement('script');s.src='/logo.js?v=20261204-daily4';s.onload=function(){cb(window.TD_LOGO&&window.TD_LOGO.sm||'')};s.onerror=function(){cb('')};document.head.appendChild(s);
  }
- var h=document.createElement('div');h.className='tdh';
- h.innerHTML='<div class="tdh-r"><div class="tdh-g"><button type="button" class="tdh-i" data-menu="1" aria-label="القائمة">'+I.m+'</button><button type="button" class="tdh-i tdh-sb" aria-label="بحث">'+I.s+'</button></div>'+
- '<a class="tdh-l" href="/" aria-label="توب ديزاين"><span style="font-weight:800;font-size:18px;color:#2b2118">توب ديزاين</span></a>'+
- '<div class="tdh-g e"></div></div>'+
- '<div class="tdh-s"><input type="search" placeholder="ابحث عن منتج أو قسم" aria-label="بحث"><div class="tdh-res"></div></div>';
- var o=document.querySelector('header.top,header.phead,header');
- if(o&&o.parentNode)o.parentNode.insertBefore(h,o);else document.body.insertBefore(h,document.body.children[1]||null);
+ var h=document.querySelector('.tdh');
+ if(!h){
+  h=document.createElement('div');h.className='tdh';
+  h.innerHTML='<div class="tdh-r"><div class="tdh-g"><button type="button" class="tdh-i" data-menu="1" aria-label="القائمة">'+I.m+'</button><button type="button" class="tdh-i tdh-sb" aria-label="بحث">'+I.s+'</button></div>'+
+  '<a class="tdh-l" href="/" aria-label="توب ديزاين"><span style="font-weight:800;font-size:18px;color:#2b2118">توب ديزاين</span></a>'+
+  '<div class="tdh-g e"></div></div>'+
+  '<div class="tdh-s"><input type="search" placeholder="ابحث عن منتج أو قسم" aria-label="بحث"><div class="tdh-res"></div></div>';
+  var o=document.querySelector('header.top,header.phead,header');
+  if(o&&o.parentNode)o.parentNode.insertBefore(h,o);else document.body.insertBefore(h,document.body.children[1]||null);
+ }
  logo(function(src){if(src){var l=h.querySelector('.tdh-l');l.innerHTML='<img alt="توب ديزاين" src="'+src+'">';}});
  var sp=h.querySelector('.tdh-s'),inp=sp.querySelector('input'),res=sp.querySelector('.tdh-res');
  h.querySelector('.tdh-sb').onclick=function(){sp.classList.toggle('on');if(sp.classList.contains('on'))setTimeout(function(){inp.focus()},50);};
