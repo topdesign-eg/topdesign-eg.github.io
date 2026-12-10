@@ -299,8 +299,8 @@ function summaryLines(){
 }
 function TD_LINK(){try{var p=JSON.stringify({S:S,ref:REF});return location.origin+location.pathname+"#d="+btoa(unescape(encodeURIComponent(p))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}catch(e){return location.href;}}
 function msgText(){
- return "تصميم جديد من استوديو توب ديزاين\nكود التصميم: "+REF+"\n"+summaryLines().join("\n")+
-  "\nلينك التصميم: "+TD_LINK()+"\n\nملحوظة: تصميم مبدئي من الموقع يحتاج اعتماد مهندس توب ديزاين، والمقاسات النهائية بتتأكد بالمعاينة.";
+ return "تصميم جديد من استوديو توب ديزاين\nالمنتج: "+PRODUCTS[S.product].name+" — "+PRODUCTS[S.product].shapes[S.shape]+"\nكود التصميم: "+REF;
+}
 }
 function buildSummary(){
  document.getElementById("refCode").textContent="كود التصميم: "+REF;
