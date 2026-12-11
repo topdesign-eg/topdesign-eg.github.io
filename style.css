@@ -396,3 +396,6 @@ body:has(#catRow) .slider{margin-top:0}
 @media(min-width:390px) and (max-width:411px){.slide.gslide{height:437px!important}.slider{min-height:437px}}
 @media(min-width:412px) and (max-width:429px){.slide.gslide{height:443px!important}.slider{min-height:443px}}
 @media(min-width:430px) and (max-width:430px){.slide.gslide{height:448px!important}.slider{min-height:448px}}
+
+/* reserve top blocks */
+@media(max-width:760px){.tdann{min-height:37px}.tdh{min-height:61px}.tdcats{min-height:117px}.svc-sec{min-height:319px}}
