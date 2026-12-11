@@ -21,7 +21,7 @@
     var el=$(id);if(!el){fn();return}
     if(!("IntersectionObserver" in window)){fn();return}
     var fired=false;
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!fired){fired=true;io.disconnect();fn()}})},{rootMargin:"200px 0px"});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!fired){fired=true;io.disconnect();fn()}})},{rootMargin:"900px 0px"});
     io.observe(el);
   }
   // workshop photos (من ورشتنا): heavy chunk, loads on approach
