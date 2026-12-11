@@ -365,3 +365,14 @@ body:has(#catRow):not(:has(>.tdann)) .slider{margin-top:215px}
 @media(min-width:1000px){body:has(#catRow):not(:has(>.tdann)) .slider{margin-top:0}}
 /* reserve-top-off: reserving the injected blocks did not lower CLS (PSI 0.361 vs 0.327 baseline), so it is switched off. Real fix is rendering those blocks in the HTML. */
 body:has(#catRow) .slider{margin-top:0}
+
+/* slider mobile: full text, no crop */
+@media(max-width:430px){
+ .slide-in{flex-direction:column-reverse;text-align:center;gap:12px;padding:16px 16px 26px}
+ .slide-txt{max-width:100%}
+ .slide h1,.slide h2{font-size:clamp(18px,5.2vw,24px);line-height:1.4;margin:10px 0 8px;overflow-wrap:break-word;word-break:break-word}
+ .slide p{font-size:clamp(13px,3.6vw,15.5px);line-height:1.7;margin:0 0 14px}
+ .slide .btn{margin:0 auto}
+ .slide-vis{width:min(62vw,250px);margin:0 auto}
+ .slider{min-height:352px}
+}
