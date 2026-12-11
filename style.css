@@ -389,3 +389,10 @@ body:has(#catRow) .slider{margin-top:0}
 @media(min-width:360px) and (max-width:389px){.slider{min-height:306px}.slide.gslide{height:306px!important}}
 @media(min-width:390px) and (max-width:429px){.slider{min-height:282px}.slide.gslide{height:282px!important}}
 @media(min-width:430px) and (max-width:430px){.slider{min-height:260px}.slide.gslide{height:260px!important}}
+
+/* gslide = text slide height */
+@media(max-width:359px){.slide.gslide{height:427px!important}.slider{min-height:427px}}
+@media(min-width:360px) and (max-width:389px){.slide.gslide{height:429px!important}.slider{min-height:429px}}
+@media(min-width:390px) and (max-width:411px){.slide.gslide{height:437px!important}.slider{min-height:437px}}
+@media(min-width:412px) and (max-width:429px){.slide.gslide{height:443px!important}.slider{min-height:443px}}
+@media(min-width:430px) and (max-width:430px){.slide.gslide{height:448px!important}.slider{min-height:448px}}
