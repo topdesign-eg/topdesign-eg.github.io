@@ -146,9 +146,12 @@
 <script src="cat-living-1.js" defer></script>
 <script src="cat-living-2.js" defer></script>
 <script src="cat-living-3.js" defer></script>
+<script src="gen100-living-1.js" defer></script>
+<script src="gen100-living-2.js" defer></script>
+<script src="gen100-living-3.js" defer></script>
 <script>
 window.addEventListener('load', function () {
-  var keys = Object.keys(window.TD_IMG || {}).slice(0, 12);
+  var keys = Object.keys(window.TD_IMG || {}).slice(0, 12).concat(['gen100-living-01','gen100-living-02','gen100-living-03','gen100-living-04','gen100-living-05','gen100-living-06','gen100-living-07','gen100-living-08']);
   var g = document.getElementById('gal');
   if (!g) return;
   keys.forEach(function (k) {
