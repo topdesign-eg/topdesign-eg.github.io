@@ -1053,47 +1053,57 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(go,1500);setTimeout(go,3500);
 }catch(e){}})();
 
-/* __tdCodes: stable design codes + per-design WhatsApp request + deep link */
+/* __tdCodes v2: unique design codes (KT-01..KT-NN) + lead logging on click */
 (function(){try{
 var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN']};
 var m=M[location.pathname];if(!m)return;
 var pre=m[1];
+var LEAD='https://script.google.com/macros/s/AKfycbyvniZOwuGShdRRHRpqGfKrs_aCgHRbEQ5oJp1RlEMzGlAf2V4R1uBdRyWlhfe6KHZm/exec';
 function pad(n){return ('0'+n).slice(-2);}
+function nmOf(c){var t=c.querySelector('.tdn');var v=(t&&t.textContent)||(c.querySelector('img')&&c.querySelector('img').getAttribute('data-nm'))||'';return String(v).replace(/\s+/g,' ').trim();}
 function run(){
  try{
   var gal=document.getElementById('gal');if(!gal)return;
   var cards=gal.querySelectorAll('.kcard');if(!cards.length)return;
-  for(var i=0;i<cards.length;i++){
-   var c=cards[i];
-   if(c.getAttribute('data-code'))continue;
+  var list=[],i,j;
+  for(i=0;i<cards.length;i++){var nm0=nmOf(cards[i]);if(nm0)list.push([cards[i],nm0]);}
+  for(j=0;j<list.length;j++){
+   var c=list[j][0],nm=list[j][1],code=pre+'-'+pad(j+1);
+   c.setAttribute('data-code',code);c.setAttribute('id',code);
    var tdn=c.querySelector('.tdn');
-   var nm=(tdn&&tdn.textContent)||(c.querySelector('img')&&c.querySelector('img').getAttribute('data-nm'))||'';
-   if(!nm)continue;
-   var code=pre+'-'+pad(i+1);
-   c.setAttribute('data-code',code);
-   c.setAttribute('id',code);
-   var chip=document.createElement('span');
-   chip.className='tdcode';
-   chip.textContent='كود '+code;
-   chip.style.cssText='display:inline-block;margin:6px 0 0;padding:3px 9px;border:1px solid #e4ded5;border-radius:999px;background:#fffdf8;color:#8a7b5f;font-size:11px;font-weight:700;letter-spacing:.3px;direction:ltr';
-   if(tdn&&tdn.parentNode)tdn.parentNode.insertBefore(chip,tdn.nextSibling);else c.appendChild(chip);
-   var act=c.querySelector('.tdact');
+   var chip=c.querySelector('.tdcode');
+   if(!chip){chip=document.createElement('span');chip.className='tdcode';
+    chip.style.cssText='display:inline-block;margin:6px 0 0;padding:3px 9px;border:1px solid #e4ded5;border-radius:999px;background:#fffdf8;color:#8a7b5f;font-size:11px;font-weight:700;letter-spacing:.3px;direction:ltr';
+    if(tdn&&tdn.parentNode)tdn.parentNode.insertBefore(chip,tdn.nextSibling);else c.appendChild(chip);}
+   var ct='كود '+code;if(chip.textContent!==ct)chip.textContent=ct;
    var url=location.origin+location.pathname+'#'+code;
    var msg='عايز تصميم زي: '+nm+'\nكود التصميم: '+code+'\nالمقاسات: على المقاس اللي يتحدد بعد المعاينة\nلينك التصميم: '+url;
-   var a=document.createElement('a');
-   a.className='wa';
-   a.href='https://wa.me/201017265996?text='+encodeURIComponent(msg);
-   a.target='_blank';a.rel='noopener';
-   a.textContent='اطلب زي ده';
-   a.style.cssText='display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#25d366;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;text-decoration:none;margin:6px 6px 0 0';
-   if(act)act.insertBefore(a,act.firstChild);else c.appendChild(a);
+   var a=c.querySelector('a.wa');
+   if(!a){a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';
+    a.style.cssText='display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#25d366;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;text-decoration:none;margin:6px 6px 0 0';
+    var act=c.querySelector('.tdact');
+    if(act)act.insertBefore(a,act.firstChild);else c.appendChild(a);}
+   if(a.textContent!=='اطلب زي ده')a.textContent='اطلب زي ده';
+   a.setAttribute('data-code',code);a.setAttribute('data-name',nm);
+   var href='https://wa.me/201017265996?text='+encodeURIComponent(msg);
+   if(a.getAttribute('href')!==href)a.setAttribute('href',href);
   }
-  if(location.hash){
-   var t=document.getElementById(location.hash.slice(1));
-   if(t&&t.scrollIntoView){t.scrollIntoView({block:'center'});t.style.outline='3px solid #bc9754';t.style.outlineOffset='3px';setTimeout(function(){t.style.outline='';},2600);}
-  }
+  if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.scrollIntoView){t.scrollIntoView({block:'center'});t.style.outline='3px solid #bc9754';t.style.outlineOffset='3px';setTimeout(function(){t.style.outline='';},2600);}}
  }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-setTimeout(run,1500);setTimeout(run,3000);setTimeout(run,5000);
+setTimeout(run,1200);setTimeout(run,2500);setTimeout(run,4000);setTimeout(run,7000);
+document.addEventListener('click',function(ev){
+ var t=ev.target;
+ while(t&&t!==document&&!(t.tagName==='A'&&(' '+(t.className||'')+' ').indexOf(' wa ')>-1))t=t.parentNode;
+ if(!t||t===document)return;
+ try{
+  var code=t.getAttribute('data-code')||'',nm=t.getAttribute('data-name')||'';
+  var h=t.getAttribute('href')||'',q=h.indexOf('text='),msg='';
+  if(q>-1){try{msg=decodeURIComponent(h.slice(q+5))}catch(e2){msg=''}}
+  var page=location.pathname+'#'+code;
+  var body={name:'',phone:'',service:'طلب تصميم: '+nm+' ('+code+')',size:'',note:'كود: '+code+' | تصميم: '+nm+' | صفحة: '+page+' | رابط التصميم: '+location.origin+page+' | رسالة الواتساب: '+msg,page:page,referrer:document.referrer||'direct'};
+  fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
+ }catch(e){}
+},true);
 }catch(e){}})();
