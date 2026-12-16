@@ -1082,7 +1082,8 @@ function run(){
    var imgUrl='';
    var guess='';
    if(isrc.indexOf('data:')===0){
-     if(a.getAttribute('data-img-ok')==='0'){imgUrl='';}
+     var prevA=c.querySelector('a.wa');
+     if(prevA&&prevA.getAttribute('data-img-ok')==='0'){imgUrl='';}
      else{guess='https://topdesign-eg.github.io/'+code+'.webp';imgUrl=guess;}
    }
    else if(isrc.indexOf('http')===0&&imEl&&imEl.naturalWidth>0)imgUrl=isrc;
