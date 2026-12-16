@@ -1053,7 +1053,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(go,1500);setTimeout(go,3500);
 }catch(e){}})();
 
-/* __tdCodes v2: unique design codes (KT-01..KT-NN) + lead logging on click */
+// __tdCodes v3: unique codes + direct image link + lead log
 (function(){try{
 var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN']};
 var m=M[location.pathname];if(!m)return;
@@ -1077,7 +1077,12 @@ function run(){
     if(tdn&&tdn.parentNode)tdn.parentNode.insertBefore(chip,tdn.nextSibling);else c.appendChild(chip);}
    var ct='كود '+code;if(chip.textContent!==ct)chip.textContent=ct;
    var url=location.origin+location.pathname+'#'+code;
-   var msg='عايز تصميم زي: '+nm+'\nكود التصميم: '+code+'\nالمقاسات: على المقاس اللي يتحدد بعد المعاينة\nلينك التصميم: '+url;
+   var imEl=c.querySelector('img');
+   var isrc=imEl?(imEl.getAttribute('src')||''):'';
+   var imgUrl='';
+   if(isrc.indexOf('data:')===0)imgUrl='https://topdesign-eg.github.io/'+code+'.webp';
+   else if(isrc.indexOf('http')===0)imgUrl=isrc;
+   var msg='عايز تصميم زي: '+nm+'\nكود التصميم: '+code+(imgUrl?'\nصورة التصميم: '+imgUrl:'')+'\nالمقاسات: على المقاس اللي يتحدد بعد المعاينة\nلينك التصميم: '+url;
    var a=c.querySelector('a.wa');
    if(!a){a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';
     a.style.cssText='display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#25d366;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;text-decoration:none;margin:6px 6px 0 0';
@@ -1102,7 +1107,7 @@ document.addEventListener('click',function(ev){
   var h=t.getAttribute('href')||'',q=h.indexOf('text='),msg='';
   if(q>-1){try{msg=decodeURIComponent(h.slice(q+5))}catch(e2){msg=''}}
   var page=location.pathname+'#'+code;
-  var body={name:'',phone:'',service:'طلب تصميم: '+nm+' ('+code+')',size:'',note:'كود: '+code+' | تصميم: '+nm+' | صفحة: '+page+' | رابط التصميم: '+location.origin+page+' | رسالة الواتساب: '+msg,page:page,referrer:document.referrer||'direct'};
+  var body={name:'',phone:'',service:'طلب تصميم: '+nm+' ('+code+')',size:'',note:'كود: '+code+' | تصميم: '+nm+' | صفحة: '+page+' | رابط التصميم: '+location.origin+page+' | صورة: '+(imgUrl||'-')+' | رسالة الواتساب: '+msg,page:page,referrer:document.referrer||'direct'};
   fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
  }catch(e){}
 },true);
