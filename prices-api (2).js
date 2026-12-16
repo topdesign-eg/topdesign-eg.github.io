@@ -1,0 +1,324 @@
+/* توب ديزاين — أسعار الموقع من خدمة الأسعار + التعديل المباشر من الكارت
+   بيقرا الأسعار من الـ endpoint ويحطها فوق الأسعار الافتراضية في pixel.js،
+   ولو الخدمة وقعت أو اتأخرت، الأسعار تفضل زي ما هي والموقع يشتغل عادي.
+   ولو المفتاح متخزّن على الجهاز والصفحة اتفتحت بوضع التعديل (؟edit=1)،
+   الضغط على أي سعر بيفتح خانة تعديل مكانه. */
+(function () {
+  'use strict';
+  var API = window.TD_PRICES_API || 'https://topdesign-prices.muhammadalsadiqibrahim.workers.dev';
+  window.TD_PRICES_API = API;
+
+  var PAGES = {
+    '/bath.html': 'bath', '/tv-units.html': 'tv', '/kitchens.html': 'kitchen',
+    '/dressing.html': 'dressing', '/bedrooms.html': 'bedrooms', '/living.html': 'living',
+    '/dining.html': 'dining', '/kids.html': 'kids', '/corners.html': 'corners',
+    '/wardrobes.html': 'wardrobe', '/library.html': 'library', '/desks.html': 'desk',
+    '/entry.html': 'entry'
+  };
+  var SEC = PAGES[location.pathname] || '';
+  var LKEY = 'td_price_key';
+  var EKEY = 'td_edit_on';
+  var OV = {};
+  var KEY = '';
+
+  function norm(k) { return String(k == null ? '' : k).trim().toUpperCase(); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function lat(s) {
+    return String(s).replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+                    .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+  }
+  function hasNum(v) { return /[0-9]/.test(lat(v)); }
+  function priceHTML(v) {
+    var d = hasNum(v);
+    return '<span dir="ltr" style="unicode-bidi:isolate">' + esc(lat(v)) + '</span>' + (d ? ' <span class="pc">جنيه</span>' : '');
+  }
+  function base() { return String(API).replace(/\/+$/, ''); }
+  function read(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function write(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function sread(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function swrite(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- الأسعار ---------- */
+  function cardKey(c) {
+    var k = c && c.getAttribute ? c.getAttribute('data-code') : '';
+    return k ? norm(k) : norm(SEC);
+  }
+  function valFor(card) {
+    var ck = card && card.getAttribute ? norm(card.getAttribute('data-code')) : '';
+    if (ck && OV[ck]) return OV[ck];
+    var sc = card ? secOf(card) : SEC;
+    if (sc && OV[norm(sc)]) return OV[norm(sc)];
+    return '';
+  }
+  function setPrice(p, v) {
+    var b = p.querySelector('b');
+    if (!b) return;
+    var want = lat(v) + (hasNum(v) ? ' جنيه' : '');
+    if ((b.textContent || '').replace(/\s+/g, ' ').trim() === want) return;
+    b.innerHTML = priceHTML(v);
+    if (hasNum(v)) b.className = String(b.className).replace(/\bmut\b/g, '').trim();
+    else if (String(b.className).indexOf('mut') < 0) b.className = (b.className ? b.className + ' ' : '') + 'mut';
+  }
+  function byText(t) {
+    t = t || '';
+    if (t.indexOf('مطابخ') >= 0 || t.indexOf('مطبخ') >= 0) return 'kitchen';
+    if (t.indexOf('دريسنج') >= 0) return 'dressing';
+    if (t.indexOf('أطفال') >= 0 || t.indexOf('اطفال') >= 0) return 'kids';
+    if (t.indexOf('سفرة') >= 0 || t.indexOf('سفره') >= 0 || t.indexOf('طاولات') >= 0) return 'dining';
+    if (t.indexOf('أركان') >= 0 || t.indexOf('اركان') >= 0 || t.indexOf('ركن') >= 0 || t.indexOf('انتريه') >= 0) return 'corners';
+    if (t.indexOf('نوم') >= 0) return 'bedrooms';
+    if (t.indexOf('ريسيبشن') >= 0 || t.indexOf('ريسبشن') >= 0 || t.indexOf('ليفينج') >= 0 || t.indexOf('ليفنج') >= 0 || t.indexOf('صالون') >= 0) return 'living';
+    if (t.indexOf('حمام') >= 0) return 'bath';
+    if (t.indexOf('شاشة') >= 0 || t.indexOf('تلفزيون') >= 0) return 'tv';
+    if (t.indexOf('دولاب') >= 0) return 'wardrobe';
+    if (t.indexOf('مكتبات') >= 0 || t.indexOf('مكتبة') >= 0) return 'library';
+    if (t.indexOf('مكتب') >= 0) return 'desk';
+    if (t.indexOf('مدخل') >= 0 || t.indexOf('مداخل') >= 0) return 'entry';
+    return '';
+  }
+  function secOf(c) {
+    if (SEC) return SEC;
+    var el = c.querySelector('.c');
+    var t = el ? el.textContent : '';
+    if (!t) { var h = document.querySelector('h1'); t = h ? h.textContent : ''; }
+    return byText(t);
+  }
+  function applyOne(c) {
+    var ps = c.querySelectorAll('.pprice');
+    if (!ps.length) return;
+    var v = valFor(c);
+    for (var i = 0; i < ps.length; i++) {
+      if (ps[i].querySelector('.tdpe')) continue;
+      if (v) setPrice(ps[i], v);
+    }
+    /* بعض الكروت فيها بلوك سعر مكرر — نشيل الزيادة عشان السعر ما يظهرش مرتين */
+    if (ps.length > 1) {
+      var first = ps[0];
+      for (var j = ps.length - 1; j > 0; j--) {
+        if (ps[j].innerHTML === first.innerHTML && ps[j].parentNode) ps[j].parentNode.removeChild(ps[j]);
+      }
+    }
+  }
+  function apply() {
+    var els = document.querySelectorAll('.card, figure.kcard');
+    for (var i = 0; i < els.length; i++) applyOne(els[i]);
+    patchPdp();
+  }
+  /* كارت المنتج بيفتح شيت التفاصيل بسعره من الجدول القديم — نصلّحه للسعر الجديد */
+  function patchPdp() {
+    var pdp = document.getElementById('pdp');
+    if (!pdp || !pdp.classList.contains('on')) return;
+    var big = pdp.querySelector('.pi img.big');
+    var src = big ? (big.getAttribute('src') || '') : '';
+    if (!src) return;
+    var cards = document.querySelectorAll('.card, figure.kcard'), card = null, i;
+    for (i = 0; i < cards.length; i++) {
+      var im = cards[i].querySelector('img');
+      if (im && im.getAttribute('src') === src) { card = cards[i]; break; }
+    }
+    if (!card) return;
+    var v = valFor(card);
+    if (!v) return;
+    var pp = pdp.querySelector('.pp b');
+    if (pp) { pp.innerHTML = priceHTML(v); pp.className = hasNum(v) ? '' : 'mut'; }
+    var bar = pdp.querySelector('.bar b');
+    if (bar) {
+      var pl = bar.querySelector('.pl');
+      bar.innerHTML = (pl ? pl.outerHTML : '') + priceHTML(v);
+    }
+  }
+  function load() {
+    if (!API) return;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var opts = { cache: 'no-store' };
+    if (ctl) opts.signal = ctl.signal;
+    var to = setTimeout(function () { if (ctl) { try { ctl.abort(); } catch (e) {} } }, 2500);
+    fetch(base() + '/prices', opts).then(function (r) { return r.json(); }).then(function (j) {
+      clearTimeout(to);
+      if (!j || !j.ok || !j.prices) return;
+      var o = {}, k, v;
+      for (k in j.prices) {
+        if (!Object.prototype.hasOwnProperty.call(j.prices, k)) continue;
+        v = j.prices[k];
+        if (v == null) continue;
+        v = String(v).trim();
+        if (v) o[norm(k)] = v;
+      }
+      OV = o;
+      apply();
+    }).catch(function () { clearTimeout(to); });
+  }
+
+  /* ---------- وضع التعديل ---------- */
+  function editOn() {
+    if (!read(LKEY)) return false;
+    if (/(?:^|[?&])edit=1(?:&|$)/.test(location.search)) { swrite(EKEY, '1'); return true; }
+    return sread(EKEY) === '1';
+  }
+  function css() {
+    if (document.getElementById('tdpeCss')) return;
+    var st = document.createElement('style');
+    st.id = 'tdpeCss';
+    st.textContent =
+      '#tdpeBar{position:fixed;inset-inline:0;top:0;z-index:2147483000;display:flex;align-items:center;gap:8px;' +
+      'background:linear-gradient(120deg,#2a1d10,#3b2a17);color:#f6ecd9;padding:8px 10px;font:600 12.5px/1.3 "Cairo","Segoe UI",Tahoma,Arial,sans-serif;box-shadow:0 3px 14px rgba(0,0,0,.25)}' +
+      '#tdpeBar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '#tdpeBar a,#tdpeBar button{background:#4a3520;color:#f3e6cd;border:0;border-radius:9px;padding:6px 10px;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}' +
+      'body.tdpe-on{padding-top:40px!important}' +
+      '.tdpe{direction:rtl;text-align:right;padding:6px 0 4px}' +
+      '.tdpe-h{font-size:10.5px;font-weight:700;color:#8a8177;margin-bottom:4px;letter-spacing:.2px}' +
+      '.tdpe-i{width:100%;box-sizing:border-box;border:1.5px solid #c99327;border-radius:9px;padding:8px 9px;' +
+      'font:800 15px/1.2 "Cairo","Segoe UI",Tahoma,Arial,sans-serif;color:#221c17;background:#fff;direction:ltr;text-align:right}' +
+      '.tdpe-a{display:flex;gap:6px;margin-top:6px}' +
+      '.tdpe-a button{flex:1;border:0;border-radius:9px;padding:8px 6px;font:800 12.5px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;cursor:pointer}' +
+      '.tdpe-s{background:#1c7a44;color:#fff}.tdpe-c{background:#efe4d0;color:#4a3f34}' +
+      '.tdpe-m{font-size:11px;color:#8a2b2b;font-weight:700;margin-top:4px;min-height:0}' +
+      '#tdpeToast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:86%;z-index:2147483001;' +
+      'background:#1c7a44;color:#fff;padding:10px 16px;border-radius:12px;font:800 13px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;' +
+      'box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}' +
+      '#tdpeToast.on{opacity:1}';
+    document.head.appendChild(st);
+  }
+  function toast(msg, bad) {
+    css();
+    var t = document.getElementById('tdpeToast');
+    if (!t) { t = document.createElement('div'); t.id = 'tdpeToast'; document.body.appendChild(t); }
+    t.style.background = bad ? '#8a2b2b' : '#1c7a44';
+    t.textContent = msg;
+    t.className = 'on';
+    clearTimeout(t._t);
+    t._t = setTimeout(function () { t.className = ''; }, 2200);
+  }
+  function bar() {
+    if (!editOn() || document.getElementById('tdpeBar')) return;
+    if (document.body.hasAttribute('data-noedit')) return;
+    css();
+    document.body.classList.add('tdpe-on');
+    var d = document.createElement('div');
+    d.id = 'tdpeBar';
+    d.innerHTML = '<span>وضع تعديل الأسعار — اضغط على أي سعر</span>' +
+      '<a href="admin-prices.html">الأقسام</a>' +
+      '<button type="button" id="tdpeDone">تم</button>';
+    document.body.appendChild(d);
+    d.querySelector('#tdpeDone').addEventListener('click', function () {
+      swrite(EKEY, null);
+      var u = location.pathname + location.hash;
+      location.replace(u);
+    });
+  }
+  var openBox = null;
+  function closeEditor() {
+    if (!openBox) return;
+    var hid = openBox.hid || [];
+    for (var i = 0; i < hid.length; i++) {
+      hid[i].el.style.display = hid[i].d;
+      hid[i].el.removeAttribute('data-tdpe-hid');
+    }
+    if (openBox.box && openBox.box.parentNode) openBox.box.parentNode.removeChild(openBox.box);
+    openBox = null;
+  }
+  function openEditor(card, p) {
+    closeEditor();
+    css();
+    var code = card.getAttribute('data-code') || '';
+    var b = p.querySelector('b');
+    var cur = b ? (b.textContent || '').replace(/جنيه/g, '').trim() : '';
+    var ps = card.querySelectorAll('.pprice'), hid = [];
+    for (var i = 0; i < ps.length; i++) {
+      hid.push({ el: ps[i], d: ps[i].style.display || '' });
+      ps[i].style.display = 'none';
+    }
+    var box = document.createElement('div');
+    box.className = 'tdpe';
+    box.id = 'tdpe';
+    box.innerHTML =
+      '<div class="tdpe-h">' + (code ? 'كود ' + esc(code) : (SEC ? 'سعر قسم ' + esc(SEC) : 'سعر')) + '</div>' +
+      '<input class="tdpe-i" type="text" value="' + esc(cur) + '" placeholder="مثال: 71,000" autocomplete="off">' +
+      '<div class="tdpe-a"><button type="button" class="tdpe-s">حفظ</button><button type="button" class="tdpe-c">إلغاء</button></div>' +
+      '<div class="tdpe-m"></div>';
+    if (p.parentNode) p.parentNode.insertBefore(box, p); else card.appendChild(box);
+    openBox = { p: p, box: box, hid: hid };
+    var inp = box.querySelector('.tdpe-i');
+    try { inp.focus(); inp.setSelectionRange(0, inp.value.length); } catch (e) {}
+    box.querySelector('.tdpe-c').addEventListener('click', function (e) { e.stopPropagation(); closeEditor(); });
+    box.querySelector('.tdpe-s').addEventListener('click', function (e) { e.stopPropagation(); save(card, box); });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); save(card, box); }
+      if (e.key === 'Escape') closeEditor();
+    });
+  }
+  function msg(box, t) { var m = box.querySelector('.tdpe-m'); if (m) m.textContent = t || ''; }
+  function save(card, box) {
+    var inp = box.querySelector('.tdpe-i');
+    var btn = box.querySelector('.tdpe-s');
+    var v = lat(String(inp.value || '').replace(/جنيه/g, '')).trim();
+    var key = card.getAttribute('data-code') || SEC;
+    if (!v) { msg(box, 'اكتب السعر الأول'); return; }
+    if (!key) { msg(box, 'مفيش مفتاح للكارت ده'); return; }
+    if (!API) { msg(box, 'خدمة الأسعار مش مربوطة'); return; }
+    KEY = KEY || read(LKEY);
+    btn.disabled = true; btn.textContent = 'بيحفظ…';
+    msg(box, '');
+    fetch(base() + '/prices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Key': KEY },
+      body: JSON.stringify({ code: key, price: v })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = {}; try { j = JSON.parse(t); } catch (e) {}
+        return { s: r.status, j: j };
+      });
+    }).then(function (res) {
+      if (res.s >= 200 && res.s < 300 && res.j && res.j.ok) {
+        OV[norm(key)] = v;
+        closeEditor();
+        apply();
+        toast('تم حفظ السعر');
+      } else {
+        btn.disabled = false; btn.textContent = 'حفظ';
+        msg(box, (res.s === 403 || res.s === 401) ? 'المفتاح مش مظبوط' : ('مقدرتش أحفظ (' + res.s + ')'));
+      }
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'حفظ';
+      msg(box, 'مفيش نت — جرّب تاني');
+    });
+  }
+  window.addEventListener('click', function (e) {
+    if (!editOn()) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#tdpeBar') || t.closest('.tdpe')) return;
+    var card = t.closest('.card, figure.kcard');
+    if (!card) return;
+    var p = card.querySelector('.pprice');
+    if (!p) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    openEditor(card, p);
+  }, true);
+
+  /* ---------- التشغيل ---------- */
+  function start() {
+    load();
+    apply();
+    bar();
+    /* أي تغيير في الصفحة (كارت اتضاف، أو سعر قديم اتعاد كتابته) → نرجع نحط أسعارنا */
+    try {
+      var busy = false;
+      var mo = new MutationObserver(function () {
+        if (busy) return;
+        busy = true;
+        setTimeout(function () { busy = false; apply(); }, 150);
+      });
+      mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-code'] });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+  var ticks = [600, 1500, 3000, 6000, 10000];
+  for (var i = 0; i < ticks.length; i++) setTimeout(apply, ticks[i]);
+  window.addEventListener('load', apply);
+})();
