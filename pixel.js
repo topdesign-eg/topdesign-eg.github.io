@@ -1165,3 +1165,42 @@ document.addEventListener('click',function(e){
  }catch(_){}
 },true);
 }catch(e){}})();
+// __tdSheetPrices: card prices come from the Google Sheet (محمد يعدلها من الموبايل)
+(function(){try{
+var SHEET='1-6TDtmNj0neCYbJR28IfsUcj5c_F51z177ZS1wcFN80';
+var M={'/bath.html':'BATH','/tv-units.html':'TV','/kitchens.html':'KITCHEN','/dressing.html':'DRESSING','/bedrooms.html':'BEDROOMS','/living.html':'LIVING','/dining.html':'DINING'};
+function apply(map){
+ var sec=M[location.pathname]||'';
+ var cards=document.querySelectorAll('#gal .kcard,#gal .card');
+ for(var i=0;i<cards.length;i++){
+  var c=cards[i];
+  var code=(c.getAttribute('data-code')||'').toUpperCase();
+  var row=(code&&map[code])?map[code]:(sec?map[sec]:null);
+  if(!row||!row.value)continue;
+  var p=c.querySelector('.pprice');if(!p)continue;
+  var lab=p.querySelector('.pl');if(lab&&row.label)lab.textContent=row.label;
+  var b=p.querySelector('b');if(!b)continue;
+  var sp=b.querySelector('span[dir="ltr"]')||b.querySelector('span');
+  if(sp)sp.textContent=row.value;
+ }
+}
+window.google=window.google||{};
+window.google.visualization=window.google.visualization||{};
+window.google.visualization.Query={setResponse:function(res){
+ try{
+  var t=res.table,map={};
+  for(var i=0;i<t.rows.length;i++){
+   var r=t.rows[i].c;
+   var code=(r[0]&&r[0].v||'').toString().trim().toUpperCase();
+   if(!code||code==='CODE')continue;
+   map[code]={label:(r[3]&&r[3].v)||'',value:(r[2]&&r[2].v)||''};
+  }
+  apply(map);
+  setTimeout(function(){apply(map)},1500);
+  setTimeout(function(){apply(map)},4500);
+ }catch(e){}
+}};
+var s=document.createElement('script');
+s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json&sheet=prices&t='+Date.now();
+document.head.appendChild(s);
+}catch(e){}})();
