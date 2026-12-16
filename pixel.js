@@ -1053,7 +1053,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(go,1500);setTimeout(go,3500);
 }catch(e){}})();
 
-// __tdCodes v4: unique codes + direct image link + lead log
+// __tdCodes v5: unique codes + direct image link + lead log
 (function(){try{
 var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN']};
 var m=M[location.pathname];if(!m)return;
@@ -1089,7 +1089,7 @@ function run(){
     var act=c.querySelector('.tdact');
     if(act)act.insertBefore(a,act.firstChild);else c.appendChild(a);}
    if(a.textContent!=='اطلب زي ده')a.textContent='اطلب زي ده';
-   a.setAttribute('data-code',code);a.setAttribute('data-name',nm);
+   a.setAttribute('data-code',code);a.setAttribute('data-name',nm);a.setAttribute('data-img',imgUrl||'');
    var href='https://wa.me/201017265996?text='+encodeURIComponent(msg);
    if(a.getAttribute('href')!==href)a.setAttribute('href',href);
   }
@@ -1107,7 +1107,7 @@ document.addEventListener('click',function(ev){
   var h=t.getAttribute('href')||'',q=h.indexOf('text='),msg='';
   if(q>-1){try{msg=decodeURIComponent(h.slice(q+5))}catch(e2){msg=''}}
   var page=location.pathname+'#'+code;
-  var body={name:'',phone:'',service:'طلب تصميم: '+nm+' ('+code+')',size:'',note:'كود: '+code+' | تصميم: '+nm+' | صفحة: '+page+' | رابط التصميم: '+location.origin+page+' | صورة: '+(imgUrl||'-')+' | رسالة الواتساب: '+msg,page:page,referrer:document.referrer||'direct'};
+  var body={name:'',phone:'',service:'طلب تصميم: '+nm+' ('+code+')',size:'',note:'كود: '+code+' | تصميم: '+nm+' | صفحة: '+page+' | رابط التصميم: '+location.origin+page+' | صورة: '+(t.getAttribute('data-img')||'-')+' | رسالة الواتساب: '+msg,page:page,referrer:document.referrer||'direct'};
   fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
  }catch(e){}
 },true);
