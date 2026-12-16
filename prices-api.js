@@ -307,11 +307,13 @@
     bar();
     /* أي تغيير في الصفحة (كارت اتضاف، أو سعر قديم اتعاد كتابته) → نرجع نحط أسعارنا */
     try {
+      var busy = false;
       var mo = new MutationObserver(function () {
-        clearTimeout(mo._t);
-        mo._t = setTimeout(apply, 120);
+        if (busy) return;
+        busy = true;
+        setTimeout(function () { busy = false; apply(); }, 150);
       });
-      mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+      mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-code'] });
     } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
