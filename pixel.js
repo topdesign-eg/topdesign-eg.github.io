@@ -1165,7 +1165,7 @@ document.addEventListener('click',function(e){
  }catch(_){}
 },true);
 }catch(e){}})();
-// __tdSheetPrices: card prices come from the Google Sheet (محمد يعدلها من الموبايل)
+// __tdSheetPrices2: card prices come from the Google Sheet (محمد يعدلها من الموبايل)
 (function(){try{
 var SHEET='1-6TDtmNj0neCYbJR28IfsUcj5c_F51z177ZS1wcFN80';
 var M={'/bath.html':'BATH','/tv-units.html':'TV','/kitchens.html':'KITCHEN','/dressing.html':'DRESSING','/bedrooms.html':'BEDROOMS','/living.html':'LIVING','/dining.html':'DINING'};
@@ -1196,8 +1196,15 @@ window.google.visualization.Query={setResponse:function(res){
    map[code]={label:(r[3]&&r[3].v)||'',value:(r[2]&&r[2].v)||''};
   }
   apply(map);
-  setTimeout(function(){apply(map)},1500);
-  setTimeout(function(){apply(map)},4500);
+  [1200,3000,6000,9000,13000].forEach(function(d){setTimeout(function(){apply(map)},d)});
+  try{
+   var gal=document.getElementById('gal');
+   if(gal&&window.MutationObserver){
+    var mo=new MutationObserver(function(){apply(map)});
+    mo.observe(gal,{childList:true,subtree:true});
+    setTimeout(function(){mo.disconnect()},20000);
+   }
+  }catch(e){}
  }catch(e){}
 }};
 var s=document.createElement('script');
