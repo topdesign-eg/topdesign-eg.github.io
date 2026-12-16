@@ -1131,7 +1131,7 @@ document.addEventListener('click',function(ev){
  }catch(e){}
 },true);
 }catch(e){}})();
-// __tdWaImg: every WhatsApp button carries the design code and a direct image link
+// __tdWaImg2: every WhatsApp button carries the design code and a direct image link
 (function(){try{
 function codeOf(card){
  var c=card.getAttribute&&card.getAttribute('data-code');if(c)return c;
@@ -1149,7 +1149,8 @@ document.addEventListener('click',function(e){
   var t=e.target;
   var a=t&&t.closest?t.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"]'):null;
   if(!a)return;
-  var card=t.closest?t.closest('.kcard,.card,article,li'):null;
+  var card=null,el=a;
+  for(var i=0;i<9&&el;i++){el=el.parentElement;if(el&&el.querySelector&&el.querySelector('img')){card=el;break;}}
   var code=card?codeOf(card):'';
   var img=card?imgOf(card):'';
   if(!code&&!img)return;
