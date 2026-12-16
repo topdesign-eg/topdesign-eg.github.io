@@ -1053,7 +1053,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(go,1500);setTimeout(go,3500);
 }catch(e){}})();
 
-// __tdCodes v5: unique codes + direct image link + lead log
+// __tdCodes v6: unique codes + direct image link + lead log
 (function(){try{
 var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN']};
 var m=M[location.pathname];if(!m)return;
@@ -1080,7 +1080,8 @@ function run(){
    var imEl=c.querySelector('img');
    var isrc=imEl?(imEl.getAttribute('src')||''):'';
    var imgUrl='';
-   if(isrc.indexOf('data:')===0)imgUrl='https://topdesign-eg.github.io/'+code+'.webp';
+   var guess='';
+   if(isrc.indexOf('data:')===0){guess='https://topdesign-eg.github.io/'+code+'.webp';imgUrl=guess;}
    else if(isrc.indexOf('http')===0&&imEl&&imEl.naturalWidth>0)imgUrl=isrc;
    var msg='عايز تصميم زي: '+nm+'\nكود التصميم: '+code+(imgUrl?'\nصورة التصميم: '+imgUrl:'')+'\nالمقاسات: على المقاس اللي يتحدد بعد المعاينة\nلينك التصميم: '+url;
    var a=c.querySelector('a.wa');
@@ -1092,6 +1093,18 @@ function run(){
    a.setAttribute('data-code',code);a.setAttribute('data-name',nm);a.setAttribute('data-img',imgUrl||'');
    var href='https://wa.me/201017265996?text='+encodeURIComponent(msg);
    if(a.getAttribute('href')!==href)a.setAttribute('href',href);
+   if(guess){(function(a2,nm2,code2,url2,g2){
+     try{
+       fetch(g2,{method:'HEAD'}).then(function(r){
+         if(!r||!r.ok){
+           var m2='عايز تصميم زي: '+nm2+'\nكود التصميم: '+code2+'\nالمقاسات: على المقاس اللي يتحدد بعد المعاينة\nلينك التصميم: '+url2;
+           var h2='https://wa.me/201017265996?text='+encodeURIComponent(m2);
+           if(a2.getAttribute('href')!==h2)a2.setAttribute('href',h2);
+           a2.setAttribute('data-img','');
+         }
+       }).catch(function(){});
+     }catch(e3){}
+   })(a,nm,code,url,guess);}
   }
   if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.scrollIntoView){t.scrollIntoView({block:'center'});t.style.outline='3px solid #bc9754';t.style.outlineOffset='3px';setTimeout(function(){t.style.outline='';},2600);}}
  }catch(e){}
