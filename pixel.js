@@ -1131,3 +1131,36 @@ document.addEventListener('click',function(ev){
  }catch(e){}
 },true);
 }catch(e){}})();
+// __tdWaImg: every WhatsApp button carries the design code and a direct image link
+(function(){try{
+function codeOf(card){
+ var c=card.getAttribute&&card.getAttribute('data-code');if(c)return c;
+ var m=(card.textContent||'').match(/كود\s*([A-Za-z]{2,3}-[0-9]{1,4})/);if(m)return m[1];
+ var id=card.getAttribute&&card.getAttribute('data-id');if(id)return 'TD-'+id;
+ return '';
+}
+function imgOf(card){
+ var im=card.querySelector&&card.querySelector('img');if(!im)return '';
+ var s=im.getAttribute('src')||'';if(s.indexOf('http')===0)return s;
+ return '';
+}
+document.addEventListener('click',function(e){
+ try{
+  var t=e.target;
+  var a=t&&t.closest?t.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"]'):null;
+  if(!a)return;
+  var card=t.closest?t.closest('.kcard,.card,article,li'):null;
+  var code=card?codeOf(card):'';
+  var img=card?imgOf(card):'';
+  if(!code&&!img)return;
+  var h=a.getAttribute('href')||'';
+  var q=h.indexOf('text=');if(q<0)return;
+  var msg='';
+  try{msg=decodeURIComponent(h.slice(q+5));}catch(_){return;}
+  var ch=false;
+  if(code&&msg.indexOf('كود')<0){msg+='\nكود التصميم: '+code;ch=true;}
+  if(img&&msg.indexOf('صورة التصميم')<0){msg+='\nصورة التصميم: '+img;ch=true;}
+  if(ch)a.setAttribute('href',h.slice(0,q+5)+encodeURIComponent(msg));
+ }catch(_){}
+},true);
+}catch(e){}})();
