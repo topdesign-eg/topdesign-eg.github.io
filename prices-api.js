@@ -5,7 +5,7 @@
    الضغط على أي سعر بيفتح خانة تعديل مكانه. */
 (function () {
   'use strict';
-  var API = window.TD_PRICES_API || '';
+  var API = window.TD_PRICES_API || 'https://topdesign-prices.muhammadalsadiqibrahim.workers.dev';
   window.TD_PRICES_API = API;
 
   var PAGES = {
@@ -280,7 +280,7 @@
         toast('تم حفظ السعر');
       } else {
         btn.disabled = false; btn.textContent = 'حفظ';
-        msg(box, res.s === 403 ? 'المفتاح مش مظبوط' : ('مقدرتش أحفظ (' + res.s + ')'));
+        msg(box, (res.s === 403 || res.s === 401) ? 'المفتاح مش مظبوط' : ('مقدرتش أحفظ (' + res.s + ')'));
       }
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'حفظ';
