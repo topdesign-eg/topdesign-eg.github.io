@@ -1053,7 +1053,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(go,1500);setTimeout(go,3500);
 }catch(e){}})();
 
-// __tdCodes v3: unique codes + direct image link + lead log
+// __tdCodes v4: unique codes + direct image link + lead log
 (function(){try{
 var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN']};
 var m=M[location.pathname];if(!m)return;
@@ -1081,7 +1081,7 @@ function run(){
    var isrc=imEl?(imEl.getAttribute('src')||''):'';
    var imgUrl='';
    if(isrc.indexOf('data:')===0)imgUrl='https://topdesign-eg.github.io/'+code+'.webp';
-   else if(isrc.indexOf('http')===0)imgUrl=isrc;
+   else if(isrc.indexOf('http')===0&&imEl&&imEl.naturalWidth>0)imgUrl=isrc;
    var msg='عايز تصميم زي: '+nm+'\nكود التصميم: '+code+(imgUrl?'\nصورة التصميم: '+imgUrl:'')+'\nالمقاسات: على المقاس اللي يتحدد بعد المعاينة\nلينك التصميم: '+url;
    var a=c.querySelector('a.wa');
    if(!a){a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';
