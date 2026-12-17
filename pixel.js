@@ -1260,14 +1260,26 @@ function one(a){
     if(a.getAttribute('href')!==h)a.setAttribute('href',h);
   }catch(e){}
 }
+function ensureCodes(){
+  try{
+    var MAP={'/bath.html':'BH','/tv-units.html':'TV','/kitchens.html':'KT','/dressing.html':'DR','/bedrooms.html':'BR','/living.html':'LV','/dining.html':'DN','/desks.html':'DK','/kids.html':'KD','/corners.html':'CN','/wardrobes.html':'WR','/library.html':'LB','/entry.html':'EN'};
+    var pre=MAP[location.pathname];if(!pre)return;
+    var gal=document.getElementById('gal');if(!gal)return;
+    var cards=gal.querySelectorAll('.kcard');
+    for(var i=0;i<cards.length;i++){
+      if(!cards[i].getAttribute('data-code')){cards[i].setAttribute('data-code',pre+'-'+(i+1<10?'0':'')+(i+1));}
+    }
+  }catch(e){}
+}
 function run(){
   try{
+    ensureCodes();
     var as=document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
     for(var i=0;i<as.length;i++)one(as[i]);
   }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-[300,900,1800,3200,5000,8000,12000].forEach(function(t){setTimeout(run,t);});
+[200,600,1200,2000,3000,4500,6000,8000,10000,13000,16000].forEach(function(t){setTimeout(run,t);});
 try{
   var mo=new MutationObserver(function(){run();});
   mo.observe(document.documentElement,{childList:true,subtree:true});
