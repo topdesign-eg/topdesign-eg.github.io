@@ -1506,3 +1506,19 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  function boot(){run();setTimeout(run,1200);setTimeout(run,2800);setTimeout(run,4500);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }catch(e){}})();
+
+/* v66: keep the category strip right below the hero banner, whatever builds it */
+(function(){
+ function tdfixCat(){
+  var w=document.querySelector('.tdcats');
+  var h=document.querySelector('.slider')||document.querySelector('.slides');
+  if(!w||!h)return;
+  if(h.tagName!=='SECTION'&&h.closest){var s=h.closest('section');if(s)h=s;}
+  if(!h.parentNode)return;
+  if(w!==h.nextSibling&&(w.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING)){h.parentNode.insertBefore(w,h.nextSibling);}
+ }
+ var n=0,iv=setInterval(function(){tdfixCat();if(++n>40)clearInterval(iv);},250);
+ document.addEventListener('DOMContentLoaded',tdfixCat);
+ window.addEventListener('load',tdfixCat);
+ window.addEventListener('resize',tdfixCat);
+})();
