@@ -1205,35 +1205,36 @@ var s=document.createElement('script');
 s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json&sheet=prices&t='+Date.now();
 document.head.appendChild(s);
 }catch(e){}})();
-
-/* __tdWaShare v1: كل زرار واتساب في أي كارت بياخد العنوان + الكود + لينك صورة يفتح */
+/* __tdWaShare v2: كل زرار واتساب في أي كارت بياخد العنوان + الكود + لينك صورة يفتح */
 (function(){try{
 var TEL='201017265996';
 var ORIGIN=location.origin;
-function norm(s){return String(s||'').replace(/\s+/g,' ').trim();}
+var FMT=/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0]/g;
+function norm(s){return String(s||'').replace(FMT,' ').replace(/\s+/g,' ').trim();}
 function cardOf(a){
   var el=a,i,box=null;
   for(i=0;i<10&&el;i++){
     el=el.parentElement;
     if(!el)break;
-    if(el.querySelector&&el.querySelector('img')&&norm(el.innerText).length>6){box=el;break;}
+    if(el.querySelector&&el.querySelector('img')&&norm(el.innerText).length>4){box=el;break;}
   }
   return box;
 }
 function codeOf(card){
-  var c=card.getAttribute&&card.getAttribute('data-code');if(c)return c;
+  var c=card.getAttribute&&card.getAttribute('data-code');if(c)return norm(c);
+  var m=norm(card.textContent).match(/كود\s*([A-Za-z]{2,4}\s*-\s*\d{1,5})/);
+  if(m)return m[1].replace(/\s+/g,'');
+  m=norm(card.textContent).match(/([A-Za-z]{2,4}-\d{1,5})/);
+  if(m)return m[1];
   var id=card.getAttribute&&(card.getAttribute('data-id')||card.getAttribute('data-idc'));
   if(id)return /^[A-Za-z]{2,4}-/.test(id)?id:('TD-'+id);
-  var m=norm(card.textContent).match(/كود\s*([A-Za-z]{2,4}-\d{1,5})/);if(m)return m[1];
-  var im=card.querySelector('img');
-  if(im){var dc=im.getAttribute('data-code');if(dc)return dc;}
   return '';
 }
 function titleOf(card,code){
-  var sels=['.tdn','.t b','b','h3','.nm'];
-  for(var i=0;i<sels.length;i++){var e=card.querySelector(sels[i]);if(e){var t=norm(e.textContent);if(t&&t.length>2)return t;}}
+  var sels=['.t b','.tdn','h3','b','.nm','.name'];
+  for(var i=0;i<sels.length;i++){var e=card.querySelector(sels[i]);if(e){var t=norm(e.textContent);if(t&&t.length>2&&t!=='شغل منفذ'&&t!=='تصميم توضيحي'&&t!==code)return t;}}
   var im=card.querySelector('img');
-  if(im){var a=norm(im.getAttribute('alt')||im.getAttribute('data-nm')||'');if(a&&a.length>2&&a.indexOf('تصميم')!==0)return a;}
+  if(im){var a=norm(im.getAttribute('alt')||im.getAttribute('data-nm')||'');if(a&&a.length>2&&a!=='تصميم توضيحي')return a;}
   return code;
 }
 function imgLink(card,code){
@@ -1241,8 +1242,6 @@ function imgLink(card,code){
   var src=im?(im.getAttribute('src')||im.getAttribute('data-src')||''):'';
   if(/^https?:\/\//.test(src))return src;
   if(code)return ORIGIN+'/pic.html?c='+encodeURIComponent(code);
-  var k=im&&im.getAttribute('data-k');
-  if(k)return ORIGIN+'/pic.html?k='+encodeURIComponent(k);
   return '';
 }
 function one(a){
