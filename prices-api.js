@@ -316,7 +316,11 @@
       if (!key || !IMGS[norm(key)]) continue;
       var cur = im.getAttribute('src') || '';
       if (cur.indexOf('/img/') > -1) continue;
-      setImg(c, imgUrl(key, Math.floor(Date.now() / 3600000)));
+      (function (el, u) {
+        var probe = new Image();
+        probe.onload = function () { setImg(el, probe.src); };
+        probe.src = u;
+      })(c, imgUrl(key, Math.floor(Date.now() / 3600000)));
     }
   }
   function shrink(file, cb) {
