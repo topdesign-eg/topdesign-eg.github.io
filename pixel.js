@@ -1204,9 +1204,9 @@ window.google.visualization.Query={setResponse:function(res){
 var s=document.createElement('script');
 s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json&sheet=prices&t='+Date.now();
 document.head.appendChild(s);
-}catch(e){}})();;;
-/* __tdWaShare v4: كل زرار واتساب في أي كارت بياخد العنوان + الكود + لينك صورة يفتح */
-;(function(){try{window.__tdWaShareLoaded=4;
+}catch(e){}})();;;;
+/* __tdWaShare v5: كل زرار واتساب في أي كارت بياخد العنوان + الكود + لينك صورة يفتح */
+;(function(){try{window.__tdWaShareLoaded=5;
 var TEL='201017265996';
 var ORIGIN=location.origin;
 var FMT=/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0]/g;
@@ -1241,7 +1241,11 @@ function imgLink(card,code){
   var im=card.querySelector('img');
   var src=im?(im.getAttribute('src')||im.getAttribute('data-src')||''):'';
   if(/^https?:\/\//.test(src))return src;
-  if(code)return ORIGIN+'/pic.html?c='+encodeURIComponent(code);
+  if(src&&src.indexOf('data:')!==0&&src.length>3){
+    try{var u=new URL(src,location.href);if(/^https?:/.test(u.protocol))return u.href;}catch(e){}
+  }
+  if(code&&window.TD_PIC&&window.TD_PIC[code])return ORIGIN+'/pic.html?c='+encodeURIComponent(code);
+  if(code)return ORIGIN+location.pathname+'#'+encodeURIComponent(code);
   return '';
 }
 function one(a){
