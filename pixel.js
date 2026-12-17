@@ -934,7 +934,7 @@ frag.appendChild(c);
 }
 gal.appendChild(frag);
 }catch(e){}};
-var ld=function(){try{var s=document.createElement('script');s.src='gal-data.js?v=20261217-1';s.onload=function(){setTimeout(run,60)};document.head.appendChild(s);}catch(e){}};
+var ld=function(){try{var s=document.createElement('script');s.src='gal-data.js?v=20261217-2';s.onload=function(){setTimeout(run,60)};document.head.appendChild(s);}catch(e){}};
 if(window.TD_GAL)run();else ld();
 setTimeout(run,1800);
 }catch(e){}})();
