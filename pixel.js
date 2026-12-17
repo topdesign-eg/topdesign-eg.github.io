@@ -1419,3 +1419,28 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  function boot(){run();setTimeout(run,1200);setTimeout(run,3000);window.addEventListener('storage',run);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }catch(e){}})();
+
+/* __tdDedupe v1: remove gallery cards that repeat an image already shown (same file or same data URL) */
+(function(){try{
+ if(window.__tdDedupe)return; window.__tdDedupe=1;
+ function keyOf(card){
+  var im=card.querySelector('img'); if(!im)return '';
+  var src=im.getAttribute('src')||im.getAttribute('data-src')||'';
+  if(!src)return '';
+  if(src.indexOf('data:')===0)return 'd:'+src.slice(0,160);
+  var f=src.split('?')[0].split('#')[0].split('/').pop();
+  return f?('f:'+f):('u:'+src);
+ }
+ function run(){
+  var gal=document.getElementById('gal'); if(!gal)return 0;
+  var cards=gal.querySelectorAll('.kcard'); var seen={},removed=0;
+  for(var i=0;i<cards.length;i++){
+   var k=keyOf(cards[i]); if(!k)continue;
+   if(seen[k]){ cards[i].parentNode.removeChild(cards[i]); removed++; }
+   else seen[k]=1;
+  }
+  return removed;
+ }
+ function boot(){run();setTimeout(run,700);setTimeout(run,1800);setTimeout(run,3500);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+}catch(e){}})();
