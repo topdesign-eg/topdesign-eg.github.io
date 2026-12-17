@@ -19,6 +19,7 @@
   var LKEY = 'td_price_key';
   var EKEY = 'td_edit_on';
   var OV = {};
+  var IMGS = {};
   var KEY = '';
 
   function norm(k) { return String(k == null ? '' : k).trim().toUpperCase(); }
@@ -135,6 +136,7 @@
       applyOne(els[i]);
     }
     patchPdp();
+    applyImages();
   }
   /* كارت المنتج بيفتح شيت التفاصيل بسعره من الجدول القديم — نصلّحه للسعر الجديد */
   function patchPdp() {
@@ -176,8 +178,17 @@
         v = String(v).trim();
         if (v) o[norm(k)] = v;
       }
+      /* لو لسه التعديل مش واصل من السيرفر، بنعرض اللي المستخدم حفظه دلوقتي */
+      try {
+        var loc = JSON.parse(localStorage.getItem('td_pw') || '{}'), now = Date.now();
+        for (var q2 in loc) {
+          if (loc[q2] && loc[q2].at && now - loc[q2].at < 300000 && !o[q2]) o[q2] = loc[q2].v;
+        }
+      } catch (e) {}
       OV = o;
+      if (j.imgs && j.imgs.length) { for (var q = 0; q < j.imgs.length; q++) IMGS[norm(j.imgs[q])] = 1; }
       apply();
+      applyImages();
     }).catch(function () { clearTimeout(to); });
   }
 
@@ -205,6 +216,7 @@
       '.tdpe-a button{flex:1;border:0;border-radius:9px;padding:8px 6px;font:800 12.5px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;cursor:pointer}' +
       '.tdpe-s{background:#1c7a44;color:#fff}.tdpe-c{background:#efe4d0;color:#4a3f34}' +
       '.tdpe-m{font-size:11px;color:#8a2b2b;font-weight:700;margin-top:4px;min-height:0}' +
+      '.tdpe-img{width:100%;margin-top:6px;background:#f0e6d2;color:#4a3f34;border:0;border-radius:9px;padding:9px 6px;font:800 12.5px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;cursor:pointer}' +
       '#tdpeToast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:86%;z-index:2147483001;' +
       'background:#1c7a44;color:#fff;padding:10px 16px;border-radius:12px;font:800 13px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;' +
       'box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}' +
@@ -267,17 +279,103 @@
       '<div class="tdpe-h">' + (code ? 'كود ' + esc(code) : 'سعر الكارت') + '</div>' +
       '<input class="tdpe-i" type="text" value="' + esc(cur) + '" placeholder="مثال: 71,000" autocomplete="off">' +
       '<div class="tdpe-a"><button type="button" class="tdpe-s">حفظ</button><button type="button" class="tdpe-c">إلغاء</button></div>' +
+      '<button type="button" class="tdpe-img">تغيير صورة الكارت</button>' +
       '<div class="tdpe-m"></div>';
     if (p.parentNode) p.parentNode.insertBefore(box, p); else card.appendChild(box);
     openBox = { p: p, box: box, hid: hid };
     var inp = box.querySelector('.tdpe-i');
     try { inp.focus(); inp.setSelectionRange(0, inp.value.length); } catch (e) {}
     box.querySelector('.tdpe-c').addEventListener('click', function (e) { e.stopPropagation(); closeEditor(); });
+    box.querySelector('.tdpe-img').addEventListener('click', function (e) { e.stopPropagation(); pickImage(card, box); });
     box.querySelector('.tdpe-s').addEventListener('click', function (e) { e.stopPropagation(); save(card, box); });
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); save(card, box); }
       if (e.key === 'Escape') closeEditor();
     });
+  }
+  /* ---------- صورة الكارت ---------- */
+  function imgUrl(key, bust) { return base() + '/img/' + encodeURIComponent(key) + (bust ? '?t=' + bust : ''); }
+  function origSrc(c) {
+    var im = c.querySelector('img');
+    if (!im) return '';
+    return im.getAttribute('data-orig') || im.getAttribute('src') || '';
+  }
+  function setImg(c, url) {
+    var im = c.querySelector('img');
+    if (!im) return;
+    if (!im.getAttribute('data-orig')) im.setAttribute('data-orig', im.getAttribute('src') || '');
+    im.setAttribute('src', url);
+  }
+  function applyImages() {
+    if (!API) return;
+    var els = document.querySelectorAll('.card, figure.kcard');
+    for (var i = 0; i < els.length; i++) {
+      var c = els[i], im = c.querySelector('img');
+      if (!im) continue;
+      var key = keyOf(c);
+      if (!key || !IMGS[norm(key)]) continue;
+      var cur = im.getAttribute('src') || '';
+      if (cur.indexOf('/img/') > -1) continue;
+      setImg(c, imgUrl(key, Math.floor(Date.now() / 3600000)));
+    }
+  }
+  function shrink(file, cb) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, max = 1200;
+      if (w > max || h > max) { var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+      var cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      var d = cv.toDataURL('image/webp', 0.85);
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      cb(d);
+    };
+    img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} cb(null); };
+    img.src = url;
+  }
+  function pickImage(card, box) {
+    var key = keyOf(card);
+    if (!key) { msg(box, 'مفيش مفتاح للكارت ده'); return; }
+    if (!API) { msg(box, 'خدمة الأسعار مش مربوطة'); return; }
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(inp);
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0];
+      if (f) msg(box, 'بيجهز الصورة…');
+      if (!f) return;
+      shrink(f, function (d) {
+        if (!d) { msg(box, 'مقدرتش أقرا الصورة'); return; }
+        if (d.length > 1400000) { msg(box, 'الصورة كبيرة — جرّب صورة تانية'); return; }
+        sendImg(card, box, key, d);
+      });
+    });
+    inp.click();
+  }
+  function sendImg(card, box, key, dataUrl) {
+    KEY = KEY || read(LKEY);
+    msg(box, 'بيرفع الصورة…');
+    fetch(base() + '/img/' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Key': KEY },
+      body: JSON.stringify({ dataUrl: dataUrl })
+    }).then(function (r) {
+      return r.text().then(function (t) { var j = {}; try { j = JSON.parse(t); } catch (e) {} return { s: r.status, j: j }; });
+    }).then(function (res) {
+      if (res.s >= 200 && res.s < 300 && res.j && res.j.ok) {
+        IMGS[norm(key)] = 1;
+        setImg(card, imgUrl(key, Date.now()));
+        msg(box, 'اتغيرت الصورة');
+        toast('تم تغيير الصورة');
+      } else if (res.s === 404) {
+        msg(box, 'خدمة الصور لسه مش جاهزة');
+      } else {
+        msg(box, (res.s === 403 || res.s === 401) ? 'المفتاح مش مظبوط' : ('مقدرتش أرفع (' + res.s + ')'));
+      }
+    }).catch(function () { msg(box, 'مفيش نت — جرّب تاني'); });
   }
   function msg(box, t) { var m = box.querySelector('.tdpe-m'); if (m) m.textContent = t || ''; }
   function save(card, box) {
@@ -303,6 +401,11 @@
     }).then(function (res) {
       if (res.s >= 200 && res.s < 300 && res.j && res.j.ok) {
         OV[norm(key)] = v;
+        try {
+          var loc = JSON.parse(localStorage.getItem('td_pw') || '{}');
+          loc[norm(key)] = { v: v, at: Date.now() };
+          localStorage.setItem('td_pw', JSON.stringify(loc));
+        } catch (e) {}
         closeEditor();
         apply();
         toast('تم حفظ السعر');
