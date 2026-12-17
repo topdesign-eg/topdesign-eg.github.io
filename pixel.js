@@ -1271,15 +1271,32 @@ function ensureCodes(){
     }
   }catch(e){}
 }
+function ensureButtons(){
+  try{
+    var gal=document.getElementById('gal');if(!gal)return;
+    var cards=gal.querySelectorAll('.kcard');
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      if(c.querySelector('a[href*="wa.me"],a[href*="api.whatsapp.com"]'))continue;
+      var a=document.createElement('a');
+      a.className='wbtn';a.target='_blank';a.rel='noopener';
+      a.setAttribute('href','https://wa.me/'+TEL);
+      a.textContent='اطلب تفاصيل';
+      a.style.cssText='display:inline-block;margin:8px 6px 0;padding:8px 14px;border-radius:10px;background:#25d366;color:#08331a;font-weight:800;font-size:13px;text-decoration:none';
+      c.appendChild(a);
+    }
+  }catch(e){}
+}
 function run(){
   try{
     ensureCodes();
+    ensureButtons();
     var as=document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
     for(var i=0;i<as.length;i++)one(as[i]);
   }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-[200,600,1200,2000,3000,4500,6000,8000,10000,13000,16000].forEach(function(t){setTimeout(run,t);});
+[200,600,1200,2000,3000,4500,6000,8000,10000,13000,16000,20000].forEach(function(t){setTimeout(run,t);});
 try{
   var mo=new MutationObserver(function(){run();});
   mo.observe(document.documentElement,{childList:true,subtree:true});
