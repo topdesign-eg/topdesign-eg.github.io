@@ -122,6 +122,7 @@ textarea.v-i{min-height:88px;resize:vertical}
     var url='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
     var w=null;
     try{w=window.open(url,'_blank');}catch(err){}
+    setBad('name',false);setBad('phone',false);
     if(!w){location.href=url;return;}
     ok.className='v-ok on';
   });
