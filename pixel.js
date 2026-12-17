@@ -1209,7 +1209,7 @@ document.head.appendChild(s);
 ;(function(){try{window.__tdWaShareLoaded=5;
 var TEL='201017265996';
 var ORIGIN=location.origin;
-try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js?v=3';document.head.appendChild(sh);}}catch(e){}
+try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js?v=4';document.head.appendChild(sh);}}catch(e){}
 var FMT=/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0]/g;
 function norm(s){return String(s||'').replace(FMT,' ').replace(/\s+/g,' ').trim();}
 function cardOf(a){
@@ -1247,7 +1247,7 @@ function imgLink(card,code){
   }
   if(code&&window.TD_SHARE&&window.TD_SHARE[code])return ORIGIN+'/'+window.TD_SHARE[code];
   if(code&&window.TD_PIC&&window.TD_PIC[code])return ORIGIN+'/pic.html?c='+encodeURIComponent(code);
-  if(code)return ORIGIN+location.pathname+'#'+encodeURIComponent(code);
+  return '';
   return '';
 }
 function one(a){
@@ -1257,6 +1257,7 @@ function one(a){
     var link=imgLink(card,code);
     var title=titleOf(card,code);
     var txt='عايز تفاصيل عن: '+title+'\nكود '+code+(link?('\n'+link):'');
+    if(!link){var a2=card.querySelector('img');if(a2){var s3=a2.getAttribute('src')||'';if(/^https?:\/\//.test(s3)){txt='عايز تفاصيل عن: '+title+'\nكود '+code+'\n'+s3;}}}
     var h='https://wa.me/'+TEL+'?text='+encodeURIComponent(txt);
     if(a.getAttribute('href')!==h)a.setAttribute('href',h);
   }catch(e){}
