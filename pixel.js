@@ -1422,7 +1422,7 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
    var a=document.createElement('a');
    a.className='hdchip'; a.href='https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+(NM[nameOf[src]]||'تصميم توب ديزاين')+' (كود '+code+')\n'+link);
    a.target='_blank'; a.rel='noopener'; a.textContent='كود '+code;
-   a.style.cssText='display:block;margin-top:2px;background:rgba(20,16,12,.85);color:#fff;font:700 9px/1.4 system-ui,-apple-system,sans-serif;padding:2px 6px;border-radius:999px;text-decoration:none;white-space:nowrap';
+   a.style.cssText='position:absolute;top:-3px;left:50%;transform:translateX(-50%);z-index:9;background:rgba(20,16,12,.85);color:#fff;font:700 8.5px/1.3 system-ui,-apple-system,sans-serif;padding:2px 5px;border-radius:999px;text-decoration:none;white-space:nowrap';
    a.addEventListener('click',function(e){e.stopPropagation();});
    wrap.appendChild(a);
   }
