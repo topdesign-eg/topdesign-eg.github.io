@@ -121,8 +121,12 @@
     /* بعض الكروت فيها بلوك سعر مكرر — نشيل الزيادة عشان السعر ما يظهرش مرتين */
     if (ps.length > 1) {
       var first = ps[0];
+      var fl = first.querySelector('.pl');
+      var ft = fl ? fl.textContent.trim() : '';
       for (var j = ps.length - 1; j > 0; j--) {
-        if (ps[j].innerHTML === first.innerHTML && ps[j].parentNode) ps[j].parentNode.removeChild(ps[j]);
+        var l2 = ps[j].querySelector('.pl');
+        var t2 = l2 ? l2.textContent.trim() : '';
+        if (t2 === ft && ps[j].parentNode) ps[j].parentNode.removeChild(ps[j]);
       }
     }
   }
