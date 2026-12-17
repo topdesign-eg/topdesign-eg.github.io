@@ -1566,7 +1566,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    var cat='';
    if(hit){var ce=hit.querySelector('.c');if(ce){var ct=(ce.textContent||'').split('·')[0].trim();if(ct&&ct.indexOf('كود')<0)cat=ct;}}
    if(!cat){var ds=d.querySelector('.ds');if(ds){var m=(ds.textContent||'').split('القسم:');if(m[1])cat=m[1].split(' ').slice(0,2).join(' ').replace(/[.،]/g,'').trim();}}
-   meta.textContent=(cat?cat:'')+(ok?(cat?' · ':'')+'كود '+code:'');
+   meta.textContent=cat?cat:'القسم';
    meta.style.display=meta.textContent?'block':'none';}}
  document.addEventListener('click',function(){setTimeout(paint,150);setTimeout(paint,450);},true);
  setInterval(paint,800);setTimeout(paint,1200);
