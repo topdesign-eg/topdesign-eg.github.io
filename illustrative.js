@@ -205,7 +205,7 @@ function fill(){
 function card(it){
   var href="https://wa.me/201017265996?text="+encodeURIComponent("عايز تصميم زي: "+it.t+" (كود "+it.code+")");
   var src=(window.TD_IMG&&window.TD_IMG[it.k])||"";
-  return '<article class="card" data-k="'+it.k+'"><div class="ph"><span class="tag gold">تصميم توضيحي</span><img loading="lazy" decoding="async" alt="'+esc(it.t)+' — تصميم توضيحي من توب ديزاين" data-k="'+it.k+'"'+(src?' src="'+src+'"':'')+'></div><div class="t"><b>'+esc(it.t)+'</b><span class="c">تصميم توضيحي · كود '+it.code+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+href+'">اطلب تصميمه</a></div></article>';
+  return '<article class="card" data-k="'+it.k+'"><div class="ph"><span class="tag gold">تصميم توضيحي</span><img loading="lazy" decoding="async" alt="'+esc(it.t)+' — تصميم توضيحي من توب ديزاين" data-k="'+it.k+'"'+(src?' src="'+src+'"':'')+'></div><div class="t"><b>'+esc(it.t)+'</b><span class="c">تصميم توضيحي · كود '+it.code+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+href+'">اطلب تفاصيل</a></div></article>';
 }
 function chips(){
   var c=$("ilchips"); if(!c) return;
