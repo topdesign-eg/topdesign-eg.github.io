@@ -1557,7 +1557,8 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var chip=d.querySelector('.tdpdp-code');
   if(!chip){chip=document.createElement('div');chip.className='tdpdp-code';
    if(h2&&h2.parentNode)h2.parentNode.insertBefore(chip,h2.nextSibling);else{var pi=d.querySelector('.pi');if(pi)pi.appendChild(chip);}}
-  chip.textContent=code?('كود '+code):'';chip.style.display=code?'inline-block':'none';}
+  var ok=/^[A-Za-z]{1,4}[-\s]?\d{1,4}$/.test(code);
+  chip.textContent=ok?('كود '+code):'';chip.style.display=ok?'inline-block':'none';}
  document.addEventListener('click',function(){setTimeout(paint,150);setTimeout(paint,450);},true);
  setInterval(paint,800);setTimeout(paint,1200);
 })();
