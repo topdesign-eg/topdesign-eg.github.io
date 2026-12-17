@@ -1447,3 +1447,23 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  function boot(){run();setTimeout(run,700);setTimeout(run,1800);setTimeout(run,3500);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }catch(e){}})();
+
+/* __tdHostImages v1: when a card's WhatsApp link is a hosted file, show that same file in the card */
+(function(){try{
+ if(window.__tdHostImages)return; window.__tdHostImages=1;
+ var ORIGIN='https://topdesign-eg.github.io';
+ function run(){
+  var cards=document.querySelectorAll('#gal .kcard');
+  for(var i=0;i<cards.length;i++){
+   var a=cards[i].querySelector('a[href*="wa.me"]'); if(!a)continue;
+   var t=''; try{t=decodeURIComponent(a.getAttribute('href').split('text=')[1]||'');}catch(e){continue;}
+   var lines=t.split('\n'); var link=lines[2]||'';
+   if(link.indexOf(ORIGIN+'/')!==0)continue;
+   var im=cards[i].querySelector('img'); if(!im)continue;
+   if(im.getAttribute('src')===link)continue;
+   im.setAttribute('src',link);
+  }
+ }
+ function boot(){run();setTimeout(run,1200);setTimeout(run,2500);setTimeout(run,4500);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+}catch(e){}})();
