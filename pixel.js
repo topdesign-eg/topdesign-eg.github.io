@@ -1240,7 +1240,7 @@ function titleOf(card,code){
 }
 function imgLink(card,code){
   var im=card.querySelector('img');
-  var src=im?(im.getAttribute('src')||im.getAttribute('data-src')||''):'';
+  var src=im?(im.getAttribute('src')||im.getAttribute('data-src')||''):''; if(code&&window.TD_SHARE&&window.TD_SHARE[code])return ORIGIN+'/'+window.TD_SHARE[code];
   if(/^https?:\/\//.test(src))return src;
   if(src&&src.indexOf('data:')!==0&&src.length>3){
     try{var u=new URL(src,location.href);if(/^https?:/.test(u.protocol))return u.href;}catch(e){}
