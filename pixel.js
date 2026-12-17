@@ -1398,7 +1398,7 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  setTimeout(apply,1500);setTimeout(apply,4000);
 }catch(e){}})();
 
-/* __tdCoverCodes v3: wrap each category tile in a flex-preserving holder and overlay its HD code chip */
+/* __tdCoverCodes v4: HD code chip on each visible category circle (.tdcats) */
 (function(){try{
  if(window.__tdCoverCodes)return; window.__tdCoverCodes=1;
  var C=window.TD_COVERS||{}, ck=Object.keys(C); if(!ck.length)return;
@@ -1407,7 +1407,8 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  var NM={kitchen:'مطابخ',dressing:'دريسنج روم',bedroom:'غرف نوم',living:'ريسبشن',dining:'سفرة',corner:'أركان',tv:'وحدات تليفزيون',wardrobe:'دولاب',desk:'مكاتب',tables:'طرابيزات',kids:'غرف أطفال',library:'مكتبات',entry:'مداخل',bath:'حمامات'};
  function linkFor(c){var f=(window.TD_SHARE||{})[c]||'';return f?('https://topdesign-eg.github.io/'+f):'';}
  function run(){
-  var tiles=document.querySelectorAll('#catRow .catc');
+  var row=document.querySelector('.tdcats'); if(!row)return;
+  var tiles=row.querySelectorAll('button');
   for(var j=0;j<tiles.length;j++){
    var t=tiles[j]; if(t.getAttribute('data-hdw'))continue;
    var img=t.querySelector('img'); if(!img)continue;
@@ -1416,12 +1417,12 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
    t.setAttribute('data-hdw',code);
    var wrap=document.createElement('div');
    wrap.className='tdcw';
-   wrap.style.cssText='position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center';
+   wrap.style.cssText='position:relative;display:inline-flex;flex-direction:column;align-items:center;flex:0 0 auto';
    t.parentNode.insertBefore(wrap,t); wrap.appendChild(t);
    var a=document.createElement('a');
    a.className='hdchip'; a.href='https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+(NM[nameOf[src]]||'تصميم توب ديزاين')+' (كود '+code+')\n'+link);
    a.target='_blank'; a.rel='noopener'; a.textContent='كود '+code;
-   a.style.cssText='position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);z-index:9;background:rgba(20,16,12,.85);color:#fff;font:700 9px/1 system-ui,-apple-system,sans-serif;padding:3px 6px;border-radius:999px;text-decoration:none;white-space:nowrap';
+   a.style.cssText='display:block;margin-top:2px;background:rgba(20,16,12,.85);color:#fff;font:700 9px/1.4 system-ui,-apple-system,sans-serif;padding:2px 6px;border-radius:999px;text-decoration:none;white-space:nowrap';
    a.addEventListener('click',function(e){e.stopPropagation();});
    wrap.appendChild(a);
   }
