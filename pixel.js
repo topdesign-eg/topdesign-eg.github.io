@@ -1209,7 +1209,7 @@ document.head.appendChild(s);
 ;(function(){try{window.__tdWaShareLoaded=5;
 var TEL='201017265996';
 var ORIGIN=location.origin;
-try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js?v=7';document.head.appendChild(sh);}}catch(e){}
+try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js?v=8';document.head.appendChild(sh);}}catch(e){}
 var FMT=/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0]/g;
 function norm(s){return String(s||'').replace(FMT,' ').replace(/\s+/g,' ').trim();}
 function cardOf(a){
@@ -1263,7 +1263,20 @@ function one(a){
 function ensureCodes(){
   try{
     var MAP={'/bath.html':'BH','/tv-units.html':'TV','/kitchens.html':'KT','/dressing.html':'DR','/bedrooms.html':'BR','/living.html':'LV','/dining.html':'DN','/desks.html':'DK','/kids.html':'KD','/corners.html':'CN','/wardrobes.html':'WR','/library.html':'LB','/entry.html':'EN'};
-    var pre=MAP[location.pathname];if(!pre)return;
+    var pre=MAP[location.pathname];
+    if(!pre){
+      var ig=document.getElementById('illusGrid');
+      if(ig){
+        var cs=ig.querySelectorAll('.card');
+        for(var q=0;q<cs.length;q++){
+          if(cs[q].getAttribute('data-code'))continue;
+          var kk=cs[q].getAttribute('data-k')||'';
+          var mm=kk.match(/^il-(\d+)$/);
+          if(mm){var num=parseInt(mm[1],10);cs[q].setAttribute('data-code','IL-'+(num<10?'0':'')+num);}
+        }
+      }
+      return;
+    }
     var gal=document.getElementById('gal');if(!gal)return;
     var cards=gal.querySelectorAll('.kcard');
     for(var i=0;i<cards.length;i++){
