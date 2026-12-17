@@ -1204,9 +1204,9 @@ window.google.visualization.Query={setResponse:function(res){
 var s=document.createElement('script');
 s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json&sheet=prices&t='+Date.now();
 document.head.appendChild(s);
-}catch(e){}})();;
-/* __tdWaShare v3: كل زرار واتساب في أي كارت بياخد العنوان + الكود + لينك صورة يفتح */
-;(function(){try{window.__tdWaShareLoaded=3;
+}catch(e){}})();;;
+/* __tdWaShare v4: كل زرار واتساب في أي كارت بياخد العنوان + الكود + لينك صورة يفتح */
+;(function(){try{window.__tdWaShareLoaded=4;
 var TEL='201017265996';
 var ORIGIN=location.origin;
 var FMT=/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0]/g;
@@ -1275,4 +1275,4 @@ document.addEventListener('click',function(ev){
   if(h.indexOf('wa.me')<0&&h.indexOf('api.whatsapp.com')<0)return;
   one(t);
 },true);
-})();
+}catch(e){}})();
