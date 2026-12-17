@@ -1526,5 +1526,18 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
 /* v70: mobile hero sizing, injected as its own stylesheet so it always wins */
 (function(){try{var s=document.createElement('style');s.id='td-mobile-hero';s.textContent="@media(max-width:430px){.slider{min-height:0!important}.slide.gslide{height:396px!important}.slide .slide-vis{width:148px!important;min-height:0!important}.slide .slide-in{padding:14px 14px 18px!important;gap:10px!important}.tdcats{padding-top:10px!important;padding-bottom:10px!important;border-bottom:0!important;border-top:1px solid #eadfca}}/* square card images everywhere */.ph,#realwork .card .ph,.grid .card .ph{height:auto!important;aspect-ratio:1/1!important;overflow:hidden!important}.ph img,#realwork .card .ph img,.grid .card .ph img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}.kcard{aspect-ratio:auto!important}.kcard>img,.kcard img{aspect-ratio:1/1!important;height:auto!important;width:100%!important;object-fit:cover!important}/* smaller floating buttons on phones */@media(max-width:600px){.wafloat{width:46px!important;height:46px!important;left:10px!important;bottom:74px!important}.callfloat{width:46px!important;height:46px!important;left:64px!important;bottom:74px!important}}";document.head.appendChild(s);}catch(e){}})();
 
-/* v73: floating contact buttons step out of the way while the visitor scrolls */
-(function(){var t=null,last=window.scrollY||0;function els(){return [].slice.call(document.querySelectorAll('.wafloat,.callfloat'));}function hide(){els().forEach(function(e){e.style.transition='transform .18s,opacity .18s';e.style.transform='translateY(84px)';e.style.opacity='0';});}function show(){els().forEach(function(e){e.style.transform='';e.style.opacity='';});}window.addEventListener('scroll',function(){var y=window.scrollY||0;if(Math.abs(y-last)>10){hide();clearTimeout(t);t=setTimeout(show,420);}last=y;},{passive:true});})();
+/* v77: floating contact buttons fade out whenever they would cover a real button */
+(function(){var raf=null;
+function fabs(){return [].slice.call(document.querySelectorAll('.wafloat,.callfloat'));}
+function targets(){return [].slice.call(document.querySelectorAll('.tdact a,.tdact button,.wbtn,.btn,a.btn,button'));}
+function check(){raf=null;var fs=fabs();if(!fs.length)return;var ts=targets();var hide=false;
+ for(var i=0;i<fs.length&&!hide;i++){var f=fs[i].getBoundingClientRect();
+  for(var j=0;j<ts.length;j++){var t=ts[j].getBoundingClientRect();
+   if(t.width<12||t.height<12||t.bottom<0||t.top>innerHeight)continue;
+   var ox=Math.min(t.right,f.right)-Math.max(t.left,f.left),oy=Math.min(t.bottom,f.bottom)-Math.max(t.top,f.top);
+   if(ox>2&&oy>2){hide=true;break;}}}
+ fs.forEach(function(e){e.style.transition='opacity .15s';e.style.opacity=hide?'0':'';e.style.pointerEvents=hide?'none':'';});}
+function kick(){if(!raf)raf=requestAnimationFrame(check);}
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
+})();
