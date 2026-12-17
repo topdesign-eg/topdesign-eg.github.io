@@ -1205,3 +1205,75 @@ var s=document.createElement('script');
 s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json&sheet=prices&t='+Date.now();
 document.head.appendChild(s);
 }catch(e){}})();
+
+/* __tdWaShare v1: كل زرار واتساب في أي كارت بياخد العنوان + الكود + لينك صورة يفتح */
+(function(){try{
+var TEL='201017265996';
+var ORIGIN=location.origin;
+function norm(s){return String(s||'').replace(/\s+/g,' ').trim();}
+function cardOf(a){
+  var el=a,i,box=null;
+  for(i=0;i<10&&el;i++){
+    el=el.parentElement;
+    if(!el)break;
+    if(el.querySelector&&el.querySelector('img')&&norm(el.innerText).length>6){box=el;break;}
+  }
+  return box;
+}
+function codeOf(card){
+  var c=card.getAttribute&&card.getAttribute('data-code');if(c)return c;
+  var id=card.getAttribute&&(card.getAttribute('data-id')||card.getAttribute('data-idc'));
+  if(id)return /^[A-Za-z]{2,4}-/.test(id)?id:('TD-'+id);
+  var m=norm(card.textContent).match(/كود\s*([A-Za-z]{2,4}-\d{1,5})/);if(m)return m[1];
+  var im=card.querySelector('img');
+  if(im){var dc=im.getAttribute('data-code');if(dc)return dc;}
+  return '';
+}
+function titleOf(card,code){
+  var sels=['.tdn','.t b','b','h3','.nm'];
+  for(var i=0;i<sels.length;i++){var e=card.querySelector(sels[i]);if(e){var t=norm(e.textContent);if(t&&t.length>2)return t;}}
+  var im=card.querySelector('img');
+  if(im){var a=norm(im.getAttribute('alt')||im.getAttribute('data-nm')||'');if(a&&a.length>2&&a.indexOf('تصميم')!==0)return a;}
+  return code;
+}
+function imgLink(card,code){
+  var im=card.querySelector('img');
+  var src=im?(im.getAttribute('src')||im.getAttribute('data-src')||''):'';
+  if(/^https?:\/\//.test(src))return src;
+  if(code)return ORIGIN+'/pic.html?c='+encodeURIComponent(code);
+  var k=im&&im.getAttribute('data-k');
+  if(k)return ORIGIN+'/pic.html?k='+encodeURIComponent(k);
+  return '';
+}
+function one(a){
+  try{
+    var card=cardOf(a);if(!card)return;
+    var code=codeOf(card);if(!code)return;
+    var link=imgLink(card,code);
+    var title=titleOf(card,code);
+    var txt='عايز تفاصيل عن: '+title+'\nكود '+code+(link?('\n'+link):'');
+    var h='https://wa.me/'+TEL+'?text='+encodeURIComponent(txt);
+    if(a.getAttribute('href')!==h)a.setAttribute('href',h);
+  }catch(e){}
+}
+function run(){
+  try{
+    var as=document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
+    for(var i=0;i<as.length;i++)one(as[i]);
+  }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+[300,900,1800,3200,5000,8000,12000].forEach(function(t){setTimeout(run,t);});
+try{
+  var mo=new MutationObserver(function(){run();});
+  mo.observe(document.documentElement,{childList:true,subtree:true});
+  setTimeout(function(){try{mo.disconnect();}catch(e){}},15000);
+}catch(e){}
+document.addEventListener('click',function(ev){
+  var t=ev.target;while(t&&t!==document&&!(t.tagName==='A'))t=t.parentNode;
+  if(!t||t===document)return;
+  var h=t.getAttribute('href')||'';
+  if(h.indexOf('wa.me')<0&&h.indexOf('api.whatsapp.com')<0)return;
+  one(t);
+},true);
+})();

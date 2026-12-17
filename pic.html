@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صورة التصميم · توب ديزاين</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #2a2621;background:#1b1815}
+.top b{font-size:15px;font-weight:800;color:#e7c98d}
+.top a{color:#cfc4b0;text-decoration:none;font-size:13px;font-weight:700}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px}
+.stage img{max-width:100%;max-height:76vh;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.55);background:#221e1a}
+.info{padding:12px 16px 20px;text-align:center}
+.info h1{font-size:17px;line-height:1.5;margin:0 0 6px;font-weight:800}
+.code{display:inline-block;direction:ltr;font-weight:800;font-size:13px;letter-spacing:.4px;color:#bc9754;border:1px solid #3a332b;background:#201c18;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#08331a;font-weight:800;font-size:15px;text-decoration:none;border-radius:12px;padding:12px 20px}
+.msg{padding:0 18px 18px;text-align:center;font-size:13px;color:#a99f8e;line-height:1.7}
+.err{color:#f0b3a8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <b>توب ديزاين فيرنتشر</b>
+    <a href="/">الموقع</a>
+  </div>
+  <div class="stage"><img id="im" alt="" hidden></div>
+  <div class="info">
+    <h1 id="ti">جاري التحميل…</h1>
+    <div class="code" id="cd"></div>
+    <div><a class="cta" id="wa" href="https://wa.me/201017265996" target="_blank" rel="noopener">اطلب التصميم ده على واتساب</a></div>
+  </div>
+  <div class="msg" id="ms">الصورة من شغل توب ديزاين. التصنيع والتركيب على مقاس مكانك.</div>
+</div>
+<script src="/pics.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var code=q.get('c')||'', key=q.get('k')||'';
+  var im=document.getElementById('im'),ti=document.getElementById('ti'),cd=document.getElementById('cd'),ms=document.getElementById('ms'),wa=document.getElementById('wa');
+  var file='',title='';
+  if(code&&window.TD_PIC&&window.TD_PIC[code]){file=window.TD_PIC[code][0];key=window.TD_PIC[code][1];}
+  if(!file&&key&&window.TD_PIC_BYKEY&&window.TD_PIC_BYKEY[key]){file=window.TD_PIC_BYKEY[key][0];code=window.TD_PIC_BYKEY[key][1];title=window.TD_PIC_BYKEY[key][2]||'';}
+  if(!file){ti.textContent='التصميم مش موجود';ti.className='err';return;}
+  if(code)cd.textContent='كود '+code;
+  var img=(window.TD_IMG&&window.TD_IMG[key])||'';
+  function show(){
+    img=(window.TD_IMG&&window.TD_IMG[key])||img;
+    if(!img){ti.textContent='الصورة مش متاحة دلوقتي';ti.className='err';return;}
+    im.src=img;im.hidden=false;
+    if(title)ti.textContent=title;
+    var t='عايز تفاصيل عن: '+(title||code)+'\nكود '+code+'\n'+location.origin+location.pathname+'?c='+code;
+    wa.setAttribute('href','https://wa.me/201017265996?text='+encodeURIComponent(t));
+  }
+  var s=document.createElement('script');
+  s.src='/'+file.replace(/^\/+/,'');
+  s.onload=show;s.onerror=function(){ti.textContent='مش قادرين نحمّل الصورة';ti.className='err';};
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
