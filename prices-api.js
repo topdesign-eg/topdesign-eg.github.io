@@ -442,6 +442,7 @@
     var t = e.target;
     if (!t || !t.closest) return;
     if (t.closest('#tdpeBar') || t.closest('.tdpe')) return;
+    if (t.closest('a, button')) return; /* لينكات وأزرار الكارت تشتغل عادي */
     var card = t.closest('.card, figure.kcard');
     if (!card) return;
     var p = card.querySelector('.pprice');
