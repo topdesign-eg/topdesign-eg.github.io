@@ -154,22 +154,23 @@
   if(!SOC.items.length){var ssec=$("social");if(ssec)ssec.style.display="none"}
   var SOCV=SOC.items.slice().reverse();
   function renderSocial(){
-    if(!SOC.items.length)return;
+    if(!SOC.items.length||!$("socialGrid"))return;
     var vis=SOCV.slice(0,sshown);
     loadFiles(vis.map(function(it){return it.f})).then(function(){
+      if(!$("socialGrid"))return;
       $("socialGrid").innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
         return '<article class="card" data-sid="'+i+'"><div class="ph"><span class="tag gold">تصميم إعلان</span><img loading="lazy" decoding="async" width="600" height="585" alt="'+it.title+'" src="'+src+'"></div><div class="t"><b>'+it.title+'</b><span class="c">تصاميم السوشيال</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تصميم إعلان زي ده: "+it.title)+'">اطلب تصميم زيه</a></div></article>'}).join("");
-      $("smore").hidden=SOC.items.length<=sshown;
+      var _sm=$("smore");if(_sm)_sm.hidden=SOC.items.length<=sshown;
     });
   }
-  $("smore").addEventListener("click",function(){sshown+=PAGE;renderSocial()});
+  var _sm2=$("smore");if(_sm2)_sm2.addEventListener("click",function(){sshown+=PAGE;renderSocial()});
   function openSocial(it){
     setNav(SOCV,it,openSocial);
     $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt=it.title;$("dt").textContent=it.title;$("dtag").textContent="تصاميم السوشيال";
     $("dc").textContent="تصميم إعلان من تصاميم توب ديزاين اليومية.";
     $("dwa").href=wa("عايز تصميم إعلان زي ده: "+it.title);
     setShare("?s="+it.img,it.title);showDlg()}
-  $("socialGrid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=SOCV[+c.dataset.sid];if(it)openSocial(it)});
+  var _sg=$("socialGrid");if(_sg)_sg.addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=SOCV[+c.dataset.sid];if(it)openSocial(it)});
   // real executed work photos (شغل منفذ)
   var RW=D.real||{items:[],chunks:[]},rshown=PAGE,rcat="all";
   if(!RW.items.length){var rsec=$("realwork");if(rsec)rsec.style.display="none"}
