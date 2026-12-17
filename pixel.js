@@ -912,7 +912,7 @@ setTimeout(go,900);
 
 /* __tdGal: append Drive-hosted illustrative design cards to each section gallery */
 (function(){try{
-var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN'],'/desks.html':['desk','DK'],'/kids.html':['kids','KD'],'/corners.html':['corners','CN'],'/wardrobes.html':['wardrobe','WR'],'/library.html':['library','LB'],'/entry.html':['entry','EN']};
+var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN']};
 var key=M[location.pathname];
 if(!key)return;
 var w=(key==='bath'||key==='tv')?800:800, h=(key==='bath'||key==='tv')?600:800;
@@ -1057,7 +1057,7 @@ setTimeout(go,1500);setTimeout(go,3500);
 
 // __tdCodes v7: unique codes + direct image link + lead log
 (function(){try{
-var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN']};
+var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN'],'/desks.html':['desk','DK'],'/kids.html':['kids','KD'],'/corners.html':['corners','CN'],'/wardrobes.html':['wardrobe','WR'],'/library.html':['library','LB'],'/entry.html':['entry','EN']};
 var m=M[location.pathname];if(!m)return;
 var pre=m[1];
 var LEAD='https://script.google.com/macros/s/AKfycbyvniZOwuGShdRRHRpqGfKrs_aCgHRbEQ5oJp1RlEMzGlAf2V4R1uBdRyWlhfe6KHZm/exec';
