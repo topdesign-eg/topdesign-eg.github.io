@@ -912,7 +912,7 @@ setTimeout(go,900);
 
 /* __tdGal: append Drive-hosted illustrative design cards to each section gallery */
 (function(){try{
-var M={'/bath.html':'bath','/tv-units.html':'tv','/kitchens.html':'kitchen','/dressing.html':'dressing','/bedrooms.html':'bedroom','/living.html':'living','/dining.html':'dining'};
+var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':['kitchen','KT'],'/dressing.html':['dressing','DR'],'/bedrooms.html':['bedroom','BR'],'/living.html':['living','LV'],'/dining.html':['dining','DN'],'/desks.html':['desk','DK'],'/kids.html':['kids','KD'],'/corners.html':['corners','CN'],'/wardrobes.html':['wardrobe','WR'],'/library.html':['library','LB'],'/entry.html':['entry','EN']};
 var key=M[location.pathname];
 if(!key)return;
 var w=(key==='bath'||key==='tv')?800:800, h=(key==='bath'||key==='tv')?600:800;
