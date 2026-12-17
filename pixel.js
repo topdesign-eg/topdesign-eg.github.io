@@ -1209,7 +1209,7 @@ document.head.appendChild(s);
 ;(function(){try{window.__tdWaShareLoaded=5;
 var TEL='201017265996';
 var ORIGIN=location.origin;
-try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js?v=2';document.head.appendChild(sh);}}catch(e){}
+try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js?v=3';document.head.appendChild(sh);}}catch(e){}
 var FMT=/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0]/g;
 function norm(s){return String(s||'').replace(FMT,' ').replace(/\s+/g,' ').trim();}
 function cardOf(a){
@@ -1245,7 +1245,7 @@ function imgLink(card,code){
   if(src&&src.indexOf('data:')!==0&&src.length>3){
     try{var u=new URL(src,location.href);if(/^https?:/.test(u.protocol))return u.href;}catch(e){}
   }
-  if(code&&window.TD_SHARE&&window.TD_SHARE[code])return ORIGIN+'/'+encodeURIComponent(code)+'.webp';
+  if(code&&window.TD_SHARE&&window.TD_SHARE[code])return ORIGIN+'/'+window.TD_SHARE[code];
   if(code&&window.TD_PIC&&window.TD_PIC[code])return ORIGIN+'/pic.html?c='+encodeURIComponent(code);
   if(code)return ORIGIN+location.pathname+'#'+encodeURIComponent(code);
   return '';
