@@ -1319,4 +1319,4 @@ function tick(){if(tries>60)return;var ok=fill();if(!ok)setTimeout(tick,300);}
 tick();
 window.addEventListener('load',function(){setTimeout(function(){fill();},250);});
 setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
-})();
+}catch(e){}})();
