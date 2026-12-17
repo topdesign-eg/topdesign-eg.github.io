@@ -43,16 +43,36 @@
   function swrite(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
 
   /* ---------- الأسعار ---------- */
-  function cardKey(c) {
-    var k = c && c.getAttribute ? c.getAttribute('data-code') : '';
-    return k ? norm(k) : norm(SEC);
+  function cardIdx(c) {
+    var all = document.querySelectorAll('.card, figure.kcard');
+    for (var i = 0; i < all.length; i++) if (all[i] === c) return i + 1;
+    return 0;
+  }
+  function keyOf(c) {
+    if (!c || !c.getAttribute) return norm(SEC);
+    var k = c.getAttribute('data-code');
+    if (k) return norm(k);
+    var id = c.getAttribute('data-id');
+    if (id) return 'TD-' + norm(id);
+    var sc = secOf(c);
+    if (sc) return norm(sc) + '-C' + cardIdx(c);
+    return '';
   }
   function valFor(card) {
-    var ck = card && card.getAttribute ? norm(card.getAttribute('data-code')) : '';
+    var ck = keyOf(card);
     if (ck && OV[ck]) return OV[ck];
     var sc = card ? secOf(card) : SEC;
     if (sc && OV[norm(sc)]) return OV[norm(sc)];
     return '';
+  }
+  function ensurePrice(c) {
+    if (c.querySelector('.pprice')) return;
+    if (!c.querySelector('img')) return;
+    var d = document.createElement('div');
+    d.className = 'pprice';
+    d.innerHTML = '<span class="pl">السعر</span><b class="mut"><span dir="ltr" style="unicode-bidi:isolate">بيتحدد حسب المقاس</span></b>';
+    var act = c.querySelector('.tdact');
+    if (act && act.parentNode === c) c.insertBefore(d, act); else c.appendChild(d);
   }
   function setPrice(p, v) {
     var b = p.querySelector('b');
@@ -103,9 +123,15 @@
       }
     }
   }
+  var EDIT = null;
+  function editMode() { if (EDIT === null) EDIT = editOn(); return EDIT; }
   function apply() {
     var els = document.querySelectorAll('.card, figure.kcard');
-    for (var i = 0; i < els.length; i++) applyOne(els[i]);
+    var ed = editMode();
+    for (var i = 0; i < els.length; i++) {
+      if (ed) ensurePrice(els[i]);
+      applyOne(els[i]);
+    }
     patchPdp();
   }
   /* كارت المنتج بيفتح شيت التفاصيل بسعره من الجدول القديم — نصلّحه للسعر الجديد */
@@ -236,7 +262,7 @@
     box.className = 'tdpe';
     box.id = 'tdpe';
     box.innerHTML =
-      '<div class="tdpe-h">' + (code ? 'كود ' + esc(code) : (SEC ? 'سعر قسم ' + esc(SEC) : 'سعر')) + '</div>' +
+      '<div class="tdpe-h">' + (code ? 'كود ' + esc(code) : 'سعر الكارت') + '</div>' +
       '<input class="tdpe-i" type="text" value="' + esc(cur) + '" placeholder="مثال: 71,000" autocomplete="off">' +
       '<div class="tdpe-a"><button type="button" class="tdpe-s">حفظ</button><button type="button" class="tdpe-c">إلغاء</button></div>' +
       '<div class="tdpe-m"></div>';
@@ -256,7 +282,7 @@
     var inp = box.querySelector('.tdpe-i');
     var btn = box.querySelector('.tdpe-s');
     var v = lat(String(inp.value || '').replace(/جنيه/g, '')).trim();
-    var key = card.getAttribute('data-code') || SEC;
+    var key = keyOf(card);
     if (!v) { msg(box, 'اكتب السعر الأول'); return; }
     if (!key) { msg(box, 'مفيش مفتاح للكارت ده'); return; }
     if (!API) { msg(box, 'خدمة الأسعار مش مربوطة'); return; }
@@ -295,6 +321,7 @@
     var card = t.closest('.card, figure.kcard');
     if (!card) return;
     var p = card.querySelector('.pprice');
+    if (!p) { ensurePrice(card); p = card.querySelector('.pprice'); }
     if (!p) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     openEditor(card, p);
