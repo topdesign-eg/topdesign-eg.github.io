@@ -1246,8 +1246,6 @@ function imgLink(card,code){
     try{var u=new URL(src,location.href);if(/^https?:/.test(u.protocol))return u.href;}catch(e){}
   }
   if(code&&window.TD_SHARE&&window.TD_SHARE[code])return ORIGIN+'/'+window.TD_SHARE[code];
-  if(code&&window.TD_PIC&&window.TD_PIC[code])return ORIGIN+'/pic.html?c='+encodeURIComponent(code);
-  return '';
   return '';
 }
 function one(a){
