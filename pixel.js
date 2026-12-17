@@ -1208,8 +1208,8 @@ document.head.appendChild(s);
 /* __tdWaShare v5: كل زرار واتساب في أي كارت بياخد العنوان + الكود + لينك صورة يفتح */
 ;(function(){try{window.__tdWaShareLoaded=5;
 var TEL='201017265996';
-try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js';document.head.appendChild(sh);}}catch(e){}
 var ORIGIN=location.origin;
+try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js';document.head.appendChild(sh);}}catch(e){}
 var FMT=/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0]/g;
 function norm(s){return String(s||'').replace(FMT,' ').replace(/\s+/g,' ').trim();}
 function cardOf(a){
@@ -1282,3 +1282,41 @@ document.addEventListener('click',function(ev){
   one(t);
 },true);
 }catch(e){}})();
+
+/* __tdGalFill v1: يضمن إن كل صور القسم ظاهرة (كروت الصفحة الثابتة + كل صفوف gal-data) */
+;(function(){try{
+var MAP={'/bath.html':'bath','/tv-units.html':'tv','/kitchens.html':'kitchen','/dressing.html':'dressing','/bedrooms.html':'bedroom','/living.html':'living','/dining.html':'dining','/desks.html':'desk','/kids.html':'kids','/corners.html':'corners','/wardrobes.html':'wardrobe','/library.html':'library','/entry.html':'entry'};
+var key=MAP[location.pathname];
+if(!key)return;
+var tries=0;
+function fill(){
+ try{
+  tries++;
+  if(!window.TD_GAL||!window.TD_GAL[key]){
+   if(!window.__tdGld){window.__tdGld=1;var s=document.createElement('script');s.src=location.origin+'/gal-data.js?v=20261217-16';document.head.appendChild(s);}
+   return false;
+  }
+  var gal=document.getElementById('gal');if(!gal)return false;
+  var base=gal.querySelector('.kcard');if(!base)return false;
+  var arr=window.TD_GAL[key],added=0;
+  for(var i=0;i<arr.length;i++){
+   var id=String(arr[i][0]),tt=arr[i][1];
+   var dup=false;
+   var ims=gal.querySelectorAll('img');
+   for(var j=0;j<ims.length;j++){var s2=ims[j].getAttribute('src')||'';if(s2.indexOf(id)>-1){dup=true;break;}}
+   if(dup)continue;
+   var c=base.cloneNode(true);
+   c.removeAttribute('data-pp');c.removeAttribute('data-code');c.removeAttribute('id');
+   var im=c.querySelector('img');
+   if(im){im.setAttribute('src','https://lh3.googleusercontent.com/d/'+id+'=w800');im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
+   var d=c.querySelector('.tdn');if(d)d.textContent=tt;
+   gal.appendChild(c);added++;
+  }
+  return true;
+ }catch(e){return false;}
+}
+function tick(){if(tries>60)return;var ok=fill();if(!ok)setTimeout(tick,300);}
+tick();
+window.addEventListener('load',function(){setTimeout(function(){fill();},250);});
+setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
+})();
