@@ -43,10 +43,10 @@
   function swrite(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
 
   /* ---------- الأسعار ---------- */
-  function cardIdx(c) {
-    var all = document.querySelectorAll('.card, figure.kcard');
-    for (var i = 0; i < all.length; i++) if (all[i] === c) return i + 1;
-    return 0;
+  function hash(s) {
+    var h = 5381, i = s.length;
+    while (i) h = ((h * 33) ^ s.charCodeAt(--i)) >>> 0;
+    return h.toString(36);
   }
   function keyOf(c) {
     if (!c || !c.getAttribute) return norm(SEC);
@@ -54,9 +54,11 @@
     if (k) return norm(k);
     var id = c.getAttribute('data-id');
     if (id) return 'TD-' + norm(id);
-    var sc = secOf(c);
-    if (sc) return norm(sc) + '-C' + cardIdx(c);
-    return '';
+    var im = c.querySelector('img');
+    var src = im ? (im.getAttribute('src') || '') : '';
+    if (!src) return '';
+    var orig = im.getAttribute('data-orig') || src;
+    return norm(secOf(c) || 'x') + '-H' + hash(orig);
   }
   function valFor(card) {
     var ck = keyOf(card);
