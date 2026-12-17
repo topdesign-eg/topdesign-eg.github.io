@@ -1209,7 +1209,7 @@ document.head.appendChild(s);
 ;(function(){try{window.__tdWaShareLoaded=5;
 var TEL='201017265996';
 var ORIGIN=location.origin;
-try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js?v=8';document.head.appendChild(sh);}}catch(e){}
+try{if(!window.__tdShareLoaded){window.__tdShareLoaded=1;var sh=document.createElement('script');sh.src=ORIGIN+'/share-files.js?v=9';document.head.appendChild(sh);}}catch(e){}
 var FMT=/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0]/g;
 function norm(s){return String(s||'').replace(FMT,' ').replace(/\s+/g,' ').trim();}
 function cardOf(a){
@@ -1251,9 +1251,16 @@ function imgLink(card,code){
 function one(a){
   try{
     var card=cardOf(a);if(!card)return;
-    var code=codeOf(card);if(!code)return;
+    var code=codeOf(card);
     var link=imgLink(card,code);
-    var title=titleOf(card,code);
+    var title=titleOf(card,code||'');
+    if(!code){
+      if(!link)return;
+      var t2='عايز تفاصيل عن: '+title+'\n'+link;
+      var h2='https://wa.me/'+TEL+'?text='+encodeURIComponent(t2);
+      if(a.getAttribute('href')!==h2)a.setAttribute('href',h2);
+      return;
+    }
     var txt='عايز تفاصيل عن: '+title+'\nكود '+code+(link?('\n'+link):'');
     if(!link){var a2=card.querySelector('img');if(a2){var s3=a2.getAttribute('src')||'';if(/^https?:\/\//.test(s3)){txt='عايز تفاصيل عن: '+title+'\nكود '+code+'\n'+s3;}}}
     var h='https://wa.me/'+TEL+'?text='+encodeURIComponent(txt);
