@@ -367,15 +367,26 @@
     }).then(function (res) {
       if (res.s >= 200 && res.s < 300 && res.j && res.j.ok) {
         IMGS[norm(key)] = 1;
-        setImg(card, imgUrl(key, Date.now()));
-        msg(box, 'اتغيرت الصورة');
-        toast('تم تغيير الصورة');
+        msg(box, 'الصورة اتحفظت — هتظهر خلال دقيقة');
+        toast('الصورة اتحفظت');
+        retryImg(card, key, 0);
       } else if (res.s === 404) {
         msg(box, 'خدمة الصور لسه مش جاهزة');
       } else {
         msg(box, (res.s === 403 || res.s === 401) ? 'المفتاح مش مظبوط' : ('مقدرتش أرفع (' + res.s + ')'));
       }
     }).catch(function () { msg(box, 'مفيش نت — جرّب تاني'); });
+  }
+  /* KV بيتأخر شوية — بنجرب نحمّل الصورة الجديدة كل شوية لحد ما تيجي */
+  function retryImg(card, key, n) {
+    var delays = [3000, 10000, 25000, 50000, 90000];
+    if (n >= delays.length) return;
+    setTimeout(function () {
+      var probe = new Image();
+      probe.onload = function () { setImg(card, probe.src); };
+      probe.onerror = function () { retryImg(card, key, n + 1); };
+      probe.src = imgUrl(key, Date.now());
+    }, delays[n]);
   }
   function msg(box, t) { var m = box.querySelector('.tdpe-m'); if (m) m.textContent = t || ''; }
   function save(card, box) {
