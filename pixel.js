@@ -1398,7 +1398,7 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  setTimeout(apply,1500);setTimeout(apply,4000);
 }catch(e){}})();
 
-/* __tdCoverCodes v2: HD code chip overlay per category tile, no DOM restructuring */
+/* __tdCoverCodes v3: wrap each category tile in a flex-preserving holder and overlay its HD code chip */
 (function(){try{
  if(window.__tdCoverCodes)return; window.__tdCoverCodes=1;
  var C=window.TD_COVERS||{}, ck=Object.keys(C); if(!ck.length)return;
@@ -1407,28 +1407,25 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  var NM={kitchen:'مطابخ',dressing:'دريسنج روم',bedroom:'غرف نوم',living:'ريسبشن',dining:'سفرة',corner:'أركان',tv:'وحدات تليفزيون',wardrobe:'دولاب',desk:'مكاتب',tables:'طرابيزات',kids:'غرف أطفال',library:'مكتبات',entry:'مداخل',bath:'حمامات'};
  function linkFor(c){var f=(window.TD_SHARE||{})[c]||'';return f?('https://topdesign-eg.github.io/'+f):'';}
  function run(){
-  var row=document.getElementById('catRow'); if(!row)return;
-  var tiles=row.querySelectorAll('.catc'); if(!tiles.length)return;
-  if(!row.style.position)row.style.position='relative';
-  var rr=row.getBoundingClientRect();
+  var tiles=document.querySelectorAll('#catRow .catc');
   for(var j=0;j<tiles.length;j++){
-   var t=tiles[j], img=t.querySelector('img'); if(!img)continue;
+   var t=tiles[j]; if(t.getAttribute('data-hdw'))continue;
+   var img=t.querySelector('img'); if(!img)continue;
    var src=img.getAttribute('src')||'', code=codeOf[src]; if(!code)continue;
    var link=linkFor(code); if(!link)continue;
-   var chip=t.getAttribute('data-hdcid');
-   if(!chip){chip='tdchip-'+j; t.setAttribute('data-hdcid',chip);
-    var a=document.createElement('a'); a.id=chip; a.className='hdchip';
-    a.href='https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+(NM[nameOf[src]]||'تصميم توب ديزاين')+' (كود '+code+')\n'+link);
-    a.target='_blank'; a.rel='noopener'; a.textContent='كود '+code;
-    a.style.cssText='position:absolute;z-index:9;background:rgba(20,16,12,.82);color:#fff;font:700 10px/1 system-ui,-apple-system,sans-serif;padding:4px 7px;border-radius:999px;text-decoration:none;white-space:nowrap';
-    row.appendChild(a);
-   }
-   var el=document.getElementById(chip); if(!el)continue;
-   var b=t.getBoundingClientRect();
-   el.style.left=Math.round(b.left-rr.left+2)+'px';
-   el.style.top=Math.round(b.top-rr.top+2)+'px';
+   t.setAttribute('data-hdw',code);
+   var wrap=document.createElement('div');
+   wrap.className='tdcw';
+   wrap.style.cssText='position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center';
+   t.parentNode.insertBefore(wrap,t); wrap.appendChild(t);
+   var a=document.createElement('a');
+   a.className='hdchip'; a.href='https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+(NM[nameOf[src]]||'تصميم توب ديزاين')+' (كود '+code+')\n'+link);
+   a.target='_blank'; a.rel='noopener'; a.textContent='كود '+code;
+   a.style.cssText='position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);z-index:9;background:rgba(20,16,12,.85);color:#fff;font:700 9px/1 system-ui,-apple-system,sans-serif;padding:3px 6px;border-radius:999px;text-decoration:none;white-space:nowrap';
+   a.addEventListener('click',function(e){e.stopPropagation();});
+   wrap.appendChild(a);
   }
  }
- function boot(){run();setTimeout(run,1200);setTimeout(run,3000);window.addEventListener('resize',run);window.addEventListener('scroll',run,{passive:true});}
+ function boot(){run();setTimeout(run,1200);setTimeout(run,3000);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }catch(e){}})();
