@@ -1356,7 +1356,7 @@ function fill(){
    var c=base.cloneNode(true);
    c.removeAttribute('data-pp');c.removeAttribute('data-code');c.removeAttribute('id');
    var im=c.querySelector('img');
-   if(im){im.setAttribute('src','https://lh3.googleusercontent.com/d/'+id+'=w800');im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
+   if(im){im.setAttribute('src',id.indexOf('http')===0?id:('https://lh3.googleusercontent.com/d/'+id+'=w800'));im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
    var d=c.querySelector('.tdn');if(d)d.textContent=tt;
    gal.appendChild(c);added++;
   }
