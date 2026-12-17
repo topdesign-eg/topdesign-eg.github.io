@@ -1466,3 +1466,40 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  function boot(){run();setTimeout(run,1200);setTimeout(run,2500);setTimeout(run,4500);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }catch(e){}})();
+
+/* __tdMoreCodes v1: WF codes on real-work slides, CT codes on catalog thumbnails (edit mode only) */
+(function(){try{
+ if(window.__tdMoreCodes)return; window.__tdMoreCodes=1;
+ function editOn(){try{var v=localStorage.getItem('td_edit_on');return !!(v&&v!=='0'&&v!=='false');}catch(e){return false;}}
+ function linkFor(c){var f=(window.TD_SHARE||{})[c]||'';return f?('https://topdesign-eg.github.io/'+f):'';}
+ function chipFor(code,name,extra){
+  var a=document.createElement('a');
+  a.className='hdchip';
+  a.href='https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+name+' (كود '+code+')\n'+linkFor(code));
+  a.target='_blank'; a.rel='noopener'; a.textContent='كود '+code;
+  a.style.cssText='z-index:9;background:rgba(20,16,12,.85);color:#fff;font:700 10px/1.4 system-ui,-apple-system,sans-serif;padding:3px 6px;border-radius:999px;text-decoration:none;white-space:nowrap;'+(extra||'');
+  a.addEventListener('click',function(e){e.stopPropagation();});
+  return a;
+ }
+ function clearOur(){var els=document.querySelectorAll('.hdchip[data-mc]');for(var i=0;i<els.length;i++){if(els[i].parentNode)els[i].parentNode.removeChild(els[i]);}}
+ function run(){
+  if(!editOn()){clearOur();return;}
+  var i;
+  var sl=document.querySelectorAll('.gslide');
+  for(i=0;i<sl.length;i++){
+   var code='WF-'+('0'+(i+1)).slice(-2); if(!linkFor(code))continue;
+   var im=sl[i].querySelector('img'); var nm=(im&&im.getAttribute('alt'))||'شغل منفذ';
+   var host=sl[i]; if(!host.style.position)host.style.position='relative';
+   if(!host.querySelector('.hdchip[data-mc="wf"]')){var a=chipFor(code,nm,'position:absolute;top:8px;left:8px;');a.setAttribute('data-mc','wf');host.appendChild(a);}
+  }
+  var ct=document.querySelectorAll('.cthumb');
+  for(i=0;i<ct.length;i++){
+   var c2='CT-'+('0'+(i+1)).slice(-2); if(!linkFor(c2))continue;
+   var im2=ct[i].querySelector('img'); var nm2=(im2&&im2.getAttribute('alt'))||'قسم';
+   var h2=ct[i]; if(!h2.style.position)h2.style.position='relative';
+   if(!h2.querySelector('.hdchip[data-mc="ct"]')){var b=chipFor(c2,nm2,'position:absolute;top:4px;left:4px;');b.setAttribute('data-mc','ct');h2.appendChild(b);}
+  }
+ }
+ function boot(){run();setTimeout(run,1200);setTimeout(run,2800);setTimeout(run,4500);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+}catch(e){}})();
