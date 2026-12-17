@@ -85,20 +85,16 @@ textarea.v-i{min-height:88px;resize:vertical}
   function box(id){return document.getElementById(id);}
   function setBad(field,bad){var el=box('f-'+field);if(!el)return;el.className=bad?('v-f bad'):'v-f';}
   function validName(v){return String(v||'').replace(/\s+/g,' ').trim().length>=2;}
-  function validPhone(v){
-    var d=String(v||'').replace(/[^0-9]/g,'');
-    if(d.indexOf('0020')===0)d=d.slice(4);
-    else if(d.indexOf('20')===0&&d.length===12)d=d.slice(2);
-    else if(d.indexOf('0')===0&&d.length===12)d=d.slice(1);
-    return /^01[0125][0-9]{8}$/.test(d);
-  }
-  function digits(v){
-    var d=String(v||'').replace(/[^0-9]/g,'');
-    if(d.indexOf('0020')===0)d=d.slice(4);
-    else if(d.indexOf('20')===0&&d.length===12)d=d.slice(2);
-    else if(d.indexOf('0')===0&&d.length===12)d=d.slice(1);
+  function norm(v){
+    var t=String(v||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);})
+                        .replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x06F0);});
+    var d=t.replace(/[^0-9]/g,'');
+    if(d.indexOf('00')===0)d=d.slice(2);
+    if(d.indexOf('20')===0&&d.length===12)d='0'+d.slice(2);
+    if(d.length===10&&d.charAt(0)==='1')d='0'+d;
     return d;
   }
+  function validPhone(v){return /^01[0125][0-9]{8}$/.test(norm(v));}
   [name,phone].forEach(function(el){
     el.addEventListener('input',function(){
       if(el===name)setBad('name',false);
@@ -116,7 +112,7 @@ textarea.v-i{min-height:88px;resize:vertical}
       return;
     }
     var msg='طلب معاينة — الاسم: '+String(name.value).replace(/\s+/g,' ').trim()
-      +' / الموبايل: '+digits(phone.value)
+      +' / الموبايل: '+norm(phone.value)
       +' / المنطقة: '+(String(area.value||'').trim()||'—')
       +' / ملاحظات: '+(String(notes.value||'').trim()||'—');
     var url='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
