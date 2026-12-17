@@ -1397,3 +1397,37 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
  setTimeout(apply,1500);setTimeout(apply,4000);
 }catch(e){}})();
+
+/* __tdCoverCodes v1: category cover tiles get a visible HD code chip + direct image link */
+(function(){try{
+ if(window.__tdCoverCodes)return; window.__tdCoverCodes=1;
+ var C=window.TD_COVERS||{}, ck=Object.keys(C); if(!ck.length)return;
+ var codeOf={}, nameOf={}, i;
+ for(i=0;i<ck.length;i++){var c='HD-'+('0'+(i+4)).slice(-2);codeOf[C[ck[i]]]=c;nameOf[C[ck[i]]]=ck[i];}
+ var NM={kitchen:'مطابخ',dressing:'دريسنج روم',bedroom:'غرف نوم',living:'ريسبشن',dining:'سفرة',corner:'أركان',tv:'وحدات تليفزيون',wardrobe:'دولاب',desk:'مكاتب',tables:'طرابيزات',kids:'غرف أطفال',library:'مكتبات',entry:'مداخل',bath:'حمامات'};
+ function linkFor(c){var f=(window.TD_SHARE||{})[c]||'';return f?('https://topdesign-eg.github.io/'+f):'';}
+ function run(){
+  var tiles=document.querySelectorAll('#catRow .catc');
+  for(var j=0;j<tiles.length;j++){
+   var t=tiles[j];
+   if(t.getAttribute('data-hdc'))continue;
+   var img=t.querySelector('img'); if(!img)continue;
+   var src=img.getAttribute('src')||''; var code=codeOf[src]; if(!code)continue;
+   var link=linkFor(code); if(!link)continue;
+   t.setAttribute('data-hdc',code);
+   var nm=NM[nameOf[src]]||'تصميم توب ديزاين';
+   var host=t.parentNode;
+   var wrap=document.createElement('div');
+   wrap.style.cssText='position:relative;display:block;width:100%;height:100%';
+   host.insertBefore(wrap,t); wrap.appendChild(t);
+   var a=document.createElement('a');
+   a.className='hdchip'; a.href='https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+nm+' (كود '+code+')\n'+link);
+   a.target='_blank'; a.rel='noopener'; a.textContent='كود '+code;
+   a.style.cssText='position:absolute;top:6px;left:6px;z-index:9;background:rgba(20,16,12,.8);color:#fff;font:700 11px/1 system-ui,-apple-system,sans-serif;padding:5px 8px;border-radius:999px;text-decoration:none;white-space:nowrap';
+   a.addEventListener('click',function(e){e.stopPropagation();});
+   wrap.appendChild(a);
+  }
+ }
+ function boot(){run();setTimeout(run,1200);setTimeout(run,3000);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+}catch(e){}})();
