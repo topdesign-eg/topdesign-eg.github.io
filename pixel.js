@@ -1368,3 +1368,32 @@ tick();
 window.addEventListener('load',function(){setTimeout(function(){fill();},250);});
 setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
 }catch(e){}})();
+
+/* __tdHeroCode v1: hero + category covers get HD codes and direct image links */
+(function(){try{
+ if(window.__tdHeroCode)return; window.__tdHeroCode=1;
+ var H=window.TD_HERO||{}, keys=Object.keys(H); if(!keys.length)return;
+ var codeOf={}, nameOf={}, i;
+ for(i=0;i<keys.length;i++){var c='HD-'+('0'+(i+1)).slice(-2);codeOf[H[keys[i]]]=c;nameOf[H[keys[i]]]=keys[i];}
+ var C=window.TD_COVERS||{}, ck=Object.keys(C);
+ for(i=0;i<ck.length;i++){var c2='HD-'+('0'+(i+4)).slice(-2);codeOf[C[ck[i]]]=c2;nameOf[C[ck[i]]]=ck[i];}
+ var NM={kitchen:'مطابخ',dressing:'دريسنج روم',bedroom:'غرف نوم',living:'ريسبشن',dining:'سفرة',corner:'أركان',tv:'وحدات تليفزيون',wardrobe:'دولاب',desk:'مكاتب',tables:'طرابيزات',kids:'غرف أطفال',library:'مكتبات',entry:'مداخل',bath:'حمامات'};
+ function linkFor(c){var f=(window.TD_SHARE||{})[c]||'';return f?('https://topdesign-eg.github.io/'+f):'';}
+ function apply(){
+  var img=document.getElementById('heroImg'); if(!img)return;
+  var src=img.getAttribute('src')||''; var c=codeOf[src]; if(!c)return;
+  var nm=NM[nameOf[src]]||'تصميم توب ديزاين'; var l=linkFor(c); if(!l)return;
+  var btn=document.querySelector('.slide .btn.wa');
+  if(btn){btn.setAttribute('href','https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+nm+' (كود '+c+')\n'+l));btn.target='_blank';btn.rel='noopener';}
+  var vis=document.querySelector('.slide-vis');
+  if(vis){if(!vis.style.position)vis.style.position='relative';
+   var b=vis.querySelector('.hdc'); if(!b){b=document.createElement('span');b.className='hdc';vis.appendChild(b);}
+   b.textContent='كود '+c;
+   b.style.cssText='position:absolute;bottom:10px;left:10px;z-index:5;background:rgba(20,16,12,.72);color:#fff;font:600 12px/1 system-ui,sans-serif;padding:6px 9px;border-radius:999px';
+  }
+ }
+ var mo=new MutationObserver(apply);
+ function boot(){var img=document.getElementById('heroImg');if(img)mo.observe(img,{attributes:true,attributeFilter:['src']});apply();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+ setTimeout(apply,1500);setTimeout(apply,4000);
+}catch(e){}})();
