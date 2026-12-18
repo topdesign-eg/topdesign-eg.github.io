@@ -68,16 +68,19 @@
   }
   function pad(n){return ("00"+n).slice(-3)}
   function render(){
-    var l=list(),vis=withImg(l).slice(0,shown);
-    var need=[];vis.forEach(function(i){if(need.indexOf(i.cat)<0)need.push(i.cat)});
+    var l0=list(),vis0=l0.slice(0,shown);
+    var need=[];vis0.forEach(function(i){if(need.indexOf(i.cat)<0)need.push(i.cat)});
     function paint(){
-      $("grid").innerHTML=vis.map(function(i){var src=(window.TD_IMG||{})[i.img]||"";
-        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" alt="'+i.title+'"'+(src?' src="'+src+'"':'')+'></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
-      $("empty").hidden=l.length>0;
+      var T=window.TD_IMG||{},pool=list();
+      var ok=pool.filter(function(i){return T[i.img];});
+      var use=(ok.length?ok:pool).slice(0,shown);
+      $("grid").innerHTML=use.map(function(i){var src=T[i.img]||"";
+        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span>'+(src?'<img loading="lazy" decoding="async" alt="'+i.title+'" src="'+src+'">':'')+'</div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
+      $("empty").hidden=pool.length>0;
     }
     paint();
     Promise.all(need.map(load)).then(paint);
-    $("more").style.display=l.length>shown?"":"none";
+    $("more").style.display=l0.length>shown?"":"none";
     $("pTitle").textContent=cur==="all"?"التصميمات":name[cur];
     filters();
   }
