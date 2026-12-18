@@ -1592,3 +1592,11 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   setTimeout(build,600);
  }catch(e){}
 })();
+
+/* v105: every image card grid = two per row on mobile (<=760px), compact kcard body, square images, equal 10px gaps */
+(function(){try{
+ if(document.getElementById('__td2col'))return;
+ var css="@media(max-width:760px){#gal.gal,#realGrid.grid,.rvgrid,.wsgrid,.cgrid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}.rvgrid>*,.gal .kcard,.cgrid>*{min-width:0!important;max-width:100%!important}#realwork .card{width:100%!important;max-width:none!important;height:auto!important}#realwork .card .ph{height:auto!important;aspect-ratio:1/1!important;display:block!important}#realwork .card .ph img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}.gal .kcard{width:100%!important;max-width:none!important}.gal .kcard a.wbtn{height:24px!important;min-height:0!important;line-height:24px!important;font-size:10.5px!important;padding:0 8px!important;margin:6px 8px 0!important;border-radius:8px!important}.gal .kcard .tdn{font-size:12px!important;line-height:1.35!important;padding:4px 8px 0!important}.gal .kcard .pprice{padding:6px 8px!important}.gal .kcard .pprice .pl{font-size:8.5px!important}.gal .kcard .pprice b{font-size:11.5px!important}.gal .kcard .tdact{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;align-items:center!important;padding:6px 8px 8px!important}.gal .kcard .tdact .wa{flex:1 1 50%!important;min-width:0!important;height:28px!important;padding:0 4px!important;font-size:10.5px!important;line-height:28px!important;white-space:nowrap!important;border-radius:8px!important;margin:0!important;justify-content:center!important;gap:3px!important}.gal .kcard .tdact .ac{flex:1 1 50%!important;min-width:0!important;height:28px!important;min-height:28px!important;padding:0 4px!important;font-size:10.5px!important;line-height:28px!important;white-space:nowrap!important;border-radius:8px!important;margin:0!important}.gal .kcard .tdact .hr{flex:0 0 28px!important;width:28px!important;height:28px!important;min-height:28px!important;margin:0!important}}";
+ var s=document.createElement('style');s.id='__td2col';s.textContent=css;
+ (document.head||document.documentElement).appendChild(s);
+}catch(e){}})();
