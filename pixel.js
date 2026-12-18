@@ -1600,3 +1600,11 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  var s=document.createElement('style');s.id='__td2col';s.textContent=css;
  (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
+
+/* v106: section-page cards carry one action row only - drop the duplicate 'اطلب تفاصيل' pill that sat on the image edge */
+(function(){try{
+ if(document.getElementById('__tdNoDupCta'))return;
+ var s=document.createElement('style');s.id='__tdNoDupCta';
+ s.textContent='figure.kcard .wbtn,#gal .kcard .wbtn,.gal .kcard>a.wbtn{display:none!important}';
+ (document.head||document.documentElement).appendChild(s);
+}catch(e){}})();
