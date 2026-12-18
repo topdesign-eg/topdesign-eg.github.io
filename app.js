@@ -77,6 +77,7 @@
       $("grid").innerHTML=use.map(function(i){var src=T[i.img]||"";
         return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span>'+(src?'<img loading="lazy" decoding="async" alt="'+i.title+'" src="'+src+'">':'')+'</div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
       $("empty").hidden=pool.length>0;
+      var mb=$("more");if(mb)mb.style.display=(use.length>=shown&&pool.length>shown)?"":"none";
     }
     paint();
     Promise.all(need.map(load)).then(paint);
