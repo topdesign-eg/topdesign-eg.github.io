@@ -1,5 +1,6 @@
 (function(){
   var PHONE="201017265996",D=window.TD_DATA,PAGE=12,$=function(i){return document.getElementById(i)};
+  function on(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn)}
   var wa=function(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)};
   var L=window.TD_LOGO;
   $("logoSm").src=L.sm;$("logoLg").src=L.lg;$("logoFt").src=L.sm;
@@ -107,13 +108,14 @@
     if(!SOC.items.length)return;
     loadSocial().then(function(){
       var vis=SOC.items.slice(0,sshown);
-      $("socialGrid").innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
+      var sg=$("socialGrid");if(!sg)return;
+      sg.innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
         return '<article class="card" data-sid="'+i+'"><div class="ph"><span class="tag gold">تصميم إعلان</span><img loading="lazy" alt="'+it.title+'" src="'+src+'"></div><div class="t"><b>'+it.title+'</b><span class="c">تصاميم السوشيال</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تصميم إعلان زي ده: "+it.title)+'">اطلب تصميم زيه</a></div></article>'}).join("");
-      $("smore").hidden=SOC.items.length<=sshown;
+      var sm=$("smore");if(sm)sm.hidden=SOC.items.length<=sshown;
     });
   }
-  $("smore").addEventListener("click",function(){sshown+=PAGE;renderSocial()});
-  $("socialGrid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=SOC.items[+c.dataset.sid];
+  on("smore","click",function(){sshown+=PAGE;renderSocial()});
+  on("socialGrid","click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=SOC.items[+c.dataset.sid];
     $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt=it.title;$("dt").textContent=it.title;$("dtag").textContent="تصاميم السوشيال";
     $("dc").textContent="تصميم إعلان من تصاميم توب ديزاين اليومية.";
     $("dwa").href=wa("عايز تصميم إعلان زي ده: "+it.title);
@@ -130,13 +132,14 @@
     if(!RW.items.length)return;
     loadReal().then(function(){
       var vis=RW.items.slice(0,rshown);
-      $("realGrid").innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
+      var rg=$("realGrid");if(!rg)return;
+      rg.innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
         return '<article class="card" data-rid="'+i+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" alt="شغل منفذ من توب ديزاين" src="'+src+'"></div><div class="t"><b>شغل منفذ</b><span class="c">من ورشة توب ديزاين</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز أطلب شغل زي ده")+'">اطلب زيه</a></div></article>'}).join("");
-      $("rmore").hidden=RW.items.length<=rshown;
+      var rm=$("rmore");if(rm)rm.hidden=RW.items.length<=rshown;
     });
   }
-  $("rmore").addEventListener("click",function(){rshown+=PAGE;renderReal()});
-  $("realGrid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=RW.items[+c.dataset.rid];
+  on("rmore","click",function(){rshown+=PAGE;renderReal()});
+  on("realGrid","click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=RW.items[+c.dataset.rid];
     $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt="شغل منفذ من توب ديزاين";$("dt").textContent="شغل منفذ";$("dtag").textContent="شغل منفذ";
     $("dc").textContent="صورة حقيقية من شغل نفذناه في ورشة توب ديزاين.";
     $("dwa").href=wa("عايز أطلب شغل زي اللي في الصورة");
@@ -152,12 +155,13 @@
   function renderBA(){
     if(!BA.items.length)return;
     loadBA().then(function(){
-      $("baGrid").innerHTML=BA.items.map(function(sr,si){
+      var bg=$("baGrid");if(!bg)return;
+      bg.innerHTML=BA.items.map(function(sr,si){
         return '<div class="ba-card"><h3>'+sr.title+'</h3><div class="ba-steps">'+sr.steps.map(function(st,ti){var src=(window.TD_IMG||{})[st.img]||"";
           return '<figure class="ba-step" data-si="'+si+'" data-ti="'+ti+'"><img loading="lazy" alt="'+sr.title+' - '+st.label+'" src="'+src+'"><figcaption><i>'+(ti+1)+'</i>'+st.label+'</figcaption></figure>'}).join("")+'</div></div>'}).join("");
     });
   }
-  $("baGrid").addEventListener("click",function(e){var c=e.target.closest(".ba-step");if(!c)return;var sr=BA.items[+c.dataset.si],st=sr.steps[+c.dataset.ti];
+  on("baGrid","click",function(e){var c=e.target.closest(".ba-step");if(!c)return;var sr=BA.items[+c.dataset.si],st=sr.steps[+c.dataset.ti];
     $("dimg").src=(window.TD_IMG||{})[st.img];$("dimg").alt=sr.title+" - "+st.label;$("dt").textContent=sr.title;$("dtag").textContent=st.label;
     $("dc").textContent="مرحلة من مراحل تنفيذ شغل حقيقي في ورشة توب ديزاين، من الاسكتش لحد التسليم.";
     $("dwa").href=wa("عايز أطلب شغل زي: "+sr.title);
@@ -173,11 +177,12 @@
   function renderSK(){
     if(!SK.items.length)return;
     loadSK().then(function(){
-      $("skGrid").innerHTML=SK.items.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
+      var kg=$("skGrid");if(!kg)return;
+      kg.innerHTML=SK.items.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
         return '<article class="card" data-kid="'+i+'"><div class="ph"><span class="tag'+(it.design?"":" real")+'">'+(it.design?"تصميم توضيحي":"اسكتش")+'</span><img loading="lazy" alt="اسكتش من توب ديزاين" src="'+src+'"></div><div class="t"><b>'+(it.design?"تصميم توضيحي":"اسكتش")+'</b><span class="c">من تخطيطات توب ديزاين</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تنفيذ تصميم زي ده")+'">اطلب تنفيذه</a></div></article>'}).join("");
     });
   }
-  $("skGrid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=SK.items[+c.dataset.kid];
+  on("skGrid","click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=SK.items[+c.dataset.kid];
     $("dimg").src=(window.TD_IMG||{})[it.img];$("dimg").alt="اسكتش من توب ديزاين";$("dt").textContent=it.design?"تصميم توضيحي":"اسكتش";$("dtag").textContent="اسكتشات";
     $("dc").textContent=it.design?"تصميم توضيحي من توب ديزاين، مش شغل منفذ.":"اسكتش تخطيطي بيبدأ منه الشغل قبل التصنيع في ورشتنا.";
     $("dwa").href=wa("عايز تنفيذ تصميم زي اللي في الصورة");
