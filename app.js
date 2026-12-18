@@ -132,11 +132,12 @@
   function renderReal(){
     if(!RW.items.length)return;
     loadReal().then(function(){
-      var vis=withImg(RW.items).slice(0,rshown);
+      var pool=RW.items.filter(function(i){return (window.TD_IMG||{})[i.img];});
+      var vis=pool.slice(0,rshown);
       var rg=$("realGrid");if(!rg)return;
       rg.innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
         return '<article class="card" data-rid="'+i+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" alt="شغل منفذ من توب ديزاين" src="'+src+'"></div><div class="t"><b>شغل منفذ</b><span class="c">من ورشة توب ديزاين</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز أطلب شغل زي ده")+'">اطلب زيه</a></div></article>'}).join("");
-      var rm=$("rmore");if(rm)rm.hidden=RW.items.length<=rshown;
+      var rm=$("rmore");if(rm)rm.hidden=pool.length<=rshown;
     });
   }
   on("rmore","click",function(){rshown+=PAGE;renderReal()});
