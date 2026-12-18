@@ -1632,3 +1632,18 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  s.textContent="@media(max-width:760px){ #top .slide-txt{min-height:203px!important} #top .slide-vis{min-height:255px!important} #slides{min-height:396px!important} #top{min-height:396px!important} }";
  (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
+
+/* v116: a home section whose card grid is empty hides itself (title and all) and comes back as soon as cards exist */
+(function(){try{
+ if(window.__tdEmptySec)return;window.__tdEmptySec=1;
+ var G=['#realGrid','#wsGrid','#socialGrid','#baGrid','#skGrid'];
+ var st=document.createElement('style');st.id='__tdEmptySec';st.textContent='.td-sec-empty{display:none!important}';
+ (document.head||document.documentElement).appendChild(st);
+ function sec(g){try{return g.closest('section')||null;}catch(e){return null;}}
+ function check(){for(var i=0;i<G.length;i++){var g=document.querySelector(G[i]);if(!g)continue;var s=sec(g);if(!s)continue;
+  if(g.children.length===0)s.classList.add('td-sec-empty');else s.classList.remove('td-sec-empty');}}
+ var t0=Date.now();
+ function loop(){try{check();}catch(e){}if(Date.now()-t0<45000)setTimeout(loop,2000);}
+ setTimeout(loop,2500);
+ try{window.addEventListener('load',function(){setTimeout(check,800);});}catch(e){}
+}catch(e){}})();
