@@ -1,13 +1,3 @@
-/* v109: hold third-party analytics until the page is interactive (load+idle or first touch/click) */
-(function(){try{
- var held=[],origA=Node.prototype.appendChild,origB=Node.prototype.insertBefore,released=false;
- var rel=function(){if(released)return;released=true;setTimeout(function(){var a=held.splice(0);for(var i=0;i<a.length;i++){try{origA.call(document.head,a[i]);}catch(e){}}},900);};
- var arm=function(){try{window.addEventListener('load',rel,{once:true});['pointerdown','touchstart','keydown','scroll'].forEach(function(e){window.addEventListener(e,rel,{once:true,passive:true});});}catch(e){}};
- var isThird=function(n){try{return n&&n.tagName==='SCRIPT'&&n.src&&/connect\.facebook\.net|googletagmanager\.com|google-analytics\.com|analytics\.tiktok\.com/.test(n.src);}catch(e){return false;}};
- Node.prototype.appendChild=function(n){if(isThird(n)){held.push(n);arm();return n;}return origA.apply(this,arguments);};
- Node.prototype.insertBefore=function(n,r){if(isThird(n)){held.push(n);arm();return n;}return origB.apply(this,arguments);};
-}catch(e){}})();
-
 /* توب ديزاين — Meta Pixel
    PageView على كل صفحة، و Lead لما الزائر يضغط أي لينك واتساب. */
 (function () {
