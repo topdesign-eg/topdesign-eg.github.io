@@ -1608,3 +1608,11 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  s.textContent='figure.kcard .wbtn,#gal .kcard .wbtn,.gal .kcard>a.wbtn{display:none!important}';
  (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
+
+/* v107: materials grid = two per row on mobile, compact card so nothing is cut */
+(function(){try{
+ if(document.getElementById('__tdMat2'))return;
+ var s=document.createElement('style');s.id='__tdMat2';
+ s.textContent="@media(max-width:760px){ .matgrid{grid-template-columns:repeat(2,1fr)!important;gap:9px!important} .matcard{padding:9px 8px 10px!important;border-radius:12px!important;gap:4px!important;min-width:0!important} .mathead{display:grid!important;grid-template-columns:14px minmax(0,1fr)!important;gap:3px 5px!important;align-items:center!important} .mathead .sw{width:14px!important;height:14px!important;border-radius:4px!important;grid-row:1!important;grid-column:1!important;min-width:0!important} .mathead h3{font-size:12px!important;line-height:1.45!important;grid-row:1!important;grid-column:2!important;flex:none!important;min-width:0!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important} .mathead .lvl{grid-column:1/-1!important;justify-self:start!important;font-size:8px!important;line-height:1.6!important;padding:1px 6px!important;margin-top:1px!important;white-space:nowrap!important} .matdesc{font-size:10px!important;line-height:1.5!important;margin:0!important} .matcard .pros,.matcard .cons{font-size:10px!important;line-height:1.5!important;margin:0!important} .matmeta{font-size:9px!important;line-height:1.4!important;gap:1px!important;padding-top:5px!important;margin-top:1px!important} .matbtn{font-size:10px!important;height:26px!important;min-height:0!important;line-height:26px!important;padding:0 4px!important;border-radius:8px!important;margin-top:auto!important;white-space:nowrap!important} }";
+ (document.head||document.documentElement).appendChild(s);
+}catch(e){}})();
