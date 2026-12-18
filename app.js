@@ -1,6 +1,7 @@
 (function(){
   var PHONE="201017265996",D=window.TD_DATA,PAGE=12,$=function(i){return document.getElementById(i)};
   function on(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn)}
+  function withImg(a){var T=window.TD_IMG||{};return a.slice().sort(function(x,y){var p=T[x.img]?0:1,q=T[y.img]?0:1;return p-q;});}
   var wa=function(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)};
   var L=window.TD_LOGO;
   $("logoSm").src=L.sm;$("logoLg").src=L.lg;$("logoFt").src=L.sm;
@@ -67,7 +68,7 @@
   }
   function pad(n){return ("00"+n).slice(-3)}
   function render(){
-    var l=list(),vis=l.slice(0,shown);
+    var l=list(),vis=withImg(l).slice(0,shown);
     var need=[];vis.forEach(function(i){if(need.indexOf(i.cat)<0)need.push(i.cat)});
     function paint(){
       $("grid").innerHTML=vis.map(function(i){var src=(window.TD_IMG||{})[i.img]||"";
@@ -131,7 +132,7 @@
   function renderReal(){
     if(!RW.items.length)return;
     loadReal().then(function(){
-      var vis=RW.items.slice(0,rshown);
+      var vis=withImg(RW.items).slice(0,rshown);
       var rg=$("realGrid");if(!rg)return;
       rg.innerHTML=vis.map(function(it,i){var src=(window.TD_IMG||{})[it.img]||"";
         return '<article class="card" data-rid="'+i+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" alt="شغل منفذ من توب ديزاين" src="'+src+'"></div><div class="t"><b>شغل منفذ</b><span class="c">من ورشة توب ديزاين</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز أطلب شغل زي ده")+'">اطلب زيه</a></div></article>'}).join("");
