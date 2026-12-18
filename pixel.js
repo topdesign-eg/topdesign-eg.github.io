@@ -1634,3 +1634,11 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  s.textContent="@media(max-width:760px){ .cmpwrap{overflow-x:visible!important;border-radius:12px!important} .cmptable{min-width:0!important;width:100%!important;table-layout:fixed!important;font-size:9.5px!important;border-collapse:collapse!important} .cmptable th{font-size:9px!important;padding:7px 4px!important;line-height:1.35!important;text-align:center!important;overflow-wrap:anywhere!important;word-break:normal!important} .cmptable td{font-size:9.5px!important;padding:7px 4px!important;line-height:1.4!important;text-align:center!important;overflow-wrap:anywhere!important;word-break:normal!important} .cmptable th:first-child,.cmptable td:first-child{text-align:right!important;font-weight:800!important} .cmptable th:nth-child(1){width:24%!important} .cmptable th:nth-child(2){width:21%!important} .cmptable th:nth-child(3){width:17%!important} .cmptable th:nth-child(4){width:20%!important} .cmptable th:nth-child(5){width:18%!important} }";
  (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
+
+/* v114: reserve the mobile hero geometry before it is built, so the page stops jumping while the slider loads (CLS) */
+(function(){try{
+ if(document.getElementById('__tdHeroReserve'))return;
+ var s=document.createElement('style');s.id='__tdHeroReserve';
+ s.textContent="@media(max-width:760px){ #top .slide-txt{min-height:203px!important} #top .slide-vis{min-height:255px!important} #slides{min-height:396px!important} #top{min-height:396px!important} }";
+ (document.head||document.documentElement).appendChild(s);
+}catch(e){}})();
