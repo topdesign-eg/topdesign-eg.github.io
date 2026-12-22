@@ -57,7 +57,13 @@
   function load(key){
     if(loaded[key])return Promise.resolve();
     if(loading[key])return loading[key];
-    loading[key]=Promise.all(D.chunks[key].map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})})).then(function(){loaded[key]=1});
+    var files=D.chunks[key]||[];
+    var p=Promise.resolve();
+    files.forEach(function(f){
+      p=p.then(function(){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})})
+         .then(function(){try{if(window.__tdRepaint)window.__tdRepaint();}catch(e){}});
+    });
+    loading[key]=p.then(function(){loaded[key]=1});
     return loading[key];
   }
   function list(){return D.items.filter(function(i){return (cur==="all"||i.cat===cur)&&(kind==="all"||i.kind===kind)&&(!q||(i.title+" "+name[i.cat]).indexOf(q)>-1)})}
@@ -70,15 +76,21 @@
   function render(){
     var l0=list(),vis0=l0.slice(0,shown);
     var need=[];vis0.forEach(function(i){if(need.indexOf(i.cat)<0)need.push(i.cat)});
+    function skel(n){
+      var one='<article class="card td-skel"><div class="ph"></div><div class="t"><b style="display:block;height:12px;width:70%;background:#eee7d8;border-radius:6px"></b><span class="c" style="display:block;height:10px;width:45%;background:#f2ecdf;border-radius:6px;margin-top:6px"></span></div></article>';
+      var o='';for(var i=0;i<n;i++)o+=one;return o;
+    }
     function paint(){
       var T=window.TD_IMG||{},pool=list();
       var ok=pool.filter(function(i){return T[i.img];});
-      var use=(ok.length?ok:pool).slice(0,shown);
+      if(!ok.length){$("grid").innerHTML=skel(Math.min(shown,8));$("empty").hidden=true;var mb0=$("more");if(mb0)mb0.style.display="none";return;}
+      var use=ok.slice(0,shown);
       $("grid").innerHTML=use.map(function(i){var src=T[i.img]||"";
-        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span>'+(src?'<img loading="lazy" decoding="async" alt="'+i.title+'" src="'+src+'">':'')+'</div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
+        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" decoding="async" alt="'+i.title+'" src="'+src+'"></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
       $("empty").hidden=pool.length>0;
       var mb=$("more");if(mb)mb.style.display=(use.length>=shown&&pool.length>shown)?"":"none";
     }
+    window.__tdRepaint=paint;
     paint();
     Promise.all(need.map(load)).then(paint);
     $("more").style.display=l0.length>shown?"":"none";
