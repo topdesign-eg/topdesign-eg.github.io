@@ -57,7 +57,7 @@
   function load(key){
     if(loaded[key])return Promise.resolve();
     if(loading[key])return loading[key];
-    var files=(D.chunks[key]||[]).slice(0,2);
+    var files=(D.chunks[key]||[]).slice(0,1);
     var p=Promise.resolve();
     files.forEach(function(f){
       p=p.then(function(){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})})
@@ -142,7 +142,7 @@
   if(!RW.items.length){var rsec=$("realwork");if(rsec)rsec.style.display="none"}
   function loadReal(){
     if(realP)return realP;
-    realP=Promise.all((RW.chunks||[]).slice(0,4).map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})})).then(function(){try{if(window.__tdRepaint)window.__tdRepaint();}catch(e){}});
+    realP=Promise.all((RW.chunks||[]).slice(0,2).map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})})).then(function(){try{if(window.__tdRepaint)window.__tdRepaint();}catch(e){}});
     return realP;
   }
   function renderReal(){
