@@ -57,7 +57,7 @@
   function load(key){
     if(loaded[key])return Promise.resolve();
     if(loading[key])return loading[key];
-    var files=D.chunks[key]||[];
+    var files=(D.chunks[key]||[]).slice(0,2);
     var p=Promise.resolve();
     files.forEach(function(f){
       p=p.then(function(){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})})
@@ -118,7 +118,7 @@
   if(!SOC.items.length){var ssec=$("social");if(ssec)ssec.style.display="none"}
   function loadSocial(){
     if(socP)return socP;
-    socP=Promise.all(SOC.chunks.map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})}));
+    socP=Promise.all((SOC.chunks||[]).slice(0,3).map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})}));
     return socP;
   }
   function renderSocial(){
@@ -142,7 +142,7 @@
   if(!RW.items.length){var rsec=$("realwork");if(rsec)rsec.style.display="none"}
   function loadReal(){
     if(realP)return realP;
-    realP=Promise.all(RW.chunks.map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})}));
+    realP=Promise.all((RW.chunks||[]).slice(0,4).map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})})).then(function(){try{if(window.__tdRepaint)window.__tdRepaint();}catch(e){}});
     return realP;
   }
   function renderReal(){
@@ -167,7 +167,7 @@
   if(!BA.items.length){var bsec=$("beforeafter");if(bsec)bsec.style.display="none"}
   function loadBA(){
     if(baP)return baP;
-    baP=Promise.all(BA.chunks.map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})}));
+    baP=Promise.all((BA.chunks||[]).slice(0,3).map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})}));
     return baP;
   }
   function renderBA(){
@@ -189,7 +189,7 @@
   if(!SK.items.length){var ksec=$("sketches");if(ksec)ksec.style.display="none"}
   function loadSK(){
     if(skP)return skP;
-    skP=Promise.all(SK.chunks.map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})}));
+    skP=Promise.all((SK.chunks||[]).slice(0,3).map(function(f){return new Promise(function(res){var s=document.createElement("script");s.src=f;s.onload=res;s.onerror=res;document.head.appendChild(s)})}));
     return skP;
   }
   function renderSK(){
