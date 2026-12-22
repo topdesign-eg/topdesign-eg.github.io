@@ -184,6 +184,8 @@ var ITEMS=[
 {code:"IL-180",c:"tv",t:"وحدة تلفزيون جوز مع رف ساوند بار وتخزين كابلات",k:"il-180"}
 ];
 var PAGE=24,cur="all",shown=PAGE,loading={};
+var SRCMAP=window.TD_SRC||{};
+function srcOf(k){return SRCMAP[k]||(window.TD_IMG&&window.TD_IMG[k])||"";}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function list(){return cur==="all"?ITEMS:ITEMS.filter(function(x){return x.c===cur});}
@@ -199,12 +201,13 @@ function fill(){
   var imgs=document.querySelectorAll("#illusGrid img[data-k]");
   for(var i=0;i<imgs.length;i++){
     var k=imgs[i].getAttribute("data-k");
-    if(!imgs[i].getAttribute("src") && window.TD_IMG && window.TD_IMG[k]) imgs[i].src=window.TD_IMG[k];
+    var u=srcOf(k);
+    if(!imgs[i].getAttribute("src") && u) imgs[i].src=u;
   }
 }
 function card(it){
   var href="https://wa.me/201017265996?text="+encodeURIComponent("عايز تصميم زي: "+it.t+" (كود "+it.code+")");
-  var src=(window.TD_IMG&&window.TD_IMG[it.k])||"";
+  var src=srcOf(it.k);
   return '<article class="card" data-k="'+it.k+'"><div class="ph"><span class="tag gold">تصميم توضيحي</span><img loading="lazy" decoding="async" alt="'+esc(it.t)+' — تصميم توضيحي من توب ديزاين" data-k="'+it.k+'"'+(src?' src="'+src+'"':'')+'></div><div class="t"><b>'+esc(it.t)+'</b><span class="c">تصميم توضيحي · كود '+it.code+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+href+'">اطلب تفاصيل</a></div></article>';
 }
 function chips(){
@@ -217,7 +220,7 @@ function render(){
   g.innerHTML=part.map(card).join("");
   var m=$("ilmore"); if(m) m.hidden=L.length<=shown;
   chips(); fill();
-  var need={}; part.forEach(function(it){ if(!(window.TD_IMG&&window.TD_IMG[it.k])) need[it.c]=1; });
+  var need={}; part.forEach(function(it){ if(!srcOf(it.k)) need[it.c]=1; });
   Object.keys(need).forEach(ensure);
 }
 function pick(k){cur=k;shown=PAGE;render();}
@@ -230,7 +233,7 @@ function wire(){
   if(g) g.addEventListener("click",function(e){
     if(e.target.closest("a")) return;
     var card=e.target.closest(".card"); if(!card) return;
-    var k=card.getAttribute("data-k"), src=(window.TD_IMG&&window.TD_IMG[k])||"";
+    var k=card.getAttribute("data-k"), src=srcOf(k);
     var iv=$("iv"), im=$("ivimg");
     if(iv&&im&&src){ im.src=src; im.alt=""; if(iv.showModal) iv.showModal(); else iv.setAttribute("open",""); }
   });
