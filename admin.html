@@ -159,7 +159,7 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
       </div>
       <div class="card">
         <h3 style="margin-top:0">إضافة سعر بكود</h3>
-        <p class="mut" style="margin-bottom:8px">لو الكارت مش في القايمة، اكتب كوده زي اللي ظاهر على الموقع.</p>
+        <p class="mut" style="margin-bottom:8px">لو الكارت مش في القايمة، اكتب كوده زي اللي ظاهر على الموقع. سيب خانة السعر فاضية واضغط حفظ لو عايز تشيل سعر موجود.</p>
         <div class="prow" style="border-bottom:0">
           <input class="pin" type="text" id="addCode" placeholder="CN-02" style="width:110px">
           <input class="pin" type="text" id="addPrice" placeholder="السعر" style="width:92px">
@@ -438,11 +438,10 @@ document.addEventListener('click',function(e){
 function addPrice(){
   var c=lat2($('addCode').value||'').trim().toUpperCase(), v=lat2($('addPrice').value||'').replace(/جنيه/g,'').trim();
   if(!c){err('اكتب الكود');return}
-  if(!v){err('اكتب السعر');return}
   var b=$('addBtn'); b.disabled=true; b.textContent='…';
   priceSet(c,v).then(function(d){
     b.disabled=false; b.textContent='حفظ';
-    if(d&&d.ok){P.list[c]=v;$('addCode').value='';$('addPrice').value='';ok('اتحفظ السعر');renderPrices();}
+    if(d&&d.ok){ if(v)P.list[c]=v; else delete P.list[c]; $('addCode').value='';$('addPrice').value='';ok(v?'اتحفظ السعر':'اتشال السعر');renderPrices();}
     else err('الكود مش مظبوط');
   }).catch(function(){b.disabled=false;b.textContent='حفظ';err('مش قادر أحفظ')});
 }
