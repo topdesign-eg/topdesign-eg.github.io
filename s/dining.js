@@ -1,0 +1,22 @@
+/* dining.html — image files (generated from the old bundles) */
+window.TD_IMG=window.TD_IMG||{};
+window.TD_IMG["ph-08393ebe"]="DN-01.webp";
+window.TD_IMG["ph-354f1d73"]="DN-02.webp";
+window.TD_IMG["ph-534238f8"]="TD-144.webp";
+window.TD_IMG["ph-699f0a88"]="DN-04.webp";
+window.TD_IMG["ph-b0f481a5"]="DN-05.webp";
+window.TD_IMG["ph-b51b7baf"]="TD-147.webp";
+window.TD_IMG["ph-d844d7a2"]="TD-148.webp";
+window.TD_IMG["ph-dc1a9c30"]="DN-08.webp";
+window.TD_IMG["ph-ef395bd8"]="DN-09.webp";
+window.TD_IMG["ph-f842a1cb"]="DN-10.webp";
+window.TD_IMG["dining-six"]="TD-152.webp";
+window.TD_IMG["dining-round"]="TD-153.webp";
+window.TD_IMG["gen100-dining-01"]="DN-13.webp";
+window.TD_IMG["gen100-dining-02"]="DN-14.webp";
+window.TD_IMG["gen100-dining-03"]="DN-15.webp";
+window.TD_IMG["gen100-dining-04"]="DN-16.webp";
+window.TD_IMG["gen100-dining-05"]="DN-17.webp";
+window.TD_IMG["gen100-dining-06"]="DN-18.webp";
+window.TD_IMG["gen100-dining-07"]="DN-19.webp";
+window.TD_IMG["gen100-dining-08"]="DN-20.webp";

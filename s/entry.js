@@ -1,0 +1,22 @@
+/* entry.html — image files (generated from the old bundles) */
+window.TD_IMG=window.TD_IMG||{};
+window.TD_IMG["ph-484b0bf4"]="EN-01.webp";
+window.TD_IMG["ph-66245766"]="EN-02.webp";
+window.TD_IMG["ph-7590309f"]="TD-250.webp";
+window.TD_IMG["ph-9bcad0bc"]="EN-04.webp";
+window.TD_IMG["ph-fb0eca4f"]="TD-252.webp";
+window.TD_IMG["entry-shoe"]="TD-253.webp";
+window.TD_IMG["entry-mirror"]="EN-07.webp";
+window.TD_IMG["entry-coat"]="EN-08.webp";
+window.TD_IMG["entry-unit"]="EN-09.webp";
+window.TD_IMG["tdgen-entry-01"]="EN-10.webp";
+window.TD_IMG["tdgen2-entry-01"]="TD-258.webp";
+window.TD_IMG["tdgen2-entry-02"]="TD-259.webp";
+window.TD_IMG["gen100-entry-01"]="EN-13.webp";
+window.TD_IMG["gen100-entry-02"]="EN-14.webp";
+window.TD_IMG["gen100-entry-03"]="EN-15.webp";
+window.TD_IMG["gen100-entry-04"]="EN-16.webp";
+window.TD_IMG["gen100-entry-05"]="EN-17.webp";
+window.TD_IMG["gen100-entry-06"]="EN-18.webp";
+window.TD_IMG["gen100-entry-07"]="EN-19.webp";
+window.TD_IMG["gen100-entry-08"]="EN-20.webp";

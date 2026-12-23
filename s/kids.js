@@ -1,0 +1,26 @@
+/* kids.html — image files (generated from the old bundles) */
+window.TD_IMG=window.TD_IMG||{};
+window.TD_IMG["kids-bunk"]="KD-01.webp";
+window.TD_IMG["kids-teen"]="KD-02.webp";
+window.TD_IMG["kids-storage"]="TD-233.webp";
+window.TD_IMG["kids-wardrobe"]="KD-04.webp";
+window.TD_IMG["kids-study"]="KD-05.webp";
+window.TD_IMG["tdgen2-kids-01"]="TD-236.webp";
+window.TD_IMG["tdgen2-kids-02"]="KD-07.webp";
+window.TD_IMG["tdgen2-kids-03"]="TD-238.webp";
+window.TD_IMG["tdgen2-kids-04"]="TD-239.webp";
+window.TD_IMG["kids-02"]="KD-10.webp";
+window.TD_IMG["kids-03"]="KD-11.webp";
+window.TD_IMG["kids-04"]="KD-12.webp";
+window.TD_IMG["kids-05"]="TD-318.webp";
+window.TD_IMG["kids-06"]="TD-319.webp";
+window.TD_IMG["kids-07"]="TD-320.webp";
+window.TD_IMG["kids-08"]="TD-321.webp";
+window.TD_IMG["kids-09"]="TD-322.webp";
+window.TD_IMG["gen100-kids-01"]="KD-13.webp";
+window.TD_IMG["gen100-kids-02"]="KD-14.webp";
+window.TD_IMG["gen100-kids-03"]="KD-15.webp";
+window.TD_IMG["gen100-kids-04"]="KD-16.webp";
+window.TD_IMG["gen100-kids-05"]="KD-17.webp";
+window.TD_IMG["gen100-kids-06"]="KD-18.webp";
+window.TD_IMG["gen100-kids-07"]="KD-19.webp";

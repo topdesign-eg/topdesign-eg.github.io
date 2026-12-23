@@ -1,0 +1,26 @@
+/* living.html — image files (generated from the old bundles) */
+window.TD_IMG=window.TD_IMG||{};
+window.TD_IMG["ph-33830470"]="LV-01.webp";
+window.TD_IMG["ph-132f76ab"]="TD-124.webp";
+window.TD_IMG["ph-15fb6679"]="TD-125.webp";
+window.TD_IMG["ph-373fa889"]="TD-126.webp";
+window.TD_IMG["ph-450ce6dc"]="TD-127.webp";
+window.TD_IMG["ph-5a0e44de"]="LV-06.webp";
+window.TD_IMG["ph-7fa0e358"]="LV-07.webp";
+window.TD_IMG["ph-a0633fbb"]="TD-130.webp";
+window.TD_IMG["living-modern"]="LV-09.webp";
+window.TD_IMG["living-classic"]="LV-10.webp";
+window.TD_IMG["living-console"]="LV-11.webp";
+window.TD_IMG["living-open"]="LV-12.webp";
+window.TD_IMG["living-lounge"]="TD-135.webp";
+window.TD_IMG["tdgen-living-01"]="TD-136.webp";
+window.TD_IMG["tdgen-living-02"]="TD-137.webp";
+window.TD_IMG["tdgen2-living-01"]="TD-138.webp";
+window.TD_IMG["gen100-living-01"]="LV-13.webp";
+window.TD_IMG["gen100-living-02"]="LV-14.webp";
+window.TD_IMG["gen100-living-03"]="LV-15.webp";
+window.TD_IMG["gen100-living-04"]="LV-16.webp";
+window.TD_IMG["gen100-living-05"]="LV-17.webp";
+window.TD_IMG["gen100-living-06"]="LV-18.webp";
+window.TD_IMG["gen100-living-07"]="LV-19.webp";
+window.TD_IMG["gen100-living-08"]="LV-20.webp";
