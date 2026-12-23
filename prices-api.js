@@ -290,14 +290,12 @@
       '<div class="tdpe-h">' + (code ? 'كود ' + esc(code) : 'سعر الكارت') + '</div>' +
       '<input class="tdpe-i" type="text" value="' + esc(cur) + '" placeholder="مثال: 71,000" autocomplete="off">' +
       '<div class="tdpe-a"><button type="button" class="tdpe-s">حفظ</button><button type="button" class="tdpe-c">إلغاء</button></div>' +
-      '<button type="button" class="tdpe-img">تغيير صورة الكارت</button>' +
       '<div class="tdpe-m"></div>';
     if (p.parentNode) p.parentNode.insertBefore(box, p); else card.appendChild(box);
     openBox = { p: p, box: box, hid: hid };
     var inp = box.querySelector('.tdpe-i');
     try { inp.focus(); inp.setSelectionRange(0, inp.value.length); } catch (e) {}
     box.querySelector('.tdpe-c').addEventListener('click', function (e) { e.stopPropagation(); closeEditor(); });
-    box.querySelector('.tdpe-img').addEventListener('click', function (e) { e.stopPropagation(); pickImage(card, box); });
     box.querySelector('.tdpe-s').addEventListener('click', function (e) { e.stopPropagation(); save(card, box); });
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); save(card, box); }
@@ -413,7 +411,7 @@
     if (!API) { msg(box, 'خدمة الأسعار مش مربوطة'); return; }
     btn.disabled = true; btn.textContent = 'بيحفظ…';
     msg(box, '');
-    fetch(base() + '/prices', {
+    fetch(PROXY + 'prices', {
       method: 'POST',
       headers: Object.assign({ 'Content-Type': 'text/plain' }, authHdr()),
       body: JSON.stringify({ code: key, price: v })
