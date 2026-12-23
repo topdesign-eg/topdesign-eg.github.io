@@ -1,24 +1,483 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://topdesign-eg.github.io/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://topdesign-eg.github.io/studio.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   
 
   <url><loc>https://topdesign-eg.github.io/about.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
-  <url><loc>https://topdesign-eg.github.io/kitchens.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://topdesign-eg.github.io/dressing.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/bedrooms.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/tv-units.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/wardrobes.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/dining.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/living.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/kids.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/bath.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/desks.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/library.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/entry.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://topdesign-eg.github.io/corners.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://topdesign-eg.github.io/kitchens.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>    <image:image><image:loc>https://topdesign-eg.github.io/TD-1.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-2.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KT-01.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KT-02.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-5.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-6.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/X4.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/X5.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KT-07.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KT-08.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-11.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-12.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/X10.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KT-12.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-15.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-16.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-17.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-267.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KT-13.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/X13.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/X14.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/X15.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/X16.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/X17.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/X18.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KT-20.webp</image:loc><image:title>تصميم مطابخ من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-050.webp</image:loc><image:title>مطبخ L على القياس بأبيض مطفي وأوك فاتح</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-051.webp</image:loc><image:title>مطبخ جوزي بهاندلز نحاسي وجزيرة بمصابيح معلقة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-052.webp</image:loc><image:title>مطبخ شيكر أخضر سيج بحوض ريفي وأرفف خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-053.webp</image:loc><image:title>مطبخ فحمي مطفي مع أرفف أوك وإضاءة مخفية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-054.webp</image:loc><image:title>مطبخ لونين أبيض ونيفي بهاندلز ذهبي</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-055.webp</image:loc><image:title>مطبخ جالي ضيق لشقة صغيرة بأوك فاتح</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-056.webp</image:loc><image:title>مطبخ U بيج لامع مع بار فطار</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-057.webp</image:loc><image:title>مطبخ ريفي بخشب دافئ وطوب وإضاءة صفراء</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-058.webp</image:loc><image:title>مطبخ مينيمال بجزيرة مضلعة وحجر تيرازو</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-059.webp</image:loc><image:title>مطبخ بحائط بانتري وثلاجة مدمجة بلون كريمي</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-060.webp</image:loc><image:title>مطبخ بخزائن زجاجية مضيئة وقشرة جوز</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-061.webp</image:loc><image:title>مطبخ صغير رمادي فاتح بأرفف خشب مفتوحة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-062.webp</image:loc><image:title>مطبخ ببار خشبي وكوارتز وحنفية نحاس</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-063.webp</image:loc><image:title>مطبخ صناعي بأسطح خرسانية وأرفف حديد أسود</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/dressing.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/TD-18.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-19.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-20.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-21.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-22.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-23.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-07.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-25.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-26.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-10.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-11.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-29.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-30.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-31.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-32.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-33.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-34.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-35.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-13.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-14.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-15.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-16.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-17.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-18.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-19.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DR-20.webp</image:loc><image:title>تصميم دريسنج روم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-064.webp</image:loc><image:title>دريسنج روم بحوائط جوز وإضاءة LED داخل الأرفف</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-065.webp</image:loc><image:title>دولاب حائط بأبواب مضلعة وهاندلز نحاسي طويل</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-066.webp</image:loc><image:title>دريسنج بأبواب زجاج معتم وإضاءة داخلية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-067.webp</image:loc><image:title>دريسنج بجزيرة أدراج ورخام ونحاس</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-068.webp</image:loc><image:title>دولاب أبواب سحب بمرايا معتمة وإطار أوك</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-069.webp</image:loc><image:title>دريسنج على شكل U بأرفف أحذية زجاجية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-070.webp</image:loc><image:title>دولاب مفتوح بإطار أوك وعلاقات حديد أسود</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-071.webp</image:loc><image:title>دريسنج مع تسريحة مكياج ومرآة بإضاءة دائرية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-072.webp</image:loc><image:title>دولاب لاكيه أزرق غامق بهاندلز نحاسي</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-073.webp</image:loc><image:title>دولاب بأبواب خيزران وإطار أوك</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-074.webp</image:loc><image:title>دريسنج ضيق بأرضية للسقف مع سلم خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-075.webp</image:loc><image:title>دولاب أبواب زجاج أسود بدون هاندلز</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-076.webp</image:loc><image:title>دريسنج كريمي وذهبي مع كرسي مخمل وثريا</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-077.webp</image:loc><image:title>دريسنج بأدراج مفتوحة وملابس مرتبة</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/bedrooms.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/TD-91.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-92.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-93.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-04.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-05.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-06.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-97.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-08.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-09.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-100.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-11.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-102.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-103.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-104.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-105.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-106.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-107.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-108.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-109.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-13.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-14.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-15.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-16.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-17.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-18.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-19.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-20.webp</image:loc><image:title>تصميم غرف نوم من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-078.webp</image:loc><image:title>غرفة نوم بحائط شرائح خشب وإضاءة مخفية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-079.webp</image:loc><image:title>سرير خشب مدمج مع خزائن جانبية وعلوية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-080.webp</image:loc><image:title>غرفة نوم سرير منجد وحائط خشب وإضاءة معلقة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-081.webp</image:loc><image:title>غرفة نوم صغيرة بسرير أدراج ودولاب مدمج</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-082.webp</image:loc><image:title>غرفة نوم بتسريحة خشب ومرآة دائرية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-083.webp</image:loc><image:title>غرفة نوم مينيمال بأوك جوزي وألوان هادية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-084.webp</image:loc><image:title>غرفة نوم بحنية مقوسة وإضاءة دافئة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-085.webp</image:loc><image:title>غرفة نوم شباب بمكتب ورفوف خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-086.webp</image:loc><image:title>ماستر بدريسنج روم مفتوح ولوحة كريمي وأوك</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-27.webp</image:loc><image:title>غرفة نوم ماستر بحائط شرائح خشب وخزانة راتان</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-28.webp</image:loc><image:title>غرفة نوم بحائط خشب جوزي ولوحة رأس منجّدة تركواز</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-29.webp</image:loc><image:title>غرفة نوم بدرسينج روم ركني مفتوح وإضاءة مخفية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-30.webp</image:loc><image:title>غرفة نوم بحوائط أخضر زيتي ولوحة رأس كتان</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-31.webp</image:loc><image:title>غرفة نوم بحائط منجّد وجلسة نافذة باي</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-32.webp</image:loc><image:title>غرفة نوم بسقف معلق ولوحة جبس كلاسيك</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-33.webp</image:loc><image:title>غرفة نوم بسيطة بحائط لوحة واحدة وأوك فاتح</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-34.webp</image:loc><image:title>غرفة نوم بنافذة باي وسرير بدرج تخزين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-35.webp</image:loc><image:title>غرفة نوم بحائط شرائح وإضاءة مخفية ودرسينج زجاج</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-36.webp</image:loc><image:title>غرفة ضيوف بسيطة بسرير أوك وجدار بلاستيك ناعم</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-37.webp</image:loc><image:title>غرفة نوم بنافذة باي كلاسيك وجدار كريمي</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-38.webp</image:loc><image:title>غرفة نوم بحوائط أخضر فاتح وسرير بدرج تخزين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-39.webp</image:loc><image:title>غرفة نوم بحائط شرائح خشب وإضاءة مخفية وأبواب لاكيه</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-40.webp</image:loc><image:title>غرفة نوم بحائط خشب أوك ولوحات منجّدة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BR-41.webp</image:loc><image:title>غرفة نوم بجدار لاكيه كريمي وإضاءة شرائط</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/tv-units.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/TV-01.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-175.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-03.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-04.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-05.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-06.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-07.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-181.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-182.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-183.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-11.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-12.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-353.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-354.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-355.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-356.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-357.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-358.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-13.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-14.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-15.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-16.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-17.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-18.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-19.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-20.webp</image:loc><image:title>تصميم وحدات تلفزيون من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-025.webp</image:loc><image:title>وحدة تلفزيون جوز معلّقة على حائط ألواح مشرّحة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-026.webp</image:loc><image:title>مكتبة حائط كاملة والتلفزيون مدمج فيها</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-027.webp</image:loc><image:title>حائط تلفزيون بحجر طبيعي ووحدة منخفضة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-028.webp</image:loc><image:title>وحدة تلفزيون جاباندي بلوط فاتح ورفوف مفتوحة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-029.webp</image:loc><image:title>حائط تلفزيون بلوط أسود مدخن وتفاصيل نحاسية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-030.webp</image:loc><image:title>وحدة حائط بفتحات عرض وخزائن زجاجية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-031.webp</image:loc><image:title>وحدة تلفزيون منحنية بيج دافئ</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-032.webp</image:loc><image:title>وحدة تلفزيون بلوط مع جلسة وأدراج تخزين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-033.webp</image:loc><image:title>حائط تلفزيون رخامي بتفاصيل نحاسية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-034.webp</image:loc><image:title>وحدة تلفزيون مدمجة لشقة صغيرة أبيض وبلوط</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-035.webp</image:loc><image:title>حائط ميديا بمدفأة خطية وألواح خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-036.webp</image:loc><image:title>وحدة تلفزيون آرت ديكو بلوط ودهان أخضر داكن</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-037.webp</image:loc><image:title>مكتبة حائط بالتلفزيون وركن مكتب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-038.webp</image:loc><image:title>وحدة تلفزيون بألواح أكوستيك وإطار حديد أسود</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-039.webp</image:loc><image:title>وحدة تلفزيون بلوط فاتح بواجهات قش</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-040.webp</image:loc><image:title>وحدة تلفزيون معلّقة في غرفة نوم</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-041.webp</image:loc><image:title>وحدة تلفزيون لاكيه توب بيج بفتحات مضيئة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-042.webp</image:loc><image:title>وحدة تلفزيون بقاعدة ترافرتين ورفوف بلوط معلّقة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-043.webp</image:loc><image:title>حائط تلفزيون بخزائن كاملة على الجانبين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-044.webp</image:loc><image:title>وحدة تلفزيون بإطار حديد أسود ورفوف بلوط</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-045.webp</image:loc><image:title>وحدة تلفزيون بسطح تيرازو وقاعدة مشرّحة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-046.webp</image:loc><image:title>حائط تلفزيون بألواح خشب سحّابة تخفي الشاشة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-047.webp</image:loc><image:title>مجلس مصري بجدار تلفزيون خشب دافئ وأقواس</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-048.webp</image:loc><image:title>وحدة تلفزيون برفّ حجري سميك وخزائن خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-049.webp</image:loc><image:title>وحدة تلفزيون جوز مع رف ساوند بار وتخزين كابلات</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-27.webp</image:loc><image:title>وحدة تلفزيون بحائط شرائح ورفوف معلقة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-28.webp</image:loc><image:title>وحدة تلفزيون بحائط أوك وخزائن أخضر غامق</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-29.webp</image:loc><image:title>وحدة تلفزيون شرائح أخضر وسطح خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-30.webp</image:loc><image:title>وحدة تلفزيون بخزائن أخضر وشرائح وسط</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-31.webp</image:loc><image:title>وحدة تلفزيون على حائط حجر وخزائن أخضر</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-32.webp</image:loc><image:title>وحدة تلفزيون شرائح خشب داكن ورفوف عريضة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-33.webp</image:loc><image:title>وحدة تلفزيون بحنية ورفوف إضاءة مخفية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-34.webp</image:loc><image:title>وحدة تلفزيون رمادية بحنية وخزائن مدمجة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-35.webp</image:loc><image:title>وحدة تلفزيون شرائح خشب فاتح ورفوف معلقة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-36.webp</image:loc><image:title>وحدة تلفزيون على حائط شرائح خشب بخزائن بيج</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-37.webp</image:loc><image:title>وحدة تلفزيون كاملة بفتحة إضاءة ورفوف جانبية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TV-38.webp</image:loc><image:title>وحدة تلفزيون على حائط حجر طبيعي وشرائح خشب</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/wardrobes.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/WR-01.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-185.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-186.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-04.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-188.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-189.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-07.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-08.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-09.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-10.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-11.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-12.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-196.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-197.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-198.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-199.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-200.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-13.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-14.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-15.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-16.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-17.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-18.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-19.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/WR-20.webp</image:loc><image:title>تصميم دواليب من توب ديزاين</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/dining.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/DN-01.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-02.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-144.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-04.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-05.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-147.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-148.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-08.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-09.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-10.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-152.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-153.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-13.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-14.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-15.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-16.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-17.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-18.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-19.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-20.webp</image:loc><image:title>تصميم سفرة من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-097.webp</image:loc><image:title>سفرنج بطاولة خشب ومقعد وإضاءة معلقة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-098.webp</image:loc><image:title>سفرنج دائري مفتوح على المطبخ بإضاءة نحاس</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-099.webp</image:loc><image:title>سفرة كلاسيك حديث بسايدبورد ومرآة وثريا</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-27.webp</image:loc><image:title>غرفة سفرة كلاسيك خشب داكن وترابيزة رخام أبيض</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-28.webp</image:loc><image:title>سفرة مفتوحة برفوف خشب فاتح وترابيزة خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-29.webp</image:loc><image:title>سفرة بركنة رمادي أخضر وترابيزة رخام</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-30.webp</image:loc><image:title>سفرة خشب فاتح وترابيزة رخام وإضاءة نحاس</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-31.webp</image:loc><image:title>ركنة سفرة بخيش ورتان وترابيزة خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-32.webp</image:loc><image:title>سفرة خشب فاتح بكرسي بنش ورتان</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-33.webp</image:loc><image:title>سفرة خشب فاتح بكرسي بنش خيش</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-34.webp</image:loc><image:title>سفرة خشب داكن بكرسي بنش وترابيزة طويلة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-35.webp</image:loc><image:title>سفرة ركنة بيضاء بترابيزة دائرية نحاس</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DN-36.webp</image:loc><image:title>سفرة خشب فاتح مفتوحة على الصالون</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/living.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/LV-01.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-124.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-125.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-126.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-127.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-06.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-07.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-130.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-09.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-10.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-11.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-12.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-135.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-136.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-137.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-138.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-13.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-14.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-15.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-16.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-17.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-18.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-19.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-20.webp</image:loc><image:title>تصميم ريسبيشن وليفنج من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-087.webp</image:loc><image:title>ريسيبشن بوحدة تلفزيون شرائح خشب وإضاءة LED</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-088.webp</image:loc><image:title>ريسيبشن بكنب بيج وطاولة خشب وتكسية حائط</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-089.webp</image:loc><image:title>ريسيبشن بفاصل خشب هندسي وأرضية رخام</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-090.webp</image:loc><image:title>ريسيبشن برفوف خشب غامق وتلفزيون وكراسي خضراء</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-091.webp</image:loc><image:title>مجلس عربي بجلسات أرضية وخشب وفوانيس</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-092.webp</image:loc><image:title>ريسيبشن بأسقف جبس وإضاءة مخفية وسايدبورد</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-093.webp</image:loc><image:title>لفنج بوحدة تلفزيون خشب وكنبة بيج ونباتات</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-094.webp</image:loc><image:title>لفنج دافئ بوحدة تلفزيون أوك وسجادة وكرسي بوكليه</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-095.webp</image:loc><image:title>لفنج بحائط مكتبة خشب وسلّم متحرك</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-096.webp</image:loc><image:title>لفنج بحنية تلفزيون وتخزين مخفي خشب غامق</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LV-13.webp</image:loc><image:title>لفنج بحائط رفوف وكنبة مودولار قماش رمادي</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/kids.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/KD-01.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-02.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-233.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-04.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-05.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-236.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-07.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-238.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-239.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-10.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-11.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-12.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-318.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-319.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-320.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-321.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-322.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-13.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-14.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-15.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-16.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-17.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-18.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/KD-19.webp</image:loc><image:title>تصميم غرف أطفال من توب ديزاين</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/bath.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/BH-01.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-02.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-03.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-263.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-264.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-265.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-266.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-08.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-269.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-270.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-271.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-465.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-466.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-467.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-468.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-469.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-13.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-14.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-15.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-16.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-17.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-18.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-19.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-20.webp</image:loc><image:title>تصميم وحدات حمام من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-000.webp</image:loc><image:title>وحدة حوض جوز مشقّق بسطح تيرازو ومرآة مقوّسة مضيئة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-001.webp</image:loc><image:title>وحدة حوض بلوط أبيض بحوض حجري وخزانة زجاج مضلع</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-002.webp</image:loc><image:title>وحدة حوض مزدوجة بلوط أسود مدخن ورخام رمادي</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-003.webp</image:loc><image:title>وحدة حوض أخضر سيجم بمقابض نحاسية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-004.webp</image:loc><image:title>وحدة حوض منحنية بيج بحوض مدمج ومرآة دائرية مضيئة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-005.webp</image:loc><image:title>حمام صغير: وحدة حوض معلّقة ومرآة بإطار خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-006.webp</image:loc><image:title>حمام جاباندي بوحدة رماد فاتح وفانوس ورقي</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-007.webp</image:loc><image:title>وحدة حوض بإطار أسود وخشب مدخن وكوارتز أبيض</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-008.webp</image:loc><image:title>وحدة حوض بحوض منحوت من قطعة حجر واحدة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-009.webp</image:loc><image:title>وحدة حوض كلاسيك بدهان جريج ورخام كرارا</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-010.webp</image:loc><image:title>وحدة حوض بسطح تيرازو وقاعدة بلوط</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-011.webp</image:loc><image:title>حمام مينيمال بوحدة خشب معلّقة وحوض حجري منحوت</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-012.webp</image:loc><image:title>وحدة حوض مزدوجة بمرآتين مضيئتين وبرجي تخزين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-013.webp</image:loc><image:title>حمام شقة صغيرة بوحدة ركنية وحوض دائري</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-014.webp</image:loc><image:title>حمام رخام فاخر بوحدة حوض معلّقة وتفاصيل نحاسية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-015.webp</image:loc><image:title>وحدة حوض عائلية بحوضين وأدراج عميقة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-016.webp</image:loc><image:title>وحدة حوض أخضر داكن بطراز كلاسيكي وأرضية سداسية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-017.webp</image:loc><image:title>وحدة حوض معلّقة بواجهات مشرّحة وكابينة زجاج مضلع</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-018.webp</image:loc><image:title>وحدة حوض لاكيه أبيض بإطار بلوط وسلة غسيل مدمجة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-019.webp</image:loc><image:title>وحدة حوض خشب دافئ داخل تجويف مقوّس وقرميد تراكوتا</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-020.webp</image:loc><image:title>وحدة حوض معلّقة بسطح حجري وخزانة مرآة مضيئة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-021.webp</image:loc><image:title>وحدة حوض تحت الشباك بضوء طبيعي وخشب فاتح</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-022.webp</image:loc><image:title>حائط تخزين كامل بارتفاع الحمام بلوط وتجويف عرض</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-023.webp</image:loc><image:title>حمام ضيوف بوحدة صغيرة بواجهة مشرّحة وبلاط أخضر</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/g/gal-024.webp</image:loc><image:title>وحدة حوض بسطح حجري متدلّي وأدراج خشب</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-27.webp</image:loc><image:title>وحدة حمام رخام بيج بحوض مدمج وإضاءة مرايا</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-28.webp</image:loc><image:title>وحدة حمام مزدوجة بحوضين ومرآة بإضاءة خلفية</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-29.webp</image:loc><image:title>وحدة حمام معلقة بحوض حجر وفتحات إضاءة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-30.webp</image:loc><image:title>وحدة حمام خشب فاتح بمرآة مضيئة وكابينة زجاج</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-31.webp</image:loc><image:title>وحدة حمام رمادية بحوض أبيض وفتحة منشفة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-32.webp</image:loc><image:title>وحدة حمام بيج بحوض أبيض وكابينة زجاج</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-33.webp</image:loc><image:title>وحدة حمام بحوض حجر ومرآة دائرية مضيئة</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-34.webp</image:loc><image:title>وحدة حمام خشب بني بحوض رمادي وكابينة زجاج</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-35.webp</image:loc><image:title>وحدة حمام خشب طبيعي بمرآة عريضة وكابينة زجاج</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-36.webp</image:loc><image:title>وحدة حمام رمادية بخزانة مفتوحة وكابينة زجاج</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/BH-37.webp</image:loc><image:title>وحدة حمام حجر فاتح بمرآة دائرية مضيئة</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/desks.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/DK-01.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-02.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-03.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-04.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-05.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-06.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-07.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-08.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-209.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-10.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-11.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-12.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-290.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-291.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-292.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-13.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-14.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-15.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-16.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-17.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-18.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-19.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-27.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-28.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-29.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-30.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-31.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-32.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-33.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-34.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/DK-35.webp</image:loc><image:title>تصميم مكاتب من توب ديزاين</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/library.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/LB-01.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-241.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-242.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-243.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-05.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-245.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-07.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-08.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-09.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-335.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-11.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-12.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-13.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-14.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-15.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-16.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-17.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-18.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/LB-19.webp</image:loc><image:title>تصميم مكتبات ورفوف من توب ديزاين</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/entry.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/EN-01.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-02.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-250.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-04.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-252.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-253.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-07.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-08.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-09.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-10.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-258.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-259.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-13.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-14.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-15.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-16.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-17.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-18.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-19.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/EN-20.webp</image:loc><image:title>تصميم مداخل وأحذية من توب ديزاين</image:title></image:image>
+</url>
+  <url><loc>https://topdesign-eg.github.io/corners.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>    <image:image><image:loc>https://topdesign-eg.github.io/TD-163.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-164.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-165.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-166.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-05.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-06.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-169.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-08.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-171.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-10.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/TD-173.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-12.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-14.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-15.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-16.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-17.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-18.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+    <image:image><image:loc>https://topdesign-eg.github.io/CN-19.webp</image:loc><image:title>تصميم ركن وكنب من توب ديزاين</image:title></image:image>
+</url>
   <url><loc>https://topdesign-eg.github.io/privacy.html</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://topdesign-eg.github.io/terms.html</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://topdesign-eg.github.io/zakazik.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -26,4 +485,5 @@
   <url><loc>https://topdesign-eg.github.io/abu-hammad.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://topdesign-eg.github.io/bilbeis.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://topdesign-eg.github.io/catalog.html</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://topdesign-eg.github.io/visit.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
