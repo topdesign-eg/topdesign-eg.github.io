@@ -89,7 +89,7 @@
   function start() {
     var g = document.getElementById('gal');
     if (!g || !window.fetch) return;
-    fetch('pin/pin-illus.json?v=2', { cache: 'force-cache' }).then(function (r) {
+    fetch('pin/pin-illus.json?v=6', { cache: 'force-cache' }).then(function (r) {
       return r.json();
     }).then(function (j) {
       var all = (j && j.items) || [], list = [];
