@@ -27,7 +27,7 @@
 (function(){
  if(window.__pbInit)return; window.__pbInit=1;
  var PHONE='201017265996',DEF=['السعر','بيتحدد حسب المقاس'];
- var PR={kitchen:['سعر المتر','من 7,500 لـ9,500'],dressing:['سعر المتر','من 6,200 لـ8,900'],bedrooms:['تبدأ من','84,000'],kids:['تبدأ من','50,000'],living:['تبدأ من','69,000'],corners:['تبدأ من','58,000'],dining:['تبدأ من','47,000']};
+ var PR={kitchen:['سعر المتر','تبدأ من 8,200'],dressing:['سعر المتر','تبدأ من 6,800'],bedrooms:['تبدأ من','84,000'],kids:['تبدأ من','50,000'],living:['تبدأ من','69,000'],corners:['تبدأ من','58,000'],dining:['تبدأ من','47,000']};
  var PAGES={kitchens:'kitchen',dressing:'dressing',bedrooms:'bedrooms',kids:'kids',living:'living',corners:'corners',dining:'dining'};
  function byText(t){
   t=t||'';

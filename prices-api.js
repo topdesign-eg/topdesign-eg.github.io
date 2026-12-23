@@ -190,6 +190,13 @@
         }
       } catch (e) {}
       OV = o;
+      /* الأسعار القديمة اللي لسه راجعة من خدمة الأسعار بتتحوّل للأسعار الجديدة اللي محمد اعتمدها ٢٣ ديسمبر:
+         لو محمد حفظ سعر تاني من جهازه، القيمة بتبقى مختلفة فمابنلمسهاش. */
+      var LEGACY = { kitchen: 'من 7,500 لـ9,500', dressing: 'من 6,200 لـ8,900' };
+      var FRESH = { kitchen: 'تبدأ من 8,200', dressing: 'تبدأ من 6,800' };
+      for (var lk in LEGACY) {
+        if (Object.prototype.hasOwnProperty.call(o, lk) && o[lk] === LEGACY[lk]) o[lk] = FRESH[lk];
+      }
       if (j.imgs && j.imgs.length) { for (var q = 0; q < j.imgs.length; q++) IMGS[norm(j.imgs[q])] = 1; }
       apply();
       applyImages();
