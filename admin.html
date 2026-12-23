@@ -84,6 +84,12 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
 .order .hd b{font-size:13.5px}
 .tag{background:#f4e9d6;border-radius:8px;padding:2px 7px;font-size:11.5px;color:#6b5a41}
 .order pre{white-space:pre-wrap;font-family:inherit;font-size:12.5px;color:#4a3f34;background:#faf6ee;border-radius:8px;padding:8px;margin:7px 0}
+.prow{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.pcode{flex:1;min-width:0;font-weight:700;font-size:13px}
+.pcode em{display:block;font-style:normal;font-weight:600;font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin{width:92px;flex:none;border:1px solid var(--line);border-radius:9px;padding:9px;font-family:inherit;font-size:14px;direction:ltr;text-align:right}
+.prow .sm{flex:none;width:auto;padding:9px 12px;font-size:12.5px;margin:0}
 .foot{text-align:center;color:#a2947f;font-size:11.5px;padding:22px 0 34px}
 .hide{display:none!important}
 </style>
@@ -109,6 +115,7 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
 
     <nav class="tabs" id="tabs">
       <button data-t="home" class="on">نظرة عامة</button>
+      <button data-t="prices">الأسعار</button>
       <button data-t="visits">الزيارات</button>
       <button data-t="an">تحليلات</button>
       <button data-t="sec">الأقسام</button>
@@ -133,6 +140,34 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
     </section>
 
     <!-- الزيارات -->
+    <section id="tab-prices" class="hide">
+      <div class="card">
+        <h3 style="margin-top:0">أسعار الأقسام</h3>
+        <p class="mut" style="margin-bottom:8px">سعر المتر للمطابخ والدريسنج، وأقل سعر في باقي الأقسام. أي كارت من غير سعر خاص بيه بياخد سعر القسم.</p>
+        <div id="secPrices"><span class="mut">جاري التحميل…</span></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">أسعار الكروت</h3>
+        <input type="text" id="pSearch" placeholder="ابحث بالكود أو الاسم" oninput="renderCardPrices()" style="margin-bottom:6px">
+        <div class="mut" id="pCount"></div>
+        <div id="cardPrices"><span class="mut">جاري التحميل…</span></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">كروت من غير سعر</h3>
+        <p class="mut" style="margin-bottom:8px">الكروت دي الزائر شايفها «بيتحدد حسب المقاس». حدد سعر للكارت، أو حط سعر القسم فوق فينطبق على الكل.</p>
+        <div id="noPrice"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">إضافة سعر بكود</h3>
+        <p class="mut" style="margin-bottom:8px">لو الكارت مش في القايمة، اكتب كوده زي اللي ظاهر على الموقع.</p>
+        <div class="prow" style="border-bottom:0">
+          <input class="pin" type="text" id="addCode" placeholder="CN-02" style="width:110px">
+          <input class="pin" type="text" id="addPrice" placeholder="السعر" style="width:92px">
+          <button class="sm" id="addBtn" onclick="addPrice()">حفظ</button>
+        </div>
+      </div>
+    </section>
+
     <section id="tab-visits" class="hide">
       <div class="cards" id="visCards"></div>
       <h2>شهر بشهر</h2>
@@ -283,7 +318,7 @@ $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
 $('tabs').addEventListener('click',function(e){
   var b=e.target.closest('button[data-t]'); if(!b)return;
   [].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===b)});
-  ['home','visits','an','sec','orders','studio','set'].forEach(function(t){$('tab-'+t).classList.toggle('hide',t!==b.dataset.t)});
+  ['home','prices','visits','an','sec','orders','studio','set'].forEach(function(t){$('tab-'+t).classList.toggle('hide',t!==b.dataset.t)});
   window.scrollTo({top:0,behavior:'smooth'});
 });
 function goTab(t){var b=document.querySelector('.tabs button[data-t="'+t+'"]');if(b)b.click()}
@@ -302,6 +337,116 @@ function apiPost(payload){
 }
 
 /* ---------- تحميل ---------- */
+/* ---------- الأسعار ---------- */
+var SEC_KEYS={kitchen:'KITCHEN',dressing:'DRESSING',bedroom:'BEDROOMS',living:'LIVING',dining:'DINING',corner:'CORNERS',tv:'TV',wardrobe:'WARDROBE',desk:'DESK',tables:'TABLES',kids:'KIDS',library:'LIBRARY',entry:'ENTRY',bath:'BATH'};
+var SEC_NAMES={kitchen:'مطابخ',dressing:'دريسنج روم',bedroom:'غرف نوم',living:'ريسيپشن وليفنج',dining:'سفرة',corner:'ركن وكنب',tv:'وحدات تلفزيون',wardrobe:'دواليب',desk:'مكاتب',tables:'ترابيزات',kids:'غرف أطفال',library:'مكتبات ورفوف',entry:'مداخل وأحذية',bath:'وحدات حمام'};
+var P={list:{},imgs:[],loaded:false};
+function isSecKey(k){for(var c in SEC_KEYS){if(SEC_KEYS[c]===k)return true}return false}
+function lat2(s){return String(s==null?'':s).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0)})}
+function priceGet(){
+  return fetch(WORKER+'prices',{headers:{'Authorization':'Bearer '+getTok()}}).then(function(r){
+    if(r.status===401){clearTok();location.reload();throw 0}
+    return r.json();
+  });
+}
+function priceSet(code,price){
+  return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:code,price:price})}).then(function(r){
+    if(r.status===401){clearTok();location.reload();throw 0}
+    return r.json();
+  });
+}
+function loadPrices(){
+  return priceGet().then(function(d){
+    if(d&&d.ok){P.list=d.prices||{};P.imgs=d.imgs||[];P.loaded=true;}
+    renderPrices();
+  }).catch(function(){err('مش قادر أقرا الأسعار — جرّب تحدّث الصفحة')});
+}
+function itemById(id){var it=((window.TD_DATA&&window.TD_DATA.items)||[]);for(var i=0;i<it.length;i++)if(String(it[i].id)===String(id))return it[i];return null}
+function titleOf(code){
+  if(code.indexOf('TD-')===0){var it=itemById(code.slice(3));return it?it.title:''}
+  return '';
+}
+function secNameOfCode(code){
+  var m=String(code).match(/^([A-Z]+)[-_]/); if(!m) return '';
+  var map={BH:'bath',TV:'tv',KT:'kitchen',DR:'dressing',BR:'bedroom',LV:'living',DN:'dining',CN:'corner',WD:'wardrobe',DK:'desk',LB:'library',EN:'entry',TB:'tables',KD:'kids',RW:'شغل منفذ',IL:'تصميم توضيحي'};
+  var c=map[m[1]]; if(!c) return '';
+  return SEC_NAMES[c]||c;
+}
+function prowHTML(code,inpId,label,value,placeholder){
+  return '<div class="prow"><div class="pcode"><b dir="ltr">'+esc(code)+'</b><em>'+esc(label||'')+'</em></div>'+
+    '<input class="pin" id="'+inpId+'" value="'+esc(value||'')+'" placeholder="'+esc(placeholder||'')+'">'+
+    '<button class="sm psv" data-code="'+esc(code)+'" data-inp="'+inpId+'">حفظ</button></div>';
+}
+function renderPrices(){
+  var cats=(window.TD_DATA&&window.TD_DATA.cats)||[];
+  var h='';
+  cats.forEach(function(c){
+    var k=SEC_KEYS[c.key]; if(!k)return;
+    var meter=(c.key==='kitchen'||c.key==='dressing');
+    h+='<div class="prow"><div class="pcode"><b>'+esc(c.name)+'</b><em>'+(meter?'سعر المتر':'يبدأ من')+'</em></div>'+
+      '<input class="pin" id="sp-'+k+'" value="'+esc(P.list[k]||'')+'" placeholder="من غير سعر">'+
+      '<button class="sm psv" data-code="'+k+'" data-inp="sp-'+k+'">حفظ</button></div>';
+  });
+  var se=$('secPrices'); if(se) se.innerHTML=h||'<span class="mut">مفيش أقسام</span>';
+  renderCardPrices(); renderNoPrice();
+}
+function renderCardPrices(){
+  var box=$('cardPrices'); if(!box)return;
+  var q=lat2(($('pSearch')||{}).value||'').trim().toUpperCase();
+  var codes=Object.keys(P.list).filter(function(k){return !isSecKey(k)}).sort();
+  var rows=codes.filter(function(k){
+    if(!q)return true;
+    return k.toUpperCase().indexOf(q)>-1 || (titleOf(k)||'').indexOf(q)>-1 || (secNameOfCode(k)||'').indexOf(q)>-1;
+  });
+  var c=$('pCount'); if(c) c.textContent=rows.length+' من '+codes.length+' سعر محفوظ';
+  box.innerHTML=rows.map(function(k){return prowHTML(k,'cp-'+k,titleOf(k)||secNameOfCode(k),P.list[k],'السعر')}).join('')||'<span class="mut">مفيش أسعار محفوظة لسه</span>';
+}
+function renderNoPrice(){
+  var box=$('noPrice'); if(!box)return;
+  var items=(window.TD_DATA&&window.TD_DATA.items)||[];
+  var miss=[],g={};
+  items.forEach(function(it){
+    var k='TD-'+it.id, sk=SEC_KEYS[it.cat]||'';
+    if(P.list[k])return;
+    if(sk&&P.list[sk])return;
+    miss.push(it); g[it.cat]=(g[it.cat]||0)+1;
+  });
+  var keys=Object.keys(g).sort(function(a,b){return g[b]-g[a]});
+  var h='<div class="mut" style="margin-bottom:4px">'+miss.length+' كارت من غير سعر</div>';
+  h+=keys.map(function(c){return '<div class="prow"><div class="pcode">'+esc(SEC_NAMES[c]||c)+'</div><b>'+g[c]+'</b></div>'}).join('');
+  if(miss.length){
+    h+='<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:var(--ink2);font-size:13px">اعرض أول '+Math.min(60,miss.length)+' كارت وأحدد سعر</summary>';
+    h+=miss.slice(0,60).map(function(it){return prowHTML('TD-'+it.id,'np-TD-'+it.id,it.title,'','السعر')}).join('');
+    h+='</details>';
+  }
+  box.innerHTML=h;
+}
+function savePriceBtn(b){
+  var code=b.getAttribute('data-code'), inp=document.getElementById(b.getAttribute('data-inp'));
+  var v=lat2(inp?inp.value:'').replace(/جنيه/g,'').trim();
+  b.disabled=true; var t=b.textContent; b.textContent='…';
+  priceSet(code,v).then(function(d){
+    b.disabled=false; b.textContent=t;
+    if(d&&d.ok){ if(v)P.list[code]=v; else delete P.list[code]; ok('اتحفظ السعر'); renderPrices(); }
+    else err('مش قادر أحفظ — جرّب تاني');
+  }).catch(function(){ b.disabled=false; b.textContent=t; err('مش قادر أحفظ — جرّب تاني'); });
+}
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('.psv'):null;
+  if(b){e.preventDefault();savePriceBtn(b);}
+});
+function addPrice(){
+  var c=lat2($('addCode').value||'').trim().toUpperCase(), v=lat2($('addPrice').value||'').replace(/جنيه/g,'').trim();
+  if(!c){err('اكتب الكود');return}
+  if(!v){err('اكتب السعر');return}
+  var b=$('addBtn'); b.disabled=true; b.textContent='…';
+  priceSet(c,v).then(function(d){
+    b.disabled=false; b.textContent='حفظ';
+    if(d&&d.ok){P.list[c]=v;$('addCode').value='';$('addPrice').value='';ok('اتحفظ السعر');renderPrices();}
+    else err('الكود مش مظبوط');
+  }).catch(function(){b.disabled=false;b.textContent='حفظ';err('مش قادر أحفظ')});
+}
+
 function loadAll(){
   apiGet('what=stats',function(d){
     if(!d||!d.ok){err('قراءة الإحصائيات فشلت');return}
@@ -320,6 +465,7 @@ function loadAll(){
   });
   loadSite();
   loadOwn();
+  loadPrices();
 }
 
 /* ---------- كتالوج الموقع ---------- */
