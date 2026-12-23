@@ -3,7 +3,6 @@
    البيانات بتتخزن في نفس شيت الزيارات، واللوحة بتقراها وتفكها. */
 (function(){
   var W='https://td-proxy.muhammadalsadiqibrahim.workers.dev/';
-  var T='TD-ADMIN-9F3K7';
   function mk(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
   function store(k,v,ss){
     try{(ss?sessionStorage:localStorage).setItem(k,v)}catch(e){}
@@ -31,7 +30,7 @@
   function send(ev){
     try{
       fetch(W,{method:'POST',headers:{'Content-Type':'text/plain'},keepalive:true,
-        body:JSON.stringify({token:T,action:'hit',page:pageName(),ref2:pack(ev)})}).catch(function(){});
+        body:JSON.stringify({action:'hit',page:pageName(),ref2:pack(ev)})}).catch(function(){});
     }catch(e){}
   }
   send('view');

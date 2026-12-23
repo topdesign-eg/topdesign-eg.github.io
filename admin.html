@@ -99,7 +99,7 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
     <p>اكتب باسوورد لوحة التحكم</p>
     <input type="password" id="pw" placeholder="••••••••" autocomplete="current-password">
     <div style="height:9px"></div>
-    <button style="width:100%" onclick="tryLogin()">دخول</button>
+    <button style="width:100%" id="loginBtn" onclick="tryLogin()">دخول</button>
     <p id="pwErr" style="color:#8a2b2b;display:none;margin-bottom:0">الباسوورد مش صح</p>
   </div>
 
@@ -191,13 +191,13 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
         <div class="row"><span class="tick" style="width:26px;height:26px;font-size:14px">✓</span><b>الرفع جاهز وشغال</b></div>
         <p class="mut" style="margin-bottom:0">مفيش أي إعدادات مطلوبة منك. صورك بتتحفظ في حسابك على جوجل وبتظهر في القسم اللي تختاره بعد دقيقة.</p>
       </div>
-      <h2>الباسوورد</h2>
+      <h2>الباسوورد والأمان</h2>
       <div class="card">
-        <label class="f">باسوورد جديد</label>
-        <input type="password" id="npw" placeholder="••••••••">
-        <div style="height:9px"></div>
-        <button class="sm" onclick="changePw()">تغيير الباسوورد</button>
-        <p class="mut" style="margin-bottom:0">بيتحفظ على الجهاز ده بس.</p>
+        <p style="margin-top:0">الدخول بقى من السيرفر، والباسوورد مش موجود في كود الموقع خلاص.</p>
+        <p class="mut" style="margin-bottom:0">لتغيير الباسوورد: من تطبيق Instinct اطلب «غيّر باسوورد لوحة التحكم»، وهيوصلك لينك الخزنة وتحطه بنفسك. لوحة التحكم نفسها مش بتخزن الباسوورد.</p>
+      </div>
+      <div class="card">
+        <button class="sm" onclick="logout()">تسجيل الخروج من الجهاز ده</button>
       </div>
       <p class="foot">توب ديزاين · لوحة المالك</p>
     </section>
@@ -228,10 +228,12 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
 </div>
 
 <script>
-var TOKEN='TD-ADMIN-9F3K7';
 var WORKER='https://td-proxy.muhammadalsadiqibrahim.workers.dev/';
+var TOK_KEY='td_tok';
+function getTok(){try{return localStorage.getItem(TOK_KEY)||''}catch(e){return ''}}
+function setTok(t){try{localStorage.setItem(TOK_KEY,t)}catch(e){}}
+function clearTok(){try{localStorage.removeItem(TOK_KEY)}catch(e){}}
 var REPO='topdesign-eg/topdesign-eg.github.io', BRANCH='main', OWNER_FILE='owner-items.json';
-var PASS_HASH='9dab16705139aa166da9b1b8b06c93af7411a5ecb29888a85d0e6374bc1d5edb';
 var $=function(i){return document.getElementById(i)};
 var state={rows:[],orders:[],mats:[],own:[],ownSha:null,cats:[],sec:'real',cat:'',files:[],busy:false};
 
@@ -253,22 +255,28 @@ function sha256(t){
 }
 function tryLogin(){
   var v=$('pw').value.trim(); if(!v)return;
-  var saved=localStorage.getItem('td_pw_hash')||PASS_HASH;
-  sha256(v).then(function(h){
-    if(h===saved){sessionStorage.setItem('tdadm','1');sessionStorage.setItem('td_pw',v);showApp();}
-    else{$('pwErr').style.display='block'}
-  }).catch(function(){ if(v==='TopDesign2026'){sessionStorage.setItem('tdadm','1');showApp();} else {$('pwErr').style.display='block'} });
+  var btn=$('loginBtn'); if(btn){btn.disabled=true;btn.textContent='بيدخل…'}
+  fetch(WORKER+'login',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({password:v})})
+  .then(function(r){return r.json()})
+  .then(function(d){
+    if(btn){btn.disabled=false;btn.textContent='دخول'}
+    if(d&&d.ok&&d.token){setTok(d.token);$('pw').value='';$('pwErr').style.display='none';showApp();}
+    else{$('pwErr').textContent='الباسوورد مش صح';$('pwErr').style.display='block'}
+  })
+  .catch(function(){if(btn){btn.disabled=false;btn.textContent='دخول'}err('مش قادر أوصل للسيرفر — جرّب تاني')});
 }
-function logout(){sessionStorage.removeItem('tdadm');location.reload()}
+function logout(){clearTok();location.reload()}
+function checkSession(){
+  if(!getTok())return;
+  fetch(WORKER+'me',{headers:{'Authorization':'Bearer '+getTok()}}).then(function(r){return r.json()})
+  .then(function(d){if(d&&d.ok){$('gate').classList.add('hide');$('app').classList.remove('hide');$('outBtn').classList.remove('hide');loadAll();}else{clearTok()}})
+  .catch(function(){});
+}
 function showApp(){
   $('gate').classList.add('hide');$('app').classList.remove('hide');$('outBtn').classList.remove('hide');
   loadAll();
 }
-(function(){var m=location.search.match(/[?&]k=([^&]+)/);if(!m)return;var v;try{v=decodeURIComponent(m[1])}catch(e){return}
-  sessionStorage.setItem('td_pw',v);
-  sha256(v).then(function(h){if(h===(localStorage.getItem('td_pw_hash')||PASS_HASH)){sessionStorage.setItem('tdadm','1');showApp();}}).catch(function(){});
-})();
-if(sessionStorage.getItem('tdadm'))showApp();
+if(getTok())checkSession();
 $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
 
 /* ---------- تبويبات ---------- */
@@ -284,28 +292,29 @@ if(location.hash){setTimeout(function(){goTab(location.hash.replace('#',''))},40
 /* ---------- API ---------- */
 function apiGet(qs,cb){
   var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},16000);
-  fetch(WORKER+'?'+qs,{signal:ctl.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.json()})
+  fetch(WORKER+'?'+qs,{signal:ctl.signal,headers:{'Authorization':'Bearer '+getTok()}})
+  .then(function(r){clearTimeout(to);if(r.status===401){clearTok();location.reload();throw 0}if(!r.ok)throw 0;return r.json()})
   .then(cb).catch(function(){clearTimeout(to);err('مش قادر أوصل للسيرفر — جرّب تحدّث الصفحة بعد شوية.')});
 }
 function apiPost(payload){
-  payload.token=TOKEN;
-  return fetch(WORKER,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).then(function(r){return r.json()});
+  return fetch(WORKER,{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify(payload)})
+  .then(function(r){if(r.status===401){clearTok();location.reload();throw 0}return r.json()});
 }
 
 /* ---------- تحميل ---------- */
 function loadAll(){
-  apiGet('what=stats&token='+TOKEN,function(d){
+  apiGet('what=stats',function(d){
     if(!d||!d.ok){err('قراءة الإحصائيات فشلت');return}
     state.rows=(d.hitsRows||[]).slice(1).filter(function(r){return r&&r[0]});
     state.totalHits=d.hits||0;
     renderHome();renderVisits();
   });
-  apiGet('what=orders&token='+TOKEN,function(d){
+  apiGet('what=orders',function(d){
     if(!d||!d.ok)return;
     state.orders=(d.rows||[]).slice(1).reverse();
     renderOrders();renderHome();
   });
-  apiGet('what=materials&token='+TOKEN,function(d){
+  apiGet('what=materials',function(d){
     if(!d||!d.ok)return;
     state.mats=d.rows||[];renderMats();
   });
@@ -334,8 +343,8 @@ function loadOwn(){
 function toggleOwn(id){
   var it=state.own.filter(function(o){return o.id===id})[0];if(!it)return;
   var nh=!it.hidden;
-  fetch(WORKER,{method:'POST',headers:{'Content-Type':'text/plain'},
-    body:JSON.stringify({action:'itemhide',pw:(sessionStorage.getItem('td_pw')||''),id:id,hidden:nh})})
+  fetch(WORKER,{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},
+    body:JSON.stringify({action:'itemhide',id:id,hidden:nh})})
     .then(function(r){return r.json()}).then(function(d){
       if(d&&d.ok){it.hidden=nh;renderOwn();renderSec();ok(nh?'اتخفت':'اتظاهرت')}
       else err('مش قادر أغيّرها دلوقتي');
@@ -572,8 +581,8 @@ function shrink(file,maxDim,q){
   });
 }
 function apiUpload(section,cat,title,b64){
-  return fetch(WORKER,{method:'POST',headers:{'Content-Type':'text/plain'},
-    body:JSON.stringify({action:'upload',pw:(sessionStorage.getItem('td_pw')||''),section:section,cat:cat,title:title,name:'img',data:b64})})
+  return fetch(WORKER,{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},
+    body:JSON.stringify({action:'upload',section:section,cat:cat,title:title,name:'img',data:b64})})
     .then(function(r){return r.json()})
     .then(function(d){
       if(!d||!d.ok)throw new Error(d&&d.err==='pw'?'الباسوورد مش مقبول، سجّل خروج وادخل تاني':'السيرفر رفض الصورة');
@@ -613,10 +622,6 @@ function doUpload(){
 }
 
 /* ---------- إعدادات ---------- */
-function changePw(){
-  var v=$('npw').value.trim();if(v.length<6){err('خلي الباسوورد 6 حروف على الأقل');return}
-  sha256(v).then(function(h){localStorage.setItem('td_pw_hash',h);$('npw').value='';ok('اتغير الباسوورد على الجهاز ده')});
-}
 </script>
 
 <script>
