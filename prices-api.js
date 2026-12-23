@@ -1,8 +1,8 @@
 /* توب ديزاين — أسعار الموقع من خدمة الأسعار + التعديل المباشر من الكارت
    بيقرا الأسعار من الـ endpoint ويحطها فوق الأسعار الافتراضية في pixel.js،
    ولو الخدمة وقعت أو اتأخرت، الأسعار تفضل زي ما هي والموقع يشتغل عادي.
-   ولو المفتاح متخزّن على الجهاز والصفحة اتفتحت بوضع التعديل (؟edit=1)،
-   الضغط على أي سعر بيفتح خانة تعديل مكانه. */
+   ولو فيه جلسة دخول للوحة التحكم على الجهاز (td_tok)، بيظهر زرار «تعديل الأسعار»،
+   والضغط على أي سعر بيفتح خانة تعديل مكانه، والحفظ بيمشي بجلسة الدخول نفسها. */
 (function () {
   'use strict';
   var API = window.TD_PRICES_API || 'https://topdesign-prices.muhammadalsadiqibrahim.workers.dev';
@@ -17,6 +17,9 @@
   };
   var SEC = PAGES[location.pathname] || '';
   var LKEY = 'td_price_key';
+  var PROXY = 'https://td-proxy.muhammadalsadiqibrahim.workers.dev/';
+  function tok() { try { return localStorage.getItem('td_tok') || ''; } catch (e) { return ''; } }
+  function authHdr() { var t = tok(); return t ? { 'Authorization': 'Bearer ' + t } : {}; }
   var EKEY = 'td_edit_on';
   var OV = {};
   var IMGS = {};
@@ -198,7 +201,7 @@
 
   /* ---------- وضع التعديل ---------- */
   function editOn() {
-    if (!read(LKEY)) return false;
+    if (!tok()) return false;
     if (/(?:^|[?&])edit=1(?:&|$)/.test(location.search)) { swrite(EKEY, '1'); return true; }
     return sread(EKEY) === '1';
   }
@@ -224,7 +227,10 @@
       '#tdpeToast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:86%;z-index:2147483001;' +
       'background:#1c7a44;color:#fff;padding:10px 16px;border-radius:12px;font:800 13px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;' +
       'box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}' +
-      '#tdpeToast.on{opacity:1}';
+      '#tdpeToast.on{opacity:1}' +
+      '#tdpeFab{position:fixed;inset-inline-start:12px;bottom:74px;z-index:2147482999;border:0;border-radius:12px;' +
+      'background:#3b2a17;color:#f6ecd9;padding:10px 14px;font:800 12.5px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;' +
+      'box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}';
     document.head.appendChild(st);
   }
   function toast(msg, bad) {
@@ -245,7 +251,7 @@
     var d = document.createElement('div');
     d.id = 'tdpeBar';
     d.innerHTML = '<span>وضع تعديل الأسعار — اضغط على أي سعر</span>' +
-      '<a href="admin-prices.html">الأقسام</a>' +
+      '<a href="admin.html">اللوحة</a>' +
       '<button type="button" id="tdpeDone">تم</button>';
     document.body.appendChild(d);
     d.querySelector('#tdpeDone').addEventListener('click', function () {
@@ -364,11 +370,10 @@
     inp.click();
   }
   function sendImg(card, box, key, dataUrl) {
-    KEY = KEY || read(LKEY);
     msg(box, 'بيرفع الصورة…');
     fetch(base() + '/img/' + encodeURIComponent(key), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Key': KEY },
+      headers: Object.assign({ 'Content-Type': 'text/plain' }, authHdr()),
       body: JSON.stringify({ dataUrl: dataUrl })
     }).then(function (r) {
       return r.text().then(function (t) { var j = {}; try { j = JSON.parse(t); } catch (e) {} return { s: r.status, j: j }; });
@@ -381,7 +386,7 @@
       } else if (res.s === 404) {
         msg(box, 'خدمة الصور لسه مش جاهزة');
       } else {
-        msg(box, (res.s === 403 || res.s === 401) ? 'المفتاح مش مظبوط' : ('مقدرتش أرفع (' + res.s + ')'));
+        msg(box, (res.s === 403 || res.s === 401) ? 'جلسة الدخول انتهت — ادخل من لوحة التحكم تاني' : ('مقدرتش أرفع (' + res.s + ')'));
       }
     }).catch(function () { msg(box, 'مفيش نت — جرّب تاني'); });
   }
@@ -405,12 +410,11 @@
     if (!v) { msg(box, 'اكتب السعر الأول'); return; }
     if (!key) { msg(box, 'مفيش مفتاح للكارت ده'); return; }
     if (!API) { msg(box, 'خدمة الأسعار مش مربوطة'); return; }
-    KEY = KEY || read(LKEY);
     btn.disabled = true; btn.textContent = 'بيحفظ…';
     msg(box, '');
     fetch(base() + '/prices', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Key': KEY },
+      headers: Object.assign({ 'Content-Type': 'text/plain' }, authHdr()),
       body: JSON.stringify({ code: key, price: v })
     }).then(function (r) {
       return r.text().then(function (t) {
@@ -430,7 +434,7 @@
         toast('تم حفظ السعر');
       } else {
         btn.disabled = false; btn.textContent = 'حفظ';
-        msg(box, (res.s === 403 || res.s === 401) ? 'المفتاح مش مظبوط' : ('مقدرتش أحفظ (' + res.s + ')'));
+        msg(box, (res.s === 403 || res.s === 401) ? 'جلسة الدخول انتهت — ادخل من لوحة التحكم تاني' : ('مقدرتش أحفظ (' + res.s + ')'));
       }
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'حفظ';
@@ -453,10 +457,26 @@
   }, true);
 
   /* ---------- التشغيل ---------- */
+  function editFab() {
+    if (!tok() || editOn() || document.getElementById('tdpeFab')) return;
+    if (document.body.hasAttribute('data-noedit')) return;
+    css();
+    var b = document.createElement('button');
+    b.id = 'tdpeFab';
+    b.type = 'button';
+    b.textContent = 'تعديل الأسعار';
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      swrite(EKEY, '1');
+      location.replace(location.pathname + location.hash);
+    });
+    document.body.appendChild(b);
+  }
   function start() {
     load();
     apply();
     bar();
+    editFab();
     /* أي تغيير في الصفحة (كارت اتضاف، أو سعر قديم اتعاد كتابته) → نرجع نحط أسعارنا */
     try {
       var busy = false;
