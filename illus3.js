@@ -1,16 +1,18 @@
-/* توب ديزاين — دفعة صور ٢١ ديسمبر ٢٠٢٦
-   بتقرا أكواد الصور من خدمة صور الموقع وبتضيفها في جاليري القسم بنفس شكل الكروت.
-   الصور نفسها محفوظة في خدمة الصور، مش جوّه الموقع، فالصفحة بتفضل خفيفة. */
+/* توب ديزاين — صور بنترست بعلامة الموقع (ديسمبر ٢٠٢٦)
+   بتقرا pin/pin-illus.json وبتضيف كروت القسم: صورة + تاج "تصميم توضيحي" + كود + لينك مباشر للصورة.
+   الصور محفوظة في مجلد pin/ جوه الموقع نفسه، فالصفحة مش بتستنى أي خدمة خارجية. */
 (function () {
   'use strict';
-  var API = String(window.TD_PRICES_API || 'https://topdesign-prices.muhammadalsadiqibrahim.workers.dev').replace(/\/+$/, '');
   var PAGES = {
     '/bath.html': 'bath', '/tv-units.html': 'tv', '/kitchens.html': 'kitchen',
-    '/dressing.html': 'dressing', '/bedrooms.html': 'bedrooms', '/living.html': 'living',
-    '/dining.html': 'dining', '/kids.html': 'kids', '/corners.html': 'corners',
+    '/dressing.html': 'dressing', '/bedrooms.html': 'bedroom', '/living.html': 'living',
+    '/dining.html': 'dining', '/kids.html': 'kids', '/corners.html': 'corner',
     '/wardrobes.html': 'wardrobe', '/library.html': 'library', '/desks.html': 'desk',
     '/entry.html': 'entry'
   };
+  var WA = 'https://wa.me/201017265996';
+  var BASE = 'https://topdesign-eg.github.io/pin/';
+
   function slug() {
     var p = location.pathname;
     if (p.slice(-1) === '/') p += 'index.html';
@@ -19,43 +21,80 @@
   }
   var SEC = slug();
   if (!SEC) return;
-  var PREFIX = 'G3-' + SEC + '-';
 
   function addCss() {
     if (document.getElementById('g3css')) return;
     var st = document.createElement('style');
     st.id = 'g3css';
-    st.textContent = '@media (max-width:560px){#gal{grid-template-columns:1fr 1fr;gap:10px}}';
+    st.textContent =
+      '#gal .pincard{margin:0;display:flex;flex-direction:column;gap:6px}' +
+      '#gal .pincard .kcard{aspect-ratio:1/1;border-radius:14px;display:block}' +
+      '#gal .pincard .kcard img{width:100%;height:100%;object-fit:cover;display:block}' +
+      '#gal .pincard .pmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#6b6459;padding:0 2px}' +
+      '#gal .pincard .pcode{font-weight:600;letter-spacing:.4px;color:#2f2a22}' +
+      '#gal .pincard .pwa{color:#0b6b4f;text-decoration:none;border-bottom:1px dotted currentColor}' +
+      '@media (max-width:560px){#gal{grid-template-columns:1fr 1fr;gap:10px}' +
+      '#gal .pincard .pmeta{font-size:11px}}';
     document.head.appendChild(st);
+  }
+
+  function card(it) {
+    var src = 'pin/' + it.f;
+    var abs = BASE + it.f;
+    var wrap = document.createElement('div');
+    wrap.className = 'pincard';
+
+    var a = document.createElement('a');
+    a.className = 'kcard';
+    a.href = abs;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    var im = document.createElement('img');
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    im.alt = it.t + ' — تصميم توضيحي من توب ديزاين';
+    im.src = src;
+    im.width = 840; im.height = 840;
+    var tag = document.createElement('span');
+    tag.className = 'ktag';
+    tag.textContent = 'تصميم توضيحي';
+    a.appendChild(im);
+    a.appendChild(tag);
+
+    var meta = document.createElement('div');
+    meta.className = 'pmeta';
+    var code = document.createElement('span');
+    code.className = 'pcode';
+    code.textContent = it.c;
+    var wa = document.createElement('a');
+    wa.className = 'pwa';
+    wa.href = WA + '?text=' + encodeURIComponent(
+      'أهلاً توب ديزاين، عايز أستفسر عن ' + it.c + '\n' + it.t + '\n' + abs
+    );
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.textContent = 'اطلب التصميم';
+    meta.appendChild(code);
+    meta.appendChild(wa);
+
+    wrap.appendChild(a);
+    wrap.appendChild(meta);
+    return wrap;
   }
 
   function start() {
     var g = document.getElementById('gal');
     if (!g || !window.fetch) return;
-    fetch(API + '/prices', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-      var imgs = (j && j.imgs) || [];
-      var codes = [];
-      for (var i = 0; i < imgs.length; i++) {
-        if (String(imgs[i]).indexOf(PREFIX) === 0) codes.push(String(imgs[i]));
-      }
-      if (!codes.length) return;
-      codes.sort();
+    fetch('pin/pin-illus.json?v=1', { cache: 'force-cache' }).then(function (r) {
+      return r.json();
+    }).then(function (j) {
+      var all = (j && j.items) || [], list = [];
+      for (var i = 0; i < all.length; i++) if (all[i].s === SEC) list.push(all[i]);
+      if (!list.length) return;
       addCss();
-      for (var k = 0; k < codes.length; k++) {
-        var f = document.createElement('figure');
-        f.className = 'kcard';
-        var im = document.createElement('img');
-        im.loading = 'lazy';
-        im.decoding = 'async';
-        im.alt = 'تصميم توضيحي من توب ديزاين';
-        im.src = API + '/img/' + codes[k] + '?v=3';
-        var t = document.createElement('span');
-        t.className = 'ktag';
-        t.textContent = 'تصميم توضيحي';
-        f.appendChild(im);
-        f.appendChild(t);
-        g.appendChild(f);
-      }
+      var frag = document.createDocumentFragment();
+      for (var k = 0; k < list.length; k++) frag.appendChild(card(list[k]));
+      g.appendChild(frag);
     }).catch(function () {});
   }
 
