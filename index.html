@@ -102,7 +102,7 @@ header.top{display:none!important}
 .tdh-res small{display:block;font-weight:500;color:#8a7a62;font-size:12px;margin-top:2px}
 .tdh-res .no{color:#8a7a62;text-align:center;cursor:default}
 </style>
-<link rel="preload" as="script" href="hero.js?v=20261211-1">
+<link rel="preload" as="script" href="hero.js?v=20261223-3">
 <style>
 .td3d{padding-bottom:14px}
 .td3d .td3d-b{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;margin:12px auto 0;padding:12px 10px;border-radius:12px;font-weight:800;font-size:15px;line-height:1.15;text-align:center;text-decoration:none;background:#e8c97a;color:#241d16}
@@ -430,11 +430,15 @@ header.top{display:none!important}
 <dialog id="iv"><img id="ivimg" alt=""></dialog>
 
 <script src="logo.js?v=20261204-daily4"></script>
-<script src="covers.js?v=20261204-daily4"></script>
-<script src="hero.js?v=20261211-1"></script>
-<script src="data.js?v=20261204-daily4"></script>
-<script src="extra-realwork.js?v=20261205-9"></script>
-<script src="app.js?v=20261223-1"></script>
+<script src="covers.js?v=20261223-3"></script>
+<script src="hero.js?v=20261223-3"></script>
+<script>try{document.getElementById("heroImg").src=window.TD_HERO.main}catch(e){}</script>
+<script>
+/* data.js + app.js بعد أول رسم: الصفحة تبقى قابلة للاستخدام قبل ما الكروت والكتالوج يتحمّلوا */
+(function(){var q=["data.js?v=20261204-daily4","extra-realwork.js?v=20261205-9","app.js?v=20261223-1"];
+function next(){var f=q.shift();if(!f)return;var s=document.createElement("script");s.src=f;s.onload=next;s.onerror=next;document.head.appendChild(s);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",next);else next();})();
+</script>
 <script defer src="illustrative.js?v=20261223-1"></script>
 <script src="track.js?v=20261206-1" defer></script>
 <script src="drawer.js?v=20261205-9"></script>
