@@ -277,6 +277,7 @@
     var code = card.getAttribute('data-code') || '';
     var b = p.querySelector('b');
     var cur = b ? (b.textContent || '').replace(/جنيه/g, '').trim() : '';
+    if (/[^\d,.\s]/.test(cur)) cur = ''; /* سعر القسم الافتراضي مش سعر الكارت — نسيب الخانة فاضية */
     var ps = card.querySelectorAll('.pprice'), hid = [];
     for (var i = 0; i < ps.length; i++) {
       hid.push({ el: ps[i], d: ps[i].style.display || '' });
