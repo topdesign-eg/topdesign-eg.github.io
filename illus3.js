@@ -28,7 +28,8 @@
     st.id = 'g3css';
     st.textContent =
       '#gal .pincard{margin:0;display:flex;flex-direction:column;gap:6px}' +
-      '#gal .pincard .kcard{aspect-ratio:1/1;border-radius:14px;display:block}' +
+      '#gal .pincard .kcard{aspect-ratio:1/1;border-radius:14px;display:block;position:relative;overflow:hidden}' +
+      '#gal .pincard .kcard > *:not(img):not(.ktag){display:none!important}' +
       '#gal .pincard .kcard img{width:100%;height:100%;object-fit:cover;display:block}' +
       '#gal .pincard .pmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#6b6459;padding:0 2px}' +
       '#gal .pincard .pcode{font-weight:600;letter-spacing:.4px;color:#2f2a22}' +
