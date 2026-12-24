@@ -1206,7 +1206,7 @@ function cardOf(a){
   for(i=0;i<10&&el;i++){
     el=el.parentElement;
     if(!el)break;
-    if(el.querySelector&&el.querySelector('img')&&norm(el.innerText).length>4){box=el;break;}
+    if(el.querySelector&&el.querySelector('img')&&norm(el.textContent).length>4){box=el;break;}
   }
   return box;
 }
@@ -1239,6 +1239,8 @@ function imgLink(card,code){
 }
 function one(a){
   try{
+    var sig0=a.getAttribute('data-tdwa');
+    if(sig0&&sig0===a.getAttribute('href'))return;
     var card=cardOf(a);if(!card)return;
     var code=codeOf(card);
     var link=imgLink(card,code);
@@ -1248,12 +1250,14 @@ function one(a){
       var t2='عايز تفاصيل عن: '+title+'\n'+link;
       var h2='https://wa.me/'+TEL+'?text='+encodeURIComponent(t2);
       if(a.getAttribute('href')!==h2)a.setAttribute('href',h2);
+      a.setAttribute('data-tdwa',a.getAttribute('href')||'');
       return;
     }
     var txt='عايز تفاصيل عن: '+title+'\nكود '+code+(link?('\n'+link):'');
     if(!link){var a2=card.querySelector('img');if(a2){var s3=a2.getAttribute('src')||'';if(/^https?:\/\//.test(s3)){txt='عايز تفاصيل عن: '+title+'\nكود '+code+'\n'+s3;}}}
     var h='https://wa.me/'+TEL+'?text='+encodeURIComponent(txt);
     if(a.getAttribute('href')!==h)a.setAttribute('href',h);
+    a.setAttribute('data-tdwa',a.getAttribute('href')||'');
   }catch(e){}
 }
 function ensureCodes(){
@@ -1300,14 +1304,15 @@ function run(){
   try{
     ensureCodes();
     ensureButtons();
-    var as=document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
+    var as=document.querySelectorAll('.card a[href*="wa.me"],.kcard a[href*="wa.me"],.card a[href*="api.whatsapp.com"],.kcard a[href*="api.whatsapp.com"]');
     for(var i=0;i<as.length;i++)one(as[i]);
   }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 [200,600,1200,2000,3000,4500,6000,8000,10000,13000,16000,20000].forEach(function(t){setTimeout(run,t);});
 try{
-  var mo=new MutationObserver(function(){run();});
+  var __tdq=0;
+  var mo=new MutationObserver(function(){if(__tdq)return;__tdq=setTimeout(function(){__tdq=0;run();},350);});
   mo.observe(document.documentElement,{childList:true,subtree:true});
   setTimeout(function(){try{mo.disconnect();}catch(e){}},15000);
 }catch(e){}
