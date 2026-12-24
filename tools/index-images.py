@@ -194,7 +194,11 @@ def main():
     # صور الشغل المنفذ (مضمّنة base64 في real-*.js) — بصماتها محسوبة مسبقًا
     rp2 = os.path.join(ROOT, 'pin', 'real-index.json')
     if os.path.exists(rp2):
-        base_entries.extend(json.load(open(rp2, encoding='utf-8')))
+        for e in json.load(open(rp2, encoding='utf-8')):
+            low = str(e[0]).lower()
+            if low in realmap:
+                e[2] = realmap[low]
+            base_entries.append(e)
 
     # صور مستضافة في ريبو الصور المنفصل (بصماتها محسوبة عند التجهيز)
     rem = os.path.join(ROOT, 'pin', 'remote-index.json')
