@@ -8,6 +8,7 @@ window.__tdEnsureUnlock = function () { setTimeout(function () { if (!window.__t
 ['popstate', 'pageshow'].forEach(function (ev) { window.addEventListener(ev, function () { window.__tdEnsureUnlock(); }, true); });
 window.addEventListener('pagehide', function () { window.__tdHardUnlock(); }, true);
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') window.__tdEnsureUnlock(); }, true);
+['touchstart', 'wheel', 'scroll'].forEach(function (ev) { window.addEventListener(ev, function () { if (!window.__tdAnyOpen() && document.body.style.overflow === 'hidden') window.__tdHardUnlock(); }, { passive: true, capture: true }); });
 /* Meta Pixel بقى في fbpixel.js وبيتحمّل بعد أول رسم للصفحة عشان ما يزاحمش الصور والكروت.
    هنا بنسجّل ضغطات واتساب في طابور، وfbpixel.js بيبعتها لما يجهز. */
 (function () {
