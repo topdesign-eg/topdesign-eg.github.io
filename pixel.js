@@ -1804,7 +1804,9 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
     if(trail.indexOf(x.src)>=0)continue;
     var tier=2;
     if(catNow&&x.cat===catNow)tier=me?1:((pfx&&x.code&&x.code.indexOf(pfx+'-')===0)?0:1);
-    pool.push({e:x,d:me?ham(x.h,me.h):0,same:tier});
+    var dd=me?ham(x.h,me.h):0;
+    if(me&&dd===0)continue;
+    pool.push({e:x,d:dd,same:tier});
    }
    pool.sort(function(a,b){return a.same-b.same||a.d-b.d;});
    /* أول ٦: الأقرب فعليًا (نفس القسم ثم أقرب بصمة). بعد كده: تنويع بين الأقسام */
