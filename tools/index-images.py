@@ -161,6 +161,14 @@ def main():
         cur = bycode.get(k)
         if cur is None or (e['pri'], -len(src)) < (cur[1]['pri'], -len(cur[0])):
             bycode[k] = (src, e)
+    realmap = {}
+    rp = os.path.join(ROOT, 'pin', 'real-types.json')
+    if os.path.exists(rp):
+        realmap = json.load(open(rp, encoding='utf-8'))
+    for k, e in list(bycode.items()):
+        low = e[1]['code'].lower()
+        if low in realmap:
+            e[1]['cat'] = realmap[low]
     base_entries, fail = [], 0
     for k, (src, e) in sorted(bycode.items()):
         try:

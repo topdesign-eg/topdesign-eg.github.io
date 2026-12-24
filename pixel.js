@@ -1824,24 +1824,11 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
     pool.push({e:x,d:dd,sc:sc,same:tier,far:far});
    }
    pool.sort(function(a,b){return a.same-b.same||a.far-b.far||a.sc-b.sc||a.d-b.d;});
-   /* أول ٦: الأقرب فعليًا (نفس القسم ثم أقرب بصمة). بعد كده: تنويع بين الأقسام */
-   var TOP=6;
-   var top=pool.slice(0,TOP).map(function(x){return x.e;});
-   var rest=pool.slice(TOP);
-   var byCat={},order=[];
-   for(i=0;i<rest.length;i++){
-    var r=rest[i],c=r.e.cat||'_';
-    if(!byCat[c]){byCat[c]=[];order.push(c);}
-    byCat[c].push(r);
+   /* كل الصور تحت = نفس نوع الصورة المفتوحة. لو النوع مش معروف: نفس السلسلة بس */
+   NEAR=pool.filter(function(x){return x.same===0;}).map(function(x){return x.e;});
+   if(!NEAR.length&&pfx){
+    NEAR=pool.filter(function(x){return x.e.code&&x.e.code.indexOf(pfx+'-')===0;}).map(function(x){return x.e;});
    }
-   order.sort(function(a,b){return byCat[a][0].d-byCat[b][0].d;});
-   var varied=[],guard=0;
-   while(varied.length<rest.length&&guard++<40000){
-    var added=false;
-    for(i=0;i<order.length;i++){var arr=byCat[order[i]];if(arr.length){varied.push(arr.shift().e);added=true;}}
-    if(!added)break;
-   }
-   NEAR=top.concat(varied);
   }
   if(!NEAR.length)NEAR=POOL.slice();
   if(sh){var gg=sh.querySelector('#l2g');if(gg)shown=gg.querySelectorAll('.l2i').length;}
