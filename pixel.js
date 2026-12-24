@@ -1957,3 +1957,29 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   open(el);
  },true);
 })();
+/* القائمة الجانبية: الرجوع يقفلها مش يخرج من الموقع */
+(function(){
+ if(window.__tdDrwH)return;window.__tdDrwH=1;
+ function panel(){return document.querySelector('.tdd');}
+ function watch(){
+  var pn=panel();
+  if(!pn||pn.__tdw)return;
+  pn.__tdw=1;
+  new MutationObserver(function(){
+   if(pn.classList.contains('on')){
+    if(!(history.state&&history.state.tdd)){try{history.pushState({tdd:1},'')}catch(e){}}
+   }
+  }).observe(pn,{attributes:true,attributeFilter:['class']});
+ }
+ setInterval(watch,700);
+ window.addEventListener('popstate',function(e){
+  var pn=panel();
+  if(!pn||!pn.classList.contains('on'))return;
+  if(e.state&&e.state.tdd)return;
+  var x=pn.querySelector('.tdw-x');
+  if(x){x.click();return;}
+  pn.classList.remove('on');
+  var bg=document.querySelector('.tdd-bg');if(bg)bg.classList.remove('on');
+  document.documentElement.style.overflow='';
+ });
+})();
