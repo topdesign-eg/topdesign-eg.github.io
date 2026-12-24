@@ -144,6 +144,24 @@
     }
     patchPdp();
     applyImages();
+    sweepLegacy();
+  }
+
+  /* لو أي كارت فضل عارض النطاق القديم لأي سبب، بنستبدله بالرقم الواحد */
+  function sweepLegacy() {
+    var pairs = [['من 7,500 لـ9,500', 'تبدأ من 8,200'], ['من 6,200 لـ8,900', 'تبدأ من 6,800']];
+    var nodes = document.querySelectorAll('.pprice b, #pdp .pp b, #pdp .bar b');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i], t = el.textContent || '', hit = false;
+      for (var j = 0; j < pairs.length; j++) {
+        if (t.indexOf(pairs[j][0]) >= 0) { t = t.split(pairs[j][0]).join(pairs[j][1]); hit = true; }
+      }
+      if (!hit) continue;
+      var pl = el.querySelector('.pl');
+      var plHTML = pl ? pl.outerHTML : '';
+      el.innerHTML = plHTML + priceHTML(t.replace(/\s*جنيه\s*$/, ''));
+      el.className = '';
+    }
   }
   /* كارت المنتج بيفتح شيت التفاصيل بسعره من الجدول القديم — نصلّحه للسعر الجديد */
   function patchPdp() {
@@ -193,6 +211,11 @@
         }
       } catch (e) {}
       OV = o;
+      /* شبكة أمان: خدمة الأسعار أحيانًا بترجع النطاقات القديمة من نسخة مخزّنة عندها،
+         فبنحوّلها للأسعار اللي محمد اعتمدها (مطبخ 8,200 / دريسنج 6,800). */
+      var LEG = { KITCHEN: 'من 7,500 لـ9,500', DRESSING: 'من 6,200 لـ8,900' };
+      var NEWV = { KITCHEN: 'تبدأ من 8,200', DRESSING: 'تبدأ من 6,800' };
+      for (var lk in LEG) { if (Object.prototype.hasOwnProperty.call(o, lk) && o[lk] === LEG[lk]) o[lk] = NEWV[lk]; }
       if (j.imgs && j.imgs.length) { for (var q = 0; q < j.imgs.length; q++) IMGS[norm(j.imgs[q])] = 1; }
       apply();
       applyImages();
