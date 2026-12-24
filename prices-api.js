@@ -655,6 +655,8 @@
     apply();
     bar();
     editFab();
+    /* الثيم بيعيد رسم الشريط من نفسه، فبنعيد تثبيت النصوص كل شوية */
+    setInterval(function () { if (OV['TXT-ANN'] || OV['TXT-HOURS'] || OV['TXT-PHONE']) applyTexts(); }, 1500);
     /* أي تغيير في الصفحة (كارت اتضاف، أو سعر قديم اتعاد كتابته) → نرجع نحط أسعارنا */
     try {
       var busy = false;
