@@ -48,6 +48,7 @@
   function card(it) {
     var remote = /^https?:/i.test(it.f);
     var src = remote ? it.f : ('pin/' + it.f);
+    var thumb = remote ? it.f : ('pin/c/' + it.f);   /* 300px grid copy: the viewer still opens the full image */
     var abs = remote ? it.f.replace(/-s(\.\w+)$/, '$1') : (BASE + it.f);
     var wrap = document.createElement('div');
     wrap.className = 'pincard';
@@ -61,8 +62,9 @@
     im.loading = 'lazy';
     im.decoding = 'async';
     im.alt = it.t + ' — تصميم توضيحي من توب ديزاين';
-    im.src = src;
-    im.width = 840; im.height = 840;
+    im.src = thumb;
+    im.onerror = function () { im.onerror = null; im.src = src; };
+    im.width = 300; im.height = 300;
     var tag = document.createElement('span');
     tag.className = 'ktag';
     tag.textContent = 'تصميم توضيحي';
@@ -71,7 +73,7 @@
     a.addEventListener('click', function (e) {
       if (!window.__tdLb2Open) return;
       e.preventDefault();
-      window.__tdLb2Open({ src: src, title: it.t, code: it.c, cat: SEC2CAT[SEC] || SEC, real: false, price: '' });
+      window.__tdLb2Open({ src: abs, title: it.t, code: it.c, cat: SEC2CAT[SEC] || SEC, real: false, price: '' });
     });
 
     var meta = document.createElement('div');
