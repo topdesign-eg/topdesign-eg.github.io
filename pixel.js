@@ -1789,7 +1789,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   else close();
  }
  function label(e){var p=e[0].replace(/^p\//,'').replace(/\.webp$/,'');return e[4]||p;}
- var NEAR=[],shown=0,BATCH=8,io=null;
+ var NEAR=[],shown=0,BATCH=8,io=null,shownH=[];
  function buildNear(){
   NEAR=[];shown=0;
   if(!cur)return;
@@ -1848,11 +1848,15 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var g=sh.querySelector('#l2g');if(!g||!NEAR.length)return;
   var have={},rows=g.querySelectorAll('.l2i');
   for(var j=0;j<rows.length;j++)have[rows[j].getAttribute('data-src')]=1;
-  var added=0,guard=0,lim=Math.min(NEAR.length*2,400);
+  var added=0,guard=0,lim=Math.min(NEAR.length*2,600);
   while(added<BATCH&&guard++<lim){
    var e=NEAR[shown%NEAR.length];shown++;
    if(!e||have[e.src])continue;
-   have[e.src]=1;g.appendChild(makeRow(e));added++;
+   /* مفيش صورتين متقاربتين (فرق بصمة ٤ أو أقل) في نفس القايمة */
+   var dup=false;
+   for(var k=0;k<shownH.length;k++){if(ham(e.h,shownH[k])<=4){dup=true;break;}}
+   if(dup)continue;
+   have[e.src]=1;shownH.push(e.h);g.appendChild(makeRow(e));added++;
   }
   var n=sh.querySelector('#l2n');if(n)n.textContent='صور قريبة ('+rows.length+added+')';
  }
@@ -1860,7 +1864,11 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   if(!cur)return;
   var g=sh.querySelector('#l2g');if(!g)return;
   if(io){try{io.disconnect()}catch(e){}io=null;}
-  g.innerHTML='';buildNear();
+  g.innerHTML='';shownH=[];
+  var meH=null;
+  for(var q=0;q<POOL.length;q++){if(POOL[q].src===cur.src||(cur.code&&POOL[q].code===cur.code)){meH=POOL[q].h;break;}}
+  if(meH)shownH.push(meH);
+  buildNear();
   renderBatch();renderBatch();
   var more=sh.querySelector('#l2more');
   if(!more)return;
