@@ -313,12 +313,14 @@
       '<div class="tdpe-h">' + (code ? 'كود ' + esc(code) : 'سعر الكارت') + '</div>' +
       '<input class="tdpe-i" type="text" value="' + esc(cur) + '" placeholder="مثال: 71,000" autocomplete="off">' +
       '<div class="tdpe-a"><button type="button" class="tdpe-s">حفظ</button><button type="button" class="tdpe-c">إلغاء</button></div>' +
+      '<button type="button" class="tdpe-img">تغيير صورة الكارت</button>' +
       '<div class="tdpe-m"></div>';
     if (p.parentNode) p.parentNode.insertBefore(box, p); else card.appendChild(box);
     openBox = { p: p, box: box, hid: hid };
     var inp = box.querySelector('.tdpe-i');
     try { inp.focus(); inp.setSelectionRange(0, inp.value.length); } catch (e) {}
     box.querySelector('.tdpe-c').addEventListener('click', function (e) { e.stopPropagation(); closeEditor(); });
+    box.querySelector('.tdpe-img').addEventListener('click', function (e) { e.stopPropagation(); pickImage(card, box); });
     box.querySelector('.tdpe-s').addEventListener('click', function (e) { e.stopPropagation(); save(card, box); });
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); save(card, box); }
@@ -345,7 +347,16 @@
       var c = els[i], im = c.querySelector('img');
       if (!im) continue;
       var key = keyOf(c);
-      if (!key || !IMGS[norm(key)]) continue;
+      if (!key) continue;
+      var pic = OV['PIC-' + norm(key)];
+      if (pic) {
+        var cur0 = im.getAttribute('src') || '';
+        if (cur0 === pic) continue;
+        if (!im.getAttribute('data-orig')) im.setAttribute('data-orig', cur0);
+        im.setAttribute('src', pic);
+        continue;
+      }
+      if (!IMGS[norm(key)]) continue;
       var cur = im.getAttribute('src') || '';
       if (cur.indexOf('/img/') > -1) continue;
       (function (el, u) {
@@ -392,24 +403,26 @@
     inp.click();
   }
   function sendImg(card, box, key, dataUrl) {
+    if (!tok()) { msg(box, 'جلسة الدخول انتهت — ادخل من لوحة التحكم تاني'); return; }
     msg(box, 'بيرفع الصورة…');
-    fetch(base() + '/img/' + encodeURIComponent(key), {
+    var b64 = String(dataUrl).split(',')[1] || '';
+    fetch(PROXY, {
       method: 'POST',
       headers: Object.assign({ 'Content-Type': 'text/plain' }, authHdr()),
-      body: JSON.stringify({ dataUrl: dataUrl })
-    }).then(function (r) {
-      return r.text().then(function (t) { var j = {}; try { j = JSON.parse(t); } catch (e) {} return { s: r.status, j: j }; });
-    }).then(function (res) {
-      if (res.s >= 200 && res.s < 300 && res.j && res.j.ok) {
-        IMGS[norm(key)] = 1;
-        msg(box, 'الصورة اتحفظت — هتظهر خلال دقيقة');
-        toast('الصورة اتحفظت');
-        retryImg(card, key, 0);
-      } else if (res.s === 404) {
-        msg(box, 'خدمة الصور لسه مش جاهزة');
-      } else {
-        msg(box, (res.s === 403 || res.s === 401) ? 'جلسة الدخول انتهت — ادخل من لوحة التحكم تاني' : ('مقدرتش أرفع (' + res.s + ')'));
-      }
+      body: JSON.stringify({ action: 'upload', section: 'card', cat: '', title: 'صورة كارت ' + key, name: 'img', data: b64 })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok || !d.src) { msg(box, 'مقدرتش أرفع الصورة — جرّب صورة أصغر'); return; }
+      return fetch(PROXY + 'prices', {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'text/plain' }, authHdr()),
+        body: JSON.stringify({ code: 'PIC-' + norm(key), price: d.src })
+      }).then(function (r2) { return r2.json(); }).then(function (d2) {
+        if (!d2 || !d2.ok) { msg(box, 'الصورة اترفعت بس مش اتحفظت — جرّب تاني'); return; }
+        OV['PIC-' + norm(key)] = d.src;
+        setImg(card, d.src);
+        closeEditor();
+        toast('الصورة اتغيرت');
+      });
     }).catch(function () { msg(box, 'مفيش نت — جرّب تاني'); });
   }
   /* KV بيتأخر شوية — بنجرب نحمّل الصورة الجديدة كل شوية لحد ما تيجي */
