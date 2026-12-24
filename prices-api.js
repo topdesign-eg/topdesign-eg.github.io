@@ -143,10 +143,45 @@
       applyOne(els[i]);
     }
     applyHidden();
+    applyTexts();
     patchPdp();
     applyImages();
     sweepLegacy();
     applyOrder();
+  }
+  /* ---------- نصوص الموقع والتواصل ---------- */
+  function applyTexts() {
+    var ann = OV['TXT-ANN'];
+    if (ann) {
+      var sp = document.querySelectorAll('.tdann span');
+      for (var i = 0; i < sp.length; i++) if (sp[i].textContent !== ann) sp[i].textContent = ann;
+    }
+    if (OV['TXT-H1'] && /^\/(index\.html)?$/.test(location.pathname)) {
+      var h = document.querySelector('h1');
+      if (h && h.textContent.trim() !== OV['TXT-H1']) h.textContent = OV['TXT-H1'];
+    }
+    var ph = OV['TXT-PHONE'];
+    if (ph) {
+      var digits = String(ph).replace(/\D/g, '');
+      var tel = document.querySelectorAll('a[href^="tel:"]');
+      for (var j = 0; j < tel.length; j++) {
+        tel[j].setAttribute('href', 'tel:+' + digits);
+        if (/[0-9\u0660-\u0669]{6,}/.test(tel[j].textContent)) tel[j].textContent = tel[j].textContent.replace(/[0-9\u0660-\u0669]{6,}/, digits);
+      }
+      var wa = document.querySelectorAll('a[href*="wa.me/"]');
+      for (var q = 0; q < wa.length; q++) {
+        var hr = wa[q].getAttribute('href') || '';
+        if (hr.indexOf('wa.me/' + digits) < 0) wa[q].setAttribute('href', hr.replace(/wa\.me\/\d+/, 'wa.me/' + digits));
+      }
+    }
+    var hrs = OV['TXT-HOURS'];
+    if (hrs) {
+      var els = document.querySelectorAll('p, div, span, li');
+      for (var z = 0; z < els.length; z++) {
+        var e = els[z];
+        if (!e.children.length && e.textContent.indexOf('ساعات العمل') === 0) { e.textContent = 'ساعات العمل: ' + hrs; break; }
+      }
+    }
   }
   /* ---------- إخفاء/إظهار الكروت ---------- */
   function hiddenFor(c) {
