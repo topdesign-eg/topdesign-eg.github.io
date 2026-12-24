@@ -117,6 +117,7 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
     <nav class="tabs" id="tabs">
       <button data-t="home" class="on">نظرة عامة</button>
       <button data-t="prices">الأسعار</button>
+      <button data-t="imgs">الصور والأقسام</button>
       <button data-t="visits">الزيارات</button>
       <button data-t="an">تحليلات</button>
       <button data-t="sec">الأقسام</button>
@@ -169,6 +170,13 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
       </div>
     </section>
 
+    <section id="tab-imgs" class="hide">
+      <h2>الصور والأقسام</h2>
+      <p class="mut">افتح أي قسم، واضغط على أي كارت جوه الصفحة — من هناك تغيّر صورته أو سعره على طول من موبايلك.</p>
+      <div id="imgsSec"></div>
+      <h2>صور الكروت اللي اتغيّرت</h2>
+      <div id="imgsChanged" class="mut">جاري التحميل…</div>
+    </section>
     <section id="tab-visits" class="hide">
       <div class="cards" id="visCards"></div>
       <h2>شهر بشهر</h2>
@@ -319,7 +327,8 @@ $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
 $('tabs').addEventListener('click',function(e){
   var b=e.target.closest('button[data-t]'); if(!b)return;
   [].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===b)});
-  ['home','prices','visits','an','sec','orders','studio','set'].forEach(function(t){$('tab-'+t).classList.toggle('hide',t!==b.dataset.t)});
+  ['home','prices','imgs','visits','an','sec','orders','studio','set'].forEach(function(t){$('tab-'+t).classList.toggle('hide',t!==b.dataset.t)});
+  if(b.dataset.t==='imgs')renderImgs();
   window.scrollTo({top:0,behavior:'smooth'});
 });
 function goTab(t){var b=document.querySelector('.tabs button[data-t="'+t+'"]');if(b)b.click()}
@@ -395,12 +404,32 @@ function renderPrices(){
       '<button class="sm psv" data-code="'+k+'" data-inp="sp-'+k+'">حفظ</button></div>';
   });
   var se=$('secPrices'); if(se) se.innerHTML=h||'<span class="mut">مفيش أقسام</span>';
-  renderCardPrices(); renderNoPrice();
+  renderCardPrices(); renderNoPrice(); renderImgs();
 }
+var SEC_PAGES=[['kitchen','مطابخ','kitchens.html'],['dressing','دريسنج روم','dressing.html'],['bedrooms','غرف نوم','bedrooms.html'],['living','ريسيپشن وليفنج','living.html'],['dining','سفرة','dining.html'],['corners','ركن وكنب','corners.html'],['tv','وحدات تلفزيون','tv-units.html'],['wardrobe','دواليب','wardrobes.html'],['desk','مكاتب','desks.html'],['kids','غرف أطفال','kids.html'],['library','مكتبات ورفوف','library.html'],['entry','مداخل وأحذية','entry.html'],['bath','وحدات حمام','bath.html']];
+function renderImgs(){
+  var box=$('imgsSec');
+  if(box)box.innerHTML=SEC_PAGES.map(function(s){
+    return '<a href="'+s[2]+'?edit=1" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e6d3a8;border-radius:12px;background:#fff;margin-bottom:8px;text-decoration:none;color:inherit"><b style="flex:1;font-size:14px">'+s[1]+'</b><em style="font-style:normal;font-size:11.5px;color:#8a7a63">افتح القسم في وضع التعديل</em></a>';
+  }).join('');
+  var ch=$('imgsChanged'); if(!ch)return;
+  var pics=Object.keys(P.list).filter(function(k){return k.indexOf('PIC-')===0&&P.list[k]});
+  if(!pics.length){ch.innerHTML='<span class="mut">مفيش صور متغيرة — كل الكروت بصورها الأصلية.</span>';return}
+  ch.innerHTML=pics.map(function(k){
+    var code=k.slice(4);
+    return '<div class="prow"><div style="width:56px;height:42px;border-radius:8px;overflow:hidden;background:#efe4d0;flex:none"><img src="'+esc(P.list[k])+'" style="width:100%;height:100%;object-fit:cover" alt=""></div><div class="pcode"><b>'+esc(code)+'</b><em>صورة متغيرة</em></div><button class="sm" data-pic="'+esc(k)+'">رجّع الأصلية</button></div>';
+  }).join('');
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-pic]'); if(!b)return;
+  var k=b.getAttribute('data-pic'); b.disabled=true;
+  priceSet(k,'').then(function(d){ if(d&&d.ok){delete P.list[k];renderImgs();renderCardPrices();ok('رجعت الصورة الأصلية');} else {b.disabled=false;err('مش قادر أرجّعها');} })
+  .catch(function(){b.disabled=false;err('مش قادر أرجّعها');});
+});
 function renderCardPrices(){
   var box=$('cardPrices'); if(!box)return;
   var q=lat2(($('pSearch')||{}).value||'').trim().toUpperCase();
-  var codes=Object.keys(P.list).filter(function(k){return !isSecKey(k)}).sort();
+  var codes=Object.keys(P.list).filter(function(k){return !isSecKey(k)&&k.indexOf('PIC-')!==0&&P.list[k]}).sort();
   var rows=codes.filter(function(k){
     if(!q)return true;
     return k.toUpperCase().indexOf(q)>-1 || (titleOf(k)||'').indexOf(q)>-1 || (secNameOfCode(k)||'').indexOf(q)>-1;
