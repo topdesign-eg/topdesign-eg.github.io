@@ -1,0 +1,51 @@
+name: index-images
+
+# يبني فهرس بصمات الصور تلقائيًا لما تتنزل صور جديدة على الموقع
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.webp'
+      - '**.jpg'
+      - '**.jpeg'
+      - '**.png'
+      - 'tools/index-images.py'
+      - '.github/workflows/index-images.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: index-images
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: تنزيل Pillow
+        run: pip install --quiet pillow
+
+      - name: بناء الفهرس
+        run: python3 tools/index-images.py
+
+      - name: حفظ التغييرات
+        run: |
+          git config user.name "topdesign-index"
+          git config user.email "index@topdesign.local"
+          git add sim
+          if git diff --cached --quiet; then
+            echo "الفهرس محدّث خلاص"
+          else
+            git commit -m "فهرس الصور: تحديث تلقائي للبصمات"
+            git push
+          fi
