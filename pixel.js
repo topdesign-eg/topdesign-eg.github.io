@@ -1,6 +1,6 @@
 /* __tdScrollLock: قفل سكرول واحد بيتشال في كل الحالات (زر الإغلاق، رجوع المتصفح، bfcache، رجوع للتاب) */
 window.__tdLockN = window.__tdLockN || 0;
-window.__tdLock = function () { window.__tdLockN = (window.__tdLockN || 0) + 1; document.body.style.overflow = 'hidden'; };
+window.__tdLock = function () { window.__tdLockN = (window.__tdLockN || 0) + 1; };  /* never touch page scroll: panel is fixed + overscroll-behavior:contain */
 window.__tdHardUnlock = function () { window.__tdLockN = 0; document.body.style.overflow = ''; document.body.style.position = ''; document.body.style.top = ''; document.body.classList.remove('td-noscroll'); };
 window.__tdUnlock = function () { window.__tdLockN = Math.max(0, (window.__tdLockN || 0) - 1); if (!window.__tdLockN) window.__tdHardUnlock(); window.__tdEnsureUnlock(); };
 window.__tdAnyOpen = function () { var ids = ['lb2', 'lb2F', 'pdp', 'tdd']; for (var i = 0; i < ids.length; i++) { var e = document.getElementById(ids[i]); if (e && e.classList.contains('on')) return true; } return false; };
@@ -8,7 +8,8 @@ window.__tdEnsureUnlock = function () { setTimeout(function () { if (!window.__t
 ['popstate', 'pageshow'].forEach(function (ev) { window.addEventListener(ev, function () { window.__tdEnsureUnlock(); }, true); });
 window.addEventListener('pagehide', function () { window.__tdHardUnlock(); }, true);
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') window.__tdEnsureUnlock(); }, true);
-['touchstart', 'wheel', 'scroll'].forEach(function (ev) { window.addEventListener(ev, function () { if (!window.__tdAnyOpen() && document.body.style.overflow === 'hidden') window.__tdHardUnlock(); }, { passive: true, capture: true }); });
+window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b = document.getElementById('lb2F'); return !!((a && a.classList.contains('on')) || (b && b.classList.contains('on'))); };
+['touchstart', 'touchmove', 'wheel', 'scroll'].forEach(function (ev) { window.addEventListener(ev, function () { if (!window.__tdViewerOpen() && (document.body.style.overflow === 'hidden' || document.body.style.position === 'fixed')) window.__tdHardUnlock(); }, { passive: true, capture: true }); });
 /* Meta Pixel بقى في fbpixel.js وبيتحمّل بعد أول رسم للصفحة عشان ما يزاحمش الصور والكروت.
    هنا بنسجّل ضغطات واتساب في طابور، وfbpixel.js بيبعتها لما يجهز. */
 (function () {
