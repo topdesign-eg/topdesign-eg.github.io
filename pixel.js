@@ -1785,48 +1785,61 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   document.body.style.overflow='';
  }
  function label(e){var p=e[0].replace(/^p\//,'').replace(/\.webp$/,'');return e[4]||p;}
- function nearest(cat,src,code){
-  var me=null;
-  for(var i=0;i<POOL.length;i++){var e=POOL[i];if(e.src===src||(code&&e.code===code)){me=e;break;}}
-  var out=[];
+ var NEAR=[],shown=0,BATCH=8,io=null;
+ function buildNear(){
+  NEAR=[];shown=0;
+  if(!cur)return;
+  var me=null,i;
+  for(i=0;i<POOL.length;i++){var e=POOL[i];if(e.src===cur.src||(cur.code&&e.code===cur.code)){me=e;break;}}
+  var pool=[];
   if(me){
-   var pool=[];
-   for(var j=0;j<POOL.length;j++){
-    var x=POOL[j];if(x===me)continue;
+   for(i=0;i<POOL.length;i++){
+    var x=POOL[i];if(x===me)continue;
     if(trail.indexOf(x.src)>=0)continue;
-    pool.push({e:x,d:ham(x.h,me.h),same:(cat&&x.cat===cat)?0:1});
+    pool.push({e:x,d:ham(x.h,me.h),same:(cur.cat&&x.cat===cur.cat)?0:1});
    }
    pool.sort(function(a,b){return a.same-b.same||a.d-b.d;});
-   out=pool.slice(0,4).map(function(x){return [x.e.src,x.e.cat,null,x.e.code];});
+   NEAR=pool.map(function(x){return x.e;});
   }
-  if(out.length<4){
-   var cards=[].slice.call(document.querySelectorAll('.card,figure.kcard'));
-   for(var k=0;k<cards.length&&out.length<4;k++){
-    var sv=srcOf(cards[k]);if(!sv||sv===src||trail.indexOf(sv)>=0)continue;
-    out.push([sv,catOf(cards[k])||cat,null,codeOf(cards[k])]);
-   }
+  if(!NEAR.length)NEAR=POOL.slice();
+ }
+ function makeRow(e){
+  var d=document.createElement('div');
+  d.className='l2i';d.setAttribute('data-src',e.src);d.setAttribute('data-code',e.code);
+  d.innerHTML='<div class="w"><img loading="lazy" alt="'+esc(e.code)+'" src="'+esc(e.src)+'"></div><i>'+esc(e.code)+'</i>';
+  d.addEventListener('click',function(){
+   var im=document.querySelector('.card img[src="'+e.src+'"],figure.kcard img[src="'+e.src+'"]');
+   if(im){render(fromCard(im.closest('.card,figure.kcard')));return;}
+   render({src:e.src,title:'تصميم '+catName(e.cat),code:e.code,cat:e.cat,real:/^rw-|^real-/.test(e.src),price:''});
+  });
+  return d;
+ }
+ function renderBatch(){
+  var g=sh.querySelector('#l2g');if(!g||!NEAR.length)return;
+  for(var k=0;k<BATCH;k++){
+   var e=NEAR[shown%NEAR.length];
+   g.appendChild(makeRow(e));shown++;
   }
-  return out;
+  var n=sh.querySelector('#l2n');if(n)n.textContent='صور قريبة ('+shown+')';
  }
  function paintRows(){
   if(!cur)return;
-  var g=sh.querySelector('#l2g'); if(!g)return;
-  var rows=nearest(cur.cat,cur.src,cur.code);
-  g.innerHTML=rows.map(function(e){
-   return '<div class="l2i" data-src="'+esc(e[0])+'" data-code="'+esc(e[3])+'"><div class="w"><img loading="lazy" alt="'+esc(e[3])+'" src="'+esc(e[0])+'"></div><i>'+esc(e[3])+'</i></div>';
-  }).join('');
-  [].slice.call(g.children).forEach(function(el){
-   el.addEventListener('click',function(){
-    var sv=el.getAttribute('data-src'),cd=el.getAttribute('data-code');
-    var im=document.querySelector('.card img[src="'+sv+'"],figure.kcard img[src="'+sv+'"]');
-    if(im){render(fromCard(im.closest('.card,figure.kcard')));return;}
-    var e2=null;for(var i=0;i<POOL.length;i++){if(POOL[i].src===sv){e2=POOL[i];break;}}
-    var cat=e2?e2.cat:cur.cat;
-    render({src:sv,title:'تصميم '+catName(cat),code:cd||label([sv]),cat:cat,real:/^rw-|^real-/.test(sv),price:''});
-   });
-  });
+  var g=sh.querySelector('#l2g');if(!g)return;
+  if(io){try{io.disconnect()}catch(e){}io=null;}
+  g.innerHTML='';buildNear();
+  renderBatch();renderBatch();
+  var more=sh.querySelector('#l2more');
+  if(!more)return;
+  if('IntersectionObserver' in window){
+   io=new IntersectionObserver(function(es){if(es[0].isIntersecting)renderBatch();},{root:sh,rootMargin:'600px'});
+   io.observe(more);
+  }else{
+   sh.addEventListener('scroll',function(){
+    if(sh.scrollTop+sh.clientHeight>sh.scrollHeight-700)renderBatch();
+   },{passive:true});
+  }
  }
- function refresh(){ if(cur&&sh&&sh.classList.contains('on')) paintRows(); }
+ function refresh(){ if(cur&&sh&&sh.classList.contains('on')){ buildNear(); } }
  function render(item){
   cur=item;trail.push(item.src);if(trail.length>8)trail.shift();
   var wa='https://wa.me/'+PHONE+'?text='+encodeURIComponent('عايز تفاصيل عن: '+item.title+' (كود '+item.code+')');
@@ -1842,7 +1855,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    '<button type="button" class="l2sh2" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>مشاركة الصورة</button>'+
    '<button type="button" class="l2cp" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg>نسخ اللينك</button></div></div></div>'+
    '<div class="l2st"><b>صور قريبة</b><span id="l2n">دوس على أي صورة تفتحها</span></div>'+
-   '<div class="l2g" id="l2g"></div></div>';
+   '<div class="l2g" id="l2g"></div><div id="l2more" style="height:1px"></div></div>';
   sh.innerHTML=h;sh.scrollTop=0;
   sh.querySelector('.l2x').addEventListener('click',close);
   var fv=sh.querySelector('.l2fv');
