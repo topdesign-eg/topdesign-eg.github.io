@@ -158,9 +158,18 @@ def main():
             fh.write('window.TD_SIM=window.TD_SIM||{};TD_SIM["%s"]=' % cat)
             fh.write(json.dumps(arr, ensure_ascii=False, separators=(',', ':')))
             fh.write(';\n')
+    files = sorted([os.path.basename(x) for x in glob.glob(os.path.join(ROOT, '*.webp'))] +
+                   [os.path.basename(x) for x in glob.glob(os.path.join(ROOT, 'pin', 'PS-*.webp'))])
+    import hashlib
+    man = {'built_at': __import__('datetime').datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+           'base': len(base_entries), 'pin': pdone,
+           'files': len(files), 'list_hash': hashlib.sha1('\n'.join(files).encode()).hexdigest()[:16]}
+    with open(os.path.join(ROOT, 'sim', 'index-manifest.json'), 'w', encoding='utf-8') as fh:
+        json.dump(man, fh, ensure_ascii=False)
     print(json.dumps({'base': len(base_entries), 'base_failed': fail,
                       'pin': pdone, 'pin_failed': pfail,
-                      'groups': {k: len(v) for k, v in sorted(groups.items())}},
+                      'groups': {k: len(v) for k, v in sorted(groups.items())},
+                      'manifest': man},
                      ensure_ascii=False))
 
 
