@@ -153,8 +153,13 @@
   function applyTexts() {
     var ann = OV['TXT-ANN'];
     if (ann) {
-      var sp = document.querySelectorAll('.tdann span');
-      for (var i = 0; i < sp.length; i++) if (sp[i].textContent !== ann) sp[i].textContent = ann;
+      var off = document.querySelector('.tdnb-badge .tdnb-off');
+      if (off) {
+        if (off.textContent.trim() !== ann) off.textContent = ann;
+      } else {
+        var sp = document.querySelectorAll('.tdann span');
+        for (var i = 0; i < sp.length; i++) if (sp[i].textContent !== ann) sp[i].textContent = ann;
+      }
     }
     if (OV['TXT-H1'] && /^\/(index\.html)?$/.test(location.pathname)) {
       var h = document.querySelector('h1');
