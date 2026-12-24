@@ -1796,11 +1796,15 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var me=null,i;
   for(i=0;i<POOL.length;i++){var e=POOL[i];if(e.src===cur.src||(cur.code&&e.code===cur.code)){me=e;break;}}
   var pool=[];
-  if(me){
+  var catNow=(me&&me.cat)||cur.cat||'';
+  var pfx=(cur.code||'').split('-')[0];
+  if(me||catNow){
    for(i=0;i<POOL.length;i++){
     var x=POOL[i];if(x===me)continue;
     if(trail.indexOf(x.src)>=0)continue;
-    pool.push({e:x,d:ham(x.h,me.h),same:((me.cat||cur.cat)&&x.cat===(me.cat||cur.cat))?0:1});
+    var tier=2;
+    if(catNow&&x.cat===catNow)tier=me?1:((pfx&&x.code&&x.code.indexOf(pfx+'-')===0)?0:1);
+    pool.push({e:x,d:me?ham(x.h,me.h):0,same:tier});
    }
    pool.sort(function(a,b){return a.same-b.same||a.d-b.d;});
    /* أول ٦: الأقرب فعليًا (نفس القسم ثم أقرب بصمة). بعد كده: تنويع بين الأقسام */
