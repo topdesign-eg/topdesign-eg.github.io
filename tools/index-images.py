@@ -48,7 +48,22 @@ def signature(path):
             bits.append('1' if grey[row + x + 1] > grey[row + x] else '0')
     h = ''.join(format(int(''.join(bits[i:i + 4]), 2), 'x') for i in range(0, 64, 4))
     col = '%02x%02x%02x' % (round(rs / n), round(gs / n), round(bs / n))
-    return h, col
+    # اللون الغالب للوحدة: أكتر لون متكرر بعد استبعاد الأبيض/الأسود (الحيطة والأرضية)
+    bins = {}
+    for (r, g, b) in px:
+        mx, mn = max(r, g, b), min(r, g, b)
+        if mx > 235 and mn > 210:      # أبيض/بيج فاتح جدًا
+            continue
+        if mx < 45:                    # أسود
+            continue
+        k = (r >> 5, g >> 5, b >> 5)
+        bins[k] = bins.get(k, 0) + 1
+    if bins:
+        k = max(bins, key=bins.get)
+        dom = '%02x%02x%02x' % (k[0] * 32 + 16, k[1] * 32 + 16, k[2] * 32 + 16)
+    else:
+        dom = col
+    return h, col, dom
 
 
 def dhash(path):
@@ -149,11 +164,11 @@ def main():
     base_entries, fail = [], 0
     for k, (src, e) in sorted(bycode.items()):
         try:
-            h, col = signature(os.path.join(ROOT, src))
+            h, col, dom = signature(os.path.join(ROOT, src))
         except Exception:
             fail += 1
             continue
-        base_entries.append([src, e['code'], e['cat'], h, col])
+        base_entries.append([src, e['code'], e['cat'], h, col, dom])
 
     groups, pfail, pdone = {}, 0, 0
     for name, cat in sorted(pin.items()):
@@ -161,12 +176,12 @@ def main():
         if not os.path.exists(p):
             continue
         try:
-            h, col = signature(p)
+            h, col, dom = signature(p)
         except Exception:
             pfail += 1
             continue
         pdone += 1
-        groups.setdefault(cat or 'gallery', []).append([name, h, col])
+        groups.setdefault(cat or 'gallery', []).append([name, h, col, dom])
 
     os.makedirs(os.path.join(ROOT, 'sim'), exist_ok=True)
     with open(os.path.join(ROOT, 'sim', 'base.js'), 'w', encoding='utf-8') as fh:

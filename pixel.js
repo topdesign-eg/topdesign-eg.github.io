@@ -1677,8 +1677,8 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   if(loaded[n])return; var D=window.TD_SIM&&window.TD_SIM[n]; if(!D)return;
   loaded[n]=1;
   for(var i=0;i<D.length;i++){var e=D[i];
-   if(n==='_base')POOL.push({src:e[0],code:e[1],cat:e[2],h:e[3],c:parseInt(e[4]||'808080',16)});
-   else POOL.push({src:'pin/'+e[0]+'.webp',code:e[0],cat:n,h:e[1],c:parseInt(e[2]||'808080',16)});
+   if(n==='_base')POOL.push({src:e[0],code:e[1],cat:e[2],h:e[3],c:parseInt(e[4]||'808080',16),d2:parseInt(e[5]||e[4]||'808080',16)});
+   else POOL.push({src:'pin/'+e[0]+'.webp',code:e[0],cat:n,h:e[1],c:parseInt(e[2]||'808080',16),d2:parseInt(e[3]||e[2]||'808080',16)});
   }
  }
  function loadFile(f,cb){var sc=document.createElement('script');sc.src=f;sc.onload=function(){cb(true)};sc.onerror=function(){cb(false)};document.head.appendChild(sc);}
@@ -1814,11 +1814,16 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
     else if(CLOSECAT[x.cat])tier=1;
     var dd=me?ham(x.h,me.h):0;
     if(me&&dd===0)continue;
+    var cd=me?(0.45*cdist(x.c,me.c)+0.55*cdist(x.d2,me.d2)):0;
+    var far=(me&&cd>0.22)?1:0;   /* فرق لون كبير: ميدخلش أول ٦ */
     var sc=0;
-    if(me){sc=0.65*(dd/64)+0.35*cdist(x.c,me.c);if(pfx&&x.code&&x.code.indexOf(pfx+'-')===0)sc-=0.05;}
-    pool.push({e:x,d:dd,sc:sc,same:tier});
+    if(me){
+     sc=0.52*cd+0.48*(dd/64);
+     if(pfx&&x.code&&x.code.indexOf(pfx+'-')===0)sc-=0.08;
+    }
+    pool.push({e:x,d:dd,sc:sc,same:tier,far:far});
    }
-   pool.sort(function(a,b){return a.same-b.same||a.sc-b.sc||a.d-b.d;});
+   pool.sort(function(a,b){return a.same-b.same||a.far-b.far||a.sc-b.sc||a.d-b.d;});
    /* أول ٦: الأقرب فعليًا (نفس القسم ثم أقرب بصمة). بعد كده: تنويع بين الأقسام */
    var TOP=6;
    var top=pool.slice(0,TOP).map(function(x){return x.e;});
