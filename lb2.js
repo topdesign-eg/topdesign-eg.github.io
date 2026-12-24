@@ -102,7 +102,7 @@
    '#lb2 .l2b{padding:12px 14px 0}',
    '#lb2 h2{font-size:17px;margin:0 0 6px;line-height:1.5}',
    '#lb2 .l2p{font-size:13px;color:#6b6257;font-weight:700;margin:0 0 10px}',
-   '#lb2 .l2a{display:flex;align-items:center;gap:10px;margin:4px 0 14px}',
+   '#lb2 .l2a{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}',
    '#lb2 .l2a>a,#lb2 .l2a>button{border:0;font-family:inherit;cursor:pointer;text-decoration:none}',
    '#lb2 .l2ic{display:flex;gap:6px;flex:0 0 auto;position:relative}',
    '#lb2 .l2mnu{position:absolute;bottom:52px;inset-inline-end:0;background:#fff;border:1px solid #e6dcc9;border-radius:14px;box-shadow:0 10px 28px rgba(40,30,15,.18);padding:6px;display:none;min-width:186px;z-index:5}',
@@ -110,14 +110,15 @@
    '#lb2 .l2mnu button{display:flex;align-items:center;gap:10px;width:100%;white-space:nowrap;background:none;border:0;border-radius:10px;padding:11px 12px;font-family:inherit;font-size:13.5px;font-weight:700;color:#2b2118;text-align:start;cursor:pointer}',
    '#lb2 .l2mnu button:active{background:#f4efe4}',
    '#lb2 .l2mnu svg{width:18px;height:18px;flex:0 0 auto;color:#8a6d2f}',
-   '#lb2 .l2ic>button{width:44px;height:44px;border-radius:50%;border:1px solid #e6dcc9;background:#fff;color:#2b2118;display:flex;align-items:center;justify-content:center;padding:0}',
+   '#lb2 .l2ic>button{width:42px;height:42px;border-radius:50%;border:1px solid #e6dcc9;background:#fff;color:#2b2118;display:flex;align-items:center;justify-content:center;padding:0}',
    '#lb2 .l2ic>button.on{background:#fdecf1;border-color:#f0b9c7;color:#d6336c}',
    '#lb2 .l2ic>button.on svg path{fill:currentColor}',
    '#lb2 .l2ic svg{display:block}',
+   '#lb2 .l2ic>button.l2mo{background:#f4efe4;border-color:#e2d6bf}',
    '.l2toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#221c17;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:700;z-index:100020;opacity:0;transition:opacity .2s;pointer-events:none;direction:rtl;font-family:"Cairo",sans-serif}',
    '.l2toast.on{opacity:1}',
    '#lb2 .l2a>a,#lb2 .l2a>button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:13px 8px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;color:#fff}',
-   '#lb2 .l2wa{flex:1 1 auto;display:flex;align-items:center;justify-content:center;background:#1e9e57;color:#fff;border-radius:12px;padding:13px 10px;font-size:14px;font-weight:800}',
+   '#lb2 .l2wa{flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#1e9e57;color:#fff;border-radius:11px;padding:11px 18px;font-size:13.5px;font-weight:800;min-width:126px;box-sizing:border-box}',
    
    '#lb2 .l2st{display:flex;align-items:center;justify-content:space-between;margin:6px 0 8px}',
    '#lb2 .l2st b{font-size:15px}',
@@ -192,10 +193,9 @@
    '<div class="l2b"><h2>'+esc(item.title)+'</h2>'+(item.price?'<p class="l2p">'+esc(item.price)+'</p>':'')+
    '<div class="l2a"><a class="l2wa" target="_blank" rel="noopener" href="'+wa+'">واتساب</a>'+
    '<div class="l2ic"><button class="l2fv'+(hasFav(item)?' on':'')+'" type="button" aria-label="مفضلة" aria-pressed="'+(hasFav(item)?'true':'false')+'">'+IC.he+'</button>'+
-   '<button class="l2cm" type="button" aria-label="استشارة عن التصميم">'+IC.cm+'</button>'+
-   '<button class="l2sh" type="button" aria-label="مشاركة">'+IC.sh+'</button>'+
-   '<button class="l2mo" type="button" aria-label="خيارات أكتر" aria-haspopup="true">'+IC.mo+'</button>'+
-   '<div class="l2mnu" role="menu"><button type="button" class="l2dl" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>تنزيل الصورة</button>'+
+   '<button class="l2mo" type="button" aria-label="خيارات" aria-haspopup="true">'+IC.mo+'</button>'+
+   '<div class="l2mnu" role="menu"><button type="button" class="l2cm" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.6 0-3.1-.4-4.4-1.2L3 21l1.7-4.6A8.5 8.5 0 1 1 21 12z"/></svg>تعليق</button>'+
+   '<button type="button" class="l2dl" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>تنزيل الصورة</button>'+
    '<button type="button" class="l2sh2" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>مشاركة الصورة</button>'+
    '<button type="button" class="l2cp" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg>نسخ اللينك</button></div></div></div>'+
    '<div class="l2st"><b>صور قريبة</b><span id="l2n">دوس على أي صورة تفتحها</span></div>'+
@@ -209,6 +209,7 @@
    toast(on?'اتضاف للمفضلة':'اتشال من المفضلة');
   });
   sh.querySelector('.l2cm').addEventListener('click',function(){
+   var mnu0=sh.querySelector('.l2mnu');if(mnu0)mnu0.classList.remove('on');
    var t='عايز أستشير في التصميم ده: '+item.title+' (كود '+item.code+') '+abs(item.src);
    window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),'_blank');
   });
@@ -230,7 +231,6 @@
     toast('الصورة اتنزلت');
    }).catch(function(){window.open(u,'_blank');toast('لو مش نزلت، اضغط مطوّل على الصورة واحفظها');});
   }
-  sh.querySelector('.l2sh').addEventListener('click',doShare);
   var mnu=sh.querySelector('.l2mnu'), mo=sh.querySelector('.l2mo');
   mo.addEventListener('click',function(e){e.stopPropagation();mnu.classList.toggle('on');});
   sh.querySelector('.l2sh2').addEventListener('click',function(){mnu.classList.remove('on');doShare();});
