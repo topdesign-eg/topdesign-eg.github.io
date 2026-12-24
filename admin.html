@@ -351,14 +351,20 @@ function priceGet(){
   });
 }
 function priceSet(code,price){
-  return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:code,price:price})}).then(function(r){
+  var pk=String(code||'').toUpperCase();
+  var send=(P.orig&&P.orig[pk])||pk; /* نكتب على نفس المفتاح الموجود بدل ما نعمل نسخة بحروف كبيرة */
+  return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:send,price:price})}).then(function(r){
     if(r.status===401){clearTok();location.reload();throw 0}
     return r.json();
   });
 }
 function loadPrices(){
   return priceGet().then(function(d){
-    if(d&&d.ok){P.list=d.prices||{};P.imgs=d.imgs||[];P.loaded=true;}
+    if(d&&d.ok){
+      var raw=d.prices||{},up={},orig={},kk,u;
+      for(kk in raw){if(!Object.prototype.hasOwnProperty.call(raw,kk))continue;u=String(kk).toUpperCase();up[u]=raw[kk];orig[u]=kk;}
+      P.list=up;P.orig=orig;P.imgs=d.imgs||[];P.loaded=true;
+    }
     renderPrices();
   }).catch(function(){err('مش قادر أقرا الأسعار — جرّب تحدّث الصفحة')});
 }
