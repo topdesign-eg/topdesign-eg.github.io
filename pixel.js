@@ -1965,11 +1965,9 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var pn=panel();
   if(!pn||pn.__tdw)return;
   pn.__tdw=1;
-  new MutationObserver(function(){
-   if(pn.classList.contains('on')){
-    if(!(history.state&&history.state.tdd)){try{history.pushState({tdd:1},'')}catch(e){}}
-   }
-  }).observe(pn,{attributes:true,attributeFilter:['class']});
+  function mark(){if(pn.classList.contains('on')&&!(history.state&&history.state.tdd)){try{history.pushState({tdd:1},'')}catch(e){}}}
+  mark();
+  new MutationObserver(mark).observe(pn,{attributes:true,attributeFilter:['class']});
  }
  setInterval(watch,700);
  window.addEventListener('popstate',function(e){
