@@ -2055,8 +2055,10 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  function reset(){scale=1;tx=0;ty=0;apply();}
  function open(src,code){
   build();
-  curSrc=src;curCode=code||'';
-  IM.src=src;IM.alt=curCode;
+  var full=src.replace(/-s(\.[a-z0-9]+)(\?.*)?$/i,'$1');
+  curSrc=full||src;curCode=code||'';
+  IM.onerror=function(){IM.onerror=null;if(IM.src.indexOf(src)<0){curSrc=src;IM.src=src;}};
+  IM.src=curSrc;IM.alt=curCode;
   F.querySelector('#lb2Fc').textContent=curCode?('كود '+curCode):'';
   reset();F.classList.add('on');
   document.body.style.overflow='hidden';
