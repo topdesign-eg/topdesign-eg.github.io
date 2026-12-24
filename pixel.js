@@ -1962,6 +1962,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  }
  function render(item){
   cur=item;trail.push(item.src);if(trail.length>8)trail.shift();
+  try{if(item.code)nnLoad(item.code,function(){})}catch(e){}
   var wa='https://wa.me/'+PHONE+'?text='+encodeURIComponent('عايز تفاصيل عن: '+item.title+' (كود '+item.code+')');
   var h='<div class="l2h"><button class="l2x" type="button" aria-label="إغلاق">✕</button><span class="l2c">كود '+esc(item.code)+'</span></div>'+
    '<div class="l2img"><img alt="'+esc(item.title)+'" src="'+esc(item.src)+'"><span class="l2tg'+(item.real?' real':'')+'">'+(item.real?'شغل منفذ':'تصميم توضيحي')+'</span></div>'+
