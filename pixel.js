@@ -1951,7 +1951,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   for(var q=0;q<POOL.length;q++){if(POOL[q].src===cur.src||(cur.code&&POOL[q].code===cur.code)){meH=POOL[q].h;break;}}
   if(meH)shownH.push(meH);
   nnLoad(cur.code,function(list){
-   if(list&&list.length){NNL=list;appendNN(16);}
+   if(list&&list.length){NNL=list;appendNN(16);var nn0=sh.querySelector('#l2n');if(nn0)nn0.textContent='دوس على أي صورة تفتحها';}
    else{buildNear();renderBatch();renderBatch();}
    var more=sh.querySelector('#l2more');
    if(!more)return;
