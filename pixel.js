@@ -440,18 +440,22 @@
  var tt;function toast(m){var t=document.querySelector('.tdtoast');if(!t){t=document.createElement('div');t.className='tdtoast';document.body.appendChild(t);}t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1600);}
  var HE='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 7.7 3.7 4.5 7 4.5c2 0 3.7 1.2 5 3 1.3-1.8 3-3 5-3 3.300 0 5.300 3.200 4.200 6.600-1.700 4.800-9.200 9.400-9.200 9.400z"/></svg>';
  function thumb(img){try{var c=document.createElement('canvas');var w=img.naturalWidth||200,h=img.naturalHeight||200,s=120/Math.max(w,h);c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.6);}catch(e){return ''}}
- function mk(title,price,img){var sr=img?(img.getAttribute('src')||''):'';var cd=sr.split('/').pop().replace(/\.webp$/,'');return {k:P+'|'+title+'|'+hs(sr),t:title,p:price,u:location.origin+P,i:img?thumb(img):'',c:cd};}
+ var IMGREF={};
+ function mk(title,price,img){var sr=img?(img.getAttribute('src')||''):'';var cd=sr.split('/').pop().replace(/\.webp$/,'');var k=P+'|'+title+'|'+hs(sr);if(img)IMGREF[k]=img;return {k:k,t:title,p:price,u:location.origin+P,i:'',c:cd};}
+ function fillThumb(it){try{if(it&&!it.i&&IMGREF[it.k])it.i=thumb(IMGREF[it.k]);}catch(e){}return it;}
  function fromCard(c){var img=c.querySelector('img');var t=(c.querySelector('.t b')||{}).textContent||(img&&img.alt)||'منتج';var pe=c.querySelector('.pprice'),pl=pe&&pe.querySelector('.pl')?pe.querySelector('.pl').textContent.trim():'',pv=pe&&pe.querySelector('b')?pe.querySelector('b').textContent.trim():'';var p=(pl?pl+' ':'')+(pv||'السعر بيتحدد حسب المقاس');return mk(t.trim(),p.trim(),img);}
  function fromPdp(){var d=document.getElementById('pdp');var img=d.querySelector('.big');var pe2=d.querySelector('.pp'),pl2=pe2&&pe2.querySelector('.pl')?pe2.querySelector('.pl').textContent.trim():'',pv2=pe2&&pe2.querySelector('b')?pe2.querySelector('b').textContent.trim():'';return mk((d.querySelector('h2')||{}).textContent||'منتج',(pl2?pl2+' ':'')+pv2,img);}
  function migrate(){try{var c=ld('td_cart');if(!c.length)return;var f=ld('td_fav');c.forEach(function(x){if(!f.some(function(y){return y.k===x.k}))f.push(x)});sv('td_fav',f);sv('td_cart',[]);}catch(e){}}
  migrate();
  function has(k,key){return ld(k).some(function(x){return x.k===key.k});}
- function tog(k,it){var a=ld(k),i=-1;a.forEach(function(x,n){if(x.k===it.k)i=n});if(i>=0){a.splice(i,1);sv(k,a);return false}a.push(it);sv(k,a);return true;}
+ function tog(k,it){var a=ld(k),i=-1;a.forEach(function(x,n){if(x.k===it.k)i=n});if(i>=0){a.splice(i,1);sv(k,a);return false}fillThumb(it);a.push(it);sv(k,a);return true;}
+ function cardKey(c){try{var img=c.querySelector('img');var sr=img?(img.getAttribute('src')||''):'';var t=(c.querySelector('.t b')||{}).textContent||(img&&img.alt)||'منتج';return P+'|'+String(t).trim()+'|'+hs(sr);}catch(e){return '';}}
  function paint(){
-  var n=ld('td_fav').length;[].forEach.call(document.querySelectorAll('.tdh-bd'),function(b){b.textContent=n;b.classList.toggle('on',n>0)});
+  var favs=ld('td_fav');var n=favs.length;[].forEach.call(document.querySelectorAll('.tdh-bd'),function(b){b.textContent=n;b.classList.toggle('on',n>0)});
+  var set={};for(var fi=0;fi<favs.length;fi++){set[favs[fi].k]=1;}
   [].forEach.call(document.querySelectorAll('.card,figure.kcard'),function(c){
-   var r=c.querySelector('.tdact');if(!r)return;var it=r._it||(r._it=fromCard(c));
-   r.querySelector('.hr').classList.toggle('on',has('td_fav',it));
+   var r=c.querySelector('.tdact');if(!r)return;
+   var hb=r.querySelector('.hr');if(hb)hb.classList.toggle('on',!!set[cardKey(c)]);
   });
   var d=document.getElementById('pdp');if(d&&d.classList.contains('on')){var bar=d.querySelector('.bar');if(bar){var it2=fromPdp();var pc=bar.querySelector('.tdpc');if(pc){var ic2=has('td_cart',it2);pc.textContent=ic2?'✓ في السلة':'أضف للسلة';pc.classList.toggle('in',ic2);}var hr=bar.querySelector('.tdhr');if(hr)hr.classList.toggle('on',has('td_fav',it2));}}
  }
