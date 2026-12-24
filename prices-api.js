@@ -150,12 +150,36 @@
     applyOrder();
   }
   /* ---------- نصوص الموقع والتواصل ---------- */
+  function fitAnn(off) {
+    var badge = off.parentNode;
+    off.style.whiteSpace = 'nowrap';
+    off.style.maxWidth = 'none';
+    off.style.width = 'auto';
+    off.style.overflow = 'visible';
+    if (badge) { badge.style.maxWidth = 'none'; badge.style.flex = '0 0 auto'; }
+    var host = off.closest('.tdnb-in') || document.querySelector('.tdnb');
+    var limit = host ? host.getBoundingClientRect().right - 10 : 9999;
+    var size = 13;
+    off.style.fontSize = size + 'px';
+    var guard = 0;
+    while (off.getBoundingClientRect().right > limit && size > 9 && guard < 12) {
+      size -= 0.5;
+      off.style.fontSize = size + 'px';
+      guard++;
+    }
+    if (off.getBoundingClientRect().right > limit) {
+      off.style.maxWidth = Math.max(60, limit - off.getBoundingClientRect().left) + 'px';
+      off.style.overflow = 'hidden';
+      off.style.textOverflow = 'ellipsis';
+    }
+  }
   function applyTexts() {
     var ann = OV['TXT-ANN'];
     if (ann) {
       var off = document.querySelector('.tdnb-badge .tdnb-off');
       if (off) {
         if (off.textContent.trim() !== ann) off.textContent = ann;
+        fitAnn(off);
       } else {
         var sp = document.querySelectorAll('.tdann span');
         for (var i = 0; i < sp.length; i++) if (sp[i].textContent !== ann) sp[i].textContent = ann;
