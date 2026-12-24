@@ -1881,7 +1881,10 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    },{passive:true});
   }
  }
- function refresh(){ if(cur&&sh&&sh.classList.contains('on')){ buildNear(); } }
+ function refresh(){
+  if(!cur||!sh||!sh.classList.contains('on'))return;
+  if(sh.scrollTop<60){paintRows();}else{buildNear();}
+ }
  function render(item){
   cur=item;trail.push(item.src);if(trail.length>8)trail.shift();
   var wa='https://wa.me/'+PHONE+'?text='+encodeURIComponent('عايز تفاصيل عن: '+item.title+' (كود '+item.code+')');
