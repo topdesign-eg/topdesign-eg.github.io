@@ -131,7 +131,7 @@ def collect():
     for f in sorted(glob.glob(os.path.join(ROOT, 'sim', 's-*.js'))):
         cat = os.path.splitext(os.path.basename(f))[0][2:]
         txt = open(f, encoding='utf-8', errors='ignore').read()
-        for name in re.findall(r'\["(PS-\d+)"', txt):
+        for name in re.findall(r'\["([A-Za-z0-9_\-]+)"', txt):
             pin[name] = cat
     # 3.5) أي صورة في جذر الموقع مش مربوطة في صفحة: ناخد قسمها من بادئة الكود
     for f in sorted(glob.glob(os.path.join(ROOT, '*.webp'))):
@@ -144,7 +144,7 @@ def collect():
         pre = code.split('-')[0]
         base[name] = {'code': code, 'cat': PREFIX_CAT.get(pre, 'gallery'), 'pri': 9}
     # 4) كل صور pin اللي على الديسك ومش متصنفة
-    for p in sorted(glob.glob(os.path.join(ROOT, 'pin', 'PS-*.webp'))):
+    for p in sorted(glob.glob(os.path.join(ROOT, 'pin', '*.webp'))):
         name = os.path.splitext(os.path.basename(p))[0]
         pin.setdefault(name, None)
     return base, pin
@@ -194,7 +194,7 @@ def main():
             fh.write(json.dumps(arr, ensure_ascii=False, separators=(',', ':')))
             fh.write(';\n')
     files = sorted([os.path.basename(x) for x in glob.glob(os.path.join(ROOT, '*.webp'))] +
-                   [os.path.basename(x) for x in glob.glob(os.path.join(ROOT, 'pin', 'PS-*.webp'))])
+                   [os.path.basename(x) for x in glob.glob(os.path.join(ROOT, 'pin', '*.webp'))])
     import hashlib
     man = {'built_at': __import__('datetime').datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
            'base': len(base_entries), 'pin': pdone,

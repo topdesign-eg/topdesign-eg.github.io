@@ -20,6 +20,9 @@
     return PAGES[p] || '';
   }
   var SEC = slug();
+  var SEC2CAT = { kitchen: 'kitchens', dressing: 'dressing', bedroom: 'bedrooms', living: 'living',
+    corner: 'corners', dining: 'dining', tv: 'tv-units', wardrobe: 'wardrobes', kids: 'kids',
+    library: 'library', desk: 'desks', entry: 'entry', bath: 'bath' };
   if (!SEC) return;
 
   function addCss() {
@@ -64,6 +67,11 @@
     tag.textContent = 'تصميم توضيحي';
     a.appendChild(im);
     a.appendChild(tag);
+    a.addEventListener('click', function (e) {
+      if (!window.__tdLb2Open) return;
+      e.preventDefault();
+      window.__tdLb2Open({ src: src, title: it.t, code: it.c, cat: SEC2CAT[SEC] || SEC, real: false, price: '' });
+    });
 
     var meta = document.createElement('div');
     meta.className = 'pmeta';
