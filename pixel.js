@@ -1983,3 +1983,19 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   document.documentElement.style.overflow='';
  });
 })();
+/* البحث: الرجوع يقفله */
+(function(){
+ if(window.__tdSrchH)return;window.__tdSrchH=1;
+ function box(){return document.querySelector('.tdh-s');}
+ setInterval(function(){
+  var b=box();if(!b||b.__tdq)return;b.__tdq=1;
+  new MutationObserver(function(){
+   if(b.classList.contains('on')){if(!(history.state&&history.state.tdq)){try{history.pushState({tdq:1},'')}catch(e){}}}
+  }).observe(b,{attributes:true,attributeFilter:['class']});
+ },700);
+ window.addEventListener('popstate',function(e){
+  var b=box();if(!b||!b.classList.contains('on'))return;
+  if(e.state&&e.state.tdq)return;
+  b.classList.remove('on');
+ });
+})();
