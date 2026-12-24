@@ -407,19 +407,62 @@ function renderPrices(){
   renderCardPrices(); renderNoPrice(); renderImgs();
 }
 var SEC_PAGES=[['kitchen','مطابخ','kitchens.html'],['dressing','دريسنج روم','dressing.html'],['bedrooms','غرف نوم','bedrooms.html'],['living','ريسيپشن وليفنج','living.html'],['dining','سفرة','dining.html'],['corners','ركن وكنب','corners.html'],['tv','وحدات تلفزيون','tv-units.html'],['wardrobe','دواليب','wardrobes.html'],['desk','مكاتب','desks.html'],['kids','غرف أطفال','kids.html'],['library','مكتبات ورفوف','library.html'],['entry','مداخل وأحذية','entry.html'],['bath','وحدات حمام','bath.html']];
+var IMG_ORDER=null;
+function imgOrder(){
+  if(IMG_ORDER)return IMG_ORDER;
+  var raw=(P.list&&P.list['SORD'])||'';
+  var o=String(raw).split(',').map(function(x){return x.trim().toLowerCase()}).filter(Boolean);
+  var keys=SEC_PAGES.map(function(s){return s[0]});
+  var out=[];
+  o.forEach(function(k){if(keys.indexOf(k)>-1&&out.indexOf(k)<0)out.push(k)});
+  keys.forEach(function(k){if(out.indexOf(k)<0)out.push(k)});
+  IMG_ORDER=out;return out;
+}
 function renderImgs(){
+  var order=imgOrder();
   var box=$('imgsSec');
-  if(box)box.innerHTML=SEC_PAGES.map(function(s){
-    return '<a href="'+s[2]+'?edit=1" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e6d3a8;border-radius:12px;background:#fff;margin-bottom:8px;text-decoration:none;color:inherit"><b style="flex:1;font-size:14px">'+s[1]+'</b><em style="font-style:normal;font-size:11.5px;color:#8a7a63">افتح القسم في وضع التعديل</em></a>';
+  if(box)box.innerHTML=order.map(function(k,i){
+    var s=null;SEC_PAGES.forEach(function(x){if(x[0]===k)s=x});
+    if(!s)return '';
+    return '<div class="prow" style="align-items:center"><div class="pcode" style="flex:1"><b>'+esc(s[1])+'</b><em>القسم رقم '+(i+1)+'</em></div>'+
+      '<button class="sm" data-mv="up" data-k="'+k+'" '+(i===0?'disabled':'')+'>▲</button>'+
+      '<button class="sm" data-mv="down" data-k="'+k+'" '+(i===order.length-1?'disabled':'')+'>▼</button>'+
+      '<a class="sm" href="'+s[2]+'?edit=1" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;padding:8px 10px;border-radius:9px;background:#4a3520;color:#f3e6cd;font-size:12px">فتح</a></div>';
   }).join('');
   var ch=$('imgsChanged'); if(!ch)return;
   var pics=Object.keys(P.list).filter(function(k){return k.indexOf('PIC-')===0&&P.list[k]});
-  if(!pics.length){ch.innerHTML='<span class="mut">مفيش صور متغيرة — كل الكروت بصورها الأصلية.</span>';return}
-  ch.innerHTML=pics.map(function(k){
+  var hides=Object.keys(P.list).filter(function(k){return k.indexOf('HIDE-')===0&&P.list[k]&&String(P.list[k])!=='0'});
+  var h='';
+  h+='<h2 style="margin-top:18px">صور الكروت اللي اتغيّرت</h2>';
+  h+=pics.length?pics.map(function(k){
     var code=k.slice(4);
     return '<div class="prow"><div style="width:56px;height:42px;border-radius:8px;overflow:hidden;background:#efe4d0;flex:none"><img src="'+esc(P.list[k])+'" style="width:100%;height:100%;object-fit:cover" alt=""></div><div class="pcode"><b>'+esc(code)+'</b><em>صورة متغيرة</em></div><button class="sm" data-pic="'+esc(k)+'">رجّع الأصلية</button></div>';
-  }).join('');
+  }).join(''):'<span class="mut">مفيش صور متغيرة.</span>';
+  h+='<h2 style="margin-top:18px">كروت مخفية من الموقع</h2>';
+  h+=hides.length?hides.map(function(k){
+    var code=k.slice(5);
+    return '<div class="prow"><div class="pcode" style="flex:1"><b>'+esc(code)+'</b><em>مخفي</em></div><button class="sm" data-unhide="'+esc(k)+'">رجّعه</button></div>';
+  }).join(''):'<span class="mut">مفيش كروت مخفية.</span>';
+  ch.innerHTML=h;
 }
+document.addEventListener('click',function(e){
+  var mv=e.target.closest&&e.target.closest('[data-mv]');
+  if(mv){
+    var k=mv.getAttribute('data-k'),o=imgOrder(),i=o.indexOf(k);
+    var j=mv.getAttribute('data-mv')==='up'?i-1:i+1;
+    if(i<0||j<0||j>=o.length)return;
+    o[i]=o[j];o[j]=k;IMG_ORDER=o;
+    priceSet('SORD',o.join(',')).then(function(d){ if(d&&d.ok){P.list['SORD']=o.join(',');ok('اتحفظ الترتيب');renderImgs();} else err('مش قادر أحفظ الترتيب'); })
+      .catch(function(){err('مش قادر أحفظ الترتيب')});
+    return;
+  }
+  var uh=e.target.closest&&e.target.closest('[data-unhide]');
+  if(uh){
+    var kk=uh.getAttribute('data-unhide');uh.disabled=true;
+    priceSet(kk,'').then(function(d){ if(d&&d.ok){delete P.list[kk];renderImgs();ok('الكارت رجع للموقع');} else {uh.disabled=false;err('مش قادر أرجّعه');} })
+      .catch(function(){uh.disabled=false;err('مش قادر أرجّعه')});
+  }
+});
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-pic]'); if(!b)return;
   var k=b.getAttribute('data-pic'); b.disabled=true;
