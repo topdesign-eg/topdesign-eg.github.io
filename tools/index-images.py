@@ -191,6 +191,11 @@ def main():
         pdone += 1
         groups.setdefault(cat or 'gallery', []).append([name, h, col, dom])
 
+    # صور الشغل المنفذ (مضمّنة base64 في real-*.js) — بصماتها محسوبة مسبقًا
+    rp2 = os.path.join(ROOT, 'pin', 'real-index.json')
+    if os.path.exists(rp2):
+        base_entries.extend(json.load(open(rp2, encoding='utf-8')))
+
     # صور مستضافة في ريبو الصور المنفصل (بصماتها محسوبة عند التجهيز)
     rem = os.path.join(ROOT, 'pin', 'remote-index.json')
     remote = []

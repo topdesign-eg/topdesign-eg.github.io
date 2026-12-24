@@ -1825,7 +1825,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    }
    pool.sort(function(a,b){return a.same-b.same||a.far-b.far||a.sc-b.sc||a.d-b.d;});
    /* كل الصور تحت = نفس نوع الصورة المفتوحة. لو النوع مش معروف: نفس السلسلة بس */
-   NEAR=pool.filter(function(x){return x.same===0;}).map(function(x){return x.e;});
+   NEAR=(catNow&&catNow!=='realwork')?pool.filter(function(x){return x.same===0;}).map(function(x){return x.e;}):[];
    if(!NEAR.length&&pfx){
     NEAR=pool.filter(function(x){return x.e.code&&x.e.code.indexOf(pfx+'-')===0;}).map(function(x){return x.e;});
    }
@@ -1836,7 +1836,9 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  function makeRow(e){
   var d=document.createElement('div');
   d.className='l2i';d.setAttribute('data-src',e.src);d.setAttribute('data-code',e.code);
-  d.innerHTML='<div class="w"><img loading="lazy" alt="'+esc(e.code)+'" src="'+esc(e.src)+'"></div><i>'+esc(e.code)+'</i>';
+  var _s=e.src;
+  if(_s&&_s.indexOf('/')<0&&window.TD_IMG){_s=window.TD_IMG[_s]||window.TD_IMG[_s.toLowerCase()]||_s;}
+  d.innerHTML='<div class="w"><img loading="lazy" alt="'+esc(e.code)+'" src="'+esc(_s)+'"></div><i>'+esc(e.code)+'</i>';
   d.addEventListener('click',function(){
    var im=document.querySelector('.card img[src="'+e.src+'"],figure.kcard img[src="'+e.src+'"]');
    var it;
