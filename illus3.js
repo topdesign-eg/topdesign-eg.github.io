@@ -46,8 +46,9 @@
   }
 
   function card(it) {
-    var src = 'pin/' + it.f;
-    var abs = BASE + it.f;
+    var remote = /^https?:/i.test(it.f);
+    var src = remote ? it.f : ('pin/' + it.f);
+    var abs = remote ? it.f.replace(/-s(\.\w+)$/, '$1') : (BASE + it.f);
     var wrap = document.createElement('div');
     wrap.className = 'pincard';
 

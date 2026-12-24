@@ -183,6 +183,14 @@ def main():
         pdone += 1
         groups.setdefault(cat or 'gallery', []).append([name, h, col, dom])
 
+    # صور مستضافة في ريبو الصور المنفصل (بصماتها محسوبة عند التجهيز)
+    rem = os.path.join(ROOT, 'pin', 'remote-index.json')
+    remote = []
+    if os.path.exists(rem):
+        for e in json.load(open(rem, encoding='utf-8')):
+            remote.append([e['f'], e['c'], e['s'], e['h'], e.get('col', '808080'), e.get('dom', e.get('col', '808080'))])
+    base_entries.extend(remote)
+
     os.makedirs(os.path.join(ROOT, 'sim'), exist_ok=True)
     with open(os.path.join(ROOT, 'sim', 'base.js'), 'w', encoding='utf-8') as fh:
         fh.write('window.TD_SIM=window.TD_SIM||{};TD_SIM["_base"]=')
