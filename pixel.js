@@ -1800,12 +1800,30 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    for(i=0;i<POOL.length;i++){
     var x=POOL[i];if(x===me)continue;
     if(trail.indexOf(x.src)>=0)continue;
-    pool.push({e:x,d:ham(x.h,me.h),same:(cur.cat&&x.cat===cur.cat)?0:1});
+    pool.push({e:x,d:ham(x.h,me.h),same:((me.cat||cur.cat)&&x.cat===(me.cat||cur.cat))?0:1});
    }
    pool.sort(function(a,b){return a.same-b.same||a.d-b.d;});
-   NEAR=pool.map(function(x){return x.e;});
+   /* أول ٦: الأقرب فعليًا (نفس القسم ثم أقرب بصمة). بعد كده: تنويع بين الأقسام */
+   var TOP=6;
+   var top=pool.slice(0,TOP).map(function(x){return x.e;});
+   var rest=pool.slice(TOP);
+   var byCat={},order=[];
+   for(i=0;i<rest.length;i++){
+    var r=rest[i],c=r.e.cat||'_';
+    if(!byCat[c]){byCat[c]=[];order.push(c);}
+    byCat[c].push(r);
+   }
+   order.sort(function(a,b){return byCat[a][0].d-byCat[b][0].d;});
+   var varied=[],guard=0;
+   while(varied.length<rest.length&&guard++<40000){
+    var added=false;
+    for(i=0;i<order.length;i++){var arr=byCat[order[i]];if(arr.length){varied.push(arr.shift().e);added=true;}}
+    if(!added)break;
+   }
+   NEAR=top.concat(varied);
   }
   if(!NEAR.length)NEAR=POOL.slice();
+  if(sh){var gg=sh.querySelector('#l2g');if(gg)shown=gg.querySelectorAll('.l2i').length;}
  }
  function makeRow(e){
   var d=document.createElement('div');
@@ -1822,11 +1840,15 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  }
  function renderBatch(){
   var g=sh.querySelector('#l2g');if(!g||!NEAR.length)return;
-  for(var k=0;k<BATCH;k++){
-   var e=NEAR[shown%NEAR.length];
-   g.appendChild(makeRow(e));shown++;
+  var have={},rows=g.querySelectorAll('.l2i');
+  for(var j=0;j<rows.length;j++)have[rows[j].getAttribute('data-src')]=1;
+  var added=0,guard=0,lim=Math.min(NEAR.length*2,400);
+  while(added<BATCH&&guard++<lim){
+   var e=NEAR[shown%NEAR.length];shown++;
+   if(!e||have[e.src])continue;
+   have[e.src]=1;g.appendChild(makeRow(e));added++;
   }
-  var n=sh.querySelector('#l2n');if(n)n.textContent='صور قريبة ('+shown+')';
+  var n=sh.querySelector('#l2n');if(n)n.textContent='صور قريبة ('+rows.length+added+')';
  }
  function paintRows(){
   if(!cur)return;
