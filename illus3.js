@@ -55,6 +55,7 @@
 
     var a = document.createElement('a');
     a.className = 'kcard';
+    a.setAttribute('data-code', it.c);
     a.href = abs;
     a.target = '_blank';
     a.rel = 'noopener';
@@ -107,9 +108,27 @@
       for (var i = 0; i < all.length; i++) if (all[i].s === SEC) list.push(all[i]);
       if (!list.length) return;
       addCss();
-      var frag = document.createDocumentFragment();
-      for (var k = 0; k < list.length; k++) frag.appendChild(card(list[k]));
-      g.appendChild(frag);
+      var PAGE = 48, shown = 0;
+      var more = document.getElementById('galMore');
+      if (!more) {
+        more = document.createElement('button');
+        more.id = 'galMore';
+        more.type = 'button';
+        more.textContent = 'شوف المزيد';
+        more.style.cssText = 'display:block;width:min(420px,86vw);margin:16px auto 4px;padding:13px 18px;border:0;border-radius:12px;background:#2b2118;color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer';
+        g.parentNode.insertBefore(more, g.nextSibling);
+      }
+      function render(n) {
+        var end = Math.min(list.length, shown + n);
+        var frag = document.createDocumentFragment();
+        for (var k = shown; k < end; k++) frag.appendChild(card(list[k]));
+        g.appendChild(frag);
+        shown = end;
+        if (shown >= list.length) { more.style.display = 'none'; }
+        else { more.style.display = 'block'; more.textContent = 'شوف المزيد (' + shown + ' من ' + list.length + ')'; }
+      }
+      more.addEventListener('click', function () { render(PAGE); });
+      render(PAGE);
     }).catch(function () {});
   }
 
