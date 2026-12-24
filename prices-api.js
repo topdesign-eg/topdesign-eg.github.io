@@ -176,6 +176,8 @@
   function applyTexts() {
     var ann = OV['TXT-ANN'];
     if (ann) {
+      window.TD_TXT = window.TD_TXT || {};
+      window.TD_TXT.ann = ann;
       var off = document.querySelector('.tdnb-badge .tdnb-off');
       if (off) {
         if (off.textContent.trim() !== ann) off.textContent = ann;
@@ -327,6 +329,7 @@
         }
       } catch (e) {}
       OV = o;
+      window.TD_TXT = { ann: o['TXT-ANN'] || '' };
       /* شبكة أمان: خدمة الأسعار أحيانًا بترجع النطاقات القديمة من نسخة مخزّنة عندها،
          فبنحوّلها للأسعار اللي محمد اعتمدها (مطبخ 8,200 / دريسنج 6,800). */
       var LEG = { KITCHEN: 'من 7,500 لـ9,500', DRESSING: 'من 6,200 لـ8,900' };
