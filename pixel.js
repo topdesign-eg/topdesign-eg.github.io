@@ -1956,6 +1956,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   open(el);
  },true);
+ window.__tdLb2Open=function(it){build();trail=[];showIt(it);pushSt(it);};
 })();
 /* القائمة الجانبية: الرجوع يقفلها مش يخرج من الموقع */
 (function(){
@@ -2089,5 +2090,27 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   if(!im)return;
   var code=(document.querySelector('#lb2 .l2c')||{}).textContent||'';
   open(im.getAttribute('src'),code.replace('كود ','').trim());
+ },true);
+})();
+
+/* صور صفحة من نحن: نفس العارض ونفس الشاشة الكاملة */
+(function(){
+ if(window.__tdAboutV)return;window.__tdAboutV=1;
+ var st=document.createElement('style');
+ st.textContent='.rwg .rwc .im{cursor:zoom-in}';
+ document.head.appendChild(st);
+ document.addEventListener('click',function(e){
+  var t=e.target;
+  if(!t||!t.closest)return;
+  var im=t.closest('.rwg .rwc .im');
+  if(!im)return;
+  var art=im.closest('.rwc');if(!art||!window.__tdLb2Open)return;
+  var img=art.querySelector('img');if(!img)return;
+  e.preventDefault();e.stopPropagation();
+  var codeEl=art.querySelector('.code'),cc=art.querySelector('.cc');
+  var code=codeEl?codeEl.textContent.trim():'';
+  var title=cc?cc.textContent.replace(code,'').replace(/\s+/g,' ').trim():'';
+  if(!title)title=img.getAttribute('alt')||code;
+  window.__tdLb2Open({src:img.getAttribute('src'),title:title,code:code,cat:art.getAttribute('data-cat')||'index',real:true,price:''});
  },true);
 })();
