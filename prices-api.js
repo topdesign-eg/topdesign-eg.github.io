@@ -142,9 +142,61 @@
       if (ed) ensurePrice(els[i]);
       applyOne(els[i]);
     }
+    applyHidden();
     patchPdp();
     applyImages();
     sweepLegacy();
+    applyOrder();
+  }
+  /* ---------- إخفاء/إظهار الكروت ---------- */
+  function hiddenFor(c) {
+    var k = keyOf(c);
+    if (!k) return false;
+    var v = OV['HIDE-' + norm(k)];
+    return !!v && String(v) !== '0';
+  }
+  function applyHidden() {
+    var els = document.querySelectorAll('.card, figure.kcard');
+    var ed = editOn();
+    for (var i = 0; i < els.length; i++) {
+      var c = els[i], h = hiddenFor(c);
+      if (h && !ed) { c.style.display = 'none'; }
+      else if (h) { c.style.display = ''; c.style.opacity = '.45'; c.style.outline = '2px dashed #8a2b2b'; }
+      else { if (c.style.display === 'none') c.style.display = ''; c.style.opacity = ''; c.style.outline = ''; }
+    }
+  }
+  /* ---------- ترتيب الأقسام ---------- */
+  var SEC_HREF = { kitchen: 'kitchens.html', dressing: 'dressing.html', bedrooms: 'bedrooms.html', living: 'living.html', dining: 'dining.html', corners: 'corners.html', tv: 'tv-units.html', wardrobe: 'wardrobes.html', desk: 'desks.html', kids: 'kids.html', library: 'library.html', entry: 'entry.html', bath: 'bath.html' };
+  function applyOrder() {
+    var raw = OV['SORD'];
+    if (!raw) return;
+    var order = String(raw).split(',').map(function (x) { return String(x).trim().toLowerCase(); }).filter(Boolean);
+    if (order.length < 2) return;
+    var byHref = {}, k;
+    for (k in SEC_HREF) if (Object.prototype.hasOwnProperty.call(SEC_HREF, k)) byHref[SEC_HREF[k]] = k;
+    var els = document.querySelectorAll('a[href]'), groups = [];
+    for (var i = 0; i < els.length; i++) {
+      var a = els[i];
+      var href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
+      href = href.replace(/^\.\//, '').replace(/^.*\//, '');
+      var sk = byHref[href];
+      if (!sk || !a.parentNode) continue;
+      var G = null;
+      for (var g = 0; g < groups.length; g++) if (groups[g].p === a.parentNode) { G = groups[g]; break; }
+      if (!G) { G = { p: a.parentNode, items: [] }; groups.push(G); }
+      G.items.push({ a: a, k: sk });
+    }
+    for (var gi = 0; gi < groups.length; gi++) {
+      var GG = groups[gi];
+      if (GG.items.length < 5) continue;
+      var want = order.slice();
+      GG.items.forEach(function (it) { if (want.indexOf(it.k) < 0) want.push(it.k); });
+      for (var w = 0; w < want.length; w++) {
+        for (var q = 0; q < GG.items.length; q++) {
+          if (GG.items[q].k === want[w] && GG.items[q].a.parentNode === GG.p) { GG.p.appendChild(GG.items[q].a); break; }
+        }
+      }
+    }
   }
 
   /* لو أي كارت فضل عارض النطاق القديم لأي سبب، بنستبدله بالرقم الواحد */
@@ -247,6 +299,7 @@
       '.tdpe-s{background:#1c7a44;color:#fff}.tdpe-c{background:#efe4d0;color:#4a3f34}' +
       '.tdpe-m{font-size:11px;color:#8a2b2b;font-weight:700;margin-top:4px;min-height:0}' +
       '.tdpe-img{width:100%;margin-top:6px;background:#f0e6d2;color:#4a3f34;border:0;border-radius:9px;padding:9px 6px;font:800 12.5px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;cursor:pointer}' +
+      '.tdpe-hide{width:100%;margin-top:6px;background:#f7e3e3;color:#8a2b2b;border:0;border-radius:9px;padding:9px 6px;font:800 12.5px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;cursor:pointer}' +
       '#tdpeToast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:86%;z-index:2147483001;' +
       'background:#1c7a44;color:#fff;padding:10px 16px;border-radius:12px;font:800 13px "Cairo","Segoe UI",Tahoma,Arial,sans-serif;' +
       'box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}' +
@@ -314,6 +367,7 @@
       '<input class="tdpe-i" type="text" value="' + esc(cur) + '" placeholder="مثال: 71,000" autocomplete="off">' +
       '<div class="tdpe-a"><button type="button" class="tdpe-s">حفظ</button><button type="button" class="tdpe-c">إلغاء</button></div>' +
       '<button type="button" class="tdpe-img">تغيير صورة الكارت</button>' +
+      '<button type="button" class="tdpe-hide"></button>' +
       '<div class="tdpe-m"></div>';
     if (p.parentNode) p.parentNode.insertBefore(box, p); else card.appendChild(box);
     openBox = { p: p, box: box, hid: hid };
@@ -321,6 +375,9 @@
     try { inp.focus(); inp.setSelectionRange(0, inp.value.length); } catch (e) {}
     box.querySelector('.tdpe-c').addEventListener('click', function (e) { e.stopPropagation(); closeEditor(); });
     box.querySelector('.tdpe-img').addEventListener('click', function (e) { e.stopPropagation(); pickImage(card, box); });
+    var hb = box.querySelector('.tdpe-hide');
+    hb.textContent = hiddenFor(card) ? 'إظهار الكارت في الموقع' : 'إخفاء الكارت من الموقع';
+    hb.addEventListener('click', function (e) { e.stopPropagation(); toggleHide(card, box); });
     box.querySelector('.tdpe-s').addEventListener('click', function (e) { e.stopPropagation(); save(card, box); });
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); save(card, box); }
@@ -435,6 +492,22 @@
       probe.onerror = function () { retryImg(card, key, n + 1); };
       probe.src = imgUrl(key, Date.now());
     }, delays[n]);
+  }
+  function toggleHide(card, box) {
+    var key = keyOf(card);
+    if (!key) { msg(box, 'مفيش مفتاح للكارت ده'); return; }
+    if (!tok()) { msg(box, 'جلسة الدخول انتهت — ادخل من لوحة التحكم تاني'); return; }
+    var next = hiddenFor(card) ? '' : '1';
+    fetch(PROXY + 'prices', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'text/plain' }, authHdr()),
+      body: JSON.stringify({ code: 'HIDE-' + norm(key), price: next })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) { msg(box, 'مش قادر أحفظ — جرّب تاني'); return; }
+      if (next) OV['HIDE-' + norm(key)] = '1'; else delete OV['HIDE-' + norm(key)];
+      closeEditor(); applyHidden();
+      toast(next ? 'الكارت اتخفي من الموقع' : 'الكارت رجع للموقع');
+    }).catch(function () { msg(box, 'مفيش نت — جرّب تاني'); });
   }
   function msg(box, t) { var m = box.querySelector('.tdpe-m'); if (m) m.textContent = t || ''; }
   function save(card, box) {
