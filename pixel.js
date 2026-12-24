@@ -669,7 +669,8 @@
     var m=score({txt:LBL[s]},r.qw);
     if(m.h>bv||(m.h===bv&&m.s>0)){bv=m.h;best=s}
    }
-   var h='<div class="sug">مفيش نتايج لـ«'+q+'».<br>يمكن تقصد: <a href="/'+best+'.html">'+LBL[best]+'</a></div>';
+   var h='<div class="sug">مفيش نتايج لـ«'+q+'».</div>';
+   if(best&&LBL[best])h='<div class="sug">مفيش نتايج لـ«'+q+'».<br>يمكن تقصد: <a href="/'+best+'.html">'+LBL[best]+'</a></div>';
    res.innerHTML=h;return;
   }
   var groups={},order=[];
@@ -1049,7 +1050,7 @@ var M={'/bath.html':['bath','BH'],'/tv-units.html':['tv','TV'],'/kitchens.html':
 var m=M[location.pathname];if(!m)return;
 var pre=m[1];
 var LEAD='https://script.google.com/macros/s/AKfycbyvniZOwuGShdRRHRpqGfKrs_aCgHRbEQ5oJp1RlEMzGlAf2V4R1uBdRyWlhfe6KHZm/exec';
-function pad(n){return ('0'+n).slice(-2);}
+function pad(n){return n<10?('0'+n):String(n);}
 function nmOf(c){var t=c.querySelector('.tdn');var v=(t&&t.textContent)||(c.querySelector('img')&&c.querySelector('img').getAttribute('data-nm'))||'';return String(v).replace(/\s+/g,' ').trim();}
 function run(){
  try{
