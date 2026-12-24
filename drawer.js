@@ -80,15 +80,20 @@
 
   function open() {
     document.body.appendChild(ov); document.body.appendChild(pn);
+    try{history.pushState({tdd:1},'');}catch(e){}
     var li = pn.querySelector(".tdw-logo");
     if (li && !li.getAttribute("src")) { li.src = LOGO; }
     ov.classList.add("on"); pn.classList.add("on");
     document.documentElement.style.overflow = "hidden";
   }
-  function close() {
+  function close(fh) {
     ov.classList.remove("on"); pn.classList.remove("on");
     document.documentElement.style.overflow = "";
+    if(!fh&&history.state&&history.state.tdd){try{history.back();}catch(e){}}
   }
+  window.addEventListener("popstate", function(e){
+    if(pn.classList.contains("on")&&!(e.state&&e.state.tdd)) close(true);
+  });
   btn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); open(); });
   ov.addEventListener("click", close);
   pn.addEventListener("click", function (e) {
