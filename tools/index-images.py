@@ -198,7 +198,7 @@ def main():
             low = str(e[0]).lower()
             if low in realmap:
                 e[2] = realmap[low]
-            base_entries.append(e)
+            base_entries.append(e[:7])
 
     # صور مستضافة في ريبو الصور المنفصل (بصماتها محسوبة عند التجهيز)
     rem = os.path.join(ROOT, 'pin', 'remote-index.json')
