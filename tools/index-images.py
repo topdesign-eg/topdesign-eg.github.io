@@ -31,6 +31,26 @@ IMG_RE = re.compile(r'(?:^|["\'(/])((?:p/|d/|g/|pin/)?[A-Za-z0-9_\-]+\.webp)')
 PS_RE = re.compile(r'pin/(PS-\d+)\.webp')
 
 
+def signature(path):
+    """بصمة الشكل (dHash) + متوسط اللون (RGB) — الاتنين من نفس التصغير."""
+    im = Image.open(path).convert('RGB').resize(SIZE, Image.LANCZOS)
+    px = list(im.getdata())
+    W, H = SIZE
+    grey, rs, gs, bs = [], 0, 0, 0
+    for (r, g, b) in px:
+        rs += r; gs += g; bs += b
+        grey.append(0.299 * r + 0.587 * g + 0.114 * b)
+    n = len(px)
+    bits = []
+    for y in range(H):
+        row = y * W
+        for x in range(W - 1):
+            bits.append('1' if grey[row + x + 1] > grey[row + x] else '0')
+    h = ''.join(format(int(''.join(bits[i:i + 4]), 2), 'x') for i in range(0, 64, 4))
+    col = '%02x%02x%02x' % (round(rs / n), round(gs / n), round(bs / n))
+    return h, col
+
+
 def dhash(path):
     im = Image.open(path).convert('L').resize(SIZE, Image.LANCZOS)
     px = list(im.getdata())
@@ -129,11 +149,11 @@ def main():
     base_entries, fail = [], 0
     for k, (src, e) in sorted(bycode.items()):
         try:
-            h = dhash(os.path.join(ROOT, src))
+            h, col = signature(os.path.join(ROOT, src))
         except Exception:
             fail += 1
             continue
-        base_entries.append([src, e['code'], e['cat'], h])
+        base_entries.append([src, e['code'], e['cat'], h, col])
 
     groups, pfail, pdone = {}, 0, 0
     for name, cat in sorted(pin.items()):
@@ -141,12 +161,12 @@ def main():
         if not os.path.exists(p):
             continue
         try:
-            h = dhash(p)
+            h, col = signature(p)
         except Exception:
             pfail += 1
             continue
         pdone += 1
-        groups.setdefault(cat or 'gallery', []).append([name, h])
+        groups.setdefault(cat or 'gallery', []).append([name, h, col])
 
     os.makedirs(os.path.join(ROOT, 'sim'), exist_ok=True)
     with open(os.path.join(ROOT, 'sim', 'base.js'), 'w', encoding='utf-8') as fh:
