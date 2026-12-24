@@ -549,7 +549,8 @@
       msg(box, 'مفيش نت — جرّب تاني');
     });
   }
-  window.addEventListener('click', function (e) {
+  var TAPS = 0;
+  function onCardTap(e) {
     if (!editOn()) return;
     var t = e.target;
     if (!t || !t.closest) return;
@@ -560,9 +561,14 @@
     var p = card.querySelector('.pprice');
     if (!p) { ensurePrice(card); p = card.querySelector('.pprice'); }
     if (!p) return;
+    var now = Date.now();
+    if (now - TAPS < 400) return; /* نفس الدوسة بتيجي مرتين: pointerdown + click */
+    TAPS = now;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     openEditor(card, p);
-  }, true);
+  }
+  window.addEventListener('pointerdown', onCardTap, true);
+  window.addEventListener('click', onCardTap, true);
 
   /* ---------- التشغيل ---------- */
   function editFab() {
