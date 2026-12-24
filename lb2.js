@@ -193,9 +193,10 @@
    '<div class="l2b"><h2>'+esc(item.title)+'</h2>'+(item.price?'<p class="l2p">'+esc(item.price)+'</p>':'')+
    '<div class="l2a"><a class="l2wa" target="_blank" rel="noopener" href="'+wa+'">واتساب</a>'+
    '<div class="l2ic"><button class="l2fv'+(hasFav(item)?' on':'')+'" type="button" aria-label="مفضلة" aria-pressed="'+(hasFav(item)?'true':'false')+'">'+IC.he+'</button>'+
+   '<button class="l2cm" type="button" aria-label="تعليق">'+IC.cm+'</button>'+
+   '<button class="l2sh" type="button" aria-label="مشاركة">'+IC.sh+'</button>'+
    '<button class="l2mo" type="button" aria-label="خيارات" aria-haspopup="true">'+IC.mo+'</button>'+
-   '<div class="l2mnu" role="menu"><button type="button" class="l2cm" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.6 0-3.1-.4-4.4-1.2L3 21l1.7-4.6A8.5 8.5 0 1 1 21 12z"/></svg>تعليق</button>'+
-   '<button type="button" class="l2dl" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>تنزيل الصورة</button>'+
+   '<div class="l2mnu" role="menu"><button type="button" class="l2dl" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>تنزيل الصورة</button>'+
    '<button type="button" class="l2sh2" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>مشاركة الصورة</button>'+
    '<button type="button" class="l2cp" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg>نسخ اللينك</button></div></div></div>'+
    '<div class="l2st"><b>صور قريبة</b><span id="l2n">دوس على أي صورة تفتحها</span></div>'+
@@ -208,6 +209,7 @@
    fv.classList.toggle('on',on); fv.setAttribute('aria-pressed',on?'true':'false');
    toast(on?'اتضاف للمفضلة':'اتشال من المفضلة');
   });
+  sh.querySelector('.l2sh').addEventListener('click',doShare);
   sh.querySelector('.l2cm').addEventListener('click',function(){
    var mnu0=sh.querySelector('.l2mnu');if(mnu0)mnu0.classList.remove('on');
    var t='عايز أستشير في التصميم ده: '+item.title+' (كود '+item.code+') '+abs(item.src);
