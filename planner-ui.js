@@ -416,9 +416,16 @@
   function init() {
     var hp = (location.hash || '').match(/^#p=(.+)$/);
     if (hp) {
-      var sh = C.decodePlan(hp[1]);
+      var payload = hp[1], stored = null;
+      try { stored = localStorage.getItem('tdplan-shared-src'); } catch (e) {}
+      C.useKey(C.KEY2);
+      var sh = (stored === payload) ? C.load() : null;
+      if (!sh) {
+        sh = C.decodePlan(payload);
+        if (sh) { try { localStorage.setItem('tdplan-shared-src', payload); } catch (e) {} }
+      }
       if (sh) {
-        C.useKey(C.KEY2); C.S = sh; C.H = []; boot();
+        C.S = sh; C.H = []; boot();
         var uu = $('#btnUndo'); if (uu) uu.onclick = function () { C.undo(); };
         var nn = $('#btnNew'); if (nn) nn.onclick = function () { if (confirm('تبدأ تصميم جديد؟ التصميم الحالي هيتشال.')) { localStorage.removeItem(C.KEY); localStorage.removeItem(C.KEY2); C.useKey(C.KEY); C.S = null; C.H = []; openSetup(); } };
         return;
