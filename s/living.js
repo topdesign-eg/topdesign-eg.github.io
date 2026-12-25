@@ -1,13 +1,13 @@
 /* living.html — image files (generated from the old bundles) */
 window.TD_IMG=window.TD_IMG||{};
 window.TD_IMG["ph-33830470"]="LV-01.webp";
-window.TD_IMG["ph-132f76ab"]="LV-02.webp";
-window.TD_IMG["ph-15fb6679"]="LV-03.webp";
-window.TD_IMG["ph-373fa889"]="LV-04.webp";
-window.TD_IMG["ph-450ce6dc"]="LV-05.webp";
+window.TD_IMG["ph-132f76ab"]="TD-124.webp";
+window.TD_IMG["ph-15fb6679"]="TD-125.webp";
+window.TD_IMG["ph-373fa889"]="TD-126.webp";
+window.TD_IMG["ph-450ce6dc"]="TD-127.webp";
 window.TD_IMG["ph-5a0e44de"]="LV-06.webp";
 window.TD_IMG["ph-7fa0e358"]="LV-07.webp";
-window.TD_IMG["ph-a0633fbb"]="LV-08.webp";
+window.TD_IMG["ph-a0633fbb"]="TD-130.webp";
 window.TD_IMG["living-modern"]="LV-09.webp";
 window.TD_IMG["living-classic"]="LV-10.webp";
 window.TD_IMG["living-console"]="LV-11.webp";

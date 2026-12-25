@@ -1,15 +1,15 @@
 /* library.html — image files (generated from the old bundles) */
 window.TD_IMG=window.TD_IMG||{};
 window.TD_IMG["library-wall"]="LB-01.webp";
-window.TD_IMG["library-ladder"]="LB-02.webp";
-window.TD_IMG["library-floating"]="LB-03.webp";
-window.TD_IMG["library-display"]="LB-04.webp";
+window.TD_IMG["library-ladder"]="TD-241.webp";
+window.TD_IMG["library-floating"]="TD-242.webp";
+window.TD_IMG["library-display"]="TD-243.webp";
 window.TD_IMG["tdgen-library-01"]="LB-05.webp";
-window.TD_IMG["tdgen2-library-01"]="LB-06.webp";
+window.TD_IMG["tdgen2-library-01"]="TD-245.webp";
 window.TD_IMG["tdgen2-library-02"]="LB-07.webp";
 window.TD_IMG["tdgen2-library-03"]="LB-08.webp";
 window.TD_IMG["library-01"]="LB-09.webp";
-window.TD_IMG["library-02"]="LB-10.webp";
+window.TD_IMG["library-02"]="TD-335.webp";
 window.TD_IMG["library-03"]="LB-11.webp";
 window.TD_IMG["library-04"]="LB-12.webp";
 window.TD_IMG["gen100-library-01"]="LB-13.webp";

@@ -2,13 +2,13 @@
 window.TD_IMG=window.TD_IMG||{};
 window.TD_IMG["kids-bunk"]="KD-01.webp";
 window.TD_IMG["kids-teen"]="KD-02.webp";
-window.TD_IMG["kids-storage"]="KD-03.webp";
+window.TD_IMG["kids-storage"]="TD-233.webp";
 window.TD_IMG["kids-wardrobe"]="KD-04.webp";
 window.TD_IMG["kids-study"]="KD-05.webp";
-window.TD_IMG["tdgen2-kids-01"]="KD-06.webp";
+window.TD_IMG["tdgen2-kids-01"]="TD-236.webp";
 window.TD_IMG["tdgen2-kids-02"]="KD-07.webp";
-window.TD_IMG["tdgen2-kids-03"]="KD-08.webp";
-window.TD_IMG["tdgen2-kids-04"]="KD-09.webp";
+window.TD_IMG["tdgen2-kids-03"]="TD-238.webp";
+window.TD_IMG["tdgen2-kids-04"]="TD-239.webp";
 window.TD_IMG["kids-02"]="KD-10.webp";
 window.TD_IMG["kids-03"]="KD-11.webp";
 window.TD_IMG["kids-04"]="KD-12.webp";
