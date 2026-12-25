@@ -288,10 +288,79 @@
     document.addEventListener('pointerup', up);
   }
 
+
+  /* ---------- لينك التصميم (تشفير الحالة في الرابط) ---------- */
+  function b64e(str) {
+    return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64d(str) {
+    var s = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return decodeURIComponent(escape(atob(s)));
+  }
+  function encodePlan(s) {
+    if (!s) return '';
+    var o = {
+      k: s.kind, s: s.shape,
+      w: s.walls.map(function (w) { return w.len; }),
+      o: s.walls.map(function (w) { return (w.open || []).map(function (x) { return [x.type === 'door' ? 1 : 0, x.at, x.w]; }); }),
+      u: s.units.map(function (u) { return [u.itemId, u.w, u.wall, u.x, u.mat, u.color, u.doors, u.drawers, u.shelves, u.glass ? 1 : 0, u.lift ? 1 : 0, u.handle]; }),
+      i: s.island ? s.island.len : 0
+    };
+    return b64e(JSON.stringify(o));
+  }
+  function decodePlan(str) {
+    try {
+      var o = JSON.parse(b64d(str));
+      if (!o || !o.w || !o.u) return null;
+      var p = newPlan(o.k || 'kitchen', o.s || 'straight', o.w);
+      p.walls.forEach(function (w, i) {
+        (o.o && o.o[i] ? o.o[i] : []).forEach(function (x) { w.open.push({ type: x[0] ? 'door' : 'window', at: x[1], w: x[2] }); });
+      });
+      (o.u || []).forEach(function (a) {
+        var r = item(a[0]); if (!r) return;
+        p.units.push({ uid: p.uid++, itemId: a[0], cat: r.c.id, type: r.it.type, w: a[1], h: r.c.h, d: r.c.d,
+          doors: a[6] || r.it.doors || 1, drawers: a[7] || r.it.drawers || 3, shelves: a[8] || r.it.shelves || 3,
+          rails: r.it.rails || 1, glass: !!a[9], lift: !!a[10], mat: a[4] || D.materials[0].id,
+          color: a[5] || D.materials[0].colors[0].hex, handle: a[11] || 'bar', wall: a[2], x: a[3], gap: 0, short: r.it.name });
+      });
+      if (o.i) p.island = { len: o.i, open: [] };
+      return p;
+    } catch (e) { return null; }
+  }
+
+  /* ---------- نص الطلب لمحمد على واتساب ---------- */
+  function planText(s, url) {
+    if (!s) return '';
+    var kindN = { kitchen: 'مطبخ', dressing: 'دريسنج', bedroom: 'غرفة نوم', dining: 'سفرة' }[s.kind] || 'وحدة';
+    var shapeN = { straight: 'مستقيم', L: 'L', U: 'U', island: 'جزيرة' }[s.shape] || s.shape;
+    var walls = s.walls.map(function (w) { return ar(w.len) + ' سم'; }).join(' / ');
+    var mats = {}, matN = [];
+    s.units.forEach(function (u) {
+      var m = D.materials.filter(function (x) { return x.id === u.mat; })[0];
+      if (m && !mats[m.id]) { mats[m.id] = 1; matN.push(m.name); }
+    });
+    var lines = s.units.map(function (u) { return u.short + ' ' + ar(u.w); });
+    var L = [];
+    L.push('مرحبًا توب ديزاين،');
+    L.push('عملت تصميم على المصمم وعايز أعرف التفاصيل والسعر:');
+    L.push('النوع: ' + kindN);
+    L.push('الشكل: ' + shapeN);
+    L.push('الحوائط: ' + walls);
+    L.push('عدد الوحدات: ' + s.units.length);
+    if (lines.length) L.push('الوحدات: ' + lines.join('، '));
+    if (matN.length) L.push('الخامة: ' + matN.join(' / '));
+    var ops = [];
+    s.walls.forEach(function (w) { (w.open || []).forEach(function (x) { ops.push(x.type === 'door' ? 'باب' : 'شباك'); }); });
+    if (ops.length) L.push('فتحات: ' + ops.join('، '));
+    if (url) L.push('لينك التصميم: ' + url);
+    return L.join('\n');
+  }
+
   function fillFor(u) { return u.bad ? '#e0574b' : (FILL[u.type] || BASE); }
 
   window.TDCORE = {
-    fillFor: fillFor, BASE: BASE, ar: ar, clamp: clamp, snap: snap, cat: cat, item: item, toast: toast,
+    fillFor: fillFor, BASE: BASE, encodePlan: encodePlan, decodePlan: decodePlan, planText: planText, ar: ar, clamp: clamp, snap: snap, cat: cat, item: item, toast: toast,
     newPlan: newPlan, save: save, load: load, snapState: snapState, undo: undo,
     unitsOn: unitsOn, usedLen: usedLen, opBlocks: opBlocks, depthOf: depthOf, heightOf: heightOf,
     wallOf: wallOf, wallName: wallName, renderAll: renderAll, renderStrip: renderStrip,

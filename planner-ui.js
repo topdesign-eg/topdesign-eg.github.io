@@ -253,7 +253,29 @@
       '</div></div>';
   }
 
-  window.TDUI = { render: function () { renderLibrary(); renderWalls(); renderLegend(); renderPlaceholder(); }, select: select, icon: icon, closeEditor: closeEditor };
+
+  /* ---------- طلب التصميم على واتساب + لينك المشاركة ---------- */
+  var WA = '201017265996';
+  function planUrl() { return location.origin + location.pathname + '#p=' + C.encodePlan(C.S); }
+  function syncOrder() {
+    if (!C.S) return;
+    var url = planUrl();
+    var a = $('#lnkOrder');
+    if (a) a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(C.planText(C.S, url));
+    var b = $('#btnShare');
+    if (b && !b.dataset.on) {
+      b.dataset.on = '1';
+      b.onclick = function () {
+        var u = planUrl();
+        if (navigator.share) { navigator.share({ title: 'تصميمي في توب ديزاين', url: u }).catch(function () {}); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(function () { C.toast('لينك التصميم اتنسخ'); }, function () { C.toast('مش قادر ينسخ — انسخ اللينك من العنوان'); });
+        } else C.toast('انسخ اللينك من شريط العنوان');
+      };
+    }
+  }
+
+  window.TDUI = { render: function () { renderLibrary(); renderWalls(); renderLegend(); renderPlaceholder(); syncOrder(); }, select: select, icon: icon, closeEditor: closeEditor };
 
   /* ---------- اختيار الحائط ---------- */
   function renderWalls() {
@@ -392,6 +414,16 @@
   }
 
   function init() {
+    var hp = (location.hash || '').match(/^#p=(.+)$/);
+    if (hp) {
+      var sh = C.decodePlan(hp[1]);
+      if (sh) {
+        C.S = sh; C.H = []; boot();
+        var uu = $('#btnUndo'); if (uu) uu.onclick = function () { C.undo(); };
+        var nn = $('#btnNew'); if (nn) nn.onclick = function () { if (confirm('تبدأ تصميم جديد؟ التصميم الحالي هيتشال.')) { localStorage.removeItem('tdplan-v1'); C.S = null; C.H = []; openSetup(); } };
+        return;
+      }
+    }
     if (demo()) { var u0 = $('#btnUndo'); if (u0) u0.onclick = function () { C.undo(); };
       var n0 = $('#btnNew'); if (n0) n0.onclick = function () { localStorage.removeItem('tdplan-v1'); C.S = null; openSetup(); };
       return; }

@@ -50,6 +50,14 @@
   .stbar i.tight{background:linear-gradient(90deg,#dd940e,#e9b451)}
   .stbar i.over{background:linear-gradient(90deg,#c2413a,#e0574b)}
   .stfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+  /* ---------- شريط الطلب ---------- */
+  .actbar{display:flex;gap:8px;margin:10px 8px 0}
+  .actbar .go2{flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--gold2),var(--gold));
+    color:var(--ink);text-decoration:none;border:0;border-radius:12px;padding:13px 10px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;
+    box-shadow:0 4px 14px rgba(176,108,5,.20)}
+  .actbar .go2:active{transform:scale(.99)}
+  .actbar .share2{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px 12px;
+    font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
   /* ---------- المسقط ---------- */
   .planwrap{margin:2px 8px 0;background:#fff;border:1px solid var(--line);
             border-radius:16px;padding:8px 4px;box-shadow:var(--sh);overflow:hidden}
@@ -172,6 +180,10 @@
         <div id="planBox"></div>
         <div id="legend"></div>
         <div class="planhint">اسحب أي وحدة على الحائط عشان تحرّكها · دوس عليها عشان تعدّلها</div>
+      </div>
+      <div class="actbar">
+        <a id="lnkOrder" class="go2" href="#" target="_blank" rel="noopener">اطلب التصميم ده على واتساب</a>
+        <button id="btnShare" class="share2" type="button">مشاركة التصميم</button>
       </div>
       <div id="warns"></div>
       <div class="libhd"><b>المكتبة</b><small>دوس على أي وحدة عشان تنزل على الحائط</small></div>
