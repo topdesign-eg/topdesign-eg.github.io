@@ -899,15 +899,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(go,800);
 }catch(e){}})();
 
-/* __tdCities: city pages links as a tidy block under the footer legal row */
+/* __tdCities: city pages links as a tidy block under the footer legal row (every page with a footer) */
 (function(){try{
 var C=[["الزقازيق","zakazik.html"],["العاشر من رمضان","ashir-ramadan.html"],["أبو حماد","abu-hammad.html"],["بلبيس","bilbeis.html"]];
 var go=function(){
 try{
 if(document.querySelector('.tdcities'))return;
-var links=[].slice.call(document.querySelectorAll('a')),t=null;
-for(var i=0;i<links.length;i++){var h=links[i].getAttribute('href')||'';if(h.indexOf('terms')>-1&&links[i].parentNode&&links[i].parentNode.className.indexOf('legal')>-1){t=links[i];break}}
-if(!t)return;
+var host=null,links=[].slice.call(document.querySelectorAll('a'));
+for(var i=0;i<links.length;i++){var h=links[i].getAttribute('href')||'';var pc=links[i].parentNode?String(links[i].parentNode.className||''):'';if(h.indexOf('terms')>-1&&pc.indexOf('legal')>-1){host=links[i].parentNode;break}}
+if(!host){
+  var ft=document.querySelector('footer.pfoot')||document.querySelector('footer');
+  if(!ft)return;
+  host=document.createElement('span');host.className='legal tdcityline';ft.appendChild(host);
+}
 var box=document.createElement('span');box.className='tdcities';
 var lb=document.createElement('span');lb.className='tdcities-l';lb.setAttribute('data-citylabel','1');lb.textContent='المدن:';
 box.appendChild(lb);
@@ -915,7 +919,7 @@ for(var k=0;k<C.length;k++){
 var a=document.createElement('a');a.setAttribute('href',C[k][1]);a.textContent=C[k][0];a.className='tdcity';a.setAttribute('data-citylink','1');
 box.appendChild(a);
 }
-t.parentNode.appendChild(box);
+host.appendChild(box);
 }catch(e){}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,900);
