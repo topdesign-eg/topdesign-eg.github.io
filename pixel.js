@@ -1268,6 +1268,7 @@ function one(a){
     var sig0=a.getAttribute('data-tdwa');
     if(sig0&&sig0===a.getAttribute('href'))return;
     var card=cardOf(a);if(!card)return;
+    if(card.closest&&card.closest('.pincard'))return;
     var code=codeOf(card);
     var link=imgLink(card,code);
     var title=titleOf(card,code||'');
@@ -1306,6 +1307,7 @@ function ensureCodes(){
     var gal=document.getElementById('gal');if(!gal)return;
     var cards=gal.querySelectorAll('.kcard');
     for(var i=0;i<cards.length;i++){
+      if(cards[i].closest&&cards[i].closest('.pincard'))continue;
       if(!cards[i].getAttribute('data-code')){cards[i].setAttribute('data-code',pre+'-'+(i+1<10?'0':'')+(i+1));}
     }
   }catch(e){}
