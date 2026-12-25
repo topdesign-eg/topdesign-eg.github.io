@@ -1,8 +1,10 @@
 {
- "built_at": "2026-12-25T13:20:40Z",
- "base": 1792,
- "pin": 3999,
- "files": 5147,
- "list_hash": "eb48c967d3da362c",
- "list_hash_method": "sha1(sorted *.webp basenames: repo root + pin/, first 16 hex)"
+ "built_at": "2026-12-25T22:23:55Z",
+ "base": 1148,
+ "pin": 7995,
+ "files": 9143,
+ "list_hash": "9b3d2a7031fa158e",
+ "list_hash_method": "sha1(sorted *.webp basenames: repo root + pin/, first 16 hex",
+ "counts_method": "base = عدد ملفات *.webp في جذر الريبو، pin = عدد ملفات *.webp في pin/ (من القرص)",
+ "note": "أُعيد بناؤه من الواقع ٢٦ ديسمبر ٢٠٢٦ — القيم القديمة كانت من آخر تشغيل لـ tools/index-images.py"
 }
