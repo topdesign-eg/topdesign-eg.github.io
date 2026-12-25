@@ -20,8 +20,29 @@ window.TD_CARD_PRICES = {
     if (!isFinite(n) || n <= 0) return '';
     return n.toLocaleString('en-US');
   }
+  function sectionNode() {
+    var cands = document.querySelectorAll('#gal .kcard .pprice, #products .card .pprice, .card .pprice');
+    for (var i = 0; i < cands.length; i++) {
+      if (!cands[i].closest('[data-gal]')) return cands[i];
+    }
+    return null;
+  }
+  /* كل كارت لازم يبان له سعر: لو مفيش سطر سعر على الكارت، بنعمل نسخة من سطر سعر القسم */
+  function ensure(c) {
+    if (c.querySelector('.pprice')) return;
+    var src = sectionNode();
+    if (!src) return;
+    var cl = src.cloneNode(true);
+    cl.removeAttribute('data-card-price');
+    var b = cl.querySelector('b');
+    if (b) b.removeAttribute('data-cp');
+    var meta = c.querySelector('.pmeta');
+    if (meta && meta.parentNode === c) c.insertBefore(cl, meta);
+    else c.appendChild(cl);
+  }
   function apply() {
     var M = map(), O = ov(), cards = document.querySelectorAll('[data-code]'), applied = 0, withPrice = 0;
+    for (var i = 0; i < cards.length; i++) { ensure(cards[i]); }
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
       var raw = c.getAttribute('data-code') || '';
