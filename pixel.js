@@ -1401,7 +1401,8 @@ function mirrorPrice(){try{
  for(var i=0;i<all.length;i++){if(!all[i].getAttribute('data-gal')&&all[i].querySelector('.pprice')){src=all[i].querySelector('.pprice');break;}}
  if(!src)return;
  for(var j=0;j<all.length;j++){var c=all[j];if(!c.getAttribute('data-gal')||c.querySelector('.pprice'))continue;
-  var pc=src.cloneNode(true);var wb=c.querySelector('.wbtn');if(wb&&wb.parentNode===c){c.insertBefore(pc,wb);}else{c.appendChild(pc);}}
+  var pc=src.cloneNode(true);var wb=c.querySelector('.wbtn');if(wb&&wb.parentNode===c){c.insertBefore(pc,wb);}else{c.appendChild(pc);}
+  var tt2=c.querySelector('.tdn');if(tt2&&pc.parentNode===c&&pc.previousElementSibling!==tt2){c.insertBefore(tt2,pc);}}
 }catch(e){}}
 [1200,3000,6000,10000].forEach(function(ms){setTimeout(mirrorPrice,ms);});
 window.addEventListener('load',function(){setTimeout(function(){fill();},250);});
