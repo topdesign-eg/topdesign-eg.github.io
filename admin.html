@@ -730,7 +730,7 @@ function renderOwn(){
   box.innerHTML=Object.keys(bySec).map(function(k){
     var s=SECTIONS.filter(function(x){return x.k===k})[0]||{n:k};
     return '<h3>'+esc(s.n)+'</h3><div class="thumbs">'+bySec[k].map(function(o,i){
-      return '<figure class="'+(o.hidden?'hid':'')+'"><img loading="lazy" src="'+esc(o.src)+'" alt=""><figcaption><span>'+esc((o.cat||'')+' ')+'</span><button onclick="toggleOwn(\''+esc(o.id)+'\')">'+(o.hidden?'إظهار':'إخفاء')+'</button></figcaption></figure>';
+      return '<figure class="'+(o.hidden?'hid':'')+'"><img loading="lazy" src="'+esc(o.src)+'" alt=""><figcaption><span>'+esc((o.cat||'')+' ')+'</span><button onclick="toggleOwn(\''+esc(o.id)+'\')">'+(o.hidden?'إظهار':'إخفاء')+'</button><button onclick="trashOwn(\''+esc(o.id)+'\')" style="background:#8a2b2b;color:#fff">حذف</button></figcaption></figure>';
     }).join('')+'</div>';
   }).join('');
 }
@@ -739,6 +739,16 @@ function toggleOwn(id){
   it.hidden=!it.hidden;saveOwn('تحديث صورة '+(it.title||id)).then(function(){renderOwn();renderSec();ok(it.hidden?'اتخفت':'اتظاهرت')});
 }
 
+function trashOwn(id){
+  var it=state.own.filter(function(o){return o.id===id})[0];if(!it)return;
+  if(!confirm('هتتنقل الصورة لسلة المهملات في Drive وتختفي من الموقع. تكمل؟'))return;
+  var w=prompt('للتأكيد النهائي اكتب كلمة: احذف','');
+  if(!w||w.trim()!=='احذف'){err('مفيش حذف — كلمة التأكيد مش مطابقة');return}
+  apiPost({action:'itemhide',id:id,hidden:'trash'}).then(function(d){
+    if(d&&d.ok){it.hidden=true;renderOwn();renderSec();ok('الصورة اتحذفت وانتقلت لسلة المهملات')}
+    else err('الحذف فشل — جرّب تاني');
+  }).catch(function(){err('الحذف فشل')});
+}
 /* ---------- الطلبات ---------- */
 function renderOrders(){
   var w=$('orders');
