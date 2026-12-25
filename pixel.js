@@ -1387,7 +1387,7 @@ function fill(){
    }catch(e){}}
    var im=c.querySelector('img');
    if(im){im.removeAttribute('data-src');im.setAttribute('src',id.indexOf('http')===0?id:('https://lh3.googleusercontent.com/d/'+id+(innerWidth<760?'=w400':'=w800')));im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
-   var d=c.querySelector('.tdn');if(!d){d=document.createElement('div');d.className='tdn';c.appendChild(d);}if(d)d.textContent=tt;
+   var d=c.querySelector('.tdn');if(!d){d=document.createElement('div');d.className='tdn';c.appendChild(d);}if(d){d.textContent=tt;d.style.textDecoration='none';d.style.color='#2f2a22';d.style.fontWeight='700';d.style.fontSize='13px';d.style.lineHeight='1.35';d.style.padding='6px 2px 2px';d.style.textAlign='right';d.style.display='block';}c.style.textDecoration='none';if(!c.querySelector('.pprice')){var _pr=document.querySelector('#gal .pprice');if(_pr){var _pc=_pr.cloneNode(true);var _wb=c.querySelector('.wbtn');if(_wb&&_wb.parentNode===c){c.insertBefore(_pc,_wb);}else{c.appendChild(_pc);}}}
    gal.appendChild(c);added++;
   }
   return true;
@@ -1396,6 +1396,14 @@ function fill(){
 function tick(){if(tries>60)return;var ok=fill();if(!ok)setTimeout(tick,300);}
 tick();
 window.addEventListener('tdgal:ready',function(){try{fill();}catch(e){}});
+function mirrorPrice(){try{
+ var src=null,all=document.querySelectorAll('#gal .kcard');
+ for(var i=0;i<all.length;i++){if(!all[i].getAttribute('data-gal')&&all[i].querySelector('.pprice')){src=all[i].querySelector('.pprice');break;}}
+ if(!src)return;
+ for(var j=0;j<all.length;j++){var c=all[j];if(!c.getAttribute('data-gal')||c.querySelector('.pprice'))continue;
+  var pc=src.cloneNode(true);var wb=c.querySelector('.wbtn');if(wb&&wb.parentNode===c){c.insertBefore(pc,wb);}else{c.appendChild(pc);}}
+}catch(e){}}
+[1200,3000,6000,10000].forEach(function(ms){setTimeout(mirrorPrice,ms);});
 window.addEventListener('load',function(){setTimeout(function(){fill();},250);});
 setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
 }catch(e){}})();
