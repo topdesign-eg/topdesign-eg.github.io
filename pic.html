@@ -99,10 +99,23 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
       clearInterval(iv);
       var sec=-1,i;
       for(i=0;i<IDX.i.length;i++){ if(codeOf(IDX.i[i][1])===code){ sec=IDX.i[i][2]; break; } }
-      if(sec<0)return;
       var pool=[];
-      for(i=0;i<IDX.i.length;i++){ if(IDX.i[i][2]===sec && codeOf(IDX.i[i][1])!==code) pool.push(IDX.i[i]); }
+      if(sec>=0){ for(i=0;i<IDX.i.length;i++){ if(IDX.i[i][2]===sec && codeOf(IDX.i[i][1])!==code) pool.push(IDX.i[i]); } }
+      if(/^GAL-/.test(code)){
+        var fs=['/sim/sim-base-add.js','/sim/sim-nn-add-0.js','/sim/sim-nn-add-1.js','/sim/sim-nn-add-2.js','/sim/sim-nn-add-3.js'],left=fs.length;
+        var fin=function(){ if(--left>0)return; buildFrom((window.TD_NN||{})[code]||[]); };
+        for(var z=0;z<fs.length;z++){ var sc2=document.createElement('script'); sc2.src=fs[z]+'?v=20261225-2'; sc2.onload=fin; sc2.onerror=fin; document.head.appendChild(sc2); }
+        return;
+      }
       if(!pool.length)return;
+      buildFrom([]);
+      return;
+      function buildFrom(nnList){
+        var seen={},merged=[],k,c,src;
+        for(k=0;k<nnList.length;k++){ src=String(nnList[k][2]||''); if(!/\.webp$/i.test(src))continue; c=codeOf(src); if(!c||c===code||seen[c])continue; seen[c]=1; merged.push([0,src,0]); }
+        for(k=0;k<pool.length;k++){ c=codeOf(pool[k][1]); if(!c||c===code||seen[c])continue; seen[c]=1; merged.push(pool[k]); }
+        if(!merged.length)return;
+        pool=merged;
       var wrap=document.createElement('div');
       wrap.id='tdpr';
       wrap.innerHTML='<div class="tdpr-h">صور قريبة <span id="tdpr-n">('+pool.length+')</span></div><div class="tdpr-g" id="tdpr-g"></div><div id="tdpr-more" style="height:1px"></div>';
@@ -126,6 +139,7 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
       var mo=document.getElementById('tdpr-more');
       if('IntersectionObserver' in window && mo){
         new IntersectionObserver(function(es){ if(es[0].isIntersecting) add(16); },{rootMargin:'600px'}).observe(mo);
+      }
       }
     },250);
   }
