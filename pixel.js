@@ -1377,8 +1377,11 @@ function fill(){
    if(dup)continue;
    var c=base.cloneNode(true);
    c.removeAttribute('data-pp');c.removeAttribute('data-code');c.removeAttribute('id');
+   c.setAttribute('data-gal','1');
+   var _wl=c.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
+   for(var _w=0;_w<_wl.length;_w++){if(_wl[_w].parentNode)_wl[_w].parentNode.removeChild(_wl[_w]);}
    var im=c.querySelector('img');
-   if(im){im.setAttribute('src',id.indexOf('http')===0?id:('https://lh3.googleusercontent.com/d/'+id+(innerWidth<760?'=w400':'=w800')));im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
+   if(im){im.removeAttribute('data-src');im.setAttribute('src',id.indexOf('http')===0?id:('https://lh3.googleusercontent.com/d/'+id+(innerWidth<760?'=w400':'=w800')));im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
    var d=c.querySelector('.tdn');if(d)d.textContent=tt;
    gal.appendChild(c);added++;
   }
@@ -1387,6 +1390,7 @@ function fill(){
 }
 function tick(){if(tries>60)return;var ok=fill();if(!ok)setTimeout(tick,300);}
 tick();
+window.addEventListener('tdgal:ready',function(){try{fill();}catch(e){}});
 window.addEventListener('load',function(){setTimeout(function(){fill();},250);});
 setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
 }catch(e){}})();
@@ -1446,6 +1450,7 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
 (function(){try{
  if(window.__tdDedupe)return; window.__tdDedupe=1;
  function keyOf(card){
+  if(card&&card.getAttribute&&card.getAttribute('data-gal'))return '';
   var im=card.querySelector('img'); if(!im)return '';
   var src=im.getAttribute('src')||im.getAttribute('data-src')||'';
   if(!src)return '';
@@ -1474,6 +1479,7 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  function run(){
   var cards=document.querySelectorAll('#gal .kcard');
   for(var i=0;i<cards.length;i++){
+   if(cards[i].getAttribute('data-gal'))continue;
    var a=cards[i].querySelector('a[href*="wa.me"]'); if(!a)continue;
    var t=''; try{t=decodeURIComponent(a.getAttribute('href').split('text=')[1]||'');}catch(e){continue;}
    var lines=t.split('\n'); var link=lines[2]||'';

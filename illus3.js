@@ -110,9 +110,10 @@
       var frag = document.createDocumentFragment();
       for (var k = 0; k < list.length; k++) frag.appendChild(card(list[k]));
       g.appendChild(frag);
+      try { window.dispatchEvent(new Event('tdgal:ready')); } catch (e) {}
     }).catch(function () {});
   }
 
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
