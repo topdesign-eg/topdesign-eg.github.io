@@ -158,6 +158,11 @@
           try { card = document.querySelector('.card img[src="' + src + '"],.kcard img[src="' + src + '"]'); } catch (e) {}
           if (card) { var host = card.closest('.card,.kcard') || card; host.click(); return; }
           var m = src.match(/([A-Za-z]{2,4})[-\/]?(\d{1,5})/);
+          if (m) {
+            var c2 = m[1].toUpperCase() + '-' + m[2];
+            var el = document.querySelector('[data-code="' + c2 + '"]');
+            if (el) { var h2 = el.closest('.card,.kcard') || el; if (h2) { h2.click(); return; } }
+          }
           if (m) { var code = m[1].toUpperCase() + '-' + m[2]; location.href = '/pic.html?c=' + encodeURIComponent(code); return; }
           if (window.__tdOpenItem) { window.__tdOpenItem({ src: src, title: it[0], code: '', cat: '', real: false, price: '' }); }
           return;
