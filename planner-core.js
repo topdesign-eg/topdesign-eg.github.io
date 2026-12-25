@@ -74,9 +74,11 @@
   }
 
   /* ---------- رسم المسقط ---------- */
-  var FILL = { door: '#dd940e', drawers: '#b08a5c', sink: '#7fb6ad', hob: '#c98a5c', dishwasher: '#8fa3b8',
-    fridge: '#9aa0a8', oven: '#a87b5c', tall: '#a08a6c', corner: '#dd940e', open: '#8a7a62', hood: '#a89b86',
-    island: '#dd940e', rail: '#b9a58a', 'rail-pants': '#b9a58a', shoe: '#8a7a62', vanity: '#b6a08c',
+  var BASE = '#c9a978';               /* لون الوحدة الطبيعي (نفس لون المفتاح) */
+  var SELGOLD = '#dd940e';            /* دهب الموقع للتحديد فقط */
+  var FILL = { door: BASE, drawers: '#b08a5c', sink: '#7fb6ad', hob: '#c98a5c', dishwasher: '#8fa3b8',
+    fridge: '#9aa0a8', oven: '#a87b5c', tall: '#a08a6c', corner: BASE, open: '#8a7a62', hood: '#a89b86',
+    island: BASE, rail: '#b9a58a', 'rail-pants': '#b9a58a', shoe: '#8a7a62', vanity: '#b6a08c',
     mirror: '#8fd3c7', led: '#e0c48a', organizer: '#8a7a62', basket: '#8a7a62', filler: '#6d5c48' };
   function renderPlan() {
     var box = $('#planBox'), g = wallGeom();
@@ -88,7 +90,7 @@
       maxY = Math.max(maxY, Math.max(w.y1, w.y2) + Math.abs(w.ny) * d);
     });
     var hasV = g.some(function (w) { return Math.abs(w.nx) > 0.5; });
-    var padL = hasV ? 60 : 40, padR = 16, padT = 44, padB = 22;
+    var padL = hasV ? 72 : 40, padR = 16, padT = 56, padB = 22;
     var cw = box.clientWidth || 340;
     var availW = Math.max(220, cw - padL - padR);
     var availH = (window.innerWidth >= 900 ? Math.min(620, Math.max(430, availW * 0.92)) : 300) - padT - padB;
@@ -130,21 +132,24 @@
       var bx = w.x1 + ux * (u.x + u.w), by = w.y1 + uy * (u.x + u.w);
       var pts = [[ax, ay], [bx, by], [bx + w.nx * d, by + w.ny * d], [ax + w.nx * d, ay + w.ny * d]]
         .map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ');
-      var fill = u.bad ? '#e0574b' : (FILL[u.type] || '#dd940e');
+      var fill = u.bad ? '#e0574b' : (FILL[u.type] || BASE);
       var isSel = SEL === u.uid;
-      s.push('<polygon class="pu" data-uid="' + u.uid + '" points="' + pts + '" fill="' + fill + '" fill-opacity="' + (isSel ? '.95' : '.82') + '" stroke="' + (isSel ? '#dd940e' : '#ffffff') + '" stroke-width="' + (isSel ? 2.6 : 1.4) + '"/>');
+      s.push('<polygon class="pu" data-uid="' + u.uid + '" points="' + pts + '" fill="' + fill + '" fill-opacity=".82" stroke="#ffffff" stroke-width="1.4"/>');
+      if (isSel) {
+        s.push('<polygon class="sel" pointer-events="none" points="' + pts + '" fill="' + SELGOLD + '" fill-opacity=".12" stroke="' + SELGOLD + '" stroke-width="2.8" stroke-linejoin="round"/>');
+      }
       var cx = (X(ax) + X(bx) + X(ax + w.nx * d) + X(bx + w.nx * d)) / 4;
       var cy = (Y(ay) + Y(by) + Y(ay + w.ny * d) + Y(by + w.ny * d)) / 4;
       var pw = u.w * k;
 
     });
     g.forEach(function (w) {
-      var off = -42, x1 = X(w.x1), y1 = Y(w.y1), x2 = X(w.x2), y2 = Y(w.y2);
+      var off = -40, x1 = X(w.x1), y1 = Y(w.y1), x2 = X(w.x2), y2 = Y(w.y2);
       var dx = w.nx * off, dy = w.ny * off;
       s.push('<line x1="' + (x1 + dx) + '" y1="' + (y1 + dy) + '" x2="' + (x2 + dx) + '" y2="' + (y2 + dy) + '" stroke="#b06c05" stroke-width="1" stroke-dasharray="3 3" opacity=".9"/>');
       var mx = (x1 + x2) / 2 + dx, my = (y1 + y2) / 2 + dy;
-      var tw = 34 + ar(w.len).length * 9, th = 18;
-      s.push('<rect x="' + (mx - tw / 2) + '" y="' + (my - th / 2) + '" width="' + tw + '" height="' + th + '" rx="8" fill="#dd940e"/>');
+      var tw = 24 + ar(w.len).length * 8, th = 18;
+      s.push('<rect x="' + (mx - tw / 2) + '" y="' + (my - th / 2) + '" width="' + tw + '" height="' + th + '" rx="8" fill="' + SELGOLD + '"/>');
       s.push('<text x="' + mx + '" y="' + (my + 4) + '" fill="#221c17" font-size="11" font-weight="800" text-anchor="middle" direction="ltr" font-family="inherit">' + ar(w.len) + '</text>');
     });
     s.push('</svg>');
@@ -283,10 +288,10 @@
     document.addEventListener('pointerup', up);
   }
 
-  function fillFor(u) { return u.bad ? '#e0574b' : (FILL[u.type] || '#dd940e'); }
+  function fillFor(u) { return u.bad ? '#e0574b' : (FILL[u.type] || BASE); }
 
   window.TDCORE = {
-    fillFor: fillFor, ar: ar, clamp: clamp, snap: snap, cat: cat, item: item, toast: toast,
+    fillFor: fillFor, BASE: BASE, ar: ar, clamp: clamp, snap: snap, cat: cat, item: item, toast: toast,
     newPlan: newPlan, save: save, load: load, snapState: snapState, undo: undo,
     unitsOn: unitsOn, usedLen: usedLen, opBlocks: opBlocks, depthOf: depthOf, heightOf: heightOf,
     wallOf: wallOf, wallName: wallName, renderAll: renderAll, renderStrip: renderStrip,
