@@ -20,6 +20,9 @@
         '<div class="t"><b></b><span class="c"></span><a class="wbtn" target="_blank" rel="noopener"></a></div>';
     }
     f.removeAttribute('data-rid');
+    f.removeAttribute('data-code');
+    var _a=f.querySelector('.wbtn');
+    if(_a){_a.removeAttribute('data-code');_a.removeAttribute('data-img');}
     f.setAttribute('data-own', it.id);
 
     var img = f.querySelector('img');
