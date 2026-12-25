@@ -88,10 +88,10 @@
       maxY = Math.max(maxY, Math.max(w.y1, w.y2) + Math.abs(w.ny) * d);
     });
     var hasV = g.some(function (w) { return Math.abs(w.nx) > 0.5; });
-    var padL = hasV ? 64 : 44, padR = 20, padT = 48, padB = 34;
+    var padL = hasV ? 60 : 40, padR = 16, padT = 44, padB = 22;
     var cw = box.clientWidth || 340;
     var availW = Math.max(220, cw - padL - padR);
-    var availH = (window.innerWidth >= 900 ? 430 : 300) - padT - padB;
+    var availH = (window.innerWidth >= 900 ? Math.min(620, Math.max(430, availW * 0.92)) : 300) - padT - padB;
     var k = Math.min(availW / Math.max(maxX, 60), availH / Math.max(maxY, 60));
     K = k;
     var W = maxX * k + padL + padR, Hh = maxY * k + padT + padB;
@@ -111,11 +111,14 @@
       wl.open.forEach(function (o) {
         var ux = (w.x2 - w.x1) / (w.len || 1), uy = (w.y2 - w.y1) / (w.len || 1);
         var ax = w.x1 + ux * o.at, ay = w.y1 + uy * o.at, bx = w.x1 + ux * (o.at + o.w), by = w.y1 + uy * (o.at + o.w);
-        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#14100d" stroke-width="12" stroke-linecap="butt"/>');
-        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#8fd3c7" stroke-width="2.5"/>');
+        var isD = o.type === 'door';
+        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="' + (isD ? '#efe6d4' : '#fffdf8') + '" stroke-width="9" stroke-linecap="butt"/>');
+        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#b0966a" stroke-width="1.2"/>');
         var mx = (X(ax) + X(bx)) / 2, my = (Y(ay) + Y(by)) / 2;
-        s.push('<rect x="' + (mx - 20) + '" y="' + (my - 20) + '" width="40" height="15" rx="7" fill="#ffffff" opacity=".92"/>');
-        s.push('<text x="' + mx + '" y="' + (my - 6) + '" fill="#2b2620" font-size="9.5" text-anchor="middle" font-family="inherit">' + (o.type === 'door' ? 'باب' : 'شباك') + '</text>');
+        var lx = mx - w.nx * 17, ly = my - w.ny * 17;
+        var tw2 = isD ? 26 : 34;
+        s.push('<rect x="' + (lx - tw2 / 2) + '" y="' + (ly - 8) + '" width="' + tw2 + '" height="16" rx="8" fill="#fffdf8" stroke="#e3d5b8"/>');
+        s.push('<text x="' + lx + '" y="' + (ly + 3.5) + '" fill="#6f6659" font-size="9.5" text-anchor="middle" font-family="inherit">' + (isD ? 'باب' : 'شباك') + '</text>');
       });
     });
     S.units.forEach(function (u) {
@@ -128,7 +131,7 @@
         .map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ');
       var fill = u.bad ? '#e0574b' : (FILL[u.type] || '#c9a978');
       var isSel = SEL === u.uid;
-      s.push('<polygon class="pu" data-uid="' + u.uid + '" points="' + pts + '" fill="' + fill + '" fill-opacity="' + (isSel ? '.95' : '.82') + '" stroke="' + (isSel ? '#fff1d4' : '#1a1511') + '" stroke-width="' + (isSel ? 2.4 : 1) + '"/>');
+      s.push('<polygon class="pu" data-uid="' + u.uid + '" points="' + pts + '" fill="' + fill + '" fill-opacity="' + (isSel ? '.95' : '.82') + '" stroke="' + (isSel ? '#c9a978' : '#ffffff') + '" stroke-width="' + (isSel ? 2.6 : 1.4) + '"/>');
       var cx = (X(ax) + X(bx) + X(ax + w.nx * d) + X(bx + w.nx * d)) / 4;
       var cy = (Y(ay) + Y(by) + Y(ay + w.ny * d) + Y(by + w.ny * d)) / 4;
       var pw = u.w * k;
