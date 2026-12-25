@@ -1,5 +1,5 @@
 (function(){
-var CATS=[["kitchen", "مطابخ"], ["dressing", "دريسنج روم"], ["wardrobe", "دواليب"], ["bedroom", "غرف نوم"], ["reception", "ريسيبشن"], ["living", "ريسبشن وليفنج"], ["corner", "ركن وكنب"], ["tv", "وحدات تليفزيون"], ["dining", "سفرة"], ["desk", "مكاتب"], ["tables", "ترابيزات"], ["kids", "غرف أطفال"], ["library", "مكتبات ورفوف"], ["entry", "مداخل وأحذية"], ["bath", "وحدات حمام"]];
+var CATS=[["kitchen", "مطابخ"], ["dressing", "دريسنج روم"], ["wardrobe", "دواليب"], ["bedroom", "غرف نوم"], ["reception", "ريسبشن وليفنج"], ["corner", "ركن وكنب"], ["tv", "وحدات تلفزيون"], ["dining", "سفرة"], ["desk", "مكاتب"], ["tables", "ترابيزات"], ["kids", "غرف أطفال"], ["library", "مكتبات ورفوف"], ["entry", "مداخل وأحذية"], ["bath", "وحدات حمام"]];
 var CHUNKS={"kitchen": ["illus-kitchen-1.js", "illus-kitchen-2.js", "illus100-kitchen-1.js", "illus100-kitchen-2.js", "illus100-kitchen-3.js", "illus100-kitchen-4.js", "illus100-kitchen-5.js"], "dressing": ["illus-dressing-1.js", "illus-dressing-2.js", "illus100-dressing-1.js", "illus100-dressing-2.js", "illus100-dressing-3.js", "illus100-dressing-4.js", "illus100-dressing-5.js", "illus100-dressing-6.js"], "wardrobe": ["illus-wardrobe-1.js"], "bedroom": ["illus-bedroom-1.js", "illus-bedroom-2.js", "illus-bedroom-3.js", "illus100-bedroom-1.js", "illus100-bedroom-2.js", "illus100-bedroom-3.js", "illus100-bedroom-4.js"], "living": ["illus-living-1.js", "illus-living-2.js", "illus-living-3.js", "illus100-living-1.js", "illus100-living-2.js"], "corner": ["illus-corner-1.js", "illus-corner-2.js"], "tv": ["illus-tv-1.js", "illus100-tv-1.js", "illus100-tv-2.js", "illus100-tv-3.js", "illus100-tv-4.js", "illus100-tv-5.js", "illus100-tv-6.js", "illus100-tv-7.js", "illus100-tv-8.js"], "dining": ["illus-dining-1.js", "illus-dining-2.js", "illus100-dining-1.js", "illus100-dining-2.js"], "desk": ["illus-desk-1.js"], "tables": ["illus-tables-1.js", "illus-tables-2.js"], "kids": ["illus-kids-1.js", "illus-kids-2.js"], "library": ["illus-library-1.js"], "entry": ["illus-entry-1.js"], "bath": ["illus-bath-1.js", "illus100-bath-1.js", "illus100-bath-2.js", "illus100-bath-3.js", "illus100-bath-4.js", "illus100-bath-5.js", "illus100-bath-6.js", "illus100-bath-7.js"], "reception": ["illus100-reception-1.js", "illus100-reception-2.js", "illus100-reception-3.js"]};
 var ITEMS=[
 {code:"IL-01",c:"living",t:"غرفة معيشة بكنب أحمر وكريمي",k:"il-01"},
@@ -188,7 +188,7 @@ var SRCMAP=window.TD_SRC||{};
 function srcOf(k){return SRCMAP[k]||(window.TD_IMG&&window.TD_IMG[k])||"";}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function list(){return cur==="all"?ITEMS:ITEMS.filter(function(x){return x.c===cur});}
+function list(){return cur==="all"?ITEMS:ITEMS.filter(function(x){return x.c===cur||(cur==="reception"&&x.c==="living")});}
 function ensure(c){
   if(loading[c]) return; loading[c]=1;
   (CHUNKS[c]||[]).forEach(function(f,i){

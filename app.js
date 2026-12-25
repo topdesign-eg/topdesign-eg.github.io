@@ -107,7 +107,7 @@ window.TD_SRC={"wf-13":"rw/rwf-13.webp","wf-14":"rw/rwf-14.webp","wf-15":"rw/rwf
   $("filters").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)pick(b.dataset.k)});
   $("kinds").addEventListener("click",function(e){var b=e.target.closest("[data-kind]");if(b){kind=b.dataset.kind;shown=PAGE;render()}});
   $("more").addEventListener("click",function(){shown+=PAGE;render()});
-  $("q").addEventListener("input",function(e){q=e.target.value.trim();shown=PAGE;if(q)$("products").scrollIntoView();render()});
+  var qEl=$("q");if(qEl)qEl.addEventListener("input",function(e){q=e.target.value.trim();shown=PAGE;if(q)$("products").scrollIntoView();render()});
   var dlg=$("dlg");
   $("grid").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=D.items.filter(function(i){return i.id==c.dataset.id})[0];
     $("dimg").src=src(it.img);$("dimg").alt=it.title;$("dt").textContent=it.title;$("dtag").textContent=name[it.cat];

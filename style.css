@@ -435,3 +435,16 @@ body:has(#catRow) .slider{margin-top:0}
 .tdcats button{flex:0 0 auto;width:68px;border:0;background:none;padding:0;text-align:center;font-family:inherit;cursor:pointer}
 .tdcats img{width:60px;height:60px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 4px;border:2px solid #f0dfb8;background:#f4f0e8}
 .tdcats span{display:block;font-size:12px;font-weight:700;color:#221c17;line-height:1.4}
+
+/* خانات الصور الجاهزة (من ورشتنا / الخامات): الخانة مش بتظهر غير لما تتحط صورة جواها */
+.imgslot{margin:0;border-radius:16px;overflow:hidden;background:#ece1ca}
+.imgslot:empty{display:none}
+.imgslot img{width:100%;height:100%;object-fit:cover;display:block}
+.wsgrid .imgslot{aspect-ratio:3/3.6}
+.matslot{aspect-ratio:16/10;border-radius:12px;margin:0 0 10px}
+.sec-h h2{margin-bottom:8px}
+.sec-h p{margin:0 0 14px;line-height:1.8}
+.foot .copy{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#cbbfa9}
+.foot .copy a{color:#e9dcc2;text-decoration:none;margin:0 2px}
+.foot .copy a:hover{text-decoration:underline}
+.foot .copysep{opacity:.55;margin:0 6px}

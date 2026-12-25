@@ -867,7 +867,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
 (function(){try{
 if(document.getElementById('__tdWide'))return;
 var s=document.createElement('style');s.id='__tdWide';
-s.textContent='#realwork .grid{grid-template-columns:1fr !important;gap:14px !important}#realwork .card{width:100% !important;max-width:none !important;height:auto !important;max-height:none !important}#realwork .card .ph{height:min(64vw,260px) !important;aspect-ratio:auto !important;display:block !important}#realwork .card .wbtn{margin-top:6px !important;height:34px !important;font-size:12px !important}#realwork .card .wbtn::after{content:"اطلب تفاصيل" !important;font-size:12px !important;font-weight:700 !important}#realwork .card .ph img{width:100% !important;height:100% !important;object-fit:cover !important}#realwork .card .t{padding:14px 14px 12px !important}#realwork .card .t b{font-size:15px !important}#realwork .card .t .c{font-size:11px !important}#realwork .card .tdact{margin-top:8px !important}';
+s.textContent='#realwork .grid{grid-template-columns:repeat(auto-fill,minmax(255px,1fr)) !important;gap:14px !important}@media(max-width:760px){#realwork .grid{grid-template-columns:1fr !important}}#realwork .card{width:100% !important;max-width:none !important;height:auto !important;max-height:none !important}#realwork .card .ph{height:min(64vw,260px) !important;aspect-ratio:auto !important;display:block !important}#realwork .card .wbtn{margin-top:6px !important;height:34px !important;font-size:12px !important}#realwork .card .wbtn::after{content:"اطلب تفاصيل" !important;font-size:12px !important;font-weight:700 !important}#realwork .card .ph img{width:100% !important;height:100% !important;object-fit:cover !important}#realwork .card .t{padding:14px 14px 12px !important}#realwork .card .t b{font-size:15px !important}#realwork .card .t .c{font-size:11px !important}#realwork .card .tdact{margin-top:8px !important}';
 document.head.appendChild(s);
 try{var wbs=document.querySelectorAll('#realwork .card .wbtn');for(var wi=0;wi<wbs.length;wi++){if(!wbs[wi].textContent.trim())wbs[wi].textContent='اطلب تفاصيل';}}catch(e){}
 }catch(e){}})();
@@ -1426,7 +1426,7 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  var codeOf={},nameOf={},i;
  for(i=0;i<hk.length;i++){codeOf[H[hk[i]]]='HD-'+('0'+(i+1)).slice(-2);nameOf[H[hk[i]]]=hk[i];}
  for(i=0;i<ck.length;i++){codeOf[C[ck[i]]]='HD-'+('0'+(i+4)).slice(-2);nameOf[C[ck[i]]]=ck[i];}
- var NM={kitchen:'مطابخ',dressing:'دريسنج روم',bedroom:'غرف نوم',living:'ريسبشن',dining:'سفرة',corner:'أركان',tv:'وحدات تليفزيون',wardrobe:'دولاب',desk:'مكاتب',tables:'طرابيزات',kids:'غرف أطفال',library:'مكتبات',entry:'مداخل',bath:'حمامات'};
+ var NM={kitchen:'مطابخ',dressing:'دريسنج روم',bedroom:'غرف نوم',living:'ريسبشن',dining:'سفرة',corner:'أركان',tv:'وحدات تلفزيون',wardrobe:'دولاب',desk:'مكاتب',tables:'طرابيزات',kids:'غرف أطفال',library:'مكتبات',entry:'مداخل',bath:'حمامات'};
  function linkFor(c){var f=(window.TD_SHARE||{})[c]||'';return f?('https://topdesign-eg.github.io/'+f):'';}
  function chipFor(code,name,extra){
   var a=document.createElement('a');

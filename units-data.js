@@ -13,7 +13,7 @@ window.TD_UNITS = {
     { id: 'hpl', name: 'HPL', colors: [
       { id: 'concrete', name: 'خرساني', hex: '#9d9a94' }, { id: 'wood', name: 'خشب طبيعي', hex: '#b08050' },
       { id: 'green', name: 'أخضر زيتي', hex: '#5d6b52' } ] },
-    { id: 'acrylic', name: 'أكليريك', colors: [
+    { id: 'acrylic', name: 'أكريليك', colors: [
       { id: 'pearl', name: 'لؤلؤي', hex: '#efe6d8' }, { id: 'champagne', name: 'شامبانيا', hex: '#d8c39a' },
       { id: 'navy', name: 'كحلي', hex: '#2f3d57' } ] },
     { id: 'dokko', name: 'دوكو', colors: [

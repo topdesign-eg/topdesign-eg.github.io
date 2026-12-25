@@ -116,7 +116,6 @@ header.top{display:none!important}
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top"><img id="logoSm" width="46" height="46" alt="توب ديزاين"><span>توب ديزاين<small>Top Design Furniture</small></span></a>
-    <div class="hsearch"><input id="q" type="search" placeholder="دوّر في المعرض: مطبخ، دريسنج، دولاب، سفرة..." aria-label="بحث"></div>
     <a class="btn wa hbtn" data-wa="أهلاً توب ديزاين، عايز أعرف تفاصيل" aria-label="واتساب">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5 13.9c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg>
       <span class="bl">واتساب</span></a>
@@ -175,7 +174,7 @@ header.top{display:none!important}
 <article class="card" data-id="677"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="eager" decoding="async" width="600" height="585" alt="دريسنج روم زجاج أسود بقواطع ألمونيوم" src="TD-677.webp"></div><div class="t"><b>دريسنج روم زجاج أسود بقواطع ألمونيوم</b><span class="c">دريسنج روم · كود TD-677</span><a class="wbtn" target="_blank" rel="noopener" href="https://wa.me/201017265996?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D9%86%3A%20%D8%AF%D8%B1%D9%8A%D8%B3%D9%86%D8%AC%20%D8%B1%D9%88%D9%85%20%D8%B2%D8%AC%D8%A7%D8%AC%20%D8%A3%D8%B3%D9%88%D8%AF%20%D8%A8%D9%82%D9%88%D8%A7%D8%B7%D8%B9%20%D8%A3%D9%84%D9%85%D9%88%D9%86%D9%8A%D9%88%D9%85%20%28%D9%83%D9%88%D8%AF%20TD-677%29">اطلب تفاصيل</a></div></article>
 <article class="card" data-id="1"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="eager" decoding="async" width="600" height="585" alt="مطبخ خشب بجزيرة" src="TD-001.webp"></div><div class="t"><b>مطبخ خشب بجزيرة</b><span class="c">مطابخ · كود TD-001</span><a class="wbtn" target="_blank" rel="noopener" href="https://wa.me/201017265996?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D9%86%3A%20%D9%85%D8%B7%D8%A8%D8%AE%20%D8%AE%D8%B4%D8%A8%20%D8%A8%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9%20%28%D9%83%D9%88%D8%AF%20TD-001%29">اطلب تفاصيل</a></div></article>
   </div>
-  <noscript><p class="sec-s" style="margin-top:10px">المعرض شغال من غير جافاسكريبت كمان — أول ٦ تصميمات ظاهرة فوق. لو محتاج تفاصيل أي تصميم ابعتلنا على واتساب: <a href="https://wa.me/201017265996" target="_blank" rel="noopener">01017265996</a></p></noscript>
+  
   <p id="empty" class="empty" hidden>مفيش نتيجة. جرب كلمة تانية أو ابعتلنا على واتساب.</p>
   <div class="center"><button id="more" class="btn ghost" type="button">شوف أكتر</button></div>
 <p class="note" style="margin-top:10px">السعر النهائي بيتحدد بعد المعاينة والمقاسات والخامات.</p>
@@ -210,44 +209,52 @@ header.top{display:none!important}
 
 <section id="workshop" class="sec alt"><div class="wrap">
   <div class="sec-h"><h2>من ورشتنا</h2><p>التصنيع كله بيتم في ورشتنا، بإيد فنيين توب ديزاين، من غير وسطاء</p></div>
-  <div id="wsGrid" class="wsgrid"></div>
+  <!-- مكان صور الورشة: 6 خانات. تتعبّى بـ <img src="ws/ws-01.webp" alt="..."> جوه كل figure، والخانة الفاضية مش بتظهر -->
+  <div id="wsGrid" class="wsgrid">
+    <figure class="imgslot" data-ws="1"></figure>
+    <figure class="imgslot" data-ws="2"></figure>
+    <figure class="imgslot" data-ws="3"></figure>
+    <figure class="imgslot" data-ws="4"></figure>
+    <figure class="imgslot" data-ws="5"></figure>
+    <figure class="imgslot" data-ws="6"></figure>
+  </div>
 </div></section>
 
 
 <section id="materials" class="wrap sec">
   <div class="sec-h"><h2>الخامات اللي بنشتغل بيها</h2><p>مميزات وعيوب كل خامة بصراحة، علشان تختار وأنت فاهم · اضغط على أي خامة تسأل عنها على واتساب</p></div>
   <div class="matgrid">
-    <div class="matcard"><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#a9835a,#8a6a45)"></span><h3>ميلامين MDF</h3><span class="lvl">الأوفر</span></div>
+    <div class="matcard"><figure class="imgslot matslot"></figure><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#a9835a,#8a6a45)"></span><h3>ميلامين MDF</h3><span class="lvl">الأوفر</span></div>
       <p class="matdesc">طبقة ميلامين مضغوطة على خشب MDF، عملية وألوانها كتير.</p>
       <p class="pros">✔ سعر اقتصادي · ألوان ونقوش كتير · سهلة التنضيف</p>
       <p class="cons">✘ أقل تحملًا للمياه والخدش من HPL · الحواف محتاجة تقليم متقن</p>
       <p class="matmeta"><span>الأنسب لـ: شقق اقتصادية وغرف نوم وشغل إيجار</span><span>العمر المتوقع: 7-10 سنين</span></p>
       <a class="btn wa matbtn" href="https://wa.me/201017265996?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%AA%D9%88%D8%A8%20%D8%AF%D9%8A%D8%B2%D8%A7%D9%8A%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AE%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D9%85%D9%8A%D9%86%20MDF" target="_blank" rel="noopener">اسأل عن الميلامين</a></div>
-    <div class="matcard"><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#7d8a96,#5d6a76)"></span><h3>HPL ضغط عالي</h3><span class="lvl">متوسط</span></div>
+    <div class="matcard"><figure class="imgslot matslot"></figure><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#7d8a96,#5d6a76)"></span><h3>HPL ضغط عالي</h3><span class="lvl">متوسط</span></div>
       <p class="matdesc">طبقات مضغوطة بحرارة وضغط عالي، من أقوى الخامات العملية.</p>
       <p class="pros">✔ مقاومة عالية للخدش والرطوبة والحرارة · ثابتة اللون سنين</p>
       <p class="cons">✘ أغلى من الميلامين · الاختيارات اللامعة فيها محدودة</p>
       <p class="matmeta"><span>الأنسب لـ: مطابخ العيلة المشغولة والاستخدام التقيل</span><span>العمر المتوقع: 10-15 سنة</span></p>
       <a class="btn wa matbtn" href="https://wa.me/201017265996?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%AA%D9%88%D8%A8%20%D8%AF%D9%8A%D8%B2%D8%A7%D9%8A%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AE%D8%A7%D9%85%D8%A9%20HPL" target="_blank" rel="noopener">اسأل عن HPL</a></div>
-    <div class="matcard"><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#e8ecf0,#b9c4cf)"></span><h3>أكليريك</h3><span class="lvl">فوق المتوسط</span></div>
-      <p class="matdesc">لوح أكليريك لامع فوق MDF، شكل فخم زي المراية.</p>
+    <div class="matcard"><figure class="imgslot matslot"></figure><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#e8ecf0,#b9c4cf)"></span><h3>أكريليك</h3><span class="lvl">فوق المتوسط</span></div>
+      <p class="matdesc">لوح أكريليك لامع فوق MDF، شكل فخم زي المراية.</p>
       <p class="pros">✔ لمعة فخمة وثبات لون · سهلة التنضيف · شكل مودرن</p>
       <p class="cons">✘ البصمات بتبين عليها · الخدوش الناعمة بتبان على الألوان الغامقة</p>
       <p class="matmeta"><span>الأنسب لـ: مطابخ مودرن وضلف علوية وواجهات</span><span>العمر المتوقع: 10+ سنين</span></p>
-      <a class="btn wa matbtn" href="https://wa.me/201017265996?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%AA%D9%88%D8%A8%20%D8%AF%D9%8A%D8%B2%D8%A7%D9%8A%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AE%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D9%83%D9%84%D9%8A%D8%B1%D9%8A%D9%83" target="_blank" rel="noopener">اسأل عن الأكليريك</a></div>
-    <div class="matcard"><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#d9b8c4,#b08a99)"></span><h3>دوكو لاكيه</h3><span class="lvl">متوسط لفوق</span></div>
+      <a class="btn wa matbtn" href="https://wa.me/201017265996?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%AA%D9%88%D8%A8%20%D8%AF%D9%8A%D8%B2%D8%A7%D9%8A%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AE%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D9%83%D9%84%D9%8A%D8%B1%D9%8A%D9%83" target="_blank" rel="noopener">اسأل عن الأكريليك</a></div>
+    <div class="matcard"><figure class="imgslot matslot"></figure><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#d9b8c4,#b08a99)"></span><h3>دوكو لاكيه</h3><span class="lvl">متوسط لفوق</span></div>
       <p class="matdesc">دهان لاكيه على MDF بسطح ناعم موحد من غير حواف ظاهرة.</p>
       <p class="pros">✔ أي لون تحبه بالظبط · سطح موحد فخم · بيتجدد بإعادة الدهان</p>
       <p class="cons">✘ بيتأثر بالخبطات القوية · تنفيذه بياخد وقت أطول</p>
       <p class="matmeta"><span>الأنسب لـ: غرف نوم ودريسنج وديكورات</span><span>العمر المتوقع: 8-12 سنة</span></p>
       <a class="btn wa matbtn" href="https://wa.me/201017265996?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%AA%D9%88%D8%A8%20%D8%AF%D9%8A%D8%B2%D8%A7%D9%8A%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AE%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%AF%D9%88%D9%83%D9%88%20%D9%84%D8%A7%D9%83%D9%8A%D9%87" target="_blank" rel="noopener">اسأل عن الدوكو</a></div>
-    <div class="matcard"><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#9db8a4,#73917d)"></span><h3>PVC</h3><span class="lvl">اقتصادي لمتوسط</span></div>
+    <div class="matcard"><figure class="imgslot matslot"></figure><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#9db8a4,#73917d)"></span><h3>PVC</h3><span class="lvl">اقتصادي لمتوسط</span></div>
       <p class="matdesc">فويل PVC مضغوط على الخشب، بطل الأماكن الرطبة.</p>
       <p class="pros">✔ مقاومة ممتازة للمياه والرطوبة · عملية وسعرها كويس</p>
-      <p class="cons">✘ شكلها أبسط من الأكليريك · مبتتحملش حرارة مباشرة جنب البوتاجاز</p>
+      <p class="cons">✘ شكلها أبسط من الأكريليك · مبتتحملش حرارة مباشرة جنب البوتاجاز</p>
       <p class="matmeta"><span>الأنسب لـ: حمامات وأماكن رطبة ومطابخ صغيرة</span><span>العمر المتوقع: 8-10 سنين</span></p>
       <a class="btn wa matbtn" href="https://wa.me/201017265996?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%AA%D9%88%D8%A8%20%D8%AF%D9%8A%D8%B2%D8%A7%D9%8A%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AE%D8%A7%D9%85%D8%A9%20PVC" target="_blank" rel="noopener">اسأل عن PVC</a></div>
-    <div class="matcard"><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#6d4c2f,#4a3018)"></span><h3>خشب زان طبيعي</h3><span class="lvl">الأعلى</span></div>
+    <div class="matcard"><figure class="imgslot matslot"></figure><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#6d4c2f,#4a3018)"></span><h3>خشب زان طبيعي</h3><span class="lvl">الأعلى</span></div>
       <p class="matdesc">خشب طبيعي 100%، الفخامة اللي بتعيش وبتتورث.</p>
       <p class="pros">✔ قيمة بتزيد مع الزمن · بيتصلح ويتجدد · قوة تحمل عالية</p>
       <p class="cons">✘ أعلى سعر · محتاج معالجة متقنة ضد الرطوبة · وزنه تقيل</p>
@@ -261,7 +268,7 @@ header.top{display:none!important}
     <tr><th>الخامة</th><th>المياه والرطوبة</th><th>الخدش</th><th>اللمعة</th><th>مستوى السعر</th></tr>
     <tr><td>ميلامين MDF</td><td>متوسطة</td><td>متوسطة</td><td>مطفي/نص لمعة</td><td>الأوفر</td></tr>
     <tr><td>HPL</td><td>عالية</td><td>عالية جدًا</td><td>مطفي/نص لمعة</td><td>متوسط</td></tr>
-    <tr><td>أكليريك</td><td>عالية</td><td>متوسطة</td><td>لامع جدًا</td><td>فوق المتوسط</td></tr>
+    <tr><td>أكريليك</td><td>عالية</td><td>متوسطة</td><td>لامع جدًا</td><td>فوق المتوسط</td></tr>
     <tr><td>دوكو لاكيه</td><td>متوسطة</td><td>متوسطة</td><td>حسب الدهان</td><td>متوسط لفوق</td></tr>
     <tr><td>PVC</td><td>ممتازة</td><td>متوسطة</td><td>مطفي غالبًا</td><td>اقتصادي لمتوسط</td></tr>
     <tr><td>خشب زان</td><td>عالية (بالمعالجة)</td><td>عالية</td><td>حسب الدهان</td><td>الأعلى</td></tr>
@@ -275,7 +282,25 @@ header.top{display:none!important}
       <li><b>الحواف والظهر:</b> في الطبيعي العروق مكملة على الحرف والظهر، مش قشرة ملزوقة.</li>
       <li><b>الخدش الصغير:</b> الطبيعي لونه واحد جوه، القشرة بيبان تحتها لون تاني.</li>
     </ul>
-  </div>
+      <div class="matcard"><figure class="imgslot matslot"></figure><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#c9a978,#a98a58)"></span><h3>كونتر معالج</h3><span class="lvl">اقتصادي وقوي</span></div>
+      <p class="matdesc">ألواح كونتر (خشب مضغوط) معالَج ضد الرطوبة والحشرات، وبيتككسى بميلامين أو PVC أو قشرة.</p>
+      <p class="pros">✔ أرخص خامة هيكلية · خفيف وسهل التشكيل · متوفر بمقاسات كبيرة</p>
+      <p class="cons">✘ لازم معالجة كويسة من الرطوبة · مش بيتشال ويرجع زي MDF في التقفيل</p>
+      <p class="matmeta"><span>الأنسب لـ: وحدات كبيرة ودواليب ومطابخ اقتصادية</span><span>العمر المتوقع: 6-10 سنين</span></p>
+      <a class="btn wa matbtn" href="https://wa.me/201017265996?text=" target="_blank" rel="noopener">اسأل عن الكونتر</a></div>
+    <div class="matcard"><figure class="imgslot matslot"></figure><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#efe6d2,#cfc0a2)"></span><h3>بولي لاك (Poly-lac)</h3><span class="lvl">فخم</span></div>
+      <p class="matdesc">دهان بولي يوريثان على MDF، سطح ناعم جدًا وموحّد بلون واحد زي الدهان.</p>
+      <p class="pros">✔ سطح موحّد من غير خطوط · أي لون · لمعة أو مطفي على مزاجك</p>
+      <p class="cons">✘ أغلى من الدوكو · بياخد وقت وورشة نضيفة · الخدوش بتبان على المطفي الغامق</p>
+      <p class="matmeta"><span>الأنسب لـ: مطابخ ودريسنج بلمسة فخمة</span><span>العمر المتوقع: 10-15 سنة</span></p>
+      <a class="btn wa matbtn" href="https://wa.me/201017265996?text=" target="_blank" rel="noopener">اسأل عن البولي لاك</a></div>
+    <div class="matcard"><figure class="imgslot matslot"></figure><div class="mathead"><span class="sw" style="background:linear-gradient(135deg,#a9c0c8,#7d99a3)"></span><h3>WPC للحمامات</h3><span class="lvl">مقاوم للمياه</span></div>
+      <p class="matdesc">خامة خشب-بلاستيك مضغوطة، بتستحمل الماية والبخار أكتر من أي خامة تانية.</p>
+      <p class="pros">✔ مش بتتشرب مية · مش بتتأثر بالبخار · مناسبة لوحدات الحمام</p>
+      <p class="cons">✘ اختيارات ألوان أقل · مش بتنفع لكل أنواع الوحدات</p>
+      <p class="matmeta"><span>الأنسب لـ: وحدات الحمام والمطابخ القريبة من مصادر الماية</span><span>العمر المتوقع: 10-15 سنة</span></p>
+      <a class="btn wa matbtn" href="https://wa.me/201017265996?text=" target="_blank" rel="noopener">اسأل عن WPC</a></div>
+</div>
 </section>
 
 <section id="how" class="wrap sec">
@@ -334,11 +359,11 @@ header.top{display:none!important}
   <details><summary>التنفيذ بياخد قد إيه؟</summary><p>من 15 لـ 20 يوم من اعتماد التصميم، تصنيع كامل في ورشتنا.</p></details>
   <details><summary>فيه ضمان؟</summary><p>أيوه، ضمان 5 سنين على التصنيع والتركيب.</p></details>
   <details><summary>بتشتغلوا في محافظتي؟</summary><p>بنركب في كل محافظات مصر. التصنيع بيتم في ورشتنا بالشرقية والتركيب بيوصل لأي محافظة.</p></details>
-  <details><summary>ليه مفيش أسعار على الموقع؟</summary><p>كل شغلانة بتتفصل على مقاس مكانك بالظبط وبالخامات والألوان اللي تختارها، فالسعر بيتحدد بعد المقاس والتفاصيل. ابعتلنا على واتساب وهنرد عليك بكل التفاصيل.</p></details>
+  <details><summary>إيه اللي بيحدد السعر النهائي؟</summary><p>كل شغلانة بتتفصل على مقاس مكانك بالظبط وبالخامات والألوان اللي تختارها، فالسعر بيتحدد بعد المقاس والتفاصيل. ابعتلنا على واتساب وهنرد عليك بكل التفاصيل.</p></details>
   <details><summary>الصور اللي على الموقع حقيقية؟</summary><p>قسم "شغل منفذ" كله صور حقيقية من مشاريع نفذناها. أما قسم "التصميمات" ففيه تصميمات توضيحية ومكتوب عليها بوضوح علشان تعرف الفرق.</p></details>
   <details><summary>أطلب إزاي؟</summary><p>ابعت مقاساتك أو صور المكان على واتساب، وهنرجعلك بالتصميم والخامات والتفاصيل قبل أي التزام.</p></details>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "المعاينة بتتكلف كام؟", "acceptedAnswer": {"@type": "Answer", "text": "المعاينة مجانية في أبو حماد. في باقي المحافظات تكلفتها بتختلف حسب المسافة، وبنتفق عليها قبل الزيارة. مفيش أي مبلغ بيتحصّل من غير ما تعرفه مقدمًا."}}, {"@type": "Question", "name": "الدفع بيتم إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "على 3 دفعات: المقدم 70%، و15% بعد ما نصور لك الشغل وتشوفه، و15% الأخيرة عند التسليم. الشحن على العميل، والتركيب علينا."}}, {"@type": "Question", "name": "التنفيذ بياخد قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "من 15 لـ 20 يوم من اعتماد التصميم، تصنيع كامل في ورشتنا."}}, {"@type": "Question", "name": "فيه ضمان؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، ضمان 5 سنين على التصنيع والتركيب."}}, {"@type": "Question", "name": "بتشتغلوا في محافظتي؟", "acceptedAnswer": {"@type": "Answer", "text": "بنركب في كل محافظات مصر. التصنيع بيتم في ورشتنا بالشرقية والتركيب بيوصل لأي محافظة."}}, {"@type": "Question", "name": "ليه مفيش أسعار على الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "كل شغلانة بتتفصل على مقاس مكانك بالظبط وبالخامات والألوان اللي تختارها، فالسعر بيتحدد بعد المقاس والتفاصيل. ابعتلنا على واتساب وهنرد عليك بكل التفاصيل."}}, {"@type": "Question", "name": "الصور اللي على الموقع حقيقية؟", "acceptedAnswer": {"@type": "Answer", "text": "قسم \\\"شغل منفذ\\\" كله صور حقيقية من مشاريع نفذناها. أما قسم \\\"التصميمات\\\" ففيه تصميمات توضيحية ومكتوب عليها بوضوح علشان تعرف الفرق."}}, {"@type": "Question", "name": "أطلب إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "ابعت مقاساتك أو صور المكان على واتساب، وهنرجعلك بالتصميم والخامات والتفاصيل قبل أي التزام."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "المعاينة بتتكلف كام؟", "acceptedAnswer": {"@type": "Answer", "text": "المعاينة مجانية في أبو حماد. في باقي المحافظات تكلفتها بتختلف حسب المسافة، وبنتفق عليها قبل الزيارة. مفيش أي مبلغ بيتحصّل من غير ما تعرفه مقدمًا."}}, {"@type": "Question", "name": "الدفع بيتم إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "على 3 دفعات: المقدم 70%، و15% بعد ما نصور لك الشغل وتشوفه، و15% الأخيرة عند التسليم. الشحن على العميل، والتركيب علينا."}}, {"@type": "Question", "name": "التنفيذ بياخد قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "من 15 لـ 20 يوم من اعتماد التصميم، تصنيع كامل في ورشتنا."}}, {"@type": "Question", "name": "فيه ضمان؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، ضمان 5 سنين على التصنيع والتركيب."}}, {"@type": "Question", "name": "بتشتغلوا في محافظتي؟", "acceptedAnswer": {"@type": "Answer", "text": "بنركب في كل محافظات مصر. التصنيع بيتم في ورشتنا بالشرقية والتركيب بيوصل لأي محافظة."}}, {"@type": "Question", "name": "إيه اللي بيحدد السعر النهائي؟", "acceptedAnswer": {"@type": "Answer", "text": "كل شغلانة بتتفصل على مقاس مكانك بالظبط وبالخامات والألوان اللي تختارها، فالسعر بيتحدد بعد المقاس والتفاصيل. ابعتلنا على واتساب وهنرد عليك بكل التفاصيل."}}, {"@type": "Question", "name": "الصور اللي على الموقع حقيقية؟", "acceptedAnswer": {"@type": "Answer", "text": "قسم \\\"شغل منفذ\\\" كله صور حقيقية من مشاريع نفذناها. أما قسم \\\"التصميمات\\\" ففيه تصميمات توضيحية ومكتوب عليها بوضوح علشان تعرف الفرق."}}, {"@type": "Question", "name": "أطلب إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "ابعت مقاساتك أو صور المكان على واتساب، وهنرجعلك بالتصميم والخامات والتفاصيل قبل أي التزام."}}]}</script>
 
 <section id="request" class="wrap sec">
   <div class="sec-h"><h2>اطلب معاينة وتفاصيل</h2><p>املأ البيانات وهيفتح واتساب بطلبك جاهز تبعته</p></div>
@@ -361,27 +386,15 @@ header.top{display:none!important}
   <div><b>+10</b><span>سنين خبرة</span></div>
   <div><b>15-20 يوم</b><span>مدة التنفيذ</span></div></div></section>
 
-<!-- أقسام الملف 02 — الهيكل جاهز ومخفي لحد ما تيجي المعلومة الحقيقية من محمد. افتح hidden بعد تعبئة الخانات. -->
-<div class="tdsec" data-need="file-02" hidden style="max-width:1100px;margin:0 auto;padding:0 16px">
-  <section id="about-founder" data-need="اسم صاحب الورشة + عدد الفنيين + صورة + فيديو الورشة + رابط خرائط جوجل">
-    <h2 style="font-size:22px;margin:26px 0 8px">مين وراء توب ديزاين</h2>
-    <p style="font-size:14px;line-height:1.9;color:#4b463f">[اسم صاحب الورشة] ومعاه فريق من [عدد] فني نجارة وتركيب في ورشتنا بعمريط - أبو حماد، من أكتر من 10 سنين. كل شغلانة بتتصنع تحت عينه، ومفيش وسطاء بينك وبين اللي بيصنع شغلك.</p>
-  </section>
-  <section id="hardware" data-need="أسماء الماركات الحقيقية للمفصلات والسحابات والأسطح + سبب اختيارها">
-    <h2 style="font-size:22px;margin:26px 0 8px">اللي جوه الشغل: المفصلات والسحابات والأسطح</h2>
-    <p style="font-size:14px;line-height:1.9;color:#4b463f">[ماركة المفصلات] · [ماركة سحابات الأدراج] · [نوع سطح المطبخ] · [الإضاءة والإكسسوارات]</p>
-  </section>
-  <section id="pricing-guide" data-need="أسعار البداية لكل نوع خامة (ميلامين / HPL / أكليريك) وسعر الدريسنج وغرفة النوم">
+<!-- أقسام جاهزة: الدفع والتسليم + الأسعار. أقسام الملف 02 غير الجاهزة اتشالت من الـHTML لحد ما تيجي بياناتها. -->
+<div class="tdsec" data-need="file-02" style="max-width:1100px;margin:0 auto;padding:0 16px">
+  <section id="pricing-guide">
     <h2 style="font-size:22px;margin:26px 0 8px">الأسعار بتبدأ من كام</h2>
     <p style="font-size:14px;line-height:1.9;color:#4b463f">السعر النهائي بيتحدد بعد المعاينة والمقاسات والخامات، والأسعار المكتوبة في العقد قبل أي دفع.</p>
   </section>
-  <section id="payment" data-need="نسب الدفعات الحقيقية (عربون / بداية تصنيع / استلام) وسياسة التأخير">
+  <section id="payment">
     <h2 style="font-size:22px;margin:26px 0 8px">الدفع والتسليم</h2>
-    <p style="font-size:14px;line-height:1.9;color:#4b463f">[عربون ..%] · [دفعة التصنيع ..%] · [الباقي ..%] — <a href="terms.html" style="color:#bc9754">الشروط والضمان</a></p>
-  </section>
-  <section id="case-story" data-need="قصة عميل حقيقية بموافقته: النوع والمنطقة والمساحة والخامة ومدة التنفيذ وصور قبل/بعد وكلامه بنصه">
-    <h2 style="font-size:22px;margin:26px 0 8px">قصة عميل</h2>
-    <p style="font-size:14px;line-height:1.9;color:#4b463f">[نوع الشغل والمنطقة] · [المساحة] · [الخامة] · [مدة التنفيذ] · [كلام العميل بنصه]</p>
+    <p style="font-size:14px;line-height:1.9;color:#4b463f">70% مقدم عند اعتماد التصميم والمقاسات · 15% بعد ما نصور لك الشغل وتشوفه · 15% الأخيرة عند التسليم — <a href="terms.html" style="color:#bc9754">الشروط والضمان</a></p>
   </section>
 </div>
 <section id="areas" class="wrap sec">
@@ -398,8 +411,7 @@ header.top{display:none!important}
   <div class="fcol brandcol"><img id="logoFt" width="84" height="84" alt="توب ديزاين"><b>توب ديزاين فيرنتشر</b><p>تفصيل أثاث ومطابخ ودريسنج روم على مقاسك، تصنيع في ورشتنا وتركيب لكل المحافظات.</p></div>
   <div class="fcol"><b>الأقسام</b><div id="footCats"><a href="kitchens.html" data-k="kitchen">مطابخ</a><a href="dressing.html" data-k="dressing">دريسنج روم</a><a href="bedrooms.html" data-k="bedroom">غرف نوم</a><a href="living.html" data-k="living">ريسبشن وليفنج</a><a href="dining.html" data-k="dining">سفرة</a><a href="corners.html" data-k="corner">ركن وكنب</a><a href="tv-units.html" data-k="tv">وحدات تلفزيون</a><a href="wardrobes.html" data-k="wardrobe">دواليب</a><a href="desks.html" data-k="desk">مكاتب</a><a href="desks.html" data-k="tables">ترابيزات</a><a href="kids.html" data-k="kids">غرف أطفال</a><a href="library.html" data-k="library">مكتبات ورفوف</a><a href="entry.html" data-k="entry">مداخل وأحذية</a><a href="bath.html" data-k="bath">وحدات حمام</a></div></div>
   <div class="fcol"><b>تواصل معانا</b><p>واتساب: <a href="https://wa.me/201017265996?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%AA%D9%88%D8%A8%20%D8%AF%D9%8A%D8%B2%D8%A7%D9%8A%D9%86" target="_blank" rel="noopener" data-wa="أهلاً توب ديزاين" class="footwa" dir="ltr">01017265996</a></p><p>فيسبوك: <a href="https://www.facebook.com/share/1NnqDREUi3/" target="_blank" rel="noopener" class="footfb">تابعنا على فيسبوك</a></p><p>قرية عمريط - أبو حماد، الشرقية</p><p>ساعات العمل: السبت – الخميس من 9 ص إلى 6 م · الجمعة مغلق</p><p>بنغطي كل المحافظات</p><p class="legal"><a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">الشروط والضمان</a></p><div class="fsocial" role="group" aria-label="تواصل معانا على السوشيال"><a class="fsb wa" href="https://wa.me/201017265996?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%AA%D9%88%D8%A8%20%D8%AF%D9%8A%D8%B2%D8%A7%D9%8A%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84" target="_blank" rel="noopener" data-wa="أهلاً توب ديزاين، عايز أعرف تفاصيل" aria-label="راسل توب ديزاين على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5 13.9c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg><span>واتساب</span></a><a class="fsb fb" href="https://www.facebook.com/share/1NnqDREUi3/" target="_blank" rel="noopener" aria-label="صفحة توب ديزاين على فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>فيسبوك</span></a><a class="fsb call" href="tel:+201017265996" aria-label="اتصل بتوب ديزاين"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>اتصال</span></a><a class="fsb tk" href="https://www.tiktok.com/@.top.design" target="_blank" rel="noopener" aria-label="تيك توك توب ديزاين"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>تيك توك</span></a></div><p>عجبك الموقع؟ <a href="https://wa.me/?text=%D9%85%D9%88%D9%82%D8%B9%20%D8%AA%D9%88%D8%A8%20%D8%AF%D9%8A%D8%B2%D8%A7%D9%8A%D9%86%3A%20%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%88%D8%AF%D8%B1%D9%8A%D8%B3%D9%86%D8%AC%20%D8%B1%D9%88%D9%85%20%D9%88%D8%A3%D8%AB%D8%A7%D8%AB%20%D8%AA%D9%81%D8%B5%D9%8A%D9%84%20%D8%B9%D9%84%D9%89%20%D9%85%D9%82%D8%A7%D8%B3%D9%83%D8%8C%20%D8%B4%D8%BA%D9%84%20%D9%85%D9%86%D9%81%D8%B0%20%D8%A8%D8%B6%D9%85%D8%A7%D9%86%205%20%D8%B3%D9%86%D9%8A%D9%86%3A%0Ahttps%3A//topdesign-eg.github.io/" target="_blank" rel="noopener" class="footwa">ابعته لحد مهتم على واتساب</a></p></div>
-</div><div class="copy">توب ديزاين فيرنتشر © ٢٠٢٦ - كل الحقوق محفوظة</div>
-· <a href="about.html">من نحن</a> · <a href="catalog.html">الكتالوج</a>
+</div><div class="copy">توب ديزاين فيرنتشر © ٢٠٢٦ - كل الحقوق محفوظة <span class="copysep">·</span> <a href="about.html">من نحن</a> <span class="copysep">·</span> <a href="catalog.html">الكتالوج</a></div>
 </footer>
 
 <button id="toTop" type="button" aria-label="ارجع لفوق">↑</button>
