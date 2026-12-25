@@ -495,3 +495,6 @@ body:has(#catRow) .slider{margin-top:0}
 .foot .legal .tdcity{display:inline-block;color:#e9dcc2;font-weight:600;text-decoration:none}
 .foot .legal .tdcity:hover{text-decoration:underline;text-decoration-style:solid}
 .foot .legal .tdcity+.tdcity::before{content:none}
+
+/* td-test: تجربة object-position لكروت التصاميم التوضيحية — الكارت ميقصّش اللوجو تاني */
+#illustrative .card .ph img{object-position:right bottom}
