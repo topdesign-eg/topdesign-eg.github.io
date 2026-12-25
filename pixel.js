@@ -2138,7 +2138,14 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   return {src:srcOf(el),title:titleOf(el),code:codeOf(el),cat:catOf(el),real:isReal(el),price:price};
  }
  function stOf(it){return {lb:1,src:it.src,title:it.title,code:it.code,cat:it.cat,real:!!it.real,price:it.price||''};}
- function pushSt(it){try{history.pushState(stOf(it),'')}catch(e){}}
+ /* الحالة في التاريخ بتتضاف مرة واحدة وقت فتح العارض؛ التنقل بين الصور بيستبدلها
+    عشان رجعة واحدة تقفل العارض بالكامل مهما فتحت صور جواه */
+ function pushSt(it){
+  try{
+   if(sh&&sh.classList.contains('on')) history.replaceState(stOf(it),'');
+   else history.pushState(stOf(it),'');
+  }catch(e){}
+ }
  function showIt(it){
   render(it);
   window.__tdLock();
@@ -2154,9 +2161,8 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  }
  window.addEventListener('popstate',function(e){
   if(!sh||!sh.classList.contains('on')){window.__tdEnsureUnlock();return;}
-  var st=e.state;
-  if(st&&st.lb){render({src:st.src,title:st.title,code:st.code,cat:st.cat,real:!!st.real,price:st.price||''});}
-  else{close();window.__tdEnsureUnlock();}
+  /* رجعة واحدة = قفل العارض بالكامل (مهما كان فتحت صور جوه) */
+  close();window.__tdHardUnlock();
  });
  function deepLink(){
   var m=(location.search.match(/[?&]img=([^&]+)/)||[])[1];
