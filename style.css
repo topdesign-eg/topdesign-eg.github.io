@@ -422,3 +422,13 @@ body:has(#catRow) .slider{margin-top:0}
   html body .tdann .tdnb-in{gap:10px!important;justify-content:space-between!important}
   html body a.wafloat,html body a.callfloat{bottom:66px!important}
 }
+
+/* td-daily 2026-12-25 ب: صورة الهيرو أكبر على الموبايل */
+@media (max-width:760px){
+  html body #top .slide .slide-vis{width:min(54vw,210px)!important;min-height:0!important;max-width:none!important}
+  html body #top .slide .slide-vis img{width:100%!important;height:auto!important;max-height:none!important}
+  html body #top .slide-vis{min-height:0!important}
+  html body #top .slide-txt{min-height:0!important}
+  html body #top .slide.gslide{height:auto!important;min-height:0!important}
+  html body .slide-txt .btn.big{margin-bottom:26px!important}
+}
