@@ -90,7 +90,7 @@ window.TD_SRC={"ba-001-1":"p/ba-001-1.webp","ba-001-2":"p/ba-001-2.webp","ba-001
       if(!ok.length){$("grid").innerHTML=skel(Math.min(shown,8));$("empty").hidden=true;var mb0=$("more");if(mb0)mb0.style.display="none";return;}
       var use=ok.slice(0,shown);
       $("grid").innerHTML=use.map(function(i){var u=src(i.img);
-        return '<article class="card" data-id="'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" decoding="async" alt="'+i.title+'" src="'+u+'"></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
+        return '<article class="card" data-id="'+i.id+'" data-code="TD-'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" decoding="async" alt="'+i.title+'" src="'+u+'"></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
       $("empty").hidden=pool.length>0;
       var mb=$("more");if(mb)mb.style.display=(use.length>=shown&&pool.length>shown)?"":"none";
     }

@@ -45,14 +45,14 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
   var file='',title='';
   if(code&&window.TD_PIC&&window.TD_PIC[code]){file=window.TD_PIC[code][0];key=window.TD_PIC[code][1];}
   if(!file&&key&&window.TD_PIC_BYKEY&&window.TD_PIC_BYKEY[key]){file=window.TD_PIC_BYKEY[key][0];code=window.TD_PIC_BYKEY[key][1];title=window.TD_PIC_BYKEY[key][2]||'';}
-  if(!file){ti.textContent='التصميم مش موجود';ti.className='err';return;}
+  if(!file){ti.textContent='التصميم مش موجود';ti.className='err';im.hidden=true;ms.textContent='الكود اللي في اللينك مش موجود. ارجع للموقع واختار التصميم من قسمه.';return;}
   if(code)cd.textContent='كود '+code;
   var img=(window.TD_IMG&&window.TD_IMG[key])||'';
   function show(){
     img=(window.TD_IMG&&window.TD_IMG[key])||img;
-    if(!img){ti.textContent='الصورة مش متاحة دلوقتي';ti.className='err';return;}
-    im.src=img;im.hidden=false;
-    if(title)ti.textContent=title;
+    if(!img){ti.textContent='الصورة مش متاحة دلوقتي';ti.className='err';im.hidden=true;ms.textContent='الكود صح بس الصورة نفسها مش موجودة على السيرفر. جرّب تفتحها من الموقع أو كلّمنا على واتساب.';return;}
+    im.src=img;im.hidden=false;im.alt=title||('تصميم كود '+code);
+    ti.className='';ti.textContent=title||('تصميم كود '+code);
     var t='عايز تفاصيل عن: '+(title||code)+'\nكود '+code+'\n'+location.origin+location.pathname+'?c='+code;
     wa.setAttribute('href','https://wa.me/201017265996?text='+encodeURIComponent(t));
   }
