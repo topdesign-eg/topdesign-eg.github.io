@@ -329,6 +329,15 @@
           if (loc[q2] && loc[q2].at && now - loc[q2].at < 300000 && !o[q2]) o[q2] = loc[q2].v;
         }
       } catch (e) {}
+      /* الأسماء الكبيرة هي المرجع: لو المفتاح موجود بالحالتين، الكبير هو اللي يظهر */
+      for (k in j.prices) {
+        if (!Object.prototype.hasOwnProperty.call(j.prices, k)) continue;
+        if (String(k) !== String(k).toUpperCase()) continue;
+        v = j.prices[k];
+        if (v == null) continue;
+        v = String(v).trim();
+        if (v) o[norm(k)] = v;
+      }
       OV = o;
       window.TD_TXT = { ann: o['TXT-ANN'] || '' };
       /* معاينة المسودات: بباراميتر preview=1 وبتوكن اللوحة بس */
