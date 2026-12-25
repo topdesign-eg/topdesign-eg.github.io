@@ -120,6 +120,7 @@
     var v = valFor(c);
     for (var i = 0; i < ps.length; i++) {
       if (ps[i].querySelector('.tdpe')) continue;
+      if (!/[0-9\u0660-\u0669]/.test(ps[i].textContent || '')) continue;
       if (v) setPrice(ps[i], v);
     }
     /* بعض الكروت فيها بلوك سعر مكرر — نشيل الزيادة عشان السعر ما يظهرش مرتين */
@@ -338,7 +339,7 @@
         v = String(v).trim();
         if (v) o[norm(k)] = v;
       }
-      OV = o;
+      OV = o; window.TD_PRICE_OV = o;
       window.TD_TXT = { ann: o['TXT-ANN'] || '' };
       /* معاينة المسودات: بباراميتر preview=1 وبتوكن اللوحة بس */
       try {
