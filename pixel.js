@@ -1966,6 +1966,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    var dup=false;
    for(var k=0;k<shownH.length;k++){if(ham(e.h,shownH[k])<=2){dup=true;break;}}
    if(dup)continue;
+   if(!sameKind(e.code))continue;
    have[e.src]=1;shownH.push(e.h);g.appendChild(makeRow(e));added++;
   }
   if(!added){NB_DONE=1;if(io){try{io.disconnect()}catch(e){}io=null;}}
