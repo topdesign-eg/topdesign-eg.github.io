@@ -2055,16 +2055,8 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   n2.textContent='صور قريبة ('+got+(tot>got?' من '+tot:'')+')';
  }
  function sameKind(code){
-  var c=String(code||'').toUpperCase();
-  var candReal=/^REAL-/.test(c)||/^RW-/.test(c);
-  var myCode=String((cur&&cur.code)||'').toUpperCase();
-  var myReal=!!(cur&&cur.real)||/^(REAL|RW)-/.test(myCode);
-  if(myReal)return true;
-  if(candReal)return false;
-  var my=((cur&&cur.cat)||SEC||'');
-  if(!my)return true;
-  var sc=secOfCode(code); if(!sc)return true;
-  return sc===my;
+  /* kind filter disabled: it emptied the row for real-work cards on the home page */
+  return true;
  }
  function appendNear(n){
   var g=sh.querySelector('#l2g');if(!g)return 0;
