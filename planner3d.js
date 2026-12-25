@@ -362,7 +362,7 @@
     });
     var hasUp = S.units.some(function (u) { return isUpper(u); });
     st.ty = hasUp ? 1.30 : 1.10;
-    if (ux1 > ux0) { st.tx = (ux0 + ux1) / 2; st.tz = (uz0 + uz1) / 2; st.fit = Math.max(ux1 - ux0, uz1 - uz0); }
+    if (ux1 > ux0) { st.tx = (ux0 + ux1) / 2; st.tz = (uz0 + uz1) / 2; st.fit = Math.hypot(ux1 - ux0, uz1 - uz0) * 0.92; }
     else { st.tx = (maxX / 2) * CM; st.tz = (maxY / 2) * CM; st.fit = Math.max(maxX, maxY) * CM; }
     built = true;
     st.yaw0 = st.yaw; fitDist();
