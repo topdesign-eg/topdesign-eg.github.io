@@ -588,6 +588,7 @@
       '<button id="td3dClose" type="button" aria-label="إغلاق">×</button></div>' +
       '<div class="td3d-note" id="td3dNote"></div>' +
       '<canvas id="td3dCanvas"></canvas>' +
+      '<div class="td3d-cap"><b>التصميم كامل في الكادر</b>اسحب بإصبعك للدوران · قرّب بإصبعين للتفاصيل</div>' +
       '<div class="td3d-msg" id="td3dMsg"></div>';
     document.body.appendChild(wrap);
     cv = wrap.querySelector('#td3dCanvas');
