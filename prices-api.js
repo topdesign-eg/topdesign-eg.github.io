@@ -184,6 +184,8 @@
       if (off) {
         if (off.textContent.trim() !== ann) off.textContent = ann;
         fitAnn(off);
+      } else if (window.__tdsSetAnn) {
+        window.__tdsSetAnn(ann);
       } else {
         var sp = document.querySelectorAll('.tdann span');
         for (var i = 0; i < sp.length; i++) if (sp[i].textContent !== ann) sp[i].textContent = ann;
