@@ -726,7 +726,31 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
   var res=old.cloneNode(false);res.setAttribute('data-nm','1');old.parentNode.replaceChild(res,old);
   var inp=sp.querySelector('input');if(!inp)return false;
   var t=null;
-  function go(){var q=inp.value.trim();if(!q){res.innerHTML='';return}render(q,res)}
+  function codeHit(cq){
+   var mp=window.TD_PICMAP;
+   if(!mp)return false;
+   var u=mp[cq];if(!u)return false;
+   res.innerHTML='<div class="tdg"><div class="tdg-h"><span>كود '+cq+'</span><small>نتيجة واحدة</small></div>'+
+    '<a class="tdg-i" href="/pic.html?c='+encodeURIComponent(cq)+'"><div><b>تصميم كود '+cq+'</b><span>افتح صورة التصميم</span></div></a></div>';
+   return true;
+  }
+  function go(){
+   var q=inp.value.trim();if(!q){res.innerHTML='';return}
+   var cq=q.toUpperCase().replace(/\s+/g,'');
+   if(/^[A-Z]{1,3}-?\d{1,4}$/.test(cq)){
+    cq=cq.indexOf('-')>0?cq:cq.replace(/^([A-Z]+)(\d)/,'$1-$2');
+    if(codeHit(cq))return;
+    if(!window.__tdPicMapLoad){
+     window.__tdPicMapLoad=1;
+     var sc=document.createElement('script');sc.src='/pic-map.js?v=20261225-1';
+     sc.onload=function(){ if(inp.value.trim()){ if(!codeHit(cq)) render(q,res); } };
+     document.head.appendChild(sc);
+     res.innerHTML='<div class="sug">بندوّر على الكود '+cq+'…</div>';
+     return;
+    }
+   }
+   render(q,res);
+  }
   inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(go,120)});
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){clearTimeout(t);go()}});
   var sb=document.querySelector('.tdh-sb');

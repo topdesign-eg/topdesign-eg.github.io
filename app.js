@@ -158,7 +158,7 @@ window.TD_SRC={"ba-001-1":"p/ba-001-1.webp","ba-001-2":"p/ba-001-2.webp","ba-001
       var vis=pool.slice(0,rshown);
       var rg=$("realGrid");if(!rg)return;
       rg.innerHTML=vis.map(function(it,i){var u=src(it.img);
-        return '<article class="card" data-rid="'+i+'"'+(it.code?' data-code="'+it.code+'"':'')+'><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" alt="'+(it.title||'شغل منفذ من توب ديزاين')+'" src="'+u+'"></div><div class="t"><b>'+(it.title||'شغل منفذ')+'</b><span class="c">'+(it.code?'كود '+it.code:'من ورشة توب ديزاين')+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز أطلب شغل زي ده")+'">اطلب زيه</a></div></article>'}).join("");
+        return '<article class="card" data-rid="'+i+'" data-code="'+(it.code||('WF-'+("0"+(i+1)).slice(-2)))+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" alt="'+(it.title||'شغل منفذ من توب ديزاين')+'" src="'+u+'"></div><div class="t"><b>'+(it.title||'شغل منفذ')+'</b><span class="c">'+(it.code?'كود '+it.code:'من ورشة توب ديزاين')+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز أطلب شغل زي ده")+'">اطلب زيه</a></div></article>'}).join("");
       var rm=$("rmore");if(rm)rm.hidden=pool.length<=rshown;
     });
   }
