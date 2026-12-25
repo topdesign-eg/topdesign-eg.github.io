@@ -1,1 +1,1 @@
-window.TD_HERO={"main":"cv/hero-main.webp","second":"cv/hero-second.webp","third":"cv/hero-third.webp"};
+window.TD_HERO={"main":"cv/HD-01.webp","second":"cv/HD-02.webp","third":"cv/HD-03.webp"};

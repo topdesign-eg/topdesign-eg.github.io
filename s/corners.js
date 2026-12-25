@@ -1,16 +1,16 @@
 /* corners.html — image files (generated from the old bundles) */
 window.TD_IMG=window.TD_IMG||{};
-window.TD_IMG["ph-53ac0488"]="TD-163.webp";
-window.TD_IMG["corner-boucle"]="TD-164.webp";
-window.TD_IMG["corner-velvet"]="TD-165.webp";
-window.TD_IMG["corner-leather"]="TD-166.webp";
+window.TD_IMG["ph-53ac0488"]="CN-01.webp";
+window.TD_IMG["corner-boucle"]="CN-02.webp";
+window.TD_IMG["corner-velvet"]="CN-03.webp";
+window.TD_IMG["corner-leather"]="CN-04.webp";
 window.TD_IMG["corner-gray"]="CN-05.webp";
 window.TD_IMG["sofa-three"]="CN-06.webp";
-window.TD_IMG["armchair"]="TD-169.webp";
+window.TD_IMG["armchair"]="CN-07.webp";
 window.TD_IMG["tdgen-corner-01"]="CN-08.webp";
-window.TD_IMG["tdgen2-corner-01"]="TD-171.webp";
+window.TD_IMG["tdgen2-corner-01"]="CN-09.webp";
 window.TD_IMG["tdgen2-corner-02"]="CN-10.webp";
-window.TD_IMG["tdgen2-corner-03"]="TD-173.webp";
+window.TD_IMG["tdgen2-corner-03"]="CN-11.webp";
 window.TD_IMG["gen100-corner-01"]="CN-12.webp";
 window.TD_IMG["gen100-corner-02"]="CN-14.webp";
 window.TD_IMG["gen100-corner-03"]="CN-15.webp";
