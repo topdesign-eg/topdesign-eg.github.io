@@ -1,8 +1,8 @@
 {
- "built_at": "2026-12-25T09:32:40Z",
+ "built_at": "2026-12-25T13:20:40Z",
  "base": 1792,
- "pin": 4000,
- "files": 6378,
- "list_hash": "fe8cbd8582ec5394",
- "list_hash_method": "md5(sorted relative image paths, first 16 hex)"
+ "pin": 3999,
+ "files": 5147,
+ "list_hash": "eb48c967d3da362c",
+ "list_hash_method": "sha1(sorted *.webp basenames: repo root + pin/, first 16 hex)"
 }
