@@ -2080,6 +2080,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   return added;
  }
  function appendNN(n){
+  try{window.__tdDbg={nnl:NNL?NNL.length:-1,near:NEAR.length,n:n,gen:PGEN,shown:shown};}catch(e){}
   var g=sh.querySelector('#l2g');if(!g)return;
   if(g.getAttribute('data-gen')!==String(PGEN))return;
   var added=0;
@@ -2088,7 +2089,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    for(var i=NNI;i<lim;i++){try{if(!sameKind(NNL[i][0]))continue;g.appendChild(nnRow(NNL[i]));added++;}catch(e){}}
    NNI=lim;
   }
-  if(added<n&&NEAR.length){added+=appendNear(n-added);}
+  if(added<n&&NEAR.length){try{added+=appendNear(n-added);}catch(e){window.__tdDbg.err=String(e&&e.message||e);}}
   if(!added){NB_DONE=1;if(io){try{io.disconnect()}catch(e){}io=null;}}
   updCount();
  }
@@ -2119,7 +2120,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    }
    NB_DONE=0;
    if(list&&list.length){NNL=list;appendNN(16);}
-   else{buildNear();renderBatch();}
+   else{buildNear();try{renderBatch();}catch(e){window.__tdDbg.err2=String(e&&e.message||e);}}
    var more=sh.querySelector('#l2more');
    if(!more)return;
    if('IntersectionObserver' in window){
