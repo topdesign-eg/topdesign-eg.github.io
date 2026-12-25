@@ -402,7 +402,7 @@ body:has(#catRow) .slider{margin-top:0}
 
 /* ==== td-daily 2026-12-25: تعديلات معتمدة من محمد ==== */
 @media (min-width:761px){
-  html body nav.bnav{display:none!important}
+  html body .bnav{display:none!important}
   html body{padding-bottom:0!important}
   html body .tdann .tdnb-3d{height:50px!important;width:auto!important;opacity:.92}
   html body .tdann .tdnb-cta{transform:none!important;rotate:0deg!important;border-radius:10px!important}
