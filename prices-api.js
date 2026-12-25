@@ -338,7 +338,7 @@
         v = String(v).trim();
         if (v) o[norm(k)] = v;
       }
-      OV = o;
+      OV = o; window.TD_PRICE_OV = o;
       window.TD_TXT = { ann: o['TXT-ANN'] || '' };
       /* معاينة المسودات: بباراميتر preview=1 وبتوكن اللوحة بس */
       try {
