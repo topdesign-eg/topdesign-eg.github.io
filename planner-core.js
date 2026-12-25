@@ -87,7 +87,8 @@
       maxX = Math.max(maxX, Math.max(w.x1, w.x2) + Math.abs(w.nx) * d);
       maxY = Math.max(maxY, Math.max(w.y1, w.y2) + Math.abs(w.ny) * d);
     });
-    var padL = 44, padR = 16, padT = 46, padB = 34;
+    var hasV = g.some(function (w) { return Math.abs(w.nx) > 0.5; });
+    var padL = hasV ? 64 : 44, padR = 20, padT = 48, padB = 34;
     var cw = box.clientWidth || 340;
     var availW = Math.max(220, cw - padL - padR);
     var availH = (window.innerWidth >= 900 ? 430 : 300) - padT - padB;
@@ -98,12 +99,12 @@
     function Y(y) { return padT + y * k; }
     var s = ['<svg id="planSvg" viewBox="0 0 ' + W + ' ' + Hh + '" width="' + W + '" height="' + Hh + '">'];
     if (S.shape === 'L' || S.shape === 'U') {
-      s.push('<path d="M' + X(0) + ' ' + Y(0) + ' L' + X(S.walls[0].len) + ' ' + Y(0) + ' L' + X(S.walls[0].len) + ' ' + Y(62) + ' L' + X(62) + ' ' + Y(62) + ' L' + X(62) + ' ' + Y(S.walls[1].len) + ' L' + X(0) + ' ' + Y(S.walls[1].len) + ' Z" fill="#2b231b" stroke="#3a3128" stroke-width="1"/>');
+      s.push('<path d="M' + X(0) + ' ' + Y(0) + ' L' + X(S.walls[0].len) + ' ' + Y(0) + ' L' + X(S.walls[0].len) + ' ' + Y(62) + ' L' + X(62) + ' ' + Y(62) + ' L' + X(62) + ' ' + Y(S.walls[1].len) + ' L' + X(0) + ' ' + Y(S.walls[1].len) + ' Z" fill="#f8f0df" stroke="#e3d5b8" stroke-width="1"/>');
     }
     g.forEach(function (w) {
       var x1 = X(w.x1), y1 = Y(w.y1), x2 = X(w.x2), y2 = Y(w.y2);
-      s.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#3b3128" stroke-width="11" stroke-linecap="square"/>');
-      s.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#6d5c48" stroke-width="3" stroke-linecap="square"/>');
+      s.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#6f6659" stroke-width="11" stroke-linecap="square"/>');
+      s.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#4a443c" stroke-width="3" stroke-linecap="square"/>');
     });
     g.forEach(function (w) {
       var wl = wallOf(w.i); if (!wl || !wl.open) return;
@@ -113,7 +114,8 @@
         s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#14100d" stroke-width="12" stroke-linecap="butt"/>');
         s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#8fd3c7" stroke-width="2.5"/>');
         var mx = (X(ax) + X(bx)) / 2, my = (Y(ay) + Y(by)) / 2;
-        s.push('<text x="' + mx + '" y="' + (my - 12) + '" fill="#8fd3c7" font-size="10" text-anchor="middle" font-family="inherit">' + (o.type === 'door' ? 'باب' : 'شباك') + '</text>');
+        s.push('<rect x="' + (mx - 20) + '" y="' + (my - 20) + '" width="40" height="15" rx="7" fill="#ffffff" opacity=".92"/>');
+        s.push('<text x="' + mx + '" y="' + (my - 6) + '" fill="#2b2620" font-size="9.5" text-anchor="middle" font-family="inherit">' + (o.type === 'door' ? 'باب' : 'شباك') + '</text>');
       });
     });
     S.units.forEach(function (u) {
@@ -131,16 +133,16 @@
       var cy = (Y(ay) + Y(by) + Y(ay + w.ny * d) + Y(by + w.ny * d)) / 4;
       var pw = u.w * k;
       if (pw > 54) s.push('<text x="' + cx + '" y="' + (cy + 3) + '" fill="#171310" font-size="10" text-anchor="middle" font-weight="700" pointer-events="none" font-family="inherit">' + (u.short || '') + '</text>');
-      if (pw > 30) s.push('<text x="' + cx + '" y="' + (cy + 14) + '" fill="#171310" fill-opacity=".65" font-size="9" text-anchor="middle" pointer-events="none" font-family="inherit">' + ar(u.w) + '</text>');
+
     });
     g.forEach(function (w) {
       var off = -30, x1 = X(w.x1), y1 = Y(w.y1), x2 = X(w.x2), y2 = Y(w.y2);
       var dx = w.nx * off, dy = w.ny * off;
-      s.push('<line x1="' + (x1 + dx) + '" y1="' + (y1 + dy) + '" x2="' + (x2 + dx) + '" y2="' + (y2 + dy) + '" stroke="#8a7454" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>');
+      s.push('<line x1="' + (x1 + dx) + '" y1="' + (y1 + dy) + '" x2="' + (x2 + dx) + '" y2="' + (y2 + dy) + '" stroke="#b0966a" stroke-width="1" stroke-dasharray="3 3" opacity=".9"/>');
       var mx = (x1 + x2) / 2 + dx, my = (y1 + y2) / 2 + dy;
-      var tw = 52, th = 16;
+      var tw = 34 + ar(w.len).length * 9, th = 18;
       s.push('<rect x="' + (mx - tw / 2) + '" y="' + (my - th / 2) + '" width="' + tw + '" height="' + th + '" rx="8" fill="#c9a978"/>');
-      s.push('<text x="' + mx + '" y="' + (my + 4) + '" fill="#1a1511" font-size="10.5" font-weight="700" text-anchor="middle" font-family="inherit">' + ar(w.len) + ' سم</text>');
+      s.push('<text x="' + mx + '" y="' + (my + 4) + '" fill="#2b2620" font-size="11" font-weight="800" text-anchor="middle" direction="ltr" font-family="inherit">' + ar(w.len) + '</text>');
     });
     s.push('</svg>');
     box.innerHTML = s.join('');
