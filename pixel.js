@@ -2056,6 +2056,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  }
  function sameKind(code){
   var my=((cur&&cur.cat)||SEC||'');
+  if(!my)return true;
   var c=String(code||'').toUpperCase();
   var isReal=/^REAL-/.test(c)||/^RW-/.test(c);
   if(isReal)return my==='realwork';
