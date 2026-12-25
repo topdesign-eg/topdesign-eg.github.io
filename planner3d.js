@@ -5,8 +5,8 @@
   var SRC = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
 
   var wrap = null, cv = null, R = null, scene = null, cam = null, raf = 0, built = false, loading = false, THREE = null;
-  var st = { yaw: 0.72, yaw0: 0.72, pitch: 1.18, dist: 5.0, tx: 0, ty: 1.05, tz: 0, fit: 3.4, zoomed: false };
-  var walls = [];
+  var st = { yaw: 0.72, yaw0: 0.72, eye: 1.62, dist: 5.0, tx: 0, ty: 1.10, tz: 0, fit: 3.4, zoomed: false };
+  var walls = [], hasX = false, hasZ = false;
 
   function loadThree(cb) {
     if (window.THREE) { THREE = window.THREE; return cb(); }
@@ -55,7 +55,7 @@
       scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.dispose) o.material.dispose(); });
       scene = null;
     }
-    walls = [];
+    walls = []; hasX = false; hasZ = false;
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0xfaf6ee);
 
@@ -97,7 +97,9 @@
         m.position.set(cx * CM - w.nx * (WALL_T / 2) * CM, (y0 + (y1 - y0) / 2) * CM, cy * CM - w.ny * (WALL_T / 2) * CM);
         m.rotation.y = -ang;
         scene.add(m);
-        walls.push({ mesh: m, nx: w.nx, ny: w.ny, px: cx * CM, pz: cy * CM });
+        if (w.nx) hasX = true;
+        if (w.ny) hasZ = true;
+        walls.push({ mesh: m, nx: w.nx, ny: w.ny, px: cx * CM, pz: cy * CM, isl: w.i < 0 });
       });
     });
 
@@ -115,38 +117,45 @@
       var w = g.filter(function (q) { return q.i === u.wall; })[0]; if (!w) return;
       var dx = (w.x2 - w.x1) / (w.len || 1), dy = (w.y2 - w.y1) / (w.len || 1);
       var ang = Math.atan2(dy, dx);
-      var d = depthOf(u) * CM, h = heightOf(u) * CM, ww = u.w * CM;
+      var d = depthOf(u) * CM, h = heightOf(u) * CM, ww = Math.max(u.w * CM - 0.012, 0.05);  /* فاصل ١٢ مم بين الوحدات */
       var cx = w.x1 + dx * (u.x + u.w / 2), cy = w.y1 + dy * (u.x + u.w / 2);
       var px = cx * CM + w.nx * (d / 2), pz = cy * CM + w.ny * (d / 2);
 
       var col = u.color || C.fillFor(u) || '#c9a978';
-      var m = boxMesh(ww, h, d, col);
-      m.position.set(px, h / 2, pz);
+      var TOE = 0.10;
+      var bodyH = Math.max(h - TOE, 0.05);
+      var m = boxMesh(ww, bodyH, d, col);
+      m.position.set(px, TOE + bodyH / 2, pz);
       m.rotation.y = -ang;
       scene.add(m);
+      /* وزرة الوحدة: قاعدة غاطسة ١٠ سم */
+      var toe = boxMesh(Math.max(ww - 0.02, 0.02), TOE, Math.max(d - 0.06, 0.02), '#5b4d3f');
+      toe.position.set(px - w.nx * 0.03, TOE / 2, pz - w.ny * 0.03);
+      toe.rotation.y = -ang;
+      scene.add(toe);
 
       /* وش الوحدة: فواصل الضلف/الأدراج + مقابض */
       var fx = w.nx, fz = w.ny;                       /* اتجاه العمق (للأمام) */
       var ax = dx, az = dy;                           /* اتجاه العرض على الحائط */
       function front(offAlong, y, sw, sh, sd, color) {
         var b = boxMesh(sw, sh, sd, color);
-        var ox = px + fx * (d / 2 + sd / 2 + 0.001) + ax * offAlong;
-        var oz = pz + fz * (d / 2 + sd / 2 + 0.001) + az * offAlong;
+        var ox = px + fx * (d / 2 + sd / 2 + 0.006) + ax * offAlong;
+        var oz = pz + fz * (d / 2 + sd / 2 + 0.006) + az * offAlong;
         b.position.set(ox, y, oz);
         b.rotation.y = -ang;
         scene.add(b);
       }
-      var LINE = '#4a3b2c', HANDLE = '#8a7a62';
+      var LINE = '#43362a', HANDLE = '#6b5a44';
       if (u.type === 'drawers' || (u.drawers && u.type !== 'door')) {
         var nd = Math.max(2, u.drawers || 3);
-        for (var i = 1; i < nd; i++) front(0, (h / nd) * i, ww * 0.94, 0.006, 0.004, LINE);
-        for (var k = 0; k < nd; k++) front(0, (h / nd) * (k + 0.82), Math.min(ww * 0.5, 0.16), 0.012, 0.016, HANDLE);
+        for (var i = 1; i < nd; i++) front(0, (h / nd) * i, ww * 0.94, 0.010, 0.008, LINE);
+        for (var k = 0; k < nd; k++) front(0, (h / nd) * (k + 0.82), Math.min(ww * 0.55, 0.18), 0.020, 0.022, HANDLE);
       } else {
         var ndoor = Math.max(1, u.doors || 1);
-        for (var j = 1; j < ndoor; j++) front(((j / ndoor) - 0.5) * ww, h / 2, 0.006, h * 0.94, 0.004, LINE);
+        for (var j = 1; j < ndoor; j++) front(((j / ndoor) - 0.5) * ww, h / 2, 0.010, h * 0.94, 0.008, LINE);
         for (var q = 0; q < ndoor; q++) {
           var off = ((q + 0.5) / ndoor - 0.5) * ww;
-          front(off, h - 0.075, Math.min(ww / ndoor * 0.45, 0.14), 0.014, 0.018, HANDLE);
+          front(off, h - 0.08, Math.min(ww / ndoor * 0.5, 0.16), 0.020, 0.024, HANDLE);
         }
       }
 
@@ -157,10 +166,6 @@
         top.position.set(px + w.nx * (over / 2), h + ct / 2, pz + w.ny * (over / 2));
         top.rotation.y = -ang;
         scene.add(top);
-        var pl = boxMesh(ww - 0.02, 0.10, d - 0.05, '#6b5f52');
-        pl.position.set(px + w.nx * 0.025, 0.05, pz + w.ny * 0.025);
-        pl.rotation.y = -ang;
-        scene.add(pl);
       }
     });
 
@@ -178,6 +183,12 @@
     else { st.tx = (maxX / 2) * CM; st.tz = (maxY / 2) * CM; st.fit = Math.max(maxX, maxY) * CM; }
     built = true;
     st.yaw0 = st.yaw; fitDist();
+    /* هوك اختبار: ?yaw=2.5&eye=1.5 يثبّت زاوية الكاميرا (بيمرّ على نفس قيود السحب) */
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('yaw')) st.yaw = parseFloat(q.get('yaw')) || st.yaw;
+      if (q.get('eye')) st.eye = parseFloat(q.get('eye')) || st.eye;
+    } catch (e) {}
   }
 
   function fitDist() {
@@ -186,7 +197,7 @@
     var half = Math.max(st.fit, 1.2) / 2;
     var dH = half / Math.tan(vf / 2);
     var dW = half / (Math.tan(vf / 2) * Math.max(cam.aspect, 0.35));
-    st.dist = Math.min(16, Math.max(2.2, Math.max(dH, dW) * 1.18));
+    st.dist = Math.min(16, Math.max(2.6, Math.max(dH, dW) * 0.95));
     st.zoomed = false;
   }
   function resize() {
@@ -196,16 +207,35 @@
     if (cam) { cam.aspect = w / h; cam.updateProjectionMatrix(); if (!st.zoomed) fitDist(); }
   }
 
+  /* الكاميرا عمرها ما تعدّي مستوى حيطة: لو الزاوية طلّعتها ورا حيطة، نرجّعها لأقرب زاوية مسموحة */
+  function camOK(yaw, d) {
+    var cx = st.tx + d * Math.sin(yaw), cz = st.tz + d * Math.cos(yaw);
+    for (var i = 0; i < walls.length; i++) {
+      var w = walls[i];
+      if (w.isl) continue;
+      if ((cx - w.px) * w.nx + (cz - w.pz) * w.ny < 1.2) return false;
+    }
+    return true;
+  }
+  function safeYaw(yaw) {
+    if (camOK(yaw, st.dist)) return yaw;
+    if (!camOK(st.yaw0, st.dist)) return st.yaw0;
+    var lo = st.yaw0, hi = yaw;
+    for (var i = 0; i < 16; i++) {
+      var mid = (lo + hi) / 2;
+      if (camOK(mid, st.dist)) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+
   function frame() {
     raf = requestAnimationFrame(frame);
     if (!R || !scene || !cam) return;
-    var p = st.pitch, yaw = st.yaw, d = st.dist;
-    cam.position.set(
-      st.tx + d * Math.sin(p) * Math.sin(yaw),
-      st.ty + d * Math.cos(p),
-      st.tz + d * Math.sin(p) * Math.cos(yaw)
-    );
-    cam.lookAt(st.tx, st.ty * 0.62, st.tz);
+    var d = st.dist, yaw = safeYaw(st.yaw);
+    var cx = st.tx + d * Math.sin(yaw);
+    var cz = st.tz + d * Math.cos(yaw);
+    cam.position.set(cx, st.eye, cz);
+    cam.lookAt(st.tx, st.ty, st.tz);
     for (var i = 0; i < walls.length; i++) {
       var w = walls[i];
       var side = (cam.position.x - w.px) * w.nx + (cam.position.z - w.pz) * w.ny;
@@ -240,10 +270,10 @@
       var dx = e.clientX - last.x, dy = e.clientY - last.y;
       last = { x: e.clientX, y: e.clientY };
       st.yaw -= dx * 0.008;
-      /* نخلي الكاميرا جوه الأوضة: الدوران محدود حوالين الزاوية الأساسية */
-      var lim = 1.15;
+      /* الدوران محدود حوالين زاوية البداية + الكاميرا محجوزة قدّام الحوائط */
+      var lim = 1.0;
       st.yaw = Math.min(st.yaw0 + lim, Math.max(st.yaw0 - lim, st.yaw));
-      st.pitch = Math.min(1.42, Math.max(0.62, st.pitch - dy * 0.006));
+      st.eye = Math.min(2.05, Math.max(1.15, st.eye + dy * 0.004));
     });
     function up(e) { delete ptrs[e.pointerId]; if (!Object.keys(ptrs).length) { last = null; pinch = 0; } }
     cv.addEventListener('pointerup', up);
@@ -277,7 +307,7 @@
       if (!R) {
         R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
         R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-        cam = new THREE.PerspectiveCamera(45, 1, 0.05, 100);
+        cam = new THREE.PerspectiveCamera(52, 1, 0.1, 60);
         bind();
         window.addEventListener('resize', resize);
       }
