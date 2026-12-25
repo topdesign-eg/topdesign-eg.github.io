@@ -40,8 +40,8 @@
   var CM = 0.01;                       /* سم → متر */
   var WALL_H = 300, WALL_T = 12;
 
-  function mat(color, rough) {
-    return new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: rough == null ? 0.82 : rough, metalness: 0.02 });
+  function mat(color) {
+    return new THREE.MeshLambertMaterial({ color: new THREE.Color(color) });
   }
   function boxMesh(w, h, d, color, rough) {
     var m = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, 0.002), Math.max(h, 0.002), Math.max(d, 0.002)), mat(color, rough));
@@ -57,9 +57,8 @@
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0xfaf6ee);
 
-    scene.add(new THREE.HemisphereLight(0xfff6e8, 0x8d7d66, 0.75));
-    var dl = new THREE.DirectionalLight(0xfff1dc, 0.85); dl.position.set(4, 8, 6); scene.add(dl);
-    var dl2 = new THREE.DirectionalLight(0xdfe8ff, 0.28); dl2.position.set(-5, 4, -4); scene.add(dl2);
+    scene.add(new THREE.HemisphereLight(0xfff6e8, 0x9b8b74, 0.85));
+    var dl = new THREE.DirectionalLight(0xfff1dc, 0.75); dl.position.set(4, 8, 6); scene.add(dl);
 
     var g = geom(S);
     var maxX = 60, maxY = 60;
@@ -219,7 +218,7 @@
       msg.textContent = '';
       if (!R) {
         R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
-        R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
         cam = new THREE.PerspectiveCamera(45, 1, 0.05, 100);
         bind();
         window.addEventListener('resize', resize);
