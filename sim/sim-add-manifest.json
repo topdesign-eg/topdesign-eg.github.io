@@ -1,0 +1,10 @@
+{
+ "codes": 150,
+ "files": [
+  "sim-nn-add-0.js",
+  "sim-nn-add-1.js",
+  "sim-nn-add-2.js",
+  "sim-nn-add-3.js"
+ ],
+ "nn_per_code": 40
+}

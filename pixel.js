@@ -1741,7 +1741,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  function loadFile(f,cb){var sc=document.createElement('script');sc.src=f;sc.onload=function(){cb(true)};sc.onerror=function(){cb(false)};document.head.appendChild(sc);}
  function ensurePool(cat,firstCb){
   if(loaded._base&&loaded[CATKEY[cat]||'']){firstCb();bg();return;}
-  var first=['sim/base.js'];
+  var first=['sim/base.js','sim/sim-base-add.js'];
   var ck=CATKEY[cat]; if(ck)first.push('sim/s-'+ck+'.js');
   var i=0;
   (function step(){
@@ -1939,8 +1939,19 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  }
  function nnIdx(code){var c=(code||'').toUpperCase(),h=0;for(var i=0;i<c.length;i++){h=(h*31+c.charCodeAt(i))%100000;}return h%32;}
  var NNL=null,NNI=0,NNC={},PGEN=0;
+ var NNAD={done:0,busy:0,q:[]};
+ function nnAdd(cb){
+  if(NNAD.done){cb();return;}
+  NNAD.q.push(cb);
+  if(NNAD.busy)return;
+  NNAD.busy=1;
+  var fs=['sim/sim-nn-add-0.js','sim/sim-nn-add-1.js','sim/sim-nn-add-2.js','sim/sim-nn-add-3.js'],left=fs.length;
+  function fin(){if(--left>0)return;NNAD.done=1;NNAD.busy=0;var q=NNAD.q.slice();NNAD.q=[];for(var i=0;i<q.length;i++){try{q[i]()}catch(e){}}}
+  for(var i=0;i<fs.length;i++){var sc=document.createElement('script');sc.src=fs[i]+'?v=20261225-1';sc.onload=fin;sc.onerror=fin;document.head.appendChild(sc);}
+ }
  function nnLoad(code,cb){
   var k=(code||'').toUpperCase();
+  if(/^GAL-/.test(k)&&!NNAD.done){nnAdd(function(){nnLoad(code,cb);});return;}
   if(window.TD_NN&&window.TD_NN[k]){cb(window.TD_NN[k]);return;}
   if(!k){cb(null);return;}
   var i=nnIdx(k);
