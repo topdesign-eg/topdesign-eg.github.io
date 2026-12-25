@@ -448,3 +448,6 @@ body:has(#catRow) .slider{margin-top:0}
 .foot .copy a{color:#e9dcc2;text-decoration:none;margin:0 2px}
 .foot .copy a:hover{text-decoration:underline}
 .foot .copysep{opacity:.55;margin:0 6px}
+/* نموذج الطلب: توسيط الفورم بدل ما يسيب فراغ كبير على الشمال */
+#request .frow,#request form{max-width:760px;margin-inline:auto}
+#request .frow{gap:16px}
