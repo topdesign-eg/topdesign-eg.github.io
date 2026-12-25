@@ -2011,7 +2011,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var meH=null;
   for(var q=0;q<POOL.length;q++){if(POOL[q].src===cur.src||(cur.code&&POOL[q].code===cur.code)){meH=POOL[q].h;break;}}
   if(meH)shownH.push(meH);
-  nnLoad(cur.code,function(list){
+  function finish(list){
    if(gen!==PGEN)return;
    if(list&&list.length){NNL=list;appendNN(16);}
    else{buildNear();renderBatch();renderBatch();}
@@ -2025,6 +2025,14 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
      if(sh.scrollTop+sh.clientHeight>sh.scrollHeight-700){if(NNL)appendNN(8);else renderBatch();}
     },{passive:true});
    }
+  }
+  nnLoad(cur.code,function(list){
+   if(gen!==PGEN)return;
+   if(list&&list.length){finish(list);return;}
+   /* كروت صور الجاليري (g/gal-NNN) كودها على الكارت رقم قسم، وفهرس الجيران بيستخدم كود GAL-NNN */
+   var m=String(cur.src||'').match(/g\/gal-(\d+)\./i);
+   if(!m){finish(null);return;}
+   nnLoad('GAL-'+m[1],function(l2){ if(gen!==PGEN)return; finish(l2&&l2.length?l2:null); });
   });
  }
  function refresh(){
