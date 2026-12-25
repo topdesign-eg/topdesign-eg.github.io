@@ -462,3 +462,36 @@ body:has(#catRow) .slider{margin-top:0}
 /* سطر المدن في الفوتر: سطر مستقل تحت روابط القانون بدل ما يلزق في «من نحن» */
 .foot .legal{display:block;margin:10px 0 0;line-height:2}
 .foot .legal [data-citylabel]{font-weight:700;color:#e9dcc2}
+
+/* td-2026-12-26: توحيد سلايدات الجاليري في الهيرو — بانل غامق تحت النص، نص أبيض، والزر تحت العنوان */
+.slide.gslide{position:relative;color:#fff!important}
+.slide.gslide .gmeta{
+  position:absolute!important;left:0;right:0;bottom:0;top:auto!important;
+  min-height:0!important;height:auto!important;max-height:78%;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:flex-end!important;text-align:right!important;
+  gap:7px!important;padding:14px 16px 15px!important;margin:0!important;
+  background:linear-gradient(to top,rgba(14,11,8,.96) 0%,rgba(14,11,8,.86) 55%,rgba(14,11,8,.42) 100%);
+  box-sizing:border-box;z-index:3}
+.slide.gslide .gmeta b{
+  color:#fff!important;text-shadow:none!important;font-size:15.5px!important;
+  line-height:1.55!important;display:block!important;width:100%!important;
+  margin:0!important;padding:0!important;position:static!important}
+.slide.gslide .gmeta .tag{margin:0!important;position:static!important}
+.slide.gslide .gmeta .wbtn{
+  margin:3px 0 0!important;position:static!important;align-self:flex-start!important;
+  padding:7px 16px!important;font-size:13px!important}
+@media(min-width:761px){
+  .slide.gslide{min-height:420px}
+  .slide.gslide .gmeta{padding:18px 22px 20px!important;max-height:60%}
+  .slide.gslide .gmeta b{font-size:19px!important}
+}
+/* td-2026-12-26: سطر المدن في الفوتر كتلة مرتبة بدون تسطير متقطع وبدون شرطة معلقة */
+.foot .legal{display:block;margin:10px 0 0;line-height:1.9}
+.foot .legal a{color:#e9dcc2;text-decoration:none;border-bottom:0}
+.foot .legal a:hover{text-decoration:underline;text-decoration-style:solid;text-underline-offset:3px}
+.foot .legal .tdcities{display:block;margin-top:8px;line-height:2;color:#cbbfa9}
+.foot .legal .tdcities-l{font-weight:700;color:#e9dcc2;margin-inline-end:6px}
+.foot .legal .tdcity{display:inline-block;color:#e9dcc2;font-weight:600;text-decoration:none}
+.foot .legal .tdcity:hover{text-decoration:underline;text-decoration-style:solid}
+.foot .legal .tdcity+.tdcity::before{content:"·";opacity:.5;margin:0 7px;font-weight:400}
