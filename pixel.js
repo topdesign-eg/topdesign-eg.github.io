@@ -1375,8 +1375,8 @@ function fill(){
   for(var i=0;i<arr.length;i++){
    var id=String(arr[i][0]),tt=arr[i][1];
    var dup=false;
+   /* التكرار بيتقاس بالصورة نفسها مش بالعنوان: صور مختلفة ممكن يكون ليها نفس الوصف */
    var _cards=gal.querySelectorAll('.kcard');
-   for(var q=0;q<_cards.length;q++){var _t=_cards[q].querySelector('.tdn');var _n=_t?(_t.textContent||'').replace(/\s+/g,' ').trim():'';if(_n&&tt&&_n===String(tt).replace(/\s+/g,' ').trim()){dup=true;break;}}
    if(!dup){var ims=gal.querySelectorAll('img');
    for(var j=0;j<ims.length;j++){var s2=ims[j].getAttribute('src')||'';if(s2.indexOf(id)>-1){dup=true;break;}}}
    if(dup)continue;
