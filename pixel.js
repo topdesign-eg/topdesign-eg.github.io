@@ -1938,7 +1938,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var n=sh.querySelector('#l2n');if(n)n.textContent='صور قريبة ('+g.querySelectorAll('.l2i').length+')';
  }
  function nnIdx(code){var c=(code||'').toUpperCase(),h=0;for(var i=0;i<c.length;i++){h=(h*31+c.charCodeAt(i))%100000;}return h%32;}
- var NNL=null,NNI=0,NNC={};
+ var NNL=null,NNI=0,NNC={},PGEN=0;
  function nnLoad(code,cb){
   var k=(code||'').toUpperCase();
   if(window.TD_NN&&window.TD_NN[k]){cb(window.TD_NN[k]);return;}
@@ -1985,26 +1985,29 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  }
  function appendNN(n){
   var g=sh.querySelector('#l2g');if(!g||!NNL)return;
+  if(g.getAttribute('data-gen')!==String(PGEN))return;
   var lim=Math.min(NNL.length,NNI+n);
   for(var i=NNI;i<lim;i++){try{g.appendChild(nnRow(NNL[i]))}catch(e){}}
   NNI=lim;
+  var n2=sh.querySelector('#l2n');if(n2)n2.textContent='صور قريبة ('+g.querySelectorAll('.l2i').length+')';
  }
  function paintRows(){
   if(!cur)return;
   var g=sh.querySelector('#l2g');if(!g)return;
   if(io){try{io.disconnect()}catch(e){}io=null;}
-  g.innerHTML='';shownH=[];
+  g.innerHTML='';shownH=[];var gen=++PGEN;g.setAttribute('data-gen',String(gen));
   NNL=null;NNI=0;
   var meH=null;
   for(var q=0;q<POOL.length;q++){if(POOL[q].src===cur.src||(cur.code&&POOL[q].code===cur.code)){meH=POOL[q].h;break;}}
   if(meH)shownH.push(meH);
   nnLoad(cur.code,function(list){
+   if(gen!==PGEN)return;
    if(list&&list.length){NNL=list;appendNN(16);}
    else{buildNear();renderBatch();renderBatch();}
    var more=sh.querySelector('#l2more');
    if(!more)return;
    if('IntersectionObserver' in window){
-    io=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(NNL)appendNN(8);else renderBatch();}},{root:sh,rootMargin:'600px'});
+    io=new IntersectionObserver(function(es){if(gen!==PGEN)return;if(es[0].isIntersecting){if(NNL)appendNN(8);else renderBatch();}},{root:sh,rootMargin:'600px'});
     io.observe(more);
    }else{
     sh.addEventListener('scroll',function(){
