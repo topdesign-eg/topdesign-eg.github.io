@@ -303,11 +303,11 @@
       shapes.map(function (o) { return '<button data-v="' + o[0] + '" class="' + (draft.shape === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') +
       '</div></div>' +
       '<div class="ssec"><label>أطوال الحوائط (سم)</label><div class="lens">' +
-      draft.lens.map(function (L, i) { return '<input type="number" data-len="' + i + '" value="' + L + '" step="10" min="60" max="900"><span>ح' + ar(i + 1) + '</span>'; }).join('') +
+      draft.lens.map(function (L, i) { return '<input type="number" dir="ltr" data-len="' + i + '" value="' + L + '" step="10" min="60" max="900"><span style="white-space:nowrap">حائط ' + ar(i + 1) + '</span>'; }).join('') +
       '</div></div>' +
       '<div class="ssec"><label>أو ابدأ من نموذج جاهز</label><div class="tpls">' +
       (draft.kind === 'kitchen'
-        ? '<button data-tpl="k1">مطبخ صغير ٣٠٠</button><button data-tpl="k2">مطبخ L ٣٤٠×٢٦٠</button><button data-tpl="k3">مطبخ U ٤٠٠×٢٨٠</button>'
+        ? '<button data-tpl="k1">مطبخ صغير 300×240</button><button data-tpl="k2">مطبخ L 340×260</button><button data-tpl="k3">مطبخ U 400×280</button>'
         : '<button data-tpl="d1">دريسنج ٣٠٠</button><button data-tpl="d2">غرفة دريسنج L</button><button data-tpl="d3">دريسنج U</button>') +
       '</div></div>' +
       '<button class="go" id="setupGo">ابدأ التصميم</button>' +

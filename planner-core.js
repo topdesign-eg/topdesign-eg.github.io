@@ -8,7 +8,7 @@
   /* ---------- أدوات ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
-  function ar(n) { return String(Math.round(n)).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function ar(n) { return String(Math.round(n)); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function snap(v) { var g = D.grid || 5; return Math.round(v / g) * g; }
   function cat(id) { for (var i = 0; i < D.categories.length; i++) if (D.categories[i].id === id) return D.categories[i]; return null; }
@@ -132,7 +132,6 @@
       var cx = (X(ax) + X(bx) + X(ax + w.nx * d) + X(bx + w.nx * d)) / 4;
       var cy = (Y(ay) + Y(by) + Y(ay + w.ny * d) + Y(by + w.ny * d)) / 4;
       var pw = u.w * k;
-      if (pw > 54) s.push('<text x="' + cx + '" y="' + (cy + 3) + '" fill="#171310" font-size="10" text-anchor="middle" font-weight="700" pointer-events="none" font-family="inherit">' + (u.short || '') + '</text>');
 
     });
     g.forEach(function (w) {
@@ -163,7 +162,7 @@
       var pct = clamp(u / wl.len * 100, 0, 100);
       html += '<div class="strow">' +
         '<div class="sttop"><span class="stname">' + wallName(i) + '</span>' +
-        '<span class="stnum">' + ar(u) + ' / ' + ar(wl.len) + ' سم</span></div>' +
+        '<span class="stnum">' + ar(u) + ' من ' + ar(wl.len) + ' سم</span></div>' +
         '<div class="stbar"><i style="width:' + pct + '%" class="' + (left < 0 ? 'over' : left < 10 ? 'tight' : '') + '"></i></div>' +
         '<div class="stfoot"><span>' + (left < 0 ? 'زيادة ' + ar(-left) + ' سم' : 'متبقي ' + ar(left) + ' سم') + '</span>' +
         '<span>' + ar(unitsOn(i).length) + ' وحدة</span></div></div>';
