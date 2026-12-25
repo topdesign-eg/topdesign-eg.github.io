@@ -498,3 +498,13 @@ body:has(#catRow) .slider{margin-top:0}
 
 /* td-test: تجربة object-position لكروت التصاميم التوضيحية — الكارت ميقصّش اللوجو تاني */
 #illustrative .card .ph img{object-position:right bottom}
+
+/* td-2026-12-26: سطر المدن في فوتر صفحات الأقسام والمدن (نفس شكل الرئيسية) */
+.pfoot .legal{display:block;margin-top:8px;line-height:1.9}
+.pfoot .legal a{color:#8a6a2a;text-decoration:none;border-bottom:0}
+.pfoot .legal a:hover{text-decoration:underline;text-decoration-style:solid}
+.pfoot .legal .tdcities{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin-top:2px;line-height:1.9;color:#5b5347}
+.pfoot .legal .tdcities-l{font-weight:700;color:#8a6a2a;margin-inline-end:6px}
+.pfoot .legal .tdcity{display:inline-block;color:#8a6a2a;font-weight:600;text-decoration:none}
+.pfoot .legal .tdcity:hover{text-decoration:underline;text-decoration-style:solid}
+.pfoot .legal .tdcity+.tdcity::before{content:none}
