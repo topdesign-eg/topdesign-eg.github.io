@@ -114,6 +114,7 @@
     return { chips: out, sec: sec, key: best };
   }
   function paint(res, items, q) {
+    res = (document.querySelector('.tdh-s .tdh-res') || res);
     var cl = chipList(items);
     var h = '';
     if (cl.chips.length) {
@@ -157,14 +158,16 @@
       if (!q) { res.innerHTML = ''; return; }
       if (/^[A-Za-z]{1,3}-?\d{1,4}$/.test(q.replace(/\s+/g, ''))) return;
       clearTimeout(t);
-      t = setTimeout(function () { load(function () { paint(res, run(q), q); }); }, 230);
+      t = setTimeout(function () { load(function () { paint(null, run(q), q); }); }, 230);
     });
-    res.addEventListener('click', function (e) {
-      var chip = e.target.closest && e.target.closest('.tds-chip');
-      if (chip) { CUR.chip = chip.getAttribute('data-w'); CUR.more = 0; paint(res, run(CUR.q), CUR.q); return; }
-      var more = e.target.closest && e.target.closest('.tds-more');
-      if (more) { CUR.more = 1; paint(res, run(CUR.q), CUR.q); return; }
-      var cell = e.target.closest && e.target.closest('.tds-i');
+    document.addEventListener('click', function (e) {
+      var rr = document.querySelector('.tdh-s .tdh-res'); if (!rr || !e.target.closest || !e.target.closest('.tdh-s')) return;
+      res = rr;
+      var chip = e.target.closest('.tds-chip');
+      if (chip) { CUR.chip = chip.getAttribute('data-w'); CUR.more = 0; paint(null, run(CUR.q), CUR.q); return; }
+      var more = e.target.closest('.tds-more');
+      if (more) { CUR.more = 1; paint(null, run(CUR.q), CUR.q); return; }
+      var cell = e.target.closest('.tds-i');
       if (cell) {
         var it = window.__tdsList[+cell.getAttribute('data-k')];
         if (!it) return;
