@@ -2147,11 +2147,20 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   if(!cur||!sh||!sh.classList.contains('on'))return;
   if(sh.scrollTop<60){paintRows();}else{buildNear();}
  }
+ function waLinkFor(item){
+  var code=String((item&&item.code)||'').trim();
+  var src=String((item&&item.src)||'');
+  var link='';
+  if(/^https?:/i.test(src))link=src;
+  else if(src&&src.indexOf('data:')!==0)link=location.origin+'/'+src.replace(/^\.?\//,'');
+  if(!link&&code)link=location.origin+'/pic.html?c='+encodeURIComponent(code);
+  var txt='عايز تفاصيل عن: '+(item&&item.title?item.title:'التصميم')+(code?(' (كود '+code+')'):'')+(link?('\n'+link):'');
+  return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt);
+ }
  function render(item){
   cur=item;trail.push(item.src);if(trail.length>8)trail.shift();
   try{if(item.code)nnLoad(item.code,function(){})}catch(e){}
-  var waImg=String(item.src||'');if(waImg&&!/^https?:/i.test(waImg)){waImg=location.origin+'/'+waImg.replace(/^\.?\//,'');}
-   var wa='https://wa.me/'+PHONE+'?text='+encodeURIComponent('عايز تفاصيل عن: '+item.title+' (كود '+item.code+')'+(waImg?('\n'+waImg):''));
+  var wa=waLinkFor(item);
   var h='<div class="l2h"><button class="l2x" type="button" aria-label="إغلاق">✕</button><span class="l2c">كود '+esc(item.code)+'</span></div>'+
    '<div class="l2img"><img alt="'+esc(item.title)+'" src="'+esc(item.src)+'"><span class="l2tg'+(item.real?' real':'')+'">'+(item.real?'شغل منفذ':'تصميم توضيحي')+'</span></div>'+
    '<div class="l2b"><h2>'+esc(item.title)+'</h2>'+(item.price?'<p class="l2p">'+esc(item.price)+'</p>':'')+
