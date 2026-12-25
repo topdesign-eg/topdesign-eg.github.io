@@ -37,7 +37,11 @@ window.TD_UNITS = {
       { id: 'kb-basket', name: 'وحدة سلة', w: 40, minW: 30, maxW: 45, type: 'basket', doors: 1 },
       { id: 'kb-corner', name: 'ركنة سفلية', w: 90, minW: 80, maxW: 100, type: 'corner', doors: 1 },
       { id: 'kb-oven', name: 'وحدة فرن بلت إن', w: 60, minW: 60, maxW: 60, type: 'oven' },
-      { id: 'kb-micro', name: 'وحدة ميكروويف', w: 60, minW: 50, maxW: 70, type: 'oven', drawers: 1 }
+      { id: 'kb-micro', name: 'وحدة ميكروويف', w: 60, minW: 50, maxW: 70, type: 'oven', drawers: 1 },
+      { id: 'kb-mixer', name: 'وحدة خلاط ومخرج كهربا', w: 45, minW: 35, maxW: 60, type: 'door', doors: 1 },
+      { id: 'kb-washer', name: 'وحدة غسالة', w: 60, minW: 60, maxW: 70, type: 'dishwasher' },
+      { id: 'kb-open', name: 'وحدة سفلية مفتوحة', w: 45, minW: 30, maxW: 60, type: 'open', shelves: 2 },
+      { id: 'kb-fridge-low', name: 'وحدة تلاجة سفلية', w: 60, minW: 60, maxW: 70, type: 'fridge' }
     ] },
     { id: 'kwall', name: 'وحدات علوية', kind: 'kitchen', h: 70, d: 35, items: [
       { id: 'kw-door1', name: 'علوية ضلفة', w: 40, minW: 30, maxW: 60, type: 'door', doors: 1, styles: ['plain', 'glass'] },
@@ -45,13 +49,16 @@ window.TD_UNITS = {
       { id: 'kw-glass', name: 'علوية زجاج', w: 60, minW: 40, maxW: 90, type: 'door', doors: 2, styles: ['glass'], glass: true },
       { id: 'kw-lift', name: 'علوية رفع', w: 80, minW: 60, maxW: 100, type: 'door', doors: 1, styles: ['plain'], lift: true },
       { id: 'kw-open', name: 'أرفف مفتوحة', w: 60, minW: 40, maxW: 90, type: 'open', shelves: 2 },
-      { id: 'kw-hood', name: 'شفاط', w: 60, minW: 60, maxW: 90, type: 'hood' }
+      { id: 'kw-hood', name: 'شفاط', w: 60, minW: 60, maxW: 90, type: 'hood' },
+      { id: 'kw-glassshelf', name: 'علوية زجاج وأرفف', w: 50, minW: 40, maxW: 80, type: 'door', doors: 1, styles: ['glass'], glass: true },
+      { id: 'kw-corner', name: 'علوية ركنة', w: 60, minW: 50, maxW: 90, type: 'corner', doors: 1 }
     ] },
     { id: 'ktall', name: 'وحدات طويلة وأجهزة', kind: 'kitchen', h: 210, d: 60, items: [
       { id: 'kt-pantry', name: 'مخزن طويل', w: 60, minW: 40, maxW: 90, type: 'tall', doors: 1 },
       { id: 'kt-oven', name: 'وحدة فرن ودرج', w: 60, minW: 60, maxW: 60, type: 'tall', doors: 1, oven: true },
       { id: 'kt-fridge', name: 'تلاجة', w: 70, minW: 60, maxW: 90, type: 'fridge' },
-      { id: 'kt-freezer', name: 'فريزر', w: 60, minW: 60, maxW: 90, type: 'fridge', freezer: true }
+      { id: 'kt-freezer', name: 'فريزر', w: 60, minW: 60, maxW: 90, type: 'fridge', freezer: true },
+      { id: 'kt-microwave', name: 'مخزن بميكروويف', w: 60, minW: 60, maxW: 90, type: 'tall', doors: 1, oven: true }
     ] },
     { id: 'kapp', name: 'عناصر وجزيرة', kind: 'kitchen', h: 90, d: 60, items: [
       { id: 'ka-island', name: 'جزيرة', w: 180, minW: 120, maxW: 300, type: 'island', doors: 4 },
@@ -70,7 +77,9 @@ window.TD_UNITS = {
       { id: 'ds-dr3', name: 'وحدة ٣ أدراج', w: 60, minW: 45, maxW: 90, type: 'drawers', drawers: 3 },
       { id: 'ds-dr5', name: 'وحدة ٥ أدراج', w: 60, minW: 45, maxW: 90, type: 'drawers', drawers: 5 },
       { id: 'ds-shoe', name: 'أرفف أحذية', w: 60, minW: 45, maxW: 90, type: 'shoe', shelves: 4 },
-      { id: 'ds-organ', name: 'منظمات داخلية', w: 40, minW: 30, maxW: 60, type: 'organizer' }
+      { id: 'ds-organ', name: 'منظمات داخلية', w: 40, minW: 30, maxW: 60, type: 'organizer' },
+      { id: 'ds-jewel', name: 'درج إكسسوارات', w: 30, minW: 25, maxW: 45, type: 'drawers', drawers: 2 },
+      { id: 'ds-tie', name: 'رف كرافتات وأحزمة', w: 30, minW: 25, maxW: 45, type: 'open', shelves: 3 }
     ] },
     { id: 'dvan', name: 'تسريحة وإكسسوار', kind: 'dressing', h: 240, d: 60, items: [
       { id: 'dv-vanity', name: 'تسريحة ومراية', w: 90, minW: 70, maxW: 140, type: 'vanity', drawers: 2 },
@@ -78,7 +87,8 @@ window.TD_UNITS = {
       { id: 'dv-led', name: 'إضاءة LED', w: 40, minW: 20, maxW: 120, type: 'led' },
       { id: 'dv-glass', name: 'باب زجاج', w: 60, minW: 40, maxW: 90, type: 'door', doors: 1, styles: ['glass'], glass: true },
       { id: 'dv-island', name: 'جزيرة دريسنج', w: 120, minW: 90, maxW: 180, type: 'island', drawers: 4 },
-      { id: 'dv-iron', name: 'وحدة كوي', w: 60, minW: 45, maxW: 90, type: 'organizer', iron: true }
+      { id: 'dv-iron', name: 'وحدة كوي', w: 60, minW: 45, maxW: 90, type: 'organizer', iron: true },
+      { id: 'dv-stool', name: 'كرسي داخل الوحدة', w: 45, minW: 40, maxW: 60, type: 'organizer' }
     ] }
   ]
 };
