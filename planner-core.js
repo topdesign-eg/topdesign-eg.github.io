@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var D = window.TD_UNITS;
-  var KEY = 'tdplan-v1';
+  var KEY = 'tdplan-v1', KEY2 = 'tdplan-shared', SKEY = KEY;
   var S = null, H = [], SEL = null, DRAG = null, K = 1;
 
   /* ---------- أدوات ---------- */
@@ -27,8 +27,9 @@
     if (kind === 'kitchen' && shape === 'island') p.island = { len: 240, open: [] };
     return p;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.walls && s.units) return s; } catch (e) {} return null; }
+  function useKey(k) { SKEY = k || KEY; }
+  function save() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} }
+  function load() { try { var s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.walls && s.units) return s; } catch (e) {} return null; }
   function snapState() { H.push(JSON.stringify(S)); if (H.length > 60) H.shift(); }
   function undo() {
     if (!H.length) { toast('مفيش خطوة أترجع'); return; }
@@ -354,6 +355,7 @@
     s.walls.forEach(function (w) { (w.open || []).forEach(function (x) { ops.push(x.type === 'door' ? 'باب' : 'شباك'); }); });
     if (ops.length) L.push('فتحات: ' + ops.join('، '));
     if (url) L.push('لينك التصميم: ' + url);
+    L.push('التصميم مبدئي وعايز أعرف السعر النهائي وتفاصيل التنفيذ.');
     return L.join('\n');
   }
 
@@ -361,7 +363,7 @@
 
   window.TDCORE = {
     fillFor: fillFor, BASE: BASE, encodePlan: encodePlan, decodePlan: decodePlan, planText: planText, ar: ar, clamp: clamp, snap: snap, cat: cat, item: item, toast: toast,
-    newPlan: newPlan, save: save, load: load, snapState: snapState, undo: undo,
+    newPlan: newPlan, save: save, load: load, useKey: useKey, KEY: KEY, KEY2: KEY2, snapState: snapState, undo: undo,
     unitsOn: unitsOn, usedLen: usedLen, opBlocks: opBlocks, depthOf: depthOf, heightOf: heightOf,
     wallOf: wallOf, wallName: wallName, renderAll: renderAll, renderStrip: renderStrip,
     renderPlan: renderPlan, renderWarns: renderWarns, get S() { return S; }, set S(v) { S = v; },

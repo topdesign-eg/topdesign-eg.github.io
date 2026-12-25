@@ -418,9 +418,9 @@
     if (hp) {
       var sh = C.decodePlan(hp[1]);
       if (sh) {
-        C.S = sh; C.H = []; boot();
+        C.useKey(C.KEY2); C.S = sh; C.H = []; boot();
         var uu = $('#btnUndo'); if (uu) uu.onclick = function () { C.undo(); };
-        var nn = $('#btnNew'); if (nn) nn.onclick = function () { if (confirm('تبدأ تصميم جديد؟ التصميم الحالي هيتشال.')) { localStorage.removeItem('tdplan-v1'); C.S = null; C.H = []; openSetup(); } };
+        var nn = $('#btnNew'); if (nn) nn.onclick = function () { if (confirm('تبدأ تصميم جديد؟ التصميم الحالي هيتشال.')) { localStorage.removeItem(C.KEY); localStorage.removeItem(C.KEY2); C.useKey(C.KEY); C.S = null; C.H = []; openSetup(); } };
         return;
       }
     }
