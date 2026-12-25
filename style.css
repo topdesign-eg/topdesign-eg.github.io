@@ -490,8 +490,8 @@ body:has(#catRow) .slider{margin-top:0}
 .foot .legal{display:block;margin:10px 0 0;line-height:1.9}
 .foot .legal a{color:#e9dcc2;text-decoration:none;border-bottom:0}
 .foot .legal a:hover{text-decoration:underline;text-decoration-style:solid;text-underline-offset:3px}
-.foot .legal .tdcities{display:block;margin-top:8px;line-height:2;color:#cbbfa9}
+.foot .legal .tdcities{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin-top:8px;line-height:1.9;color:#cbbfa9}
 .foot .legal .tdcities-l{font-weight:700;color:#e9dcc2;margin-inline-end:6px}
 .foot .legal .tdcity{display:inline-block;color:#e9dcc2;font-weight:600;text-decoration:none}
 .foot .legal .tdcity:hover{text-decoration:underline;text-decoration-style:solid}
-.foot .legal .tdcity+.tdcity::before{content:"·";opacity:.5;margin:0 7px;font-weight:400}
+.foot .legal .tdcity+.tdcity::before{content:none}
