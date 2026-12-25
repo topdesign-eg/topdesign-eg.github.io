@@ -39,10 +39,10 @@
       '#gal .pincard .kcard{aspect-ratio:1/1;border-radius:14px;display:block;position:relative;overflow:hidden}' +
       '#gal .pincard .kcard > *:not(img):not(.ktag){display:none!important}' +
       '#gal .pincard .kcard img{width:100%;height:100%;object-fit:cover;display:block}' +
-      '#gal .pincard .pmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#6b6459;padding:0 2px}' +
-      '#gal .pincard .pcode{font-weight:600;letter-spacing:.4px;color:#2f2a22}' +
+      '#gal .pincard .pmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#6b6459;padding:0 2px}' +
+      '#gal .pincard .pcode{white-space:nowrap;font-weight:600;letter-spacing:.4px;color:#2f2a22}' +
       '#gal .pincard .pwa{color:#0b6b4f!important;background:none!important;border:0!important;box-shadow:none!important;' +
-      'padding:0!important;margin:0!important;display:inline!important;font-size:12px!important;font-weight:600;' +
+      'padding:0!important;margin:0!important;display:inline!important;font-size:11px!important;font-weight:600;white-space:nowrap;' +
       'line-height:1.4;text-decoration:none;border-bottom:1px dotted currentColor!important;border-radius:0!important}' +
       '#gal .pincard .pwa:hover{background:none!important;color:#0b6b4f!important}' +
       '@media (max-width:560px){#gal{grid-template-columns:1fr 1fr;gap:10px}' +
