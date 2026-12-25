@@ -58,6 +58,21 @@
   .plinks a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#5b5347;text-decoration:none}
   .pfoot{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 40px;font-size:13px;color:#8a7b5f;text-align:center}
   .pfoot a{color:#8a7b5f}
+  .kreal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .krcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .krimg{position:relative;aspect-ratio:1/1;background:#eee}
+  .krimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .krtag{position:absolute;top:8px;inset-inline-start:8px;background:rgba(20,18,14,.72);color:#fff;font-size:11px;padding:4px 9px;border-radius:8px}
+  .krb{padding:11px 13px 13px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .krb b{font-size:14px;line-height:1.55;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .krcode{font-size:11.5px;color:#8a7b5f;direction:ltr;text-align:start;letter-spacing:.3px}
+  .krdet{border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+  .krdet summary{font-size:12.5px;font-weight:700;color:#8a6a2a;cursor:pointer;list-style:none}
+  .krdet summary::-webkit-details-marker{display:none}
+  .krdet summary::after{content:" +";font-weight:800}
+  .krdet[open] summary::after{content:" -"}
+  .krdet p{font-size:12.8px;line-height:1.9;color:#5b5347;margin:7px 0 0}
+  .krw{display:block;text-align:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border-radius:11px;padding:10px 12px;font-size:13.5px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FurnitureStore","name":"توب ديزاين فيرنتشر","image":"https://topdesign-eg.github.io/d/og-kitchen.jpg","url":"https://topdesign-eg.github.io/kitchens.html","telephone":"+201017265996","priceRange":"$$","description":"تفصيل مطابخ ألمنيوم و MDF على المقاس، غرف نوم، دريسنج روم وأثاث حسب الطلب.","address":{"@type":"PostalAddress","addressCountry":"EG","addressRegion":"الشرقية","addressLocality":"عمريط - أبو حماد"},"areaServed":{"@type":"Country","name":"مصر"}}
@@ -98,10 +113,15 @@
     </div>
   </section>
 
+  <h2 class="sec-t" id="real">مطابخ منفذة من ورشتنا</h2>
+  <p class="sec-s">صور حقيقية من مطابخ نفّذناها وتركّبناها — مش تصميم توضيحي.</p>
+  <div class="kreal" id="kreal"></div>
+
   <h2 class="sec-t">نماذج مطابخ من شغلنا</h2>
   <p class="sec-s">اختر الشكل اللي قريب من مطبخك، وابعتلنا نقوله على واتساب ونعمله على مقاسك.</p>
   <div class="gal" id="gal"></div>
   <p class="note">الصور دي تصميمات توضيحية للشكل والخامات، مش صور شغل منفّذ. صور الشغل المنفّذ موجودة في <a href="index.html">قسم «شغل منفذ»</a> على الصفحة الرئيسية.</p>
+
 
   <h2 class="sec-t">بنشتغل إزاي؟</h2>
   <div class="steps">
@@ -169,6 +189,38 @@ window.addEventListener('load', function () {
     f.appendChild(img); f.appendChild(t); g.appendChild(f);
   });
 });
+</script>
+<script>
+(function(){
+  var PHONE='201017265996', HOST='https://topdesign-eg.github.io/';
+  var items=[
+    {code:'KT-01',img:'kreal/kt-01.webp',
+     title:'مطبخ خشب جوز بوحدات علوية وسفلية ورخام جرانيت',
+     desc:'مطبخ كامل بواجهات خشب جوز، وحدات علوية وسفلية، سطح جرانيت رمادي، وحائط حجر. المقاسات على المكان، والتنفيذ في ورشتنا في عمريط - أبو حماد.'},
+    {code:'KT-02',img:'kreal/kt-02.webp',
+     title:'نفس المطبخ من الجنب: وحدات ورخام وأدراج بمقابض سوداء',
+     desc:'نفس المطبخ من زاوية تانية: الوحدات العلوية والسفلية، سطح الجرانيت، والأدراج بمقابض سوداء. الصورة بعد التركيب.'},
+    {code:'KT-03',img:'kreal/kt-03.webp',
+     title:'مطبخ جوز بالحوض والحنفية وسطح جرانيت',
+     desc:'مطبخ بحوض ستانلس وحنفية، سطح جرانيت، ووحدات علوية واصلة للسقف على قد المكان.'},
+    {code:'KT-04',img:'kreal/kt-04.webp',
+     title:'وحدة مطبخ جوز في الورشة: ضلفتين و٤ أدراج',
+     desc:'وحدة مطبخ خشب جوز في الورشة قبل التركيب: ضلفتين و٤ أدراج بمقابض سوداء — نفس خامة المطبخ اللي فوق.'},
+    {code:'KT-05',img:'kreal/kt-05.webp',
+     title:'نفس الوحدة والأدراج مفتوحة — تقفيل وسُمك الخشب',
+     desc:'نفس الوحدة والأدراج مفتوحة، وبتوضح تقفيل الأدراج وسُمك الخشب من جوه.'}
+  ];
+  var g=document.getElementById('kreal'); if(!g) return;
+  function wa(t){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);}
+  g.innerHTML=items.map(function(it){
+    var msg='عايز مطبخ زي ده: '+it.title+'\nكود الشغل: '+it.code+'\nصورة الشغل: '+HOST+it.img;
+    return '<article class="krcard" id="'+it.code.toLowerCase()+'">'+
+      '<div class="krimg"><span class="krtag">شغل منفذ</span><img loading="lazy" decoding="async" alt="'+it.title+' — توب ديزاين" src="'+it.img+'"></div>'+
+      '<div class="krb"><b>'+it.title+'</b><span class="krcode">كود '+it.code+'</span>'+
+      '<details class="krdet"><summary>التفاصيل</summary><p>'+it.desc+'</p></details>'+
+      '<a class="krw" target="_blank" rel="noopener" href="'+wa(msg)+'">اطلب زيه</a></div></article>';
+  }).join('');
+})();
 </script>
 <script src="pixel.js?v=20261229-6" async></script>
 <script src="/td-search.js?v=20261225-8" defer></script>
