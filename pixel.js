@@ -2417,3 +2417,18 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   window.__tdLb2Open({src:img.getAttribute('src'),title:title,code:code,cat:art.getAttribute('data-cat')||'index',real:true,price:''});
  },true);
 })();
+
+/* ملء أي alt فاضي من نص الزر أو الرابط اللي جواه */
+(function(){
+ function fillAlts(){
+  [].forEach.call(document.querySelectorAll('img'),function(im){
+   var a=(im.getAttribute('alt')||'').trim();if(a)return;
+   var p=im.closest('button,a'),t=p?p.textContent.trim():'';
+   if(!t&&im.parentElement){var s=im.parentElement.querySelector('span');t=s?s.textContent.trim():'';}
+   if(t)im.alt=t.replace(/\s+/g,' ')+' — توب ديزاين';
+  });
+ }
+ if(document.readyState!=='loading')fillAlts();else document.addEventListener('DOMContentLoaded',fillAlts);
+ setTimeout(fillAlts,1200);setTimeout(fillAlts,3500);
+ window.TD_FILLALTS=fillAlts;
+})();
