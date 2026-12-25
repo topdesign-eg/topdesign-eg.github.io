@@ -1315,6 +1315,13 @@ function one(a){
 }
 function ensureCodes(){
   try{
+    var skg=document.getElementById('skGrid');
+    if(skg){
+      var skc=skg.querySelectorAll('.card');
+      for(var zz=0;zz<skc.length;zz++){
+        if(!skc[zz].getAttribute('data-code')){skc[zz].setAttribute('data-code','SK-'+(zz+1<10?'0':'')+(zz+1));}
+      }
+    }
     var MAP={'/bath.html':'BH','/tv-units.html':'TV','/kitchens.html':'KT','/dressing.html':'DR','/bedrooms.html':'BR','/living.html':'LV','/dining.html':'DN','/desks.html':'DK','/kids.html':'KD','/corners.html':'CN','/wardrobes.html':'WR','/library.html':'LB','/entry.html':'EN'};
     var pre=MAP[location.pathname];
     if(!pre){
