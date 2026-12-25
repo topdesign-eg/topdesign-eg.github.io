@@ -451,3 +451,10 @@ body:has(#catRow) .slider{margin-top:0}
 /* نموذج الطلب: توسيط الفورم بدل ما يسيب فراغ كبير على الشمال */
 #request .frow,#request form{max-width:760px;margin-inline:auto}
 #request .frow{gap:16px}
+
+/* فوتر: منع تداخل أزرار السوشيال (واتساب/فيسبوك) على الموبايل */
+.foot .fsocial{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.foot .fsocial .fsb{flex:0 0 auto;min-width:0!important;max-width:none!important}
+@media(max-width:420px){.foot .fsocial .fsb{padding:8px 12px!important;font-size:12.5px!important}}
+/* الأسئلة الشائعة: توسيط عمود الأسئلة بدل ما يسيب فراغ على الشمال */
+#faq details{max-width:820px;margin-inline:auto}
