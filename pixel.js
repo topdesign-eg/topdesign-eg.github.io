@@ -2067,7 +2067,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var myReal=!!(cur&&cur.real)||/^(REAL|RW)-/.test(myCode);
   var c=String(code||'').toUpperCase();
   var candReal=/^REAL-/.test(c)||/^RW-/.test(c);
-  if(myReal)return true;
+  if(myReal)return candReal;
   if(candReal)return false;
   if(!my)return true;
   var sc=secOfCode(code);
