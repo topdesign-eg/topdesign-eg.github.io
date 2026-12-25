@@ -41,6 +41,21 @@
   var CM = 0.01;                       /* سم → متر */
   var WALL_H = 300, WALL_T = 12;
 
+  var shadowMat = null;
+  function shadowMaterial() {
+    if (shadowMat) return shadowMat;
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var g = c.getContext('2d');
+    var rg = g.createRadialGradient(32, 32, 3, 32, 32, 31);
+    rg.addColorStop(0, 'rgba(38,30,22,0.34)');
+    rg.addColorStop(0.6, 'rgba(38,30,22,0.13)');
+    rg.addColorStop(1, 'rgba(38,30,22,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+    var tex = new THREE.CanvasTexture(c);
+    shadowMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 1 });
+    return shadowMat;
+  }
+
   function mat(color) {
     return new THREE.MeshLambertMaterial({ color: new THREE.Color(color) });
   }
@@ -68,7 +83,8 @@
 
     /* أرضية بحجم الغرفة */
     var fw = (maxX + WALL_T) * CM, fd = (maxY + WALL_T) * CM;
-    var floor = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd), mat('#faf6ee'));
+    var floor = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color('#faf6ee') }));
     floor.rotation.x = -Math.PI / 2;
     floor.position.set((maxX / 2) * CM, 0.001, (maxY / 2) * CM);
     scene.add(floor);
@@ -128,6 +144,15 @@
       m.position.set(px, TOE + bodyH / 2, pz);
       m.rotation.y = -ang;
       scene.add(m);
+      /* ظل ناعم تحت الوحدة عشان تبان قاعدين على الأرض */
+      var shGeo = new THREE.PlaneGeometry(ww + 0.30, d + 0.45);
+      shGeo.rotateX(-Math.PI / 2);
+      var sh = new THREE.Mesh(shGeo, shadowMaterial());
+      sh.position.set(px + w.nx * 0.10, 0.004, pz + w.ny * 0.10);
+      sh.rotation.y = -ang;
+      sh.renderOrder = 1;
+      scene.add(sh);
+
       /* وزرة الوحدة: قاعدة غاطسة ١٠ سم */
       var toe = boxMesh(Math.max(ww - 0.02, 0.02), TOE, Math.max(d - 0.06, 0.02), '#5b4d3f');
       toe.position.set(px - w.nx * 0.03, TOE / 2, pz - w.ny * 0.03);
