@@ -2026,14 +2026,17 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
     },{passive:true});
    }
   }
-  nnLoad(cur.code,function(list){
-   if(gen!==PGEN)return;
-   if(list&&list.length){finish(list);return;}
-   /* كروت صور الجاليري (g/gal-NNN) كودها على الكارت رقم قسم، وفهرس الجيران بيستخدم كود GAL-NNN */
-   var m=String(cur.src||'').match(/g\/gal-(\d+)\./i);
-   if(!m){finish(null);return;}
-   nnLoad('GAL-'+m[1],function(l2){ if(gen!==PGEN)return; finish(l2&&l2.length?l2:null); });
-  });
+  /* كروت صور الجاليري (g/gal-NNN) كودها على الكارت رقم قسم، وفهرس الجيران بيستخدم كود GAL-NNN */
+  var gm=String(cur.src||'').match(/g\/gal-(\d+)\./i);
+  if(gm){
+   nnLoad('GAL-'+gm[1],function(l2){
+    if(gen!==PGEN)return;
+    if(l2&&l2.length){finish(l2);return;}
+    nnLoad(cur.code,function(list){ if(gen!==PGEN)return; finish(list&&list.length?list:null); });
+   });
+  }else{
+   nnLoad(cur.code,function(list){ if(gen!==PGEN)return; finish(list&&list.length?list:null); });
+  }
  }
  function refresh(){
   if(!cur||!sh||!sh.classList.contains('on'))return;
