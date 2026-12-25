@@ -3,6 +3,11 @@
    الصور محفوظة في مجلد pin/ جوه الموقع نفسه، فالصفحة مش بتستنى أي خدمة خارجية. */
 (function () {
   'use strict';
+  /* أي نسخة كارت مصغرة ناقصة ترجع للصورة الأصلية بدل ما الكارت يبان مكسور */
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && /\/pin\/c\//.test(t.src)) { t.src = t.src.replace('/pin/c/', '/pin/'); }
+  }, true);
   var PAGES = {
     '/bath.html': 'bath', '/tv-units.html': 'tv', '/kitchens.html': 'kitchen',
     '/dressing.html': 'dressing', '/bedrooms.html': 'bedroom', '/living.html': 'living',
@@ -62,8 +67,8 @@
     im.loading = 'lazy';
     im.decoding = 'async';
     im.alt = it.t + ' — تصميم توضيحي من توب ديزاين';
-    im.src = thumb;
     im.onerror = function () { im.onerror = null; im.src = src; };
+    im.src = thumb;
     im.width = 300; im.height = 300;
     var tag = document.createElement('span');
     tag.className = 'ktag';
