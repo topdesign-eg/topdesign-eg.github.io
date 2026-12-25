@@ -1797,6 +1797,8 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    '#lb2B.on{opacity:1}',
    '#lb2{position:fixed;inset:0;z-index:99991;overscroll-behavior:contain;background:#faf7f2;color:#2b2118;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(14px);opacity:0;transition:transform .22s,opacity .22s;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif}',
    '#lb2.on{transform:none;opacity:1}',
+   /* العارض المقفول ما ياخدش لمس: طبقة شفافة فوق الصفحة بتجمّد التاتش على الموبايل */
+   '#lb2:not(.on),#lb2B:not(.on){pointer-events:none!important}',
    '#lb2 .l2h{position:sticky;top:0;background:#faf7f2;border-bottom:1px solid #ece2d2;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;z-index:2}',
    '#lb2 .l2x{border:0;background:#2b2118;color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}',
    '#lb2 .l2c{font-size:12px;font-weight:800;color:#8a6d2f;background:#f4ecdb;border-radius:8px;padding:5px 10px}',
