@@ -380,15 +380,16 @@ function priceGet(){
 function kvSet(code,price){
   return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:String(code),price:price})}).then(function(r){if(r.status===401){clearTok();location.reload();throw 0}return r.json()});
 }
+function liveKeyFor(pk){var raw=P.raw||{},k,U=String(pk).toUpperCase();for(k in raw){if(!Object.prototype.hasOwnProperty.call(raw,k))continue;var K=String(k);if(K.indexOf('DRAFT-')===0||K.indexOf('BAK-')===0)continue;if(K.toUpperCase()===U)return K}return String(pk)}
+function draftKeyFor(pk){var raw=P.raw||{},k,U=String(pk).toUpperCase();for(k in raw){if(!Object.prototype.hasOwnProperty.call(raw,k))continue;var K=String(k);if(K.indexOf('DRAFT-')!==0)continue;if(K.slice(6).toUpperCase()===U)return K}return 'DRAFT-'+liveKeyFor(pk)}
 function priceSet(code,price){
   var pk=String(code||'').toUpperCase();
-  var send='DRAFT-'+((P.orig&&P.orig[pk])||pk); /* نكتب على نفس المفتاح الموجود بدل ما نعمل نسخة بحروف كبيرة */
+  var send=draftKeyFor(pk); /* نكتب على نفس المفتاح الموجود بدل ما نعمل نسخة بحروف كبيرة */
   return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:send,price:(price===''?'#DEL':price)})}).then(function(r){
     if(r.status===401){clearTok();location.reload();throw 0}
     return r.json();
   });
 }
-var _ps=priceSet; priceSet=function(c,p){return _ps(c,p).then(function(d){if(d&&d.ok)setTimeout(function(){loadPrices()},250);return d})};
 function loadPrices(){
   return priceGet().then(function(d){
     if(d&&d.ok){
@@ -454,8 +455,8 @@ if(ts.length){h+='<details><summary>النسخ السابقة (آخر '+ts.lengt
 bar.className='';bar.innerHTML=h+'</div>'}
 function runOps(ops,done){var i=0;(function step(){if(i>=ops.length){ok(done);return loadPrices()}var o=ops[i++];kvSet(o.code,o.price).then(step).catch(function(){err('وقف عند '+o.code+' — جرّب تاني');loadPrices()})})()}
 function publishNow(){var keys=Object.keys(P.draft||{});if(!keys.length)return;var b=$('pubBtn');if(b){b.disabled=true;b.textContent='بنشر…'}
-priceGet().then(function(d){var raw=(d&&d.prices)||{},ts=Date.now(),ops=[];keys.forEach(function(k){var lk=(P.orig&&P.orig[k])||k,dv=P.draft[k];if(raw[lk]!==undefined)ops.push({code:'BAK-'+ts+'-'+lk,price:String(raw[lk])});ops.push({code:lk,price:dv==='#DEL'?'':dv});ops.push({code:'DRAFT-'+lk,price:''})});runOps(ops,'اتنشر — الزوار هيشوفوا التعديلات دلوقتي')}).catch(function(){err('مش قادر أنشر دلوقتي')})}
-function restoreBak(ts){var g=bakGroups(),ops=(g[String(ts)]||[]).map(function(x){return {code:x.key,price:String(x.val)}});if(!ops.length)return;runOps(ops,'رجعت النسخة اللي قبل النشر')}
+priceGet().then(function(d){var raw=(d&&d.prices)||{},ts=Date.now(),ops=[];keys.forEach(function(k){var lk=liveKeyFor(k),draftK=draftKeyFor(k),dv=P.draft[k];if(raw[lk]!==undefined)ops.push({code:'BAK-'+ts+'-'+lk,price:String(raw[lk])});ops.push({code:lk,price:dv==='#DEL'?'':dv});ops.push({code:draftK,price:''})});runOps(ops,'اتنشر — الزوار هيشوفوا التعديلات دلوقتي')}).catch(function(){err('مش قادر أنشر دلوقتي')})}
+function restoreBak(ts){var g=bakGroups(),ops=(g[String(ts)]||[]).map(function(x){return {code:liveKeyFor(x.key),price:String(x.val)}});if(!ops.length)return;runOps(ops,'رجعت النسخة اللي قبل النشر')}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#pubBtn')){e.preventDefault();publishNow();return}var r=e.target.closest&&e.target.closest('.rbk');if(r){e.preventDefault();var t=r.getAttribute('data-ts');if(confirm('ترجّع النسخة اللي قبل النشر دي؟'))restoreBak(t)}});
 
 var SEC_PAGES=[['kitchen','مطابخ','kitchens.html'],['dressing','دريسنج روم','dressing.html'],['bedrooms','غرف نوم','bedrooms.html'],['living','ريسيپشن وليفنج','living.html'],['dining','سفرة','dining.html'],['corners','ركن وكنب','corners.html'],['tv','وحدات تلفزيون','tv-units.html'],['wardrobe','دواليب','wardrobes.html'],['desk','مكاتب','desks.html'],['kids','غرف أطفال','kids.html'],['library','مكتبات ورفوف','library.html'],['entry','مداخل وأحذية','entry.html'],['bath','وحدات حمام','bath.html']];
