@@ -59,9 +59,13 @@
   .actbar .share2{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px 12px;
     font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
   /* ---------- زر وعرض 3D ---------- */
-  .planwrap{position:relative}
-  #btn3d{position:absolute;top:8px;inset-inline-start:10px;z-index:3;background:var(--card);color:var(--txt);border:1px solid var(--gold);
-    border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .td3dbar{margin:10px 8px 0}
+  #btn3d{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);border:0;border-radius:14px;
+    padding:15px 12px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;
+    box-shadow:0 6px 18px rgba(176,108,5,.28)}
+  #btn3d:active{transform:scale(.99)}
+  #btn3d svg{width:21px;height:21px;flex:0 0 auto}
   #td3d{position:fixed;inset:0;z-index:95;background:#faf6ee;display:none;flex-direction:column}
   #td3d.on{display:flex}
   .td3d-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
@@ -189,10 +193,17 @@
       <div id="walls"></div>
       <div id="strip"></div>
       <div class="planwrap">
-        <button id="btn3d" type="button">٣D</button>
         <div id="planBox"></div>
         <div id="legend"></div>
         <div class="planhint">اسحب أي وحدة على الحائط عشان تحرّكها · دوس عليها عشان تعدّلها</div>
+      </div>
+      <div class="td3dbar">
+        <button id="btn3d" type="button" aria-label="شوف تصميمك ٣D">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2.8 20.2 7v10L12 21.2 3.8 17V7z"/><path d="M3.8 7 12 11.2 20.2 7"/><path d="M12 11.2v10"/>
+          </svg>
+          <span>شوف تصميمك ٣D</span>
+        </button>
       </div>
       <div class="actbar">
         <a id="lnkOrder" class="go2" href="#" target="_blank" rel="noopener">اطلب التصميم ده على واتساب</a>
@@ -211,9 +222,9 @@
 
 <div id="setup"></div>
 <div id="toast"></div>
-<script src="units-data.js?v=20261225g"></script>
-<script src="planner-core.js?v=20261225g"></script>
-<script src="planner-ui.js?v=20261225g"></script>
-<script src="planner3d.js?v=20261225g"></script>
+<script src="units-data.js?v=20261225h"></script>
+<script src="planner-core.js?v=20261225h"></script>
+<script src="planner-ui.js?v=20261225h"></script>
+<script src="planner3d.js?v=20261225h"></script>
 </body>
 </html>
