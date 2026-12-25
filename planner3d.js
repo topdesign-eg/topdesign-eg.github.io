@@ -236,6 +236,7 @@
     var skipUp = 0;
     S.units.forEach(function (u) {
       var w = g.filter(function (q) { return q.i === u.wall; })[0]; if (!w) return;
+      var mStart = scene.children.length;                   /* عشان نوسم كل ميش بالوحدة بتاعته (قياس الكادر) */
       var dx = (w.x2 - w.x1) / (w.len || 1), dy = (w.y2 - w.y1) / (w.len || 1);
       var ang = Math.atan2(dy, dx);
       var up = isUpper(u);                                   /* وحدة علوية: معلّقة على الحيطة */
@@ -362,6 +363,7 @@
         }
       }
 
+      for (var ci = mStart; ci < scene.children.length; ci++) scene.children[ci].userData.uid = u.uid;
     });
 
     /* كاونتر رخام واحد متصل لكل حيطة (٣.٥ سم ببروز ٢ سم) + رقبة ٤ سم على الحيطة */
@@ -384,10 +386,10 @@
         var px = cx * CM + w.nx * (r.d / 2), pz = cy * CM + w.ny * (r.d / 2);
         var top = new THREE.Mesh(new THREE.BoxGeometry(L, CT, r.d + OVER), marbleMat(L, r.d + OVER));
         top.position.set(px + w.nx * (OVER / 2), r.h + CT / 2, pz + w.ny * (OVER / 2));
-        top.rotation.y = -ang; scene.add(top);
+        top.rotation.y = -ang; top.userData.uid = 'ctr'; scene.add(top);
         var neck = new THREE.Mesh(new THREE.BoxGeometry(L, 0.04, 0.012), marbleMat(L, 0.012));
         neck.position.set(px - w.nx * (r.d / 2 - 0.006), r.h + CT + 0.02, pz - w.ny * (r.d / 2 - 0.006));
-        neck.rotation.y = -ang; scene.add(neck);
+        neck.rotation.y = -ang; neck.userData.uid = 'ctr'; scene.add(neck);
       });
     });
 
@@ -407,28 +409,94 @@
         ux0 = Math.min(ux0, X); ux1 = Math.max(ux1, X); uz0 = Math.min(uz0, Z); uz1 = Math.max(uz1, Z);
       });
     });
-    var hasUp = S.units.some(function (u) { return isUpper(u); });
-    st.ty = hasUp ? 1.30 : 1.10;
-    if (ux1 > ux0) { st.tx = (ux0 + ux1) / 2; st.tz = (uz0 + uz1) / 2; st.fit = Math.hypot(ux1 - ux0, uz1 - uz0) * 0.92; }
-    else { st.tx = (maxX / 2) * CM; st.tz = (maxY / 2) * CM; st.fit = Math.max(maxX, maxY) * CM; }
+    scene.updateMatrixWorld(true);
+    uPts = null;
+    bbox = unitBounds();
+    if (!bbox && ux1 > ux0) bbox = { x0: ux0, x1: ux1, y0: 0, y1: 2.4, z0: uz0, z1: uz1 };
+    if (!bbox) bbox = { x0: 0, x1: (maxX || 300) * CM, y0: 0, y1: 2.4, z0: 0, z1: (maxY || 300) * CM };
     built = true;
     st.yaw0 = st.yaw; fitDist();
     /* هوك اختبار: ?yaw=2.5&eye=1.5 يثبّت زاوية الكاميرا (بيمرّ على نفس قيود السحب) */
     try {
       var q = new URLSearchParams(location.search);
-      if (q.get('yaw')) st.yaw = parseFloat(q.get('yaw')) || st.yaw;
+      if (q.get('yaw')) { st.yaw = parseFloat(q.get('yaw')) || st.yaw; st.yaw0 = st.yaw; }
       if (q.get('eye')) st.eye = parseFloat(q.get('eye')) || st.eye;
+      if (q.get('yaw') || q.get('eye')) fitDist();
     } catch (e) {}
   }
 
+  var bbox = null, uPts = null;
+  /* الصندوق المحيط بالوحدات (مش الحيطة) — بيتحدد من الميشات الموسومة ب uid */
+  function unitBounds() {
+    if (!scene) return null;
+    var box = new THREE.Box3(), tmp = new THREE.Box3(), found = false;
+    scene.traverse(function (o) {
+      if (!o.isMesh || !o.geometry || !o.userData || o.userData.uid === undefined) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      tmp.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+      if (!found) { box.copy(tmp); found = true; } else box.union(tmp);
+    });
+    if (!found) return null;
+    return { x0: box.min.x, x1: box.max.x, y0: box.min.y, y1: box.max.y, z0: box.min.z, z1: box.max.z };
+  }
+  /* كل أركان كل ميش في الوحدات (نقاط عالمية) — دي اللي بنظبّط الكادر عليها بالحرف */
+  function unitPoints() {
+    var pts = [];
+    scene.updateMatrixWorld(true);
+    scene.traverse(function (o) {
+      if (!o.isMesh || !o.geometry || !o.userData || o.userData.uid === undefined) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      var bb = o.geometry.boundingBox;
+      for (var i = 0; i < 8; i++) {
+        pts.push(new THREE.Vector3(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z).applyMatrix4(o.matrixWorld));
+      }
+    });
+    return pts;
+  }
+  /* حدود الوحدات على الشاشة (NDC) عند مسافة معيّنة */
+  function projBounds(d) {
+    var cx = st.tx + d * Math.sin(st.yaw0), cz = st.tz + d * Math.cos(st.yaw0);
+    cam.position.set(cx, st.eye, cz);
+    cam.lookAt(st.tx, st.ty, st.tz);
+    cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, v = new THREE.Vector3();
+    for (var i = 0; i < uPts.length; i++) {
+      v.copy(uPts[i]).project(cam);
+      if (!isFinite(v.x) || !isFinite(v.y) || v.z > 1) return null;
+      if (v.x < x0) x0 = v.x; if (v.x > x1) x1 = v.x;
+      if (v.y < y0) y0 = v.y; if (v.y > y1) y1 = v.y;
+    }
+    return { x0: x0, x1: x1, y0: y0, y1: y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
+  }
+  /* الكادر: كل وحدة كاملة جوه الصورة، الوحدات في نص الكادر، وأكبر حجم ممكن */
   function fitDist() {
-    if (!cam) return;
-    var vf = cam.fov * Math.PI / 180;
-    var half = Math.max(st.fit, 1.2) / 2;
-    var dH = half / Math.tan(vf / 2);
-    var dW = half / (Math.tan(vf / 2) * Math.max(cam.aspect, 0.35));
-    st.dist = Math.min(16, Math.max(2.6, Math.max(dH, dW) * 0.95));
-    st.zoomed = false;
+    if (!cam || !bbox) return;
+    if (!uPts) uPts = unitPoints();
+    if (!uPts || !uPts.length) return;
+    st.tx = (bbox.x0 + bbox.x1) / 2;
+    st.tz = (bbox.z0 + bbox.z1) / 2;
+    st.ty = (bbox.y0 + bbox.y1) / 2;
+    var d = Math.max(2.2, Math.hypot(bbox.x1 - bbox.x0, bbox.z1 - bbox.z0) * 0.9);
+    for (var round = 0; round < 4; round++) {
+      for (var it = 0; it < 10; it++) {
+        var b = projBounds(d);
+        if (!b) { d = Math.min(16, d * 1.2); continue; }
+        var k = Math.max(b.w, b.h) / (2 * 0.95);        /* ٥٪ فراغ حوالين الوحدات */
+        var nd = Math.min(16, Math.max(1.8, d * k));
+        if (Math.abs(nd - d) < 0.003) { d = nd; break; }
+        d = nd;
+      }
+      var b2 = projBounds(d);
+      if (!b2) break;
+      /* نوسّط الوحدات: نحرّك نقطة النظر عكس إزاحة المركز على الشاشة */
+      var halfH = d * Math.tan(cam.fov * Math.PI / 360), halfW = halfH * cam.aspect;
+      var rx = Math.cos(st.yaw0), rz = -Math.sin(st.yaw0);
+      st.tx += rx * (b2.cx * halfW);
+      st.tz += rz * (b2.cx * halfW);
+      st.ty += b2.cy * halfH;
+      if (Math.abs(b2.cx) < 0.008 && Math.abs(b2.cy) < 0.008) break;
+    }
+    st.dist = d; st.zoomed = false;
   }
   function resize() {
     if (!R || !cv) return;
@@ -544,6 +612,12 @@
       }
       build(); resize();
       if (!raf) frame();
+      /* هوك قياس: ?m=1 بيكتب حدود كل وحدة مقابل الكانفس في عنوان الصفحة */
+      try {
+        if (new URLSearchParams(location.search).get('m')) setTimeout(function () {
+          try { document.title = 'M:' + JSON.stringify(measure()); } catch (e) { document.title = 'M:err'; }
+        }, 900);
+      } catch (e) {}
     });
   }
   function close() {
@@ -551,5 +625,38 @@
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
   }
 
-  window.TD3D = { open: open, close: close };
+  /* قياس الكادر بالكود: حدود كل وحدة على الشاشة مقابل حدود الكانفس */
+  function measure() {
+    if (!cv || !cam || !scene) return null;
+    scene.updateMatrixWorld(true);
+    cam.updateProjectionMatrix();
+    var W = cv.clientWidth, H = cv.clientHeight, per = {}, v = new THREE.Vector3(), bx = new THREE.Box3();
+    scene.traverse(function (o) {
+      if (!o.isMesh || !o.geometry || !o.userData || o.userData.uid === undefined) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      bx.copy(o.geometry.boundingBox);
+      var l = 1e9, r = -1e9, t = 1e9, b = -1e9;
+      for (var i = 0; i < 8; i++) {
+        v.set(i & 1 ? bx.max.x : bx.min.x, i & 2 ? bx.max.y : bx.min.y, i & 4 ? bx.max.z : bx.min.z);
+        v.applyMatrix4(o.matrixWorld).project(cam);
+        var sx = (v.x * 0.5 + 0.5) * W, sy = (0.5 - v.y * 0.5) * H;
+        l = Math.min(l, sx); r = Math.max(r, sx); t = Math.min(t, sy); b = Math.max(b, sy);
+      }
+      var p = per[o.userData.uid] || (per[o.userData.uid] = { uid: o.userData.uid, l: 1e9, r: -1e9, t: 1e9, b: -1e9 });
+      p.l = Math.min(p.l, l); p.r = Math.max(p.r, r); p.t = Math.min(p.t, t); p.b = Math.max(p.b, b);
+    });
+    var arr = Object.keys(per).map(function (k) { return per[k]; });
+    if (!arr.length) return null;
+    var L = 1e9, R = -1e9, T = 1e9, B = -1e9;
+    arr.forEach(function (p) { L = Math.min(L, p.l); R = Math.max(R, p.r); T = Math.min(T, p.t); B = Math.max(B, p.b); });
+    return {
+      W: W, H: H, vw: window.innerWidth, vh: window.innerHeight, dpr: window.devicePixelRatio || 1, dist: +st.dist.toFixed(2), yaw: +st.yaw0.toFixed(3), eye: st.eye,
+      fillW: +((R - L) / W).toFixed(3), fillH: +((B - T) / H).toFixed(3),
+      union: { l: Math.round(L), r: Math.round(R), t: Math.round(T), b: Math.round(B) },
+      gaps: { left: Math.round(L), right: Math.round(W - R), top: Math.round(T), bottom: Math.round(H - B) },
+      cut: arr.filter(function (p) { return p.l < 0 || p.t < 0 || p.r > W || p.b > H; }).map(function (p) { return { uid: p.uid, l: Math.round(p.l), r: Math.round(p.r), t: Math.round(p.t), b: Math.round(p.b) }; }),
+      units: arr.map(function (p) { return { uid: p.uid, l: Math.round(p.l), r: Math.round(p.r), t: Math.round(p.t), b: Math.round(p.b) }; })
+    };
+  }
+  window.TD3D = { open: open, close: close, measure: measure };
 })();
