@@ -353,6 +353,20 @@
   function demo() {
     var q = new URLSearchParams(location.search).get('demo');
     if (!q) return false;
+    if (q === 'd') {
+      C.S = C.newPlan('dressing', 'straight', [360]);
+      C.S.walls[0].open = [{ type: 'door', at: 300, w: 60 }];
+      [['dr-double', 90], ['ds-shelf', 60], ['ds-shoe', 60], ['dv-vanity', 90], ['dr-long', 60]].forEach(function (a) {
+        var r = item(a[0]); if (!r) return;
+        C.S.units.push({ uid: C.S.uid++, itemId: a[0], cat: r.c.id, type: r.it.type, w: a[1], h: r.c.h, d: r.c.d,
+          doors: r.it.doors || 1, drawers: r.it.drawers || 3, shelves: r.it.shelves || 3, rails: r.it.rails || 1,
+          glass: !!r.it.glass, mat: D.materials[0].id, color: D.materials[0].colors[0].hex, handle: 'bar',
+          wall: 0, x: C.unitsOn(0).reduce(function (t, u) { return Math.max(t, u.x + u.w); }, 0), gap: 0, short: r.it.name });
+      });
+      C.H = []; C.save(); boot();
+      if (new URLSearchParams(location.search).get('sel')) select(C.S.units[0].uid);
+      return true;
+    }
     C.S = C.newPlan('kitchen', 'L', [340, 260]);
     C.S.walls[0].open = [{ type: 'window', at: 150, w: 100 }];
     function add(id, wall, w) {
