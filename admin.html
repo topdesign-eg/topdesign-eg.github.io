@@ -388,6 +388,7 @@ function priceSet(code,price){
     return r.json();
   });
 }
+var _ps=priceSet; priceSet=function(c,p){return _ps(c,p).then(function(d){if(d&&d.ok)setTimeout(function(){loadPrices()},250);return d})};
 function loadPrices(){
   return priceGet().then(function(d){
     if(d&&d.ok){
