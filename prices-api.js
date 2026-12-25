@@ -22,6 +22,7 @@
   function authHdr() { var t = tok(); return t ? { 'Authorization': 'Bearer ' + t } : {}; }
   var EKEY = 'td_edit_on';
   var OV = {};
+  window.TD_PRICE_OV = OV; /* نسخة مقروءة لملف prices.js عشان يعرف السعر اللي اتعدل من الموبايل */
   var IMGS = {};
   var KEY = '';
 

@@ -57,6 +57,7 @@
     var abs = remote ? it.f.replace(/-s(\.\w+)$/, '$1') : (BASE + it.f);
     var wrap = document.createElement('div');
     wrap.className = 'pincard';
+    if (it.c) wrap.setAttribute('data-code', it.c); /* كود الكارت: مفتاح سعره في prices.js */
 
     var a = document.createElement('a');
     a.className = 'kcard';
