@@ -248,7 +248,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
   CATS.forEach(function(c){
    var b=document.createElement('button');b.type='button';
    if(c[2]===p)b.className='on';
-   b.innerHTML='<img alt="" src="'+cover(c[0])+'"><span>'+c[1]+'</span>';
+   b.innerHTML='<img alt="'+c[1]+' — توب ديزاين" src="'+cover(c[0])+'"><span>'+c[1]+'</span>';
    b.addEventListener('click',function(){
     if(isIdx){var o=document.querySelector('#catRow .catc[data-k="'+c[0]+'"]');if(o){o.click();return;}}
     location.href=href(c);
@@ -279,7 +279,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
   var l=document.querySelector('.tdw-l'),pn=document.querySelector('.tdw');
   if(!l||!pn||pn.getAttribute('data-acc'))return false;pn.setAttribute('data-acc','1');
   var a=document.createElement('div');a.className='tdacc open';
-  a.innerHTML='<button type="button" class="tdacc-h">الأقسام</button><div class="tdacc-b">'+CATS.map(function(c){return '<a href="'+href(c)+'"><img alt="" src="'+cover(c[0])+'"><span>'+c[1]+'</span></a>'}).join('')+'</div>';
+  a.innerHTML='<button type="button" class="tdacc-h">الأقسام</button><div class="tdacc-b">'+CATS.map(function(c){return '<a href="'+href(c)+'"><img alt="'+c[1]+' — توب ديزاين" src="'+cover(c[0])+'"><span>'+c[1]+'</span></a>'}).join('')+'</div>';
   a.querySelector('.tdacc-h').addEventListener('click',function(){a.classList.toggle('open')});
   l.insertBefore(a,l.firstChild);
   var h=document.createElement('div');h.className='tdw-help';
