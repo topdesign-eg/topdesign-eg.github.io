@@ -152,7 +152,16 @@
       if (cell) {
         e.preventDefault(); e.stopPropagation();
         var it = window.__tdsList[+cell.getAttribute('data-k')];
-        if (it && window.__tdOpenItem) { window.__tdOpenItem({ src: String(it[1]).replace(/^\/+/, ''), title: it[0], code: '', cat: '', real: false, price: '' }); return; }
+        if (it) {
+          var src = String(it[1]).replace(/^\/+/, '');
+          var card = null;
+          try { card = document.querySelector('.card img[src="' + src + '"],.kcard img[src="' + src + '"]'); } catch (e) {}
+          if (card) { var host = card.closest('.card,.kcard') || card; host.click(); return; }
+          var m = src.match(/([A-Za-z]{2,4})[-\/]?(\d{1,5})/);
+          if (m) { var code = m[1].toUpperCase() + '-' + m[2]; location.href = '/pic.html?c=' + encodeURIComponent(code); return; }
+          if (window.__tdOpenItem) { window.__tdOpenItem({ src: src, title: it[0], code: '', cat: '', real: false, price: '' }); }
+          return;
+        }
       }
       var chip = e.target.closest ? e.target.closest('.tds-chip') : null;
       if (chip) { CUR.chip = chip.getAttribute('data-w'); CUR.more = 0; paint(null, run(CUR.q), CUR.q); return; }
