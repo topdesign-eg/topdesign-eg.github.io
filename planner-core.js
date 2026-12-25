@@ -112,10 +112,11 @@
         var ux = (w.x2 - w.x1) / (w.len || 1), uy = (w.y2 - w.y1) / (w.len || 1);
         var ax = w.x1 + ux * o.at, ay = w.y1 + uy * o.at, bx = w.x1 + ux * (o.at + o.w), by = w.y1 + uy * (o.at + o.w);
         var isD = o.type === 'door';
-        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="' + (isD ? '#efe6d4' : '#fffdf8') + '" stroke-width="9" stroke-linecap="butt"/>');
-        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#b0966a" stroke-width="1.2"/>');
+        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="' + (isD ? '#f3ead8' : '#ffffff') + '" stroke-width="13" stroke-linecap="butt"/>');
+        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#b0966a" stroke-width="1.4"/>');
+        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#e7dcc4" stroke-width="7"/>');
         var mx = (X(ax) + X(bx)) / 2, my = (Y(ay) + Y(by)) / 2;
-        var lx = mx - w.nx * 17, ly = my - w.ny * 17;
+        var lx = mx - w.nx * 13, ly = my - w.ny * 13;
         var tw2 = isD ? 26 : 34;
         s.push('<rect x="' + (lx - tw2 / 2) + '" y="' + (ly - 8) + '" width="' + tw2 + '" height="16" rx="8" fill="#fffdf8" stroke="#e3d5b8"/>');
         s.push('<text x="' + lx + '" y="' + (ly + 3.5) + '" fill="#6f6659" font-size="9.5" text-anchor="middle" font-family="inherit">' + (isD ? 'باب' : 'شباك') + '</text>');
@@ -138,7 +139,7 @@
 
     });
     g.forEach(function (w) {
-      var off = -30, x1 = X(w.x1), y1 = Y(w.y1), x2 = X(w.x2), y2 = Y(w.y2);
+      var off = -42, x1 = X(w.x1), y1 = Y(w.y1), x2 = X(w.x2), y2 = Y(w.y2);
       var dx = w.nx * off, dy = w.ny * off;
       s.push('<line x1="' + (x1 + dx) + '" y1="' + (y1 + dy) + '" x2="' + (x2 + dx) + '" y2="' + (y2 + dy) + '" stroke="#b0966a" stroke-width="1" stroke-dasharray="3 3" opacity=".9"/>');
       var mx = (x1 + x2) / 2 + dx, my = (y1 + y2) / 2 + dy;
