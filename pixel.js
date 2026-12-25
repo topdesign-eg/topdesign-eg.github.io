@@ -2142,6 +2142,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    nnLoad(cur.code,function(list){ if(gen!==PGEN)return; finish(list&&list.length?list:null); });
   }
  }
+ window.__tdOpenItem=function(it){try{render(it);pushSt(it);}catch(e){}};
  function refresh(){
   if(!cur||!sh||!sh.classList.contains('on'))return;
   if(sh.scrollTop<60){paintRows();}else{buildNear();}
