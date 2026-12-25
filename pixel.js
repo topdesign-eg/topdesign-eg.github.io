@@ -909,7 +909,7 @@ var links=[].slice.call(document.querySelectorAll('a')),t=null;
 for(var i=0;i<links.length;i++){var h=links[i].getAttribute('href')||'';if(h.indexOf('terms')>-1&&links[i].parentNode&&links[i].parentNode.className==='legal'){t=links[i];break}}
 if(!t)return;
 var p=t.parentNode;
-var lb=document.createElement('span');lb.setAttribute('data-citylabel','1');lb.textContent='المدن: ';
+var lb=document.createElement('span');lb.setAttribute('data-citylabel','1');lb.style.cssText='display:block;margin:8px 0 0;font-weight:700';lb.textContent='المدن: ';
 p.insertBefore(lb,t);
 for(var k=0;k<C.length;k++){
 var a=document.createElement('a');a.setAttribute('href',C[k][1]);a.textContent=C[k][0];a.setAttribute('data-citylink','1');
