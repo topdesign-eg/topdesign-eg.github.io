@@ -2053,6 +2053,11 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var got=g.querySelectorAll('.l2i').length,tot=nbTotal();
   n2.textContent='صور قريبة ('+got+(tot>got?' من '+tot:'')+')';
  }
+ function sameKind(code){
+  var my=((cur&&cur.cat)||SEC||''); if(!my)return true;
+  var sc=secOfCode(code); if(!sc)return true;
+  return sc===my;
+ }
  function appendNear(n){
   var g=sh.querySelector('#l2g');if(!g)return 0;
   var have={},rows=g.querySelectorAll('.l2i');
@@ -2061,6 +2066,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   while(added<n&&shown<NEAR.length*3&&guard++<NEAR.length*3+50){
    var e=NEAR[shown%NEAR.length];shown++;
    if(!e||!e.src||have[e.src])continue;
+   if(!sameKind(e.code))continue;
    have[e.src]=1;g.appendChild(makeRow(e));added++;
   }
   return added;
@@ -2071,7 +2077,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var added=0;
   if(NNL){
    var lim=Math.min(NNL.length,NNI+n);
-   for(var i=NNI;i<lim;i++){try{g.appendChild(nnRow(NNL[i]));added++;}catch(e){}}
+   for(var i=NNI;i<lim;i++){try{if(!sameKind(NNL[i][0]))continue;g.appendChild(nnRow(NNL[i]));added++;}catch(e){}}
    NNI=lim;
   }
   if(added<n&&NEAR.length){added+=appendNear(n-added);}
