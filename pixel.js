@@ -1268,9 +1268,11 @@ function one(a){
     var sig0=a.getAttribute('data-tdwa');
     if(sig0&&sig0===a.getAttribute('href'))return;
     var card=cardOf(a);if(!card)return;
-    if(card.closest&&card.closest('.pincard'))return;
+    var isPin=!!(card.closest&&card.closest('.pincard'));
+    if(isPin&&!codeOf(card)){var pc=card.querySelector('.pcode');if(pc&&pc.textContent&&pc.textContent.trim()){card.setAttribute('data-code',pc.textContent.trim());}}
     var code=codeOf(card);
     var link=imgLink(card,code);
+    if(isPin&&link&&link.indexOf('/pin/c/')>-1)link=link.replace('/pin/c/','/pin/');
     var title=titleOf(card,code||'');
     if(!code){
       if(!link)return;
@@ -1318,6 +1320,7 @@ function ensureButtons(){
     var cards=gal.querySelectorAll('.kcard');
     for(var i=0;i<cards.length;i++){
       var c=cards[i];
+      if(c.closest&&c.closest('.pincard'))continue;
       if(c.querySelector('a[href*="wa.me"],a[href*="api.whatsapp.com"]'))continue;
       var a=document.createElement('a');
       a.className='wbtn';a.target='_blank';a.rel='noopener';
