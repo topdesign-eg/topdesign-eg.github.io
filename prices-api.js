@@ -331,6 +331,23 @@
       } catch (e) {}
       OV = o;
       window.TD_TXT = { ann: o['TXT-ANN'] || '' };
+      /* معاينة المسودات: بباراميتر preview=1 وبتوكن اللوحة بس */
+      try {
+        if (/[?&]preview=1/.test(location.search) && tok()) {
+          fetch(PROXY + 'prices', { headers: authHdr() }).then(function (r2) { return r2.json(); }).then(function (j2) {
+            if (!j2 || !j2.ok || !j2.prices) return;
+            var ch = 0, dk, vv;
+            for (dk in j2.prices) {
+              if (!Object.prototype.hasOwnProperty.call(j2.prices, dk)) continue;
+              if (String(dk).indexOf('DRAFT-') !== 0) continue;
+              var kk = norm(String(dk).slice(6));
+              vv = String(j2.prices[dk] == null ? '' : j2.prices[dk]).trim();
+              if (vv === '#DEL') { delete OV[kk]; ch++; } else if (vv) { OV[kk] = vv; ch++; }
+            }
+            if (ch) { try { window.TD_TXT = { ann: OV['TXT-ANN'] || '' }; } catch (e) {} apply(); }
+          }).catch(function () {});
+        }
+      } catch (e) {}
       /* شبكة أمان: خدمة الأسعار أحيانًا بترجع النطاقات القديمة من نسخة مخزّنة عندها،
          فبنحوّلها للأسعار اللي محمد اعتمدها (مطبخ 8,200 / دريسنج 6,800). */
       var LEG = { KITCHEN: 'من 7,500 لـ9,500', DRESSING: 'من 6,200 لـ8,900' };
