@@ -380,11 +380,13 @@ function priceGet(){
 function kvSet(code,price){
   return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:String(code),price:price})}).then(function(r){if(r.status===401){clearTok();location.reload();throw 0}return r.json()});
 }
-function liveKeyFor(pk){var raw=P.raw||{},S=String(pk),U=S.toUpperCase(),lo=S.toLowerCase(),k,ci=null;for(k in raw){if(!Object.prototype.hasOwnProperty.call(raw,k))continue;var K=String(k);if(K.indexOf('DRAFT-')===0||K.indexOf('BAK-')===0)continue;if(K===lo)return K;if(!ci&&K.toUpperCase()===U)ci=K}if(Object.prototype.hasOwnProperty.call(raw,S))return S;return ci||S}
+function baseKeyIn(raw,pk){var S=String(pk),U=S.toUpperCase(),lo=S.toLowerCase(),k,ci=null;for(k in raw){if(!Object.prototype.hasOwnProperty.call(raw,k))continue;var K=String(k);if(K.indexOf('DRAFT-')===0||K.indexOf('BAK-')===0)continue;if(K===lo)return K;if(!ci&&K.toUpperCase()===U)ci=K}if(Object.prototype.hasOwnProperty.call(raw,S))return S;return ci||S}
+function liveKeyFor(pk){return baseKeyIn(P.raw||{},pk)}
+function liveKeyForOLD(pk){var raw=P.raw||{},S=String(pk),U=S.toUpperCase(),lo=S.toLowerCase(),k,ci=null;for(k in raw){if(!Object.prototype.hasOwnProperty.call(raw,k))continue;var K=String(k);if(K.indexOf('DRAFT-')===0||K.indexOf('BAK-')===0)continue;if(K===lo)return K;if(!ci&&K.toUpperCase()===U)ci=K}if(Object.prototype.hasOwnProperty.call(raw,S))return S;return ci||S}
 function draftKeyFor(pk){var raw=P.raw||{},k,U=String(pk).toUpperCase();for(k in raw){if(!Object.prototype.hasOwnProperty.call(raw,k))continue;var K=String(k);if(K.indexOf('DRAFT-')!==0)continue;if(K.slice(6).toUpperCase()===U)return K}return 'DRAFT-'+liveKeyFor(pk)}
 function priceSet(code,price){
   var pk=String(code||'').toUpperCase();
-  var send=draftKeyFor(pk); /* نكتب على نفس المفتاح الموجود بدل ما نعمل نسخة بحروف كبيرة */
+  return priceGet().then(function(dd){var raw=(dd&&dd.prices)||{};return kvSet('DRAFT-'+baseKeyIn(raw,pk),price)}); /* نكتب على نفس المفتاح الموجود بدل ما نعمل نسخة بحروف كبيرة */
   return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:send,price:(price===''?'#DEL':price)})}).then(function(r){
     if(r.status===401){clearTok();location.reload();throw 0}
     return r.json();
