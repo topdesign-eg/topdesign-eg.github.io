@@ -5,7 +5,7 @@
   var SRC = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
 
   var wrap = null, cv = null, R = null, scene = null, cam = null, raf = 0, built = false, loading = false, THREE = null;
-  var st = { yaw: 0.72, pitch: 1.18, dist: 5.0, tx: 0, ty: 1.05, tz: 0, fit: 3.4, zoomed: false };
+  var st = { yaw: 0.72, yaw0: 0.72, pitch: 1.18, dist: 5.0, tx: 0, ty: 1.05, tz: 0, fit: 3.4, zoomed: false };
   var walls = [];
 
   function loadThree(cb) {
@@ -177,7 +177,7 @@
     if (ux1 > ux0) { st.tx = (ux0 + ux1) / 2; st.tz = (uz0 + uz1) / 2; st.fit = Math.max(ux1 - ux0, uz1 - uz0); }
     else { st.tx = (maxX / 2) * CM; st.tz = (maxY / 2) * CM; st.fit = Math.max(maxX, maxY) * CM; }
     built = true;
-    fitDist();
+    st.yaw0 = st.yaw; fitDist();
   }
 
   function fitDist() {
@@ -240,7 +240,10 @@
       var dx = e.clientX - last.x, dy = e.clientY - last.y;
       last = { x: e.clientX, y: e.clientY };
       st.yaw -= dx * 0.008;
-      st.pitch = Math.min(1.45, Math.max(0.35, st.pitch - dy * 0.006));
+      /* نخلي الكاميرا جوه الأوضة: الدوران محدود حوالين الزاوية الأساسية */
+      var lim = 1.15;
+      st.yaw = Math.min(st.yaw0 + lim, Math.max(st.yaw0 - lim, st.yaw));
+      st.pitch = Math.min(1.42, Math.max(0.62, st.pitch - dy * 0.006));
     });
     function up(e) { delete ptrs[e.pointerId]; if (!Object.keys(ptrs).length) { last = null; pinch = 0; } }
     cv.addEventListener('pointerup', up);
