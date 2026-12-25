@@ -56,8 +56,17 @@ window.TD_CARD_PRICES = {
     return null;
   }
   /* كل كارت لازم يبان له سعر: لو مفيش سطر سعر على الكارت، بنعمل نسخة من سطر سعر القسم */
+  function priceNode(c) {
+    var p = c.querySelector('.pprice');
+    if (p) return p;
+    var n = c.nextElementSibling;
+    if (n && n.classList && n.classList.contains('pprice')) return n;
+    return null;
+  }
+  /* سطر السعر على كروت التصميمات (pincard) بس — باقي الكروت ليها سطرها من القسم */
   function ensure(c) {
-    if (c.querySelector('.pprice')) return;
+    if (!c.classList || !c.classList.contains('pincard')) return;
+    if (priceNode(c)) return;
     var src = sectionNode();
     if (!src) return;
     var cl = src.cloneNode(true);
@@ -80,7 +89,7 @@ window.TD_CARD_PRICES = {
       var txt = fmt(v);
       if (!txt) continue;
       if (O[k] != null) continue; /* تعديل مباشر من الموبايل يغلب الملف */
-      var p = c.querySelector('.pprice');
+      var p = priceNode(c);
       if (!p) continue;
       var b = p.querySelector('b');
       if (!b) continue;
