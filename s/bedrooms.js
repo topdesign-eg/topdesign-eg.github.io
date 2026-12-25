@@ -1,17 +1,17 @@
 /* bedrooms.html — image files (generated from the old bundles) */
 window.TD_IMG=window.TD_IMG||{};
-window.TD_IMG["ph-0eab0c19"]="TD-91.webp";
-window.TD_IMG["ph-44c522ac"]="TD-92.webp";
-window.TD_IMG["ph-dcd0c4ee"]="TD-93.webp";
+window.TD_IMG["ph-0eab0c19"]="BR-01.webp";
+window.TD_IMG["ph-44c522ac"]="BR-02.webp";
+window.TD_IMG["ph-dcd0c4ee"]="BR-03.webp";
 window.TD_IMG["ph-2d9f4538"]="BR-04.webp";
 window.TD_IMG["ph-ee472610"]="BR-05.webp";
 window.TD_IMG["ph-71db6b97"]="BR-06.webp";
-window.TD_IMG["ph-e518e40c"]="TD-97.webp";
+window.TD_IMG["ph-e518e40c"]="BR-07.webp";
 window.TD_IMG["ph-75edeab4"]="BR-08.webp";
 window.TD_IMG["ph-13527573"]="BR-09.webp";
-window.TD_IMG["ph-1d861cc9"]="TD-100.webp";
+window.TD_IMG["ph-1d861cc9"]="BR-10.webp";
 window.TD_IMG["ph-ef9ef574"]="BR-11.webp";
-window.TD_IMG["ph-850a1a37"]="TD-102.webp";
+window.TD_IMG["ph-850a1a37"]="BR-12.webp";
 window.TD_IMG["ph-43fcb359"]="TD-103.webp";
 window.TD_IMG["ph-2f2847ca"]="TD-104.webp";
 window.TD_IMG["ph-8e83fb5f"]="TD-105.webp";

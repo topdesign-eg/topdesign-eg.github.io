@@ -1,17 +1,17 @@
 /* dressing.html — image files (generated from the old bundles) */
 window.TD_IMG=window.TD_IMG||{};
-window.TD_IMG["ph-2a80bd8c"]="TD-18.webp";
-window.TD_IMG["ph-4a6e5a5c"]="TD-19.webp";
-window.TD_IMG["ph-52004168"]="TD-20.webp";
-window.TD_IMG["ph-12332e70"]="TD-21.webp";
-window.TD_IMG["ph-4ce2c7ca"]="TD-22.webp";
-window.TD_IMG["ph-1f18bd7b"]="TD-23.webp";
+window.TD_IMG["ph-2a80bd8c"]="DR-01.webp";
+window.TD_IMG["ph-4a6e5a5c"]="DR-02.webp";
+window.TD_IMG["ph-52004168"]="DR-03.webp";
+window.TD_IMG["ph-12332e70"]="DR-04.webp";
+window.TD_IMG["ph-4ce2c7ca"]="DR-05.webp";
+window.TD_IMG["ph-1f18bd7b"]="DR-06.webp";
 window.TD_IMG["ph-96b4fa0b"]="DR-07.webp";
-window.TD_IMG["ph-101af300"]="TD-25.webp";
-window.TD_IMG["ph-1331e19a"]="TD-26.webp";
+window.TD_IMG["ph-101af300"]="DR-08.webp";
+window.TD_IMG["ph-1331e19a"]="DR-09.webp";
 window.TD_IMG["ph-c915b721"]="DR-10.webp";
 window.TD_IMG["ph-470b4fac"]="DR-11.webp";
-window.TD_IMG["ph-8e8708c6"]="TD-29.webp";
+window.TD_IMG["ph-8e8708c6"]="DR-12.webp";
 window.TD_IMG["ph-e1a5e0fe"]="TD-30.webp";
 window.TD_IMG["ph-3319cdce"]="TD-31.webp";
 window.TD_IMG["ph-1c81a40e"]="TD-32.webp";
