@@ -2055,12 +2055,12 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   n2.textContent='صور قريبة ('+got+(tot>got?' من '+tot:'')+')';
  }
  function sameKind(code){
-  var my=((cur&&cur.cat)||SEC||'');
-  if(!my)return true;
   var c=String(code||'').toUpperCase();
-  var isReal=/^REAL-/.test(c)||/^RW-/.test(c);
-  if(isReal)return my==='realwork';
-  if(my==='realwork')return true;
+  var candReal=/^REAL-/.test(c)||/^RW-/.test(c);
+  var myCode=String((cur&&cur.code)||'').toUpperCase();
+  var myReal=!!(cur&&cur.real)||/^(REAL|RW)-/.test(myCode);
+  if(myReal!==candReal)return false;
+  var my=((cur&&cur.cat)||SEC||'');
   if(!my)return true;
   var sc=secOfCode(code); if(!sc)return true;
   return sc===my;
