@@ -2070,7 +2070,8 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var have={},rows=g.querySelectorAll('.l2i');
   for(var j=0;j<rows.length;j++)have[rows[j].getAttribute('data-src')]=1;
   var added=0,guard=0;
-  while(added<n&&shown<NEAR.length*3&&guard++<NEAR.length*3+50){
+  if(shown>=NEAR.length*3)shown=0;
+  while(added<n&&guard++<NEAR.length*4+80){
    var e=NEAR[shown%NEAR.length];shown++;
    if(!e||!e.src||have[e.src])continue;
    if(!sameKind(e.code))continue;
