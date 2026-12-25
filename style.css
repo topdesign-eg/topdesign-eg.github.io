@@ -471,7 +471,7 @@ body:has(#catRow) .slider{margin-top:0}
   display:flex!important;flex-direction:column!important;align-items:flex-start!important;
   justify-content:flex-end!important;text-align:right!important;
   gap:7px!important;padding:14px 16px 15px!important;margin:0!important;
-  background:linear-gradient(to top,rgba(14,11,8,.96) 0%,rgba(14,11,8,.86) 55%,rgba(14,11,8,.42) 100%);
+  background:linear-gradient(to top,rgba(14,11,8,.96) 0%,rgba(14,11,8,.86) 55%,rgba(14,11,8,0) 100%);
   box-sizing:border-box;z-index:3}
 .slide.gslide .gmeta b{
   color:#fff!important;text-shadow:none!important;font-size:15.5px!important;
