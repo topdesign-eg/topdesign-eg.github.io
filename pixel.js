@@ -213,7 +213,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
  if(window.__tdStripLoad)return;window.__tdStripLoad=1;
  if(document.documentElement.hasAttribute('data-td-nostrip'))return;
  if(document.getElementById('tdStrip'))return;
- var s=document.createElement('script');s.src='td-strip.js?v=1';
+ var s=document.createElement('script');s.src='td-strip.js?v=2';
  (document.head||document.documentElement).appendChild(s);
 })();
 
