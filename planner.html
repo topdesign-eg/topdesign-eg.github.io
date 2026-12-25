@@ -80,7 +80,7 @@
   .td3d-cap{display:none}
   /* موبايل: العرض ٣D في كارت بارتفاع ثابت عشان التصميم يبان كامل ومالي الكارت */
   @media (max-width:700px){
-    #td3dCanvas{flex:0 0 auto;width:auto;align-self:stretch;height:min(58vh, calc(100vw - 24px));margin:auto 12px 0;
+    #td3d #td3dCanvas{box-sizing:border-box;flex:0 0 auto;width:calc(100% - 24px);height:min(58vh, calc(100vw - 24px));margin:auto 12px 0;
       border-radius:18px;background:#faf6ee;border:1px solid var(--line);
       box-shadow:0 2px 6px rgba(34,28,23,.07),0 10px 24px rgba(34,28,23,.05)}
     .td3d-cap{display:block;margin:10px 16px auto;text-align:center;font-size:12.5px;line-height:1.7;color:var(--mut)}
@@ -234,9 +234,9 @@
 
 <div id="setup"></div>
 <div id="toast"></div>
-<script src="units-data.js?v=20261225p"></script>
-<script src="planner-core.js?v=20261225p"></script>
-<script src="planner-ui.js?v=20261225p"></script>
-<script src="planner3d.js?v=20261225p"></script>
+<script src="units-data.js?v=20261225q"></script>
+<script src="planner-core.js?v=20261225q"></script>
+<script src="planner-ui.js?v=20261225q"></script>
+<script src="planner3d.js?v=20261225q"></script>
 </body>
 </html>
