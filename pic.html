@@ -40,6 +40,13 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
 <script src="/pics.js?v=20261225-1"></script>
 <script>
 (function(){
+  function waHref(title,code,src){
+   var link='';
+   if(/^https?:/i.test(src||''))link=src;
+   else if(src&&String(src).indexOf('data:')!==0)link=location.origin+'/'+String(src).replace(/^\.?\//,'');
+   if(!link)link=location.origin+location.pathname+'?c='+code;
+   return 'https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+title+'\nكود '+code+'\n'+link);
+  }
   var q=new URLSearchParams(location.search);
   var code=q.get('c')||'', key=q.get('k')||'';
   var im=document.getElementById('im'),ti=document.getElementById('ti'),cd=document.getElementById('cd'),ms=document.getElementById('ms'),wa=document.getElementById('wa');
@@ -53,7 +60,7 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
     im.src=mp;im.hidden=false;im.alt='تصميم كود '+code;
     ti.className='';ti.textContent='تصميم كود '+code;cd.textContent='كود '+code;
     ms.textContent='الصورة من شغل توب ديزاين. التصنيع والتركيب على مقاس مكانك.';
-    wa.setAttribute('href','https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: تصميم كود '+code+'\nكود '+code+'\n'+location.origin+location.pathname+'?c='+code));
+    wa.setAttribute('href',waHref('تصميم كود '+code,code,mp));
     return;
    }
    ti.textContent='التصميم مش موجود';ti.className='err';im.hidden=true;ms.textContent='الكود اللي في اللينك مش موجود. ارجع للموقع واختار التصميم من قسمه.';return;}
@@ -64,8 +71,7 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
     if(!img){ti.textContent='الصورة مش متاحة دلوقتي';ti.className='err';im.hidden=true;ms.textContent='الكود صح بس الصورة نفسها مش موجودة على السيرفر. جرّب تفتحها من الموقع أو كلّمنا على واتساب.';return;}
     im.src=img;im.hidden=false;im.alt=title||('تصميم كود '+code);
     ti.className='';ti.textContent=title||('تصميم كود '+code);
-    var t='عايز تفاصيل عن: '+(title||code)+'\nكود '+code+'\n'+location.origin+location.pathname+'?c='+code;
-    wa.setAttribute('href','https://wa.me/201017265996?text='+encodeURIComponent(t));
+    wa.setAttribute('href',waHref(title||('تصميم كود '+code),code,img));
   }
   var s=document.createElement('script');
   s.src='/'+file.replace(/^\/+/,'');
