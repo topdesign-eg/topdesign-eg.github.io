@@ -1939,6 +1939,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  }
  function secOfCode(code){
   var c=String(code||'').toUpperCase();
+  var PM=window.TD_PINSEC||{}; if(PM[c])return PM[c];
   if(/^GAL-/.test(c)){
    var n=c.slice(4).toLowerCase(),G=window.TD_GAL||{};
    for(var k in G){ if(!Object.prototype.hasOwnProperty.call(G,k))continue; var a=G[k]||[];

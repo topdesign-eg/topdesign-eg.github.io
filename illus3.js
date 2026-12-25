@@ -110,6 +110,7 @@
       return r.json();
     }).then(function (j) {
       var all = (j && j.items) || [], list = [];
+      try { window.TD_PINSEC = window.TD_PINSEC || {}; for (var z = 0; z < all.length; z++) { if (all[z] && all[z].c) window.TD_PINSEC[String(all[z].c).toUpperCase()] = all[z].s; } } catch (e) {}
       for (var i = 0; i < all.length; i++) if (all[i].s === SEC) list.push(all[i]);
       if (!list.length) return;
       addCss();
