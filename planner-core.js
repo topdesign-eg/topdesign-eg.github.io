@@ -49,7 +49,10 @@
     return 'الحائط ' + ar(i + 1);
   }
   function unitsOn(i) { return S.units.filter(function (u) { return u.wall === i; }).sort(function (a, b) { return a.x - b.x; }); }
-  function usedLen(i) { return unitsOn(i).reduce(function (s, u) { return s + u.w + (u.gap || 0); }, 0); }
+  function isUp(u) { return u.cat === 'kwall'; }
+  function unitsOnLevel(i, upper) { return unitsOn(i).filter(function (u) { return isUp(u) === !!upper; }); }
+  /* طول الحيطة المحسوب = الوحدات السفلية بس؛ العلوية بتتعلق فوقها */
+  function usedLen(i) { return unitsOnLevel(i, false).reduce(function (s, u) { return s + u.w + (u.gap || 0); }, 0); }
   function depthOf(u) { var r = item(u.itemId); var d = r ? (r.c.d || 60) : 60; if (u.type === 'filler') d = 60; return u.d || d; }
   function heightOf(u) { var r = item(u.itemId); return r ? (r.c.h || 90) : 90; }
 
@@ -125,7 +128,7 @@
         s.push('<text x="' + lx + '" y="' + (ly + 3.5) + '" fill="#6b5f52" font-size="9.5" text-anchor="middle" font-family="inherit">' + (isD ? 'باب' : 'شباك') + '</text>');
       });
     });
-    S.units.forEach(function (u) {
+    function drawUnit(u, over) {
       var w = g.filter(function (q) { return q.i === u.wall; })[0]; if (!w) return;
       var ux = (w.x2 - w.x1) / (w.len || 1), uy = (w.y2 - w.y1) / (w.len || 1);
       var d = depthOf(u);
@@ -135,7 +138,8 @@
         .map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ');
       var fill = u.bad ? '#e0574b' : (FILL[u.type] || BASE);
       var isSel = SEL === u.uid;
-      s.push('<polygon class="pu" data-uid="' + u.uid + '" points="' + pts + '" fill="' + fill + '" fill-opacity=".82" stroke="#ffffff" stroke-width="1.4"/>');
+      if (over) s.push('<polygon class="pu" data-uid="' + u.uid + '" data-up="1" points="' + pts + '" fill="' + fill + '" fill-opacity=".20" stroke="#b06c05" stroke-width="1.2" stroke-dasharray="4 3"/>');
+      else s.push('<polygon class="pu" data-uid="' + u.uid + '" points="' + pts + '" fill="' + fill + '" fill-opacity=".82" stroke="#ffffff" stroke-width="1.4"/>');
       if (isSel) {
         s.push('<polygon class="sel" pointer-events="none" points="' + pts + '" fill="' + SELGOLD + '" fill-opacity=".12" stroke="' + SELGOLD + '" stroke-width="2.8" stroke-linejoin="round"/>');
       }
@@ -143,7 +147,10 @@
       var cy = (Y(ay) + Y(by) + Y(ay + w.ny * d) + Y(by + w.ny * d)) / 4;
       var pw = u.w * k;
 
-    });
+    }
+    /* السفلية الأول، وبعدها العلوية كخط متقطع فوقها */
+    S.units.forEach(function (u) { if (!isUp(u)) drawUnit(u, false); });
+    S.units.forEach(function (u) { if (isUp(u)) drawUnit(u, true); });
     g.forEach(function (w) {
       var off = -40, x1 = X(w.x1), y1 = Y(w.y1), x2 = X(w.x2), y2 = Y(w.y2);
       var dx = w.nx * off, dy = w.ny * off;
@@ -175,7 +182,7 @@
         '<span class="stnum">' + ar(u) + ' من ' + ar(wl.len) + ' سم</span></div>' +
         '<div class="stbar"><i style="width:' + pct + '%" class="' + (left < 0 ? 'over' : left < 10 ? 'tight' : '') + '"></i></div>' +
         '<div class="stfoot"><span>' + (left < 0 ? 'زيادة ' + ar(-left) + ' سم' : 'متبقي ' + ar(left) + ' سم') + '</span>' +
-        '<span>' + ar(unitsOn(i).length) + ' وحدة</span></div></div>';
+        '<span>' + ar(unitsOnLevel(i, false).length) + ' وحدة' + (unitsOnLevel(i, true).length ? ' · ' + ar(unitsOnLevel(i, true).length) + ' علوية' : '') + '</span></div></div>';
     });
     box.innerHTML = html;
   }
@@ -192,6 +199,7 @@
         if (us[a].x + us[a].w > wl.len + 0.5) { us[a].bad = true; }
         if (us[a].x < -0.5) us[a].bad = true;
         for (var b = a + 1; b < us.length; b++) {
+          if (isUp(us[a]) !== isUp(us[b])) continue;      /* العلوية بتتعلق فوق السفلية — مش تعارض */
           if (us[a].x < us[b].x + us[b].w - 0.5 && us[b].x < us[a].x + us[a].w - 0.5) {
             us[a].bad = us[b].bad = true;
             out.push({ t: 'overlap', w: i, msg: 'وحدتين فوق بعض في ' + wallName(i) });
@@ -234,7 +242,10 @@
     snapState();
     var us = unitsOn(i), x = 0;
     if (kind === 'repack') {
-      us.forEach(function (u) { u.x = x; x += u.w; });
+      [false, true].forEach(function (lvl) {
+        var x2 = 0;
+        us.filter(function (u) { return isUp(u) === lvl; }).forEach(function (u) { u.x = x2; x2 += u.w; });
+      });
     } else {
       var wl = wallOf(i), opens = (wl.open || []).slice().sort(function (a, b) { return a.at - b.at; });
       us.forEach(function (u) {
@@ -364,7 +375,7 @@
   window.TDCORE = {
     fillFor: fillFor, BASE: BASE, encodePlan: encodePlan, decodePlan: decodePlan, planText: planText, ar: ar, clamp: clamp, snap: snap, cat: cat, item: item, toast: toast,
     newPlan: newPlan, save: save, load: load, useKey: useKey, KEY: KEY, KEY2: KEY2, snapState: snapState, undo: undo,
-    unitsOn: unitsOn, usedLen: usedLen, opBlocks: opBlocks, depthOf: depthOf, heightOf: heightOf,
+    unitsOn: unitsOn, unitsOnLevel: unitsOnLevel, isUp: isUp, usedLen: usedLen, opBlocks: opBlocks, depthOf: depthOf, heightOf: heightOf,
     wallOf: wallOf, wallName: wallName, renderAll: renderAll, renderStrip: renderStrip,
     renderPlan: renderPlan, renderWarns: renderWarns, get S() { return S; }, set S(v) { S = v; },
     get SEL() { return SEL; }, set SEL(v) { SEL = v; }, get H() { return H; }, set H(v) { H = v; }

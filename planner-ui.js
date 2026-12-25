@@ -118,8 +118,8 @@
   }
 
   /* ---------- إضافة وحدة ---------- */
-  function firstFree(wallIdx, w) {
-    var wl = C.wallOf(wallIdx), us = C.unitsOn(wallIdx);
+  function firstFree(wallIdx, w, upper) {
+    var wl = C.wallOf(wallIdx), us = C.unitsOnLevel ? C.unitsOnLevel(wallIdx, upper) : C.unitsOn(wallIdx);
     var blocks = us.map(function (u) { return [u.x, u.x + u.w]; })
       .concat((wl.open || []).filter(function (o) { return o.type === 'door'; }).map(function (o) { return [o.at, o.at + o.w]; }))
       .sort(function (a, b) { return a[0] - b[0]; });
@@ -141,7 +141,7 @@
       doors: it.doors || 1, drawers: it.drawers || 3, shelves: it.shelves || 3,
       glass: !!it.glass, lift: !!it.lift, rails: it.rails || 1, freezer: !!it.freezer, oven: !!it.oven,
       mat: D.materials[0].id, color: D.materials[0].colors[0].hex, handle: 'bar',
-      wall: activeWall, x: firstFree(activeWall, it.w), gap: 0, short: it.name
+      wall: activeWall, x: firstFree(activeWall, it.w, r.c.id === 'kwall'), gap: 0, short: it.name
     };
     C.S.units.push(u); C.SEL = u.uid;
     C.save(); C.renderAll(); select(u.uid);
@@ -205,7 +205,7 @@
     box.querySelectorAll('[data-a]').forEach(function (b) {
       b.onclick = function () {
         var a = b.dataset.a;
-        if (a === 'dup') { C.snapState(); var cp = JSON.parse(JSON.stringify(u)); cp.uid = C.S.uid++; cp.x = firstFree(u.wall, u.w); C.S.units.push(cp); C.save(); C.renderAll(); select(cp.uid); }
+        if (a === 'dup') { C.snapState(); var cp = JSON.parse(JSON.stringify(u)); cp.uid = C.S.uid++; cp.x = firstFree(u.wall, u.w, u.cat === 'kwall'); C.S.units.push(cp); C.save(); C.renderAll(); select(cp.uid); }
         if (a === 'del') { C.snapState(); C.S.units = C.S.units.filter(function (q) { return q.uid !== uid; }); C.SEL = null; C.save(); C.renderAll(); closeEditor(); }
         if (a === 'undo') { C.undo(); closeEditor(); }
         if (a === 'rep') { openReplace(u); }
@@ -412,10 +412,21 @@
         wall: wall, x: firstFree(wall, w || r.it.w), gap: 0, short: r.it.name };
       C.S.units.push(u);
     }
+    function addAt(id, wall, w, x) {
+      var r = item(id); if (!r) return;
+      C.S.units.push({ uid: C.S.uid++, itemId: id, cat: r.c.id, type: r.it.type, w: w || r.it.w, h: r.c.h, d: r.c.d,
+        doors: r.it.doors || 1, drawers: r.it.drawers || 3, shelves: r.it.shelves || 3, glass: !!r.it.glass,
+        rails: r.it.rails || 1, mat: D.materials[0].id, color: D.materials[0].colors[0].hex, handle: 'bar',
+        wall: wall, x: x, gap: 0, short: r.it.name });
+    }
     add('kb-door2', 0, 80); add('kb-sink', 0, 80); add('kb-hob', 0, 60); add('kb-dr3', 0, 60); add('kb-door1', 0, 40);
     add('kt-fridge', 1, 70); add('kb-door2', 1, 80); add('kb-dw', 1, 60);
+    /* وحدات علوية فوق الوحدات السفلية — الحيطة ٠ فيها شباك من ١٥٠ لـ٢٥٠ فبنحط العلوي بره الشباك */
+    addAt('kw-door2', 0, 80, 60); addAt('kw-glass', 0, 60, 250); addAt('kw-door1', 0, 30, 310);
+    addAt('kw-open', 1, 50, 210);
     var pals = ['#c9a978', '#f2efe9', '#8b8a86', '#d9b98a'];  /* ديمو بألوان فاتحة واقعية — البني الغامق كان بيبان كأنه بَانِل غلط */
     C.S.units.forEach(function (u, i) { u.color = pals[i % pals.length]; });
+    C.S.units.forEach(function (u) { if (u.cat === 'kwall') u.color = '#d9b98a'; });
     C.H = []; C.save(); boot();
     var q2 = new URLSearchParams(location.search);
     if (q2.get('sel')) select(C.S.units[0].uid);
