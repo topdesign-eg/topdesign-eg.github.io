@@ -36,6 +36,7 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
   </div>
   <div class="msg" id="ms">الصورة من شغل توب ديزاين. التصنيع والتركيب على مقاس مكانك.</div>
 </div>
+<script src="/pic-map.js?v=20261225-1"></script>
 <script src="/pics.js?v=20261225-1"></script>
 <script>
 (function(){
@@ -45,7 +46,17 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
   var file='',title='';
   if(code&&window.TD_PIC&&window.TD_PIC[code]){file=window.TD_PIC[code][0];key=window.TD_PIC[code][1];}
   if(!file&&key&&window.TD_PIC_BYKEY&&window.TD_PIC_BYKEY[key]){file=window.TD_PIC_BYKEY[key][0];code=window.TD_PIC_BYKEY[key][1];title=window.TD_PIC_BYKEY[key][2]||'';}
-  if(!file){ti.textContent='التصميم مش موجود';ti.className='err';im.hidden=true;ms.textContent='الكود اللي في اللينك مش موجود. ارجع للموقع واختار التصميم من قسمه.';return;}
+  if(!file){
+   /* مش موجود في pics.js: نجرّب خريطة الأكواد الكاملة (كل أكواد الموقع) */
+   var mp=(window.TD_PICMAP||{})[String(code||'').toUpperCase()];
+   if(mp){
+    im.src=mp;im.hidden=false;im.alt='تصميم كود '+code;
+    ti.className='';ti.textContent='تصميم كود '+code;cd.textContent='كود '+code;
+    ms.textContent='الصورة من شغل توب ديزاين. التصنيع والتركيب على مقاس مكانك.';
+    wa.setAttribute('href','https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: تصميم كود '+code+'\nكود '+code+'\n'+location.origin+location.pathname+'?c='+code));
+    return;
+   }
+   ti.textContent='التصميم مش موجود';ti.className='err';im.hidden=true;ms.textContent='الكود اللي في اللينك مش موجود. ارجع للموقع واختار التصميم من قسمه.';return;}
   if(code)cd.textContent='كود '+code;
   var img=(window.TD_IMG&&window.TD_IMG[key])||'';
   function show(){
