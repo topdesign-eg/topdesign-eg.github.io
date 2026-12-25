@@ -5,7 +5,8 @@
   var SRC = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
 
   var wrap = null, cv = null, R = null, scene = null, cam = null, raf = 0, built = false, loading = false, THREE = null;
-  var st = { yaw: 0.85, pitch: 1.0, dist: 6.2, tx: 0, ty: 1.0, tz: 0, fit: 6.2, zoomed: false };
+  var st = { yaw: 0.72, pitch: 1.18, dist: 5.0, tx: 0, ty: 1.05, tz: 0, fit: 3.4, zoomed: false };
+  var walls = [];
 
   function loadThree(cb) {
     if (window.THREE) { THREE = window.THREE; return cb(); }
@@ -54,6 +55,7 @@
       scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.dispose) o.material.dispose(); });
       scene = null;
     }
+    walls = [];
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0xfaf6ee);
 
@@ -64,11 +66,11 @@
     var maxX = 60, maxY = 60;
     g.forEach(function (w) { maxX = Math.max(maxX, w.x1, w.x2); maxY = Math.max(maxY, w.y1, w.y2); });
 
-    /* أرضية */
-    var fw = (maxX + 200) * CM, fd = (maxY + 200) * CM;
-    var floor = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd), mat('#efe6d4', 0.96));
+    /* أرضية بحجم الغرفة */
+    var fw = (maxX + WALL_T) * CM, fd = (maxY + WALL_T) * CM;
+    var floor = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd), mat('#faf6ee'));
     floor.rotation.x = -Math.PI / 2;
-    floor.position.set((maxX / 2) * CM, 0, (maxY / 2) * CM);
+    floor.position.set((maxX / 2) * CM, 0.001, (maxY / 2) * CM);
     scene.add(floor);
 
     /* الحوائط مع فتحاتها */
@@ -95,7 +97,17 @@
         m.position.set(cx * CM - w.nx * (WALL_T / 2) * CM, (y0 + (y1 - y0) / 2) * CM, cy * CM - w.ny * (WALL_T / 2) * CM);
         m.rotation.y = -ang;
         scene.add(m);
+        walls.push({ mesh: m, nx: w.nx, ny: w.ny, px: cx * CM, pz: cy * CM });
       });
+    });
+
+    /* وزرة عند قاعدة الحوائط */
+    g.forEach(function (w) {
+      var ang = Math.atan2((w.y2 - w.y1) / (w.len || 1), (w.x2 - w.x1) / (w.len || 1));
+      var sk = boxMesh(w.len * CM, 0.06, 0.015, '#eadfca');
+      sk.position.set(((w.x1 + w.x2) / 2) * CM + w.nx * 0.0075, 0.03, ((w.y1 + w.y2) / 2) * CM + w.ny * 0.0075);
+      sk.rotation.y = -ang;
+      scene.add(sk);
     });
 
     /* الوحدات */
@@ -107,26 +119,63 @@
       var cx = w.x1 + dx * (u.x + u.w / 2), cy = w.y1 + dy * (u.x + u.w / 2);
       var px = cx * CM + w.nx * (d / 2), pz = cy * CM + w.ny * (d / 2);
 
-      var m = boxMesh(ww, h, d, u.color || '#c9a978', 0.72);
+      var col = u.color || C.fillFor(u) || '#c9a978';
+      var m = boxMesh(ww, h, d, col);
       m.position.set(px, h / 2, pz);
       m.rotation.y = -ang;
       scene.add(m);
 
-      /* كاونتر + وزرة للوحدات السفلية */
+      /* وش الوحدة: فواصل الضلف/الأدراج + مقابض */
+      var fx = w.nx, fz = w.ny;                       /* اتجاه العمق (للأمام) */
+      var ax = dx, az = dy;                           /* اتجاه العرض على الحائط */
+      function front(offAlong, y, sw, sh, sd, color) {
+        var b = boxMesh(sw, sh, sd, color);
+        var ox = px + fx * (d / 2 + sd / 2 + 0.001) + ax * offAlong;
+        var oz = pz + fz * (d / 2 + sd / 2 + 0.001) + az * offAlong;
+        b.position.set(ox, y, oz);
+        b.rotation.y = -ang;
+        scene.add(b);
+      }
+      var LINE = '#4a3b2c', HANDLE = '#8a7a62';
+      if (u.type === 'drawers' || (u.drawers && u.type !== 'door')) {
+        var nd = Math.max(2, u.drawers || 3);
+        for (var i = 1; i < nd; i++) front(0, (h / nd) * i, ww * 0.94, 0.006, 0.004, LINE);
+        for (var k = 0; k < nd; k++) front(0, (h / nd) * (k + 0.82), Math.min(ww * 0.5, 0.16), 0.012, 0.016, HANDLE);
+      } else {
+        var ndoor = Math.max(1, u.doors || 1);
+        for (var j = 1; j < ndoor; j++) front(((j / ndoor) - 0.5) * ww, h / 2, 0.006, h * 0.94, 0.004, LINE);
+        for (var q = 0; q < ndoor; q++) {
+          var off = ((q + 0.5) / ndoor - 0.5) * ww;
+          front(off, h - 0.075, Math.min(ww / ndoor * 0.45, 0.14), 0.014, 0.018, HANDLE);
+        }
+      }
+
+      /* كاونتر ٣.٥ سم ببروز ٢ سم من قدام */
       if (h <= 0.96) {
-        var top = boxMesh(ww + 0.004, 0.04, d + 0.02, '#efe7d6', 0.55);
-        top.position.set(px, h + 0.02, pz);
+        var ct = 0.035, over = 0.02;
+        var top = boxMesh(ww, ct, d + over, '#efe7d6');
+        top.position.set(px + w.nx * (over / 2), h + ct / 2, pz + w.ny * (over / 2));
         top.rotation.y = -ang;
         scene.add(top);
-        var pl = boxMesh(ww - 0.02, 0.10, d - 0.05, '#6b5f52', 0.9);
+        var pl = boxMesh(ww - 0.02, 0.10, d - 0.05, '#6b5f52');
         pl.position.set(px + w.nx * 0.025, 0.05, pz + w.ny * 0.025);
         pl.rotation.y = -ang;
         scene.add(pl);
       }
     });
 
-    st.tx = (maxX / 2) * CM; st.tz = (maxY / 2) * CM;
-    st.fit = Math.max(maxX, maxY) * CM * 0.62;
+    /* مركز النظر = منتصف الوحدات */
+    var ux0 = 1e9, ux1 = -1e9, uz0 = 1e9, uz1 = -1e9;
+    S.units.forEach(function (u) {
+      var w = g.filter(function (q) { return q.i === u.wall; })[0]; if (!w) return;
+      var dx = (w.x2 - w.x1) / (w.len || 1), dy = (w.y2 - w.y1) / (w.len || 1);
+      [u.x, u.x + u.w].forEach(function (t) {
+        var X = (w.x1 + dx * t) * CM, Z = (w.y1 + dy * t) * CM;
+        ux0 = Math.min(ux0, X); ux1 = Math.max(ux1, X); uz0 = Math.min(uz0, Z); uz1 = Math.max(uz1, Z);
+      });
+    });
+    if (ux1 > ux0) { st.tx = (ux0 + ux1) / 2; st.tz = (uz0 + uz1) / 2; st.fit = Math.max(ux1 - ux0, uz1 - uz0); }
+    else { st.tx = (maxX / 2) * CM; st.tz = (maxY / 2) * CM; st.fit = Math.max(maxX, maxY) * CM; }
     built = true;
     fitDist();
   }
@@ -134,9 +183,10 @@
   function fitDist() {
     if (!cam) return;
     var vf = cam.fov * Math.PI / 180;
-    var dH = Math.max(st.fit, 1.2) / Math.tan(vf / 2);
-    var dW = dH / Math.max(cam.aspect, 0.35);
-    st.dist = Math.min(18, Math.max(2.2, Math.max(dH, dW) * 1.18));
+    var half = Math.max(st.fit, 1.2) / 2;
+    var dH = half / Math.tan(vf / 2);
+    var dW = half / (Math.tan(vf / 2) * Math.max(cam.aspect, 0.35));
+    st.dist = Math.min(16, Math.max(2.2, Math.max(dH, dW) * 1.18));
     st.zoomed = false;
   }
   function resize() {
@@ -155,7 +205,12 @@
       st.ty + d * Math.cos(p),
       st.tz + d * Math.sin(p) * Math.cos(yaw)
     );
-    cam.lookAt(st.tx, st.ty * 0.55, st.tz);
+    cam.lookAt(st.tx, st.ty * 0.62, st.tz);
+    for (var i = 0; i < walls.length; i++) {
+      var w = walls[i];
+      var side = (cam.position.x - w.px) * w.nx + (cam.position.z - w.pz) * w.ny;
+      w.mesh.visible = side > -0.15;
+    }
     R.render(scene, cam);
   }
 

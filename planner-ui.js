@@ -414,6 +414,8 @@
     }
     add('kb-door2', 0, 80); add('kb-sink', 0, 80); add('kb-hob', 0, 60); add('kb-dr3', 0, 60); add('kb-door1', 0, 40);
     add('kt-fridge', 1, 70); add('kb-door2', 1, 80); add('kb-dw', 1, 60);
+    var pals = ['#6b4a2f', '#c9a978', '#f2efe9', '#8b8a86', '#6b4a2f', '#c9a978', '#f2efe9', '#8b8a86'];
+    C.S.units.forEach(function (u, i) { u.color = pals[i % pals.length]; });
     C.H = []; C.save(); boot();
     var q2 = new URLSearchParams(location.search);
     if (q2.get('sel')) select(C.S.units[0].uid);
