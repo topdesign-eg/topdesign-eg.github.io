@@ -584,8 +584,8 @@ function loadSite(){
 function loadOwn(){
   fetch(WORKER+'?what=items&t='+Date.now()).then(function(r){return r.json()}).then(function(d){
     state.own=((d&&d.items)||[]).map(function(x){
-      return {id:String(x.id),section:x.section||'',cat:x.cat||'',title:x.title||'',src:x.src||'',hidden:String(x.hidden)==='1'};
-    });
+      return {id:String(x.id),section:x.section||'',cat:x.cat||'',title:x.title||'',src:x.src||'',hidden:String(x.hidden)==='1'||String(x.hidden)==='2'};
+    }).filter(function(o){return !o.hidden});
     renderOwn();renderSec();
   }).catch(function(){state.own=[];renderOwn()});
 }
