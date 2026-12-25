@@ -74,8 +74,10 @@
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0xfaf6ee);
 
-    scene.add(new THREE.HemisphereLight(0xfff6e8, 0x9b8b74, 0.85));
-    var dl = new THREE.DirectionalLight(0xfff1dc, 0.75); dl.position.set(4, 8, 6); scene.add(dl);
+    /* إضاءة مسطّحة: الجوانب والضهر ياخدوا نفس لون الوحدة تقريبًا، مش بني غامق */
+    scene.add(new THREE.AmbientLight(0xffffff, 0.62));
+    scene.add(new THREE.HemisphereLight(0xfff6e8, 0xd8cbb6, 0.34));
+    var dl = new THREE.DirectionalLight(0xfff1dc, 0.26); dl.position.set(4, 8, 6); scene.add(dl);
 
     var g = geom(S);
     var maxX = 60, maxY = 60;
