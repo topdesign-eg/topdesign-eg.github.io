@@ -275,6 +275,13 @@
     }
   }
 
+
+  /* ---------- فتح عرض 3D ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#btn3d') : null;
+    if (b && window.TD3D) { e.preventDefault(); window.TD3D.open(); }
+  });
+
   window.TDUI = { render: function () { renderLibrary(); renderWalls(); renderLegend(); renderPlaceholder(); syncOrder(); }, select: select, icon: icon, closeEditor: closeEditor };
 
   /* ---------- اختيار الحائط ---------- */
@@ -410,6 +417,7 @@
     C.H = []; C.save(); boot();
     var q2 = new URLSearchParams(location.search);
     if (q2.get('sel')) select(C.S.units[0].uid);
+    if (q2.get('v3d')) setTimeout(function () { if (window.TD3D) window.TD3D.open(); }, 300);
     return true;
   }
 

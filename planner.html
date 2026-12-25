@@ -58,6 +58,18 @@
   .actbar .go2:active{transform:scale(.99)}
   .actbar .share2{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px 12px;
     font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  /* ---------- زر وعرض 3D ---------- */
+  .planwrap{position:relative}
+  #btn3d{position:absolute;top:8px;inset-inline-start:10px;z-index:3;background:var(--card);color:var(--txt);border:1px solid var(--gold);
+    border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  #td3d{position:fixed;inset:0;z-index:95;background:#faf6ee;display:none;flex-direction:column}
+  #td3d.on{display:flex}
+  .td3d-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+  .td3d-bar b{font-size:14px}
+  .td3d-hint{font-size:11px;color:var(--mut);flex:1}
+  #td3dClose{background:#fff;border:1px solid var(--line);border-radius:10px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer;color:var(--txt)}
+  #td3dCanvas{flex:1;width:100%;display:block;touch-action:none}
+  .td3d-msg{position:absolute;inset:45% 0 auto 0;text-align:center;font-size:13px;color:var(--mut);pointer-events:none}
   /* ---------- المسقط ---------- */
   .planwrap{margin:2px 8px 0;background:#fff;border:1px solid var(--line);
             border-radius:16px;padding:8px 4px;box-shadow:var(--sh);overflow:hidden}
@@ -177,6 +189,7 @@
       <div id="walls"></div>
       <div id="strip"></div>
       <div class="planwrap">
+        <button id="btn3d" type="button">٣D</button>
         <div id="planBox"></div>
         <div id="legend"></div>
         <div class="planhint">اسحب أي وحدة على الحائط عشان تحرّكها · دوس عليها عشان تعدّلها</div>
@@ -198,8 +211,9 @@
 
 <div id="setup"></div>
 <div id="toast"></div>
-<script src="units-data.js?v=20261225c"></script>
-<script src="planner-core.js?v=20261225c"></script>
-<script src="planner-ui.js?v=20261225c"></script>
+<script src="units-data.js?v=20261225d"></script>
+<script src="planner-core.js?v=20261225d"></script>
+<script src="planner-ui.js?v=20261225d"></script>
+<script src="planner3d.js?v=20261225d"></script>
 </body>
 </html>
