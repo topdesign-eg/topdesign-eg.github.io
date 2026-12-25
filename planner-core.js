@@ -74,9 +74,9 @@
   }
 
   /* ---------- رسم المسقط ---------- */
-  var FILL = { door: '#c9a978', drawers: '#b08a5c', sink: '#7fb6ad', hob: '#c98a5c', dishwasher: '#8fa3b8',
-    fridge: '#9aa0a8', oven: '#a87b5c', tall: '#a08a6c', corner: '#c9a978', open: '#8a7a62', hood: '#a89b86',
-    island: '#c9a978', rail: '#b9a58a', 'rail-pants': '#b9a58a', shoe: '#8a7a62', vanity: '#b6a08c',
+  var FILL = { door: '#dd940e', drawers: '#b08a5c', sink: '#7fb6ad', hob: '#c98a5c', dishwasher: '#8fa3b8',
+    fridge: '#9aa0a8', oven: '#a87b5c', tall: '#a08a6c', corner: '#dd940e', open: '#8a7a62', hood: '#a89b86',
+    island: '#dd940e', rail: '#b9a58a', 'rail-pants': '#b9a58a', shoe: '#8a7a62', vanity: '#b6a08c',
     mirror: '#8fd3c7', led: '#e0c48a', organizer: '#8a7a62', basket: '#8a7a62', filler: '#6d5c48' };
   function renderPlan() {
     var box = $('#planBox'), g = wallGeom();
@@ -99,12 +99,12 @@
     function Y(y) { return padT + y * k; }
     var s = ['<svg id="planSvg" viewBox="0 0 ' + W + ' ' + Hh + '" width="' + W + '" height="' + Hh + '">'];
     if (S.shape === 'L' || S.shape === 'U') {
-      s.push('<path d="M' + X(0) + ' ' + Y(0) + ' L' + X(S.walls[0].len) + ' ' + Y(0) + ' L' + X(S.walls[0].len) + ' ' + Y(62) + ' L' + X(62) + ' ' + Y(62) + ' L' + X(62) + ' ' + Y(S.walls[1].len) + ' L' + X(0) + ' ' + Y(S.walls[1].len) + ' Z" fill="#f8f0df" stroke="#e3d5b8" stroke-width="1"/>');
+      s.push('<path d="M' + X(0) + ' ' + Y(0) + ' L' + X(S.walls[0].len) + ' ' + Y(0) + ' L' + X(S.walls[0].len) + ' ' + Y(62) + ' L' + X(62) + ' ' + Y(62) + ' L' + X(62) + ' ' + Y(S.walls[1].len) + ' L' + X(0) + ' ' + Y(S.walls[1].len) + ' Z" fill="#f6ecd9" stroke="#eadfca" stroke-width="1"/>');
     }
     g.forEach(function (w) {
       var x1 = X(w.x1), y1 = Y(w.y1), x2 = X(w.x2), y2 = Y(w.y2);
-      s.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#6f6659" stroke-width="11" stroke-linecap="square"/>');
-      s.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#4a443c" stroke-width="3" stroke-linecap="square"/>');
+      s.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#6b5f52" stroke-width="11" stroke-linecap="square"/>');
+      s.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#221c17" stroke-width="3" stroke-linecap="square"/>');
     });
     g.forEach(function (w) {
       var wl = wallOf(w.i); if (!wl || !wl.open) return;
@@ -112,14 +112,14 @@
         var ux = (w.x2 - w.x1) / (w.len || 1), uy = (w.y2 - w.y1) / (w.len || 1);
         var ax = w.x1 + ux * o.at, ay = w.y1 + uy * o.at, bx = w.x1 + ux * (o.at + o.w), by = w.y1 + uy * (o.at + o.w);
         var isD = o.type === 'door';
-        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="' + (isD ? '#f3ead8' : '#ffffff') + '" stroke-width="13" stroke-linecap="butt"/>');
-        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#b0966a" stroke-width="1.4"/>');
-        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#e7dcc4" stroke-width="7"/>');
+        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="' + (isD ? '#f6ecd9' : '#ffffff') + '" stroke-width="13" stroke-linecap="butt"/>');
+        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#b06c05" stroke-width="1.4"/>');
+        s.push('<line x1="' + X(ax) + '" y1="' + Y(ay) + '" x2="' + X(bx) + '" y2="' + Y(by) + '" stroke="#f6ecd9" stroke-width="7"/>');
         var mx = (X(ax) + X(bx)) / 2, my = (Y(ay) + Y(by)) / 2;
         var lx = mx - w.nx * 13, ly = my - w.ny * 13;
         var tw2 = isD ? 26 : 34;
-        s.push('<rect x="' + (lx - tw2 / 2) + '" y="' + (ly - 8) + '" width="' + tw2 + '" height="16" rx="8" fill="#fffdf8" stroke="#e3d5b8"/>');
-        s.push('<text x="' + lx + '" y="' + (ly + 3.5) + '" fill="#6f6659" font-size="9.5" text-anchor="middle" font-family="inherit">' + (isD ? 'باب' : 'شباك') + '</text>');
+        s.push('<rect x="' + (lx - tw2 / 2) + '" y="' + (ly - 8) + '" width="' + tw2 + '" height="16" rx="8" fill="#ffffff" stroke="#eadfca"/>');
+        s.push('<text x="' + lx + '" y="' + (ly + 3.5) + '" fill="#6b5f52" font-size="9.5" text-anchor="middle" font-family="inherit">' + (isD ? 'باب' : 'شباك') + '</text>');
       });
     });
     S.units.forEach(function (u) {
@@ -130,9 +130,9 @@
       var bx = w.x1 + ux * (u.x + u.w), by = w.y1 + uy * (u.x + u.w);
       var pts = [[ax, ay], [bx, by], [bx + w.nx * d, by + w.ny * d], [ax + w.nx * d, ay + w.ny * d]]
         .map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ');
-      var fill = u.bad ? '#e0574b' : (FILL[u.type] || '#c9a978');
+      var fill = u.bad ? '#e0574b' : (FILL[u.type] || '#dd940e');
       var isSel = SEL === u.uid;
-      s.push('<polygon class="pu" data-uid="' + u.uid + '" points="' + pts + '" fill="' + fill + '" fill-opacity="' + (isSel ? '.95' : '.82') + '" stroke="' + (isSel ? '#c9a978' : '#ffffff') + '" stroke-width="' + (isSel ? 2.6 : 1.4) + '"/>');
+      s.push('<polygon class="pu" data-uid="' + u.uid + '" points="' + pts + '" fill="' + fill + '" fill-opacity="' + (isSel ? '.95' : '.82') + '" stroke="' + (isSel ? '#dd940e' : '#ffffff') + '" stroke-width="' + (isSel ? 2.6 : 1.4) + '"/>');
       var cx = (X(ax) + X(bx) + X(ax + w.nx * d) + X(bx + w.nx * d)) / 4;
       var cy = (Y(ay) + Y(by) + Y(ay + w.ny * d) + Y(by + w.ny * d)) / 4;
       var pw = u.w * k;
@@ -141,11 +141,11 @@
     g.forEach(function (w) {
       var off = -42, x1 = X(w.x1), y1 = Y(w.y1), x2 = X(w.x2), y2 = Y(w.y2);
       var dx = w.nx * off, dy = w.ny * off;
-      s.push('<line x1="' + (x1 + dx) + '" y1="' + (y1 + dy) + '" x2="' + (x2 + dx) + '" y2="' + (y2 + dy) + '" stroke="#b0966a" stroke-width="1" stroke-dasharray="3 3" opacity=".9"/>');
+      s.push('<line x1="' + (x1 + dx) + '" y1="' + (y1 + dy) + '" x2="' + (x2 + dx) + '" y2="' + (y2 + dy) + '" stroke="#b06c05" stroke-width="1" stroke-dasharray="3 3" opacity=".9"/>');
       var mx = (x1 + x2) / 2 + dx, my = (y1 + y2) / 2 + dy;
       var tw = 34 + ar(w.len).length * 9, th = 18;
-      s.push('<rect x="' + (mx - tw / 2) + '" y="' + (my - th / 2) + '" width="' + tw + '" height="' + th + '" rx="8" fill="#c9a978"/>');
-      s.push('<text x="' + mx + '" y="' + (my + 4) + '" fill="#2b2620" font-size="11" font-weight="800" text-anchor="middle" direction="ltr" font-family="inherit">' + ar(w.len) + '</text>');
+      s.push('<rect x="' + (mx - tw / 2) + '" y="' + (my - th / 2) + '" width="' + tw + '" height="' + th + '" rx="8" fill="#dd940e"/>');
+      s.push('<text x="' + mx + '" y="' + (my + 4) + '" fill="#221c17" font-size="11" font-weight="800" text-anchor="middle" direction="ltr" font-family="inherit">' + ar(w.len) + '</text>');
     });
     s.push('</svg>');
     box.innerHTML = s.join('');
@@ -283,7 +283,7 @@
     document.addEventListener('pointerup', up);
   }
 
-  function fillFor(u) { return u.bad ? '#e0574b' : (FILL[u.type] || '#c9a978'); }
+  function fillFor(u) { return u.bad ? '#e0574b' : (FILL[u.type] || '#dd940e'); }
 
   window.TDCORE = {
     fillFor: fillFor, ar: ar, clamp: clamp, snap: snap, cat: cat, item: item, toast: toast,

@@ -9,7 +9,7 @@
   /* ---------- أيقونة هندسية مرسومة من بيانات الوحدة ---------- */
   function icon(it, c) {
     var s = '<svg viewBox="0 0 60 60" class="ico" aria-hidden="true">';
-    var f = '#c9a978', st = 'rgba(201,169,120,.85)', ln = '#1a1511';
+    var f = '#dd940e', st = 'rgba(221,148,14,.85)', ln = '#221c17';
     function box(x, y, w, h, fill, stroke) {
       return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="' + (fill || 'none') + '" stroke="' + (stroke || st) + '" stroke-width="1.4"/>';
     }
@@ -247,7 +247,7 @@
     b.innerHTML = '<div class="ph"><b style="display:block;font-size:14px;color:var(--txt);margin-bottom:6px">لسه مختارتش وحدة</b>' +
       'دوس على أي وحدة في المسقط، أو ضيف وحدة من المكتبة، وهنا هتقدر تعدّل عرضها وتقسيمها وخامتها.' +
       '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px">' +
-      '<span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#c9a978;margin-inline-end:4px"></i>وحدات سفلية</span>' +
+      '<span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#dd940e;margin-inline-end:4px"></i>وحدات سفلية</span>' +
       '<span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#8fa3b8;margin-inline-end:4px"></i>وحدات طويلة وأجهزة</span>' +
       '</div></div>';
   }
