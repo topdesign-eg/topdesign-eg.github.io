@@ -449,7 +449,7 @@ function pfmt(ts){try{return new Date(ts).toLocaleString('ar-EG',{month:'short',
 function bakGroups(){var raw=P.raw||{},g={},k;for(k in raw){if(!Object.prototype.hasOwnProperty.call(raw,k))continue;var m=String(k).match(/^BAK-(\d+)-(.+)$/);if(!m)continue;(g[m[1]]=g[m[1]]||[]).push({key:m[2],val:raw[k]});}return g}
 function renderPublish(){var bar=$('pubBar');if(!bar)return;var n=Object.keys(P.draft||{}).length,g=bakGroups(),ts=Object.keys(g).sort(function(a,b){return b-a}).slice(0,5);if(!n&&!ts.length){bar.className='hide';bar.innerHTML='';return}
 var h='<div class="pubb">';
-if(n)h+='<div class="pbrow"><b>عندك '+n+' تعديل مستني النشر</b><span class="mut">الزوار لسه شايفين النسخة القديمة</span></div><div class="pbrow"><button class="sm" id="pubBtn">نشر التعديلات</button><a class="lnk" href="?preview=1" target="_blank">معاينة قبل النشر</a></div>';
+if(n)h+='<div class="pbrow"><b>عندك '+n+' تعديل مستني النشر</b><span class="mut">الزوار لسه شايفين النسخة القديمة</span></div><div class="pbrow"><button class="sm" id="pubBtn" disabled style="opacity:.5">نشر التعديلات</button><span class="mut">النشر هيتفتح قريب</span><a class="lnk" href="?preview=1" target="_blank">معاينة قبل النشر</a></div>';
 else h+='<div class="pbrow"><b>مفيش تعديلات مستنية النشر</b><span class="mut">كل حاجة منشورة</span></div>';
 if(ts.length){h+='<details><summary>النسخ السابقة (آخر '+ts.length+')</summary>';ts.forEach(function(t){h+='<div class="pbrow"><span>'+esc(pfmt(+t))+' · '+g[t].length+' مفتاح</span><button class="sm rbk" data-ts="'+t+'">رجّع</button></div>'});h+='</details>'}
 bar.className='';bar.innerHTML=h+'</div>'}
