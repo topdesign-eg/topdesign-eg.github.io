@@ -2054,35 +2054,67 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   var got=g.querySelectorAll('.l2i').length,tot=nbTotal();
   n2.textContent='صور قريبة ('+got+(tot>got?' من '+tot:'')+')';
  }
+ function kindOf(code){
+  var c=String(code||'').toUpperCase();
+  if(/^REAL-/.test(c)||/^RW-/.test(c))return 'real';
+  var my=(cur&&cur.code)?String(cur.code).toUpperCase():'';
+  var sc=secOfCode(code);
+  return sc||'';
+ }
  function sameKind(code){
-  /* kind filter disabled: it emptied the row for real-work cards on the home page */
-  return true;
+  var my=((cur&&cur.cat)||SEC||'');
+  var myCode=String((cur&&cur.code)||'').toUpperCase();
+  var myReal=!!(cur&&cur.real)||/^(REAL|RW)-/.test(myCode);
+  var c=String(code||'').toUpperCase();
+  var candReal=/^REAL-/.test(c)||/^RW-/.test(c);
+  if(myReal)return true;
+  if(candReal)return false;
+  if(!my)return true;
+  var sc=secOfCode(code);
+  if(!sc)return true;
+  return sc===my;
  }
  function appendNear(n){
   var g=sh.querySelector('#l2g');if(!g)return 0;
   var have={},rows=g.querySelectorAll('.l2i');
   for(var j=0;j<rows.length;j++)have[rows[j].getAttribute('data-src')]=1;
-  var added=0,guard=0;
+  var added=0,guard=0,tried=[];
   if(shown>=NEAR.length*3)shown=0;
-  while(added<n&&guard++<NEAR.length*4+80){
-   var e=NEAR[shown%NEAR.length];shown++;
-   if(!e||!e.src||have[e.src])continue;
-   if(!sameKind(e.code))continue;
-   have[e.src]=1;g.appendChild(makeRow(e));added++;
+  var pass;
+  for(pass=0;pass<2&&added<n;pass++){
+   guard=0;
+   while(added<n&&guard++<NEAR.length*4+80){
+    var e=NEAR[shown%NEAR.length];shown++;
+    if(!e||!e.src||have[e.src])continue;
+    var ok=sameKind(e.code);
+    if(pass===0&&!ok)continue;
+    if(pass===1&&ok)continue;
+    have[e.src]=1;g.appendChild(makeRow(e));added++;
+   }
+   if(shown>=NEAR.length*3)shown=0;
   }
   return added;
  }
  function appendNN(n){
-  try{window.__tdDbg={nnl:NNL?NNL.length:-1,near:NEAR.length,n:n,gen:PGEN,shown:shown};}catch(e){}
   var g=sh.querySelector('#l2g');if(!g)return;
   if(g.getAttribute('data-gen')!==String(PGEN))return;
   var added=0;
   if(NNL){
-   var lim=Math.min(NNL.length,NNI+n);
-   for(var i=NNI;i<lim;i++){try{if(!sameKind(NNL[i][0]))continue;g.appendChild(nnRow(NNL[i]));added++;}catch(e){}}
-   NNI=lim;
+   var pass;
+   for(pass=0;pass<2&&added<n;pass++){
+    var lim=Math.min(NNL.length,NNI+n);
+    if(pass===1&&NNI>=NNL.length)break;
+    for(var i=NNI;i<lim&&added<n;i++){
+     var ok=sameKind(NNL[i][0]);
+     if(pass===0&&!ok)continue;
+     if(pass===1&&ok)continue;
+     try{g.appendChild(nnRow(NNL[i]));added++;}catch(e){}
+    }
+    if(pass===0)NNI=lim;
+   }
+   if(NNI<NNL.length&&added>=n)NNI=Math.min(NNL.length,NNI);
   }
-  if(added<n&&NEAR.length){try{added+=appendNear(n-added);}catch(e){window.__tdDbg.err=String(e&&e.message||e);}}
+  if(added<n&&NEAR.length){try{added+=appendNear(n-added);}catch(e){}}
   if(!added){NB_DONE=1;if(io){try{io.disconnect()}catch(e){}io=null;}}
   updCount();
  }
