@@ -28,6 +28,12 @@ button.sm{padding:7px 10px;font-size:12.5px;border-radius:9px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{background:#f0e6d2;color:#5c5044;white-space:nowrap;font-size:12.5px;padding:8px 11px;border-radius:20px;font-weight:600}
 .tabs button.on{background:#241a10;color:#fff}
+#pubBar{margin:6px 0}
+#pubBar .pubb{background:#fff8e8;border:1px solid #e6d3a8;border-radius:14px;padding:10px 12px;font-size:13px}
+#pubBar .pbrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0}
+#pubBar .lnk{text-decoration:none;background:#f0e6d2;color:#5c5044;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:600}
+#pubBar details summary{cursor:pointer;font-weight:700;color:#5c5044;font-size:12px;margin-top:6px}
+#pubBar .rbk{background:#241a10;color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px;margin:12px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center;box-shadow:0 3px 12px rgba(120,96,60,.07);position:relative;overflow:hidden}
 .stat:after{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#d8a63c,#a8751a)}
@@ -126,6 +132,7 @@ label.f{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 4px}
       <button data-t="studio">الاستوديو</button>
       <button data-t="set">الإعدادات</button>
     </nav>
+    <div id="pubBar" class="hide"></div>
 
     <!-- نظرة عامة -->
     <section id="tab-home">
@@ -370,10 +377,13 @@ function priceGet(){
     return r.json();
   });
 }
+function kvSet(code,price){
+  return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:String(code),price:price})}).then(function(r){if(r.status===401){clearTok();location.reload();throw 0}return r.json()});
+}
 function priceSet(code,price){
   var pk=String(code||'').toUpperCase();
-  var send=(P.orig&&P.orig[pk])||pk; /* نكتب على نفس المفتاح الموجود بدل ما نعمل نسخة بحروف كبيرة */
-  return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:send,price:price})}).then(function(r){
+  var send='DRAFT-'+((P.orig&&P.orig[pk])||pk); /* نكتب على نفس المفتاح الموجود بدل ما نعمل نسخة بحروف كبيرة */
+  return fetch(WORKER+'prices',{method:'POST',headers:{'Content-Type':'text/plain','Authorization':'Bearer '+getTok()},body:JSON.stringify({code:send,price:(price===''?'#DEL':price)})}).then(function(r){
     if(r.status===401){clearTok();location.reload();throw 0}
     return r.json();
   });
@@ -381,8 +391,9 @@ function priceSet(code,price){
 function loadPrices(){
   return priceGet().then(function(d){
     if(d&&d.ok){
-      var raw=d.prices||{},up={},orig={},kk,u;
-      for(kk in raw){if(!Object.prototype.hasOwnProperty.call(raw,kk))continue;u=String(kk).toUpperCase();up[u]=raw[kk];orig[u]=kk;}
+      var raw=d.prices||{},up={},orig={},kk,u;P.draft={};P.raw=raw;
+      for(kk in raw){if(!Object.prototype.hasOwnProperty.call(raw,kk))continue;var K=String(kk);if(K.indexOf('BAK-')===0)continue;if(K.indexOf('DRAFT-')===0){P.draft[K.slice(6).toUpperCase()]=raw[kk];continue;}u=K.toUpperCase();up[u]=raw[kk];orig[u]=K;}
+      for(kk in P.draft){if(P.draft[kk]==='#DEL')delete up[kk];else up[kk]=P.draft[kk];}
       P.list=up;P.orig=orig;P.imgs=d.imgs||[];P.loaded=true;
     }
     renderPrices();
@@ -415,7 +426,7 @@ function renderPrices(){
       '<button class="sm psv" data-code="'+k+'" data-inp="sp-'+k+'">حفظ</button></div>';
   });
   var se=$('secPrices'); if(se) se.innerHTML=h||'<span class="mut">مفيش أقسام</span>';
-  renderCardPrices(); renderNoPrice(); renderImgs(); renderTexts();
+  renderCardPrices(); renderNoPrice(); renderImgs(); renderTexts(); if(window.renderPublish)renderPublish();
 }
 function renderTexts(){
   var map={'TXT-ANN':'tx-ann','TXT-H1':'tx-h1','TXT-PHONE':'tx-ph','TXT-HOURS':'tx-hr'};
@@ -431,6 +442,21 @@ document.addEventListener('click',function(e){
     else err('مش قادر أحفظ');
   }).catch(function(){ b.disabled=false; err('مش قادر أحفظ'); });
 });
+/* ---------- النشر والنسخ الاحتياطي ---------- */
+function pfmt(ts){try{return new Date(ts).toLocaleString('ar-EG',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return String(ts)}}
+function bakGroups(){var raw=P.raw||{},g={},k;for(k in raw){if(!Object.prototype.hasOwnProperty.call(raw,k))continue;var m=String(k).match(/^BAK-(\d+)-(.+)$/);if(!m)continue;(g[m[1]]=g[m[1]]||[]).push({key:m[2],val:raw[k]});}return g}
+function renderPublish(){var bar=$('pubBar');if(!bar)return;var n=Object.keys(P.draft||{}).length,g=bakGroups(),ts=Object.keys(g).sort(function(a,b){return b-a}).slice(0,5);if(!n&&!ts.length){bar.className='hide';bar.innerHTML='';return}
+var h='<div class="pubb">';
+if(n)h+='<div class="pbrow"><b>عندك '+n+' تعديل مستني النشر</b><span class="mut">الزوار لسه شايفين النسخة القديمة</span></div><div class="pbrow"><button class="sm" id="pubBtn">نشر التعديلات</button><a class="lnk" href="?preview=1" target="_blank">معاينة قبل النشر</a></div>';
+else h+='<div class="pbrow"><b>مفيش تعديلات مستنية النشر</b><span class="mut">كل حاجة منشورة</span></div>';
+if(ts.length){h+='<details><summary>النسخ السابقة (آخر '+ts.length+')</summary>';ts.forEach(function(t){h+='<div class="pbrow"><span>'+esc(pfmt(+t))+' · '+g[t].length+' مفتاح</span><button class="sm rbk" data-ts="'+t+'">رجّع</button></div>'});h+='</details>'}
+bar.className='';bar.innerHTML=h+'</div>'}
+function runOps(ops,done){var i=0;(function step(){if(i>=ops.length){ok(done);return loadPrices()}var o=ops[i++];kvSet(o.code,o.price).then(step).catch(function(){err('وقف عند '+o.code+' — جرّب تاني');loadPrices()})})()}
+function publishNow(){var keys=Object.keys(P.draft||{});if(!keys.length)return;var b=$('pubBtn');if(b){b.disabled=true;b.textContent='بنشر…'}
+priceGet().then(function(d){var raw=(d&&d.prices)||{},ts=Date.now(),ops=[];keys.forEach(function(k){var lk=(P.orig&&P.orig[k])||k,dv=P.draft[k];if(raw[lk]!==undefined)ops.push({code:'BAK-'+ts+'-'+lk,price:String(raw[lk])});ops.push({code:lk,price:dv==='#DEL'?'':dv});ops.push({code:'DRAFT-'+lk,price:''})});runOps(ops,'اتنشر — الزوار هيشوفوا التعديلات دلوقتي')}).catch(function(){err('مش قادر أنشر دلوقتي')})}
+function restoreBak(ts){var g=bakGroups(),ops=(g[String(ts)]||[]).map(function(x){return {code:x.key,price:String(x.val)}});if(!ops.length)return;runOps(ops,'رجعت النسخة اللي قبل النشر')}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#pubBtn')){e.preventDefault();publishNow();return}var r=e.target.closest&&e.target.closest('.rbk');if(r){e.preventDefault();var t=r.getAttribute('data-ts');if(confirm('ترجّع النسخة اللي قبل النشر دي؟'))restoreBak(t)}});
+
 var SEC_PAGES=[['kitchen','مطابخ','kitchens.html'],['dressing','دريسنج روم','dressing.html'],['bedrooms','غرف نوم','bedrooms.html'],['living','ريسيپشن وليفنج','living.html'],['dining','سفرة','dining.html'],['corners','ركن وكنب','corners.html'],['tv','وحدات تلفزيون','tv-units.html'],['wardrobe','دواليب','wardrobes.html'],['desk','مكاتب','desks.html'],['kids','غرف أطفال','kids.html'],['library','مكتبات ورفوف','library.html'],['entry','مداخل وأحذية','entry.html'],['bath','وحدات حمام','bath.html']];
 var IMG_ORDER=null;
 function imgOrder(){
