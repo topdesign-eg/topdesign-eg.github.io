@@ -399,3 +399,26 @@ body:has(#catRow) .slider{margin-top:0}
 
 /* reserve top blocks */
 @media(max-width:760px){.tdann{min-height:37px}.tdh{min-height:61px}.tdcats{min-height:117px}.svc-sec{min-height:319px}}
+
+/* ==== td-daily 2026-12-25: تعديلات معتمدة من محمد ==== */
+@media (min-width:761px){
+  html body nav.bnav{display:none!important}
+  html body{padding-bottom:0!important}
+  html body .tdann .tdnb-3d{height:50px!important;width:auto!important;opacity:.92}
+  html body .tdann .tdnb-cta{transform:none!important;rotate:0deg!important;border-radius:10px!important}
+  html body .tdann .tdnb-in{gap:16px!important;justify-content:center!important}
+  html body .tdann .tdnb-in>*{flex:0 0 auto}
+}
+@media (max-width:760px){
+  html body .slider{min-height:0!important}
+  html body .slide.gslide{height:auto!important}
+  html body .slider .slide-in{padding:6px 14px 10px!important;gap:8px!important}
+  html body .slide-vis{width:min(50vw,190px)!important}
+  html body .slide-txt .kicker{margin-bottom:4px!important}
+  html body .slide-txt h1{margin:2px 0 4px!important;font-size:24px!important;line-height:1.25!important}
+  html body .slide-txt p{margin:0 0 8px!important;font-size:13px!important}
+  html body .slide-txt .btn.big{margin-top:4px!important;padding:11px 16px!important}
+  html body .tdann .tdnb-ship,html body .tdann .tdnb-div{display:none!important}
+  html body .tdann .tdnb-in{gap:10px!important;justify-content:space-between!important}
+  html body a.wafloat,html body a.callfloat{bottom:66px!important}
+}
