@@ -79,7 +79,8 @@
       var c = document.createElement('canvas'); c.width = 8; c.height = 128;
       var g = c.getContext('2d');
       var lg = g.createLinearGradient(0, 0, 0, 128);
-      lg.addColorStop(0, '#dbe9f1'); lg.addColorStop(0.55, '#eef2ee'); lg.addColorStop(1, '#f8f4e9');
+      lg.addColorStop(0, '#9fc6e4'); lg.addColorStop(0.42, '#c8dcea');
+      lg.addColorStop(0.70, '#eaf0e6'); lg.addColorStop(1, '#f7f1de');
       g.fillStyle = lg; g.fillRect(0, 0, 8, 128);
       winTex = new THREE.CanvasTexture(c);
     }
@@ -95,23 +96,30 @@
     if (marbleTex) return marbleTex;
     var c = document.createElement('canvas'); c.width = 512; c.height = 512;
     var g = c.getContext('2d');
-    g.fillStyle = '#f2eee7'; g.fillRect(0, 0, 512, 512);
-    for (var i = 0; i < 20; i++) {
-      var x = rnd() * 512, y = rnd() * 512, r = 60 + rnd() * 130;
-      var rg = g.createRadialGradient(x, y, 2, x, y, r);
-      rg.addColorStop(0, 'rgba(193,191,184,0.16)');
-      rg.addColorStop(1, 'rgba(193,191,184,0)');
+    g.fillStyle = '#eae7e1'; g.fillRect(0, 0, 512, 512);
+    /* سحابات خفيفة جدًا — من غيرها الرخام بيبقى لطشات */
+    for (var i = 0; i < 5; i++) {
+      var x = rnd() * 512, y = rnd() * 512, r = 90 + rnd() * 150;
+      var rg = g.createRadialGradient(x, y, 4, x, y, r);
+      rg.addColorStop(0, 'rgba(170,168,161,0.16)');
+      rg.addColorStop(1, 'rgba(170,168,161,0)');
       g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
     }
-    for (var v = 0; v < 9; v++) {
-      var x0 = rnd() * 512, y0 = rnd() * 512;
-      g.beginPath(); g.moveTo(x0, y0);
-      g.bezierCurveTo(x0 + (rnd() - 0.5) * 300, y0 + (rnd() - 0.5) * 300,
-        x0 + (rnd() - 0.5) * 420, y0 + (rnd() - 0.5) * 420,
-        x0 + (rnd() - 0.5) * 460, y0 + (rnd() - 0.5) * 460);
-      g.strokeStyle = 'rgba(132,133,130,' + (0.26 + rnd() * 0.24).toFixed(3) + ')';
-      g.lineWidth = 1.1 + rnd() * 3.0; g.stroke();
+    /* عروق ماشية في اتجاه واحد (طول البلاطة) زي الرخام الطبيعي */
+    function vein(y0, lw, alpha) {
+      var x = -140 + rnd() * 120, y = y0, dir = 0.08 + rnd() * 0.62;   /* ميل العرق متغيّر */
+      g.beginPath(); g.moveTo(x, y);
+      while (x < 540) {
+        var step = 40 + rnd() * 60;
+        var nx2 = x + step, ny2 = y + step * dir + (rnd() - 0.5) * 46;
+        g.quadraticCurveTo(x + step * 0.5, y + step * dir * 0.5 + (rnd() - 0.5) * 26, nx2, ny2);
+        x = nx2; y = ny2;
+      }
+      g.strokeStyle = 'rgba(96,98,96,' + alpha.toFixed(3) + ')';
+      g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
     }
+    for (var v = 0; v < 4; v++) vein(-60 + rnd() * 620, 11 + rnd() * 15, 0.50 + rnd() * 0.20);
+    for (var v2 = 0; v2 < 7; v2++) vein(-60 + rnd() * 620, 3 + rnd() * 4, 0.30 + rnd() * 0.20);
     marbleTex = new THREE.CanvasTexture(c);
     marbleTex.wrapS = marbleTex.wrapT = THREE.RepeatWrapping;
     return marbleTex;
@@ -120,8 +128,8 @@
     var t = marbleTexture().clone();
     t.needsUpdate = true;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(Math.max(1, w / 1.3), Math.max(1, d / 1.3));
-    return new THREE.MeshLambertMaterial({ map: t, color: new THREE.Color('#f0eeea') });
+    t.repeat.set(Math.max(0.6, w / 1.6), Math.max(0.6, d / 1.6));
+    return new THREE.MeshLambertMaterial({ map: t, color: new THREE.Color('#f0ece5') });
   }
 
   function build() {
@@ -166,30 +174,37 @@
       });
       if (cursor < w.len) segs.push([cursor, w.len, 0, WALL_H]);
 
-      /* فتحة الشباك: قزازة نهار + إطار + حلّة، مش خرم أبيض في الحيطة */
+      /* فتحة الشباك: إطار خشب بارز + قايمة في النص + عتب + حلّة + قزازة غاطسة */
       (wl && wl.open ? wl.open : []).forEach(function (o) {
         if (o.type === 'door') return;
         var a = o.at, b = o.at + o.w, yb = 90, yt = 220;
         var Lw = (b - a) * CM, Hw = (yt - yb) * CM;
         var mx = (w.x1 + dx * ((a + b) / 2)) * CM, mz = (w.y1 + dy * ((a + b) / 2)) * CM;
-        var nx = -w.nx * (WALL_T / 2) * CM, nz = -w.ny * (WALL_T / 2) * CM;
+        var ux = w.nx, uz = w.ny;                      /* ناحية جوه المطبخ */
+        var wt = (WALL_T / 2) * CM;                    /* نص سمك الحيطة */
+        var cy = (yb + yt) / 2 * CM;
+        /* القزازة غاطسة ٣ سم ناحية بره، فالإطار بيبان له عمق */
         var pane = new THREE.Mesh(new THREE.PlaneGeometry(Lw, Hw), windowMat());
-        pane.position.set(mx + nx * 0.2, (yb + yt) / 2 * CM, mz + nz * 0.2);
+        pane.position.set(mx - ux * 0.03, cy, mz - uz * 0.03);
         pane.rotation.y = -ang;
         scene.add(pane);
-        var FR = 0.045;
-        [[Lw, FR, (yb + yt) / 2 * CM + Hw / 2 - FR / 2], [Lw, FR, (yb + yt) / 2 * CM - Hw / 2 + FR / 2]].forEach(function (q) {
-          var bb = boxMesh(q[0], q[1], 0.03, '#efe7d6');
-          bb.position.set(mx + nx * 0.5, q[2], mz + nz * 0.5); bb.rotation.y = -ang; scene.add(bb);
-        });
-        [-1, 1].forEach(function (sgn) {
-          var bb = boxMesh(FR, Hw, 0.03, '#efe7d6');
-          var ox = dx * sgn * (Lw / 2 - FR / 2), oz = dy * sgn * (Lw / 2 - FR / 2);
-          bb.position.set(mx + nx * 0.5 + ox, (yb + yt) / 2 * CM, mz + nz * 0.5 + oz);
+        /* الإطار: ٦ سم عرض و٧ سم عمق، بارز ١.٥ سم عن وش الحيطة بلون خشب أغمق من الحيطة */
+        var FR = 0.06, FD = 0.07, FC = '#b9a98c';
+        var fc = wt + 0.015 - FD / 2;
+        function bar(bw, bh, offA, yC, colr) {
+          var bb = boxMesh(bw, bh, FD, colr || FC);
+          bb.position.set(mx + ux * fc + dx * offA, yC, mz + uz * fc + dy * offA);
           bb.rotation.y = -ang; scene.add(bb);
-        });
-        var sill = boxMesh(Lw + 0.08, 0.03, 0.07, '#efe7d6');
-        sill.position.set(mx + nx * 1.2, yb * CM - 0.015, mz + nz * 1.2);
+        }
+        bar(Lw, FR, 0, yb * CM + Hw / 2 - FR / 2);
+        bar(Lw, FR, 0, yb * CM + FR / 2);
+        bar(FR, Hw, -(Lw / 2 - FR / 2), cy);
+        bar(FR, Hw, (Lw / 2 - FR / 2), cy);
+        bar(FR * 0.85, Hw - 2 * FR, 0, cy);                       /* قايمة في النص */
+        bar(Lw - 2 * FR, FR * 0.62, 0, cy + Hw * 0.10);           /* عتب أفقي */
+        /* الحلّة: ٤ سم سمك، بارزة ٦ سم جوه المطبخ */
+        var sill = boxMesh(Lw + 0.10, 0.04, 0.12, '#d6c9b2');
+        sill.position.set(mx + ux * wt, yb * CM - 0.02, mz + uz * wt);
         sill.rotation.y = -ang; scene.add(sill);
       });
 
@@ -217,12 +232,20 @@
       scene.add(sk);
     });
 
-    /* الوحدات */
+    /* الوحدات — الدولاب العلوي مايتركبش فوق شباك */
+    var skipUp = 0;
     S.units.forEach(function (u) {
       var w = g.filter(function (q) { return q.i === u.wall; })[0]; if (!w) return;
       var dx = (w.x2 - w.x1) / (w.len || 1), dy = (w.y2 - w.y1) / (w.len || 1);
       var ang = Math.atan2(dy, dx);
       var up = isUpper(u);                                   /* وحدة علوية: معلّقة على الحيطة */
+      if (up) {
+        var wlU = wallOf(S, u.wall);
+        var overWin = (wlU && wlU.open ? wlU.open : []).some(function (o) {
+          return o.type !== 'door' && u.x < o.at + o.w - 0.5 && o.at < u.x + u.w - 0.5;
+        });
+        if (overWin) { skipUp++; return; }                   /* مستحيل في مطبخ حقيقي — بنشيلها من العرض */
+      }
       var d = depthOf(u) * CM, h = heightOf(u) * CM, ww = Math.max(u.w * CM - 0.012, 0.05);  /* فاصل ١٢ مم بين الوحدات */
       var cx = w.x1 + dx * (u.x + u.w / 2), cy = w.y1 + dy * (u.x + u.w / 2);
       var px = cx * CM + w.nx * (d / 2), pz = cy * CM + w.ny * (d / 2);
@@ -232,13 +255,31 @@
       var base = up ? UPPER_Y : 0;
       var bodyH = Math.max(h - TOE, 0.05);
 
-      var m = boxMesh(ww, bodyH, d, col);
-      m.position.set(px, base + TOE + bodyH / 2, pz);
-      m.rotation.y = -ang;
-      scene.add(m);
-
       var fx = w.nx, fz = w.ny;                       /* اتجاه العمق (للأمام) */
       var ax = dx, az = dy;                           /* اتجاه العرض على الحائط */
+      var openUnit = (u.type === 'open' || u.type === 'shelf' || u.type === 'shoe');
+      var midY = base + TOE + bodyH / 2;
+
+      if (openUnit) {
+        /* وحدة مفتوحة: جسم من ألواح (جنبين + علوي + سفلي + ضهر) مش صندوق مصمت،
+           والأرفف جوه الجسم بين الجنبين — عشان تبان من الفتحة الأمامية */
+        var SP = 0.018;
+        function board(bw, bh, bd, offA, yAbs, dep) {
+          var b2 = boxMesh(bw, bh, bd, col);
+          var ox2 = px + fx * (dep - d / 2) + ax * offA, oz2 = pz + fz * (dep - d / 2) + az * offA;
+          b2.position.set(ox2, yAbs, oz2); b2.rotation.y = -ang; scene.add(b2);
+        }
+        board(SP, bodyH, d, -(ww / 2 - SP / 2), midY, d / 2);      /* جنب شمال */
+        board(SP, bodyH, d, (ww / 2 - SP / 2), midY, d / 2);       /* جنب يمين */
+        board(ww - 2 * SP, SP, d, 0, base + TOE + bodyH - SP / 2, d / 2);   /* علوي */
+        board(ww - 2 * SP, SP, d, 0, base + TOE + SP / 2, d / 2);           /* سفلي */
+        board(ww - 2 * SP, bodyH - 2 * SP, 0.014, 0, midY, 0.007);          /* ضهر */
+      } else {
+        var m = boxMesh(ww, bodyH, d, col);
+        m.position.set(px, midY, pz);
+        m.rotation.y = -ang;
+        scene.add(m);
+      }
       /* place: صندوق على وش الوحدة. offAlong = إزاحة على طول الحيطة، yAbs = ارتفاع مطلق، out = بروز عن جسم الوحدة */
       function place(bw, bh, bd, offAlong, yAbs, out, color, material) {
         var geo = new THREE.BoxGeometry(Math.max(bw, 0.002), Math.max(bh, 0.002), Math.max(bd, 0.002));
@@ -282,7 +323,7 @@
         /* وحدة مفتوحة: أرفف داخلية بلون أغمق شوية */
         var nsh = Math.max(1, u.shelves || 2);
         for (var s1 = 1; s1 <= nsh; s1++) {
-          place(ww - 0.03, 0.016, d - 0.05, 0, fb0 + (fH / (nsh + 1)) * s1, -0.006, shade(col, -0.12));
+          place(ww - 2 * 0.018 - 0.004, 0.018, d - 0.05, 0, fb0 + (fH / (nsh + 1)) * s1, -(0.025 + (d - 0.05)), shade(col, -0.12));
         }
       }
 
@@ -349,6 +390,12 @@
         neck.rotation.y = -ang; scene.add(neck);
       });
     });
+
+    var noteEl = wrap && wrap.querySelector('#td3dNote');
+    if (noteEl) {
+      if (skipUp) { noteEl.textContent = 'وحدة علوية فوق الشباك مش ظاهرة في العرض — حرّكها في المسقط'; noteEl.classList.add('on'); }
+      else { noteEl.textContent = ''; noteEl.classList.remove('on'); }
+    }
 
     /* مركز النظر = منتصف الوحدات */
     var ux0 = 1e9, ux1 = -1e9, uz0 = 1e9, uz1 = -1e9;
@@ -471,6 +518,7 @@
     wrap.innerHTML =
       '<div class="td3d-bar"><b>عرض ٣D</b><span class="td3d-hint">اسحب للدوران · قرّب بإصبعين</span>' +
       '<button id="td3dClose" type="button" aria-label="إغلاق">×</button></div>' +
+      '<div class="td3d-note" id="td3dNote"></div>' +
       '<canvas id="td3dCanvas"></canvas>' +
       '<div class="td3d-msg" id="td3dMsg"></div>';
     document.body.appendChild(wrap);

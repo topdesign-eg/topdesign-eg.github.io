@@ -121,7 +121,8 @@
   function firstFree(wallIdx, w, upper) {
     var wl = C.wallOf(wallIdx), us = C.unitsOnLevel ? C.unitsOnLevel(wallIdx, upper) : C.unitsOn(wallIdx);
     var blocks = us.map(function (u) { return [u.x, u.x + u.w]; })
-      .concat((wl.open || []).filter(function (o) { return o.type === 'door'; }).map(function (o) { return [o.at, o.at + o.w]; }))
+      /* العلوي بيتجنّب أي فتحة (باب أو شباك)، والسفلي بيتجنّب الباب بس */
+      .concat((wl.open || []).filter(function (o) { return upper || o.type === 'door'; }).map(function (o) { return [o.at, o.at + o.w]; }))
       .sort(function (a, b) { return a[0] - b[0]; });
     var x = 0;
     for (var i = 0; i < blocks.length; i++) {
@@ -422,7 +423,12 @@
     add('kb-door2', 0, 80); add('kb-sink', 0, 80); add('kb-hob', 0, 60); add('kb-dr3', 0, 60); add('kb-door1', 0, 40);
     add('kt-fridge', 1, 70); add('kb-door2', 1, 80); add('kb-dw', 1, 60);
     /* وحدات علوية فوق الوحدات السفلية — الحيطة ٠ فيها شباك من ١٥٠ لـ٢٥٠ فبنحط العلوي بره الشباك */
-    addAt('kw-door2', 0, 80, 60); addAt('kw-glass', 0, 60, 250); addAt('kw-door1', 0, 30, 310);
+    addAt('kw-door2', 0, 80, 60); addAt('kw-glass', 0, 60, 268);
+    /* ?bad=1: وحدة علوية فوق الشباك عشان نشوف التنبيه ومنع التركيب */
+    if (new URLSearchParams(location.search).get('bad')) addAt('kw-glass', 0, 60, 190);
+    if (new URLSearchParams(location.search).get('fixit')) setTimeout(function () {
+      var b = document.querySelector('#warns [data-fix]'); if (b) b.click();
+    }, 700);
     addAt('kw-open', 1, 50, 210);
     var pals = ['#c9a978', '#f2efe9', '#8b8a86', '#d9b98a'];  /* ديمو بألوان فاتحة واقعية — البني الغامق كان بيبان كأنه بَانِل غلط */
     C.S.units.forEach(function (u, i) { u.color = pals[i % pals.length]; });

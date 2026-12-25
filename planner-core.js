@@ -38,6 +38,7 @@
   function opBlocks(u, o) {
     if (!o) return false;
     if (o.type === 'door') return true;
+    if (isUp(u)) return true;              /* الدولاب العلوي مايتركبش فوق شباك — مستحيل في مطبخ حقيقي */
     var h = u.h || 90;
     return h >= 150 || h <= 80;
   }
@@ -208,7 +209,10 @@
         (wl.open || []).forEach(function (o) {
           if (opBlocks(us[a], o) && us[a].x < o.at + o.w && o.at < us[a].x + us[a].w) {
             us[a].bad = true;
-            out.push({ t: 'open', w: i, msg: (o.type === 'door' ? 'الباب' : 'الشباك') + ' مسدود بوحدة في ' + wallName(i) });
+            var upN = isUp(us[a]), opNm = (o.type === 'door' ? 'الباب' : 'الشباك');
+            out.push({ t: 'open', w: i, msg: upN
+              ? ('دولاب علوي فوق ' + opNm + ' في ' + wallName(i) + ' — مش ممكن، دوس حرّك')
+              : (opNm + ' مسدود بوحدة في ' + wallName(i)) });
           }
         });
       }
@@ -249,8 +253,19 @@
     } else {
       var wl = wallOf(i), opens = (wl.open || []).slice().sort(function (a, b) { return a.at - b.at; });
       us.forEach(function (u) {
-        opens.forEach(function (o) { if (u.x < o.at + o.w && o.at < u.x + u.w) u.x = o.at + o.w; });
-        u.x = snap(u.x);
+        var hits = opens.filter(function (o) { return opBlocks(u, o) && u.x < o.at + o.w && o.at < u.x + u.w; });
+        if (!hits.length) return;
+        /* أول مكان فاضي على نفس المستوى (بيتجنّب الفتحات والوحدات التانية) */
+        var lvl = isUp(u);
+        var blocks = unitsOnLevel(i, lvl).filter(function (q) { return q.uid !== u.uid; })
+          .map(function (q) { return [q.x, q.x + q.w]; })
+          .concat(opens.filter(function (o) { return o.type === 'door' || lvl; })
+            .map(function (o) { return [o.at, o.at + o.w]; }))
+          .sort(function (a, b) { return a[0] - b[0]; });
+        var x2 = 0;
+        for (var k = 0; k < blocks.length; k++) { if (blocks[k][0] - x2 >= u.w) break; x2 = Math.max(x2, blocks[k][1]); }
+        if (x2 + u.w <= wl.len) u.x = snap(x2);
+        else hits.forEach(function (o) { u.x = snap(o.at + o.w); });
       });
     }
     save(); renderAll(); toast('اتظبط');
