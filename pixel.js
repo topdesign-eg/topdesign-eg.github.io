@@ -1299,7 +1299,7 @@ function ensureCodes(){
       }
     }
     var MAP={'/bath.html':'BH','/tv-units.html':'TV','/kitchens.html':'KT','/dressing.html':'DR','/bedrooms.html':'BR','/living.html':'LV','/dining.html':'DN','/desks.html':'DK','/kids.html':'KD','/corners.html':'CN','/wardrobes.html':'WR','/library.html':'LB','/entry.html':'EN'};
-    var pre=MAP[location.pathname];
+    var pre=MAP[location.pathname]||MAP['/'+String(location.pathname).split('/').pop()];
     if(!pre){
       var ig=document.getElementById('illusGrid');
       if(ig){
@@ -1366,14 +1366,14 @@ document.addEventListener('click',function(ev){
 /* __tdGalFill v1: يضمن إن كل صور القسم ظاهرة (كروت الصفحة الثابتة + كل صفوف gal-data) */
 ;(function(){try{
 var MAP={'/bath.html':'bath','/tv-units.html':'tv','/kitchens.html':'kitchen','/dressing.html':'dressing','/bedrooms.html':'bedroom','/living.html':'living','/dining.html':'dining','/desks.html':'desk','/kids.html':'kids','/corners.html':'corners','/wardrobes.html':'wardrobe','/library.html':'library','/entry.html':'entry'};
-var key=MAP[location.pathname];
+var key=MAP[location.pathname]||MAP['/'+String(location.pathname).split('/').pop()];
 if(!key)return;
 var tries=0;
 function fill(){
  try{
   tries++;
   if(!window.TD_GAL||!window.TD_GAL[key]){
-   if(!window.__tdGld){window.__tdGld=1;var s=document.createElement('script');s.src=location.origin+'/gal-data.js?v=20261226-gal';document.head.appendChild(s);}
+   if(!window.__tdGld){window.__tdGld=1;var s=document.createElement('script');s.src='gal-data.js?v=20261226-gal';document.head.appendChild(s);}
    return false;
   }
   var gal=document.getElementById('gal');if(!gal)return false;
