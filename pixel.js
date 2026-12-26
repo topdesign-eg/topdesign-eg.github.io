@@ -1082,6 +1082,7 @@ function pad(n){return n<10?('0'+n):String(n);}
 function nmOf(c){var t=c.querySelector('.tdn');var v=(t&&t.textContent)||(c.querySelector('img')&&c.querySelector('img').getAttribute('data-nm'))||'';return String(v).replace(/\s+/g,' ').trim();}
 function run(){
  try{
+  if(!window.TD_PICMAP){if(!window.__tdPmLoad){window.__tdPmLoad=1;var _s=document.createElement('script');_s.src='pic-map.js?v=20261225-1';_s.onload=function(){setTimeout(run,60);};document.head.appendChild(_s);}return;}
   var gal=document.getElementById('gal');if(!gal)return;
   var cards=gal.querySelectorAll('.kcard');if(!cards.length)return;
   var list=[],i,j;
@@ -1321,9 +1322,12 @@ function ensureCodes(){
       return;
     }
     var gal=document.getElementById('gal');if(!gal)return;
+    if(!window.TD_PICMAP){if(!window.__tdPmLoad2){window.__tdPmLoad2=1;var _s2=document.createElement('script');_s2.src='pic-map.js?v=20261225-1';_s2.onload=function(){setTimeout(ensureCodes,80);};document.head.appendChild(_s2);}return;}
     var cards=gal.querySelectorAll('.kcard');
+    var __r={};(function(){var pm=window.TD_PICMAP||{};for(var k in pm){try{var f=String(pm[k]).split('/').pop();if(f&&!__r[f])__r[f]=k;}catch(e){}}})();
     for(var i=0;i<cards.length;i++){
       if(cards[i].closest&&cards[i].closest('.pincard'))continue;
+      if(!cards[i].getAttribute('data-code')){var _im=cards[i].querySelector('img');var _f='';if(_im){_f=String(_im.getAttribute('src')||_im.getAttribute('data-full')||'').split('/').pop().split('?')[0];}if(_f&&__r[_f]){cards[i].setAttribute('data-code',__r[_f]);cards[i].setAttribute('id',__r[_f]);continue;}}
       if(!cards[i].getAttribute('data-code')){cards[i].setAttribute('data-code',pre+'-'+(i+1<10?'0':'')+(i+1));}
     }
   }catch(e){}
