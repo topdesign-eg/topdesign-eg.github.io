@@ -54,6 +54,17 @@
 .plinks a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#5b5347;text-decoration:none}
 .pfoot{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 40px;font-size:13px;color:#8a7b5f;text-align:center}
 .pfoot a{color:#8a7b5f}
+.tdvid{margin:26px 0 6px}
+.vwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.vwrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vcard{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vplay{display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:pointer;line-height:0}
+.vplay img{width:100%;height:auto;display:block;aspect-ratio:464/848;object-fit:cover}
+.vic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vic i{width:54px;height:54px;border-radius:50%;background:#0000008c;border:2px solid #ffffff99;display:flex;align-items:center;justify-content:center}
+.vic i:after{content:"";border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-inline-start:4px}
+.vcard figcaption{font-size:12.5px;font-weight:700;color:#5b5347;padding:8px 10px;line-height:1.5}
+.vcard video{width:100%;height:auto;display:block;background:#000;aspect-ratio:464/848}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "AboutPage", "url": "https://topdesign-eg.github.io/about.html", "name": "من نحن | توب ديزاين فيرنتشر", "about": {"@type": "FurnitureStore", "name": "توب ديزاين فيرنتشر", "telephone": "+201017265996", "url": "https://topdesign-eg.github.io/", "image": "https://topdesign-eg.github.io/d/og-main.jpg", "address": {"@type": "PostalAddress", "streetAddress": "المدرسة الابتدائية، قرية عمريط", "addressLocality": "أبو حماد", "addressRegion": "الشرقية", "addressCountry": "EG"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "18:00"}]}}
@@ -131,6 +142,16 @@
   <a href="privacy.html">سياسة الخصوصية</a>
   <a href="terms.html">الشروط والضمان</a>
 </div>
+<section class="tdvid" id="videos" aria-labelledby="tdvid-t">
+<h2 class="sec-t" id="tdvid-t">من الورشة والتركيب</h2>
+<p class="sec-s">تصوير حقيقي من شغلنا. دوس على الصورة عشان الفيديو يشتغل.</p>
+<div class="vwrap">
+<figure class="vcard"><button class="vplay" type="button" data-v="v/w1.mp4" data-t="تركيب باب دولاب"><img src="v/w1.webp" alt="عامل بيركب باب دولاب في غرفة نوم من شغل توب ديزاين" loading="lazy" width="464" height="848"><span class="vic" aria-hidden="true"><i></i></span></button><figcaption>تركيب باب دولاب</figcaption></figure>
+<figure class="vcard"><button class="vplay" type="button" data-v="v/w2.mp4" data-t="تركيب سرير ودولاب"><img src="v/w2.webp" alt="تركيب سرير ودولاب في غرفة نوم من شغل توب ديزاين" loading="lazy" width="464" height="848"><span class="vic" aria-hidden="true"><i></i></span></button><figcaption>تركيب سرير ودولاب</figcaption></figure>
+<figure class="vcard"><button class="vplay" type="button" data-v="v/w3.mp4" data-t="من الورشة"><img src="v/w3.webp" alt="تقطيع وتجميع خشب في ورشة توب ديزاين" loading="lazy" width="464" height="848"><span class="vic" aria-hidden="true"><i></i></span></button><figcaption>من الورشة</figcaption></figure>
+</div>
+</section>
+<script>(function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".vplay");if(!b)return;var u=b.getAttribute("data-v");if(!u)return;var v=document.createElement("video");v.src=u;v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("preload","auto");v.setAttribute("aria-label",b.getAttribute("data-t")||"فيديو من توب ديزاين");b.parentNode.replaceChild(v,b);try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(err){}});})();</script>
 </main>
 
 <footer class="pfoot wrap">
