@@ -1,4 +1,4 @@
-/* الشريط السفلي (موبايل فقط) — ٣ أيقونات: الأقسام / الرئيسية / شغل منفذ
+/* الشريط السفلي (موبايل فقط) — ٣ أيقونات: الأقسام / الرئيسية / كتالوج
    ملف واحد بيملك الشكل والماركب والحالة النشطة، وبيشتغل على أي صفحة حتى لو مش محمّلة style.css */
 (function(){
   if(window.__tdBnav)return;window.__tdBnav=1;
@@ -28,7 +28,7 @@
   var I={
     g:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="7.2" height="7.2" rx="1.9"/><rect x="13.4" y="3.4" width="7.2" height="7.2" rx="1.9"/><rect x="3.4" y="13.4" width="7.2" height="7.2" rx="1.9"/><rect x="13.4" y="13.4" width="7.2" height="7.2" rx="1.9"/></svg>',
     h:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 10.6 12 3.6l8.4 7"/><path d="M5.6 9.8V20h12.8V9.8"/><path d="M10 20v-4.6h4V20"/></svg>',
-    w:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="4.8" width="17.6" height="14.4" rx="2.8"/><circle cx="8.5" cy="9.7" r="1.7"/><path d="m3.7 16.9 4.7-4.7 3.6 3.6 3-3 4.5 4.5"/></svg>'
+    c:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.4" width="13.6" height="17.2" rx="2.2"/><path d="M8.6 7.6h6.8"/><path d="M8.6 11.2h6.8"/><path d="M8.6 14.8h4.2"/></svg>'
   };
   var INK='#4a4033',GOLD_DK='#8a5a00',GOLD='#dd940e',ONINK='#2b2008';
 
@@ -67,13 +67,13 @@
     n.setAttribute('data-td3','1');n.setAttribute('data-td4','1');n.setAttribute('data-td5','1');
     var p=location.pathname||'/';
     var home=(p==='/'||/index\.html$/.test(p));
-    var work=/realwork/.test(p);
-    var sec=!home&&!work;
+    var cat=/catalog/i.test(p);
+    var sec=!home&&!cat;
     if(hid)n.classList.add('tdhid');
     n.innerHTML=
       '<a href="/#products" data-menu="1" class="'+(sec?'on':'')+'"><span class="ic">'+I.g+'</span><span class="lb">الأقسام</span></a>'+
       '<a href="/" class="'+(home?'on':'')+'"><span class="ic">'+I.h+'</span><span class="lb">الرئيسية</span></a>'+
-      '<a href="/#realwork" class="'+(work?'on':'')+'"><span class="ic">'+I.w+'</span><span class="lb">شغل منفذ</span></a>';
+      '<a href="/catalog.html" class="'+(cat?'on':'')+'"><span class="ic">'+I.c+'</span><span class="lb">كتالوج</span></a>';
     paint();
     if(!curEl){curEl=document.scrollingElement||document.documentElement;lastY=curEl.scrollTop||0;}
     var m=n.querySelector('[data-menu]');
