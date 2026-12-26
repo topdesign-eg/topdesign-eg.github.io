@@ -55,7 +55,8 @@
   function card(it) {
     var remote = /^https?:/i.test(it.f);
     var src = remote ? it.f : ('pin/' + it.f);
-    var thumb = remote ? it.f : ('pin/c/' + it.f);   /* 300px grid copy: the viewer still opens the full image */
+    var thumb = remote ? (/\/g\/gal-\d+\.\w+$/.test(it.f) ? it.f.replace('/g/gal-','/thumbs/gal-')
+        : (/topdesign-eg\.github\.io\//.test(it.f) ? ('thumbs/' + it.f.split('/').pop()) : it.f)) : ('pin/c/' + it.f);   /* 300px grid copy: the viewer still opens the full image */
     var abs = remote ? it.f.replace(/-s(\.\w+)$/, '$1') : (BASE + it.f);
     var wrap = document.createElement('div');
     wrap.className = 'pincard';
