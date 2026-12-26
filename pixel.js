@@ -467,6 +467,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
    paint();
   });
  }
+ window.__tdFavCard=function(c){try{var it=fromCard(c);var on=tog('td_fav',it);toast(on?'اتضاف للمفضلة':'اتشال من المفضلة');paint();return on;}catch(e){return false;}};
  function pdpInj(){return;
   var d=document.getElementById('pdp');if(!d)return;var bar=d.querySelector('.bar');if(!bar||bar.querySelector('.tdpc'))return;
   var pc=document.createElement('button');pc.type='button';pc.className='tdpc';pc.textContent='أضف للسلة';

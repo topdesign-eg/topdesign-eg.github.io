@@ -85,6 +85,21 @@
       window.__tdLb2Open({ src: abs, title: it.t, code: it.c, cat: SEC2CAT[SEC] || SEC, real: false, price: '' });
     });
 
+    var ttl = document.createElement('div');
+    ttl.className = 'tdn';
+    ttl.textContent = it.t || '';
+
+    var fav = document.createElement('button');
+    fav.type = 'button';
+    fav.className = 'hr';
+    fav.setAttribute('aria-label', 'مفضلة');
+    fav.style.cssText = 'width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid #eadfc4;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:#8a7b5f';
+    fav.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-9.3A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.7C19 15.4 12 20 12 20z"/></svg>';
+    fav.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (window.__tdFavCard) { var on = window.__tdFavCard(wrap); fav.classList.toggle('on', !!on); }
+    });
+
     var meta = document.createElement('div');
     meta.className = 'pmeta';
     var code = document.createElement('span');
@@ -97,12 +112,21 @@
     );
     wa.target = '_blank';
     wa.rel = 'noopener';
-    wa.textContent = 'اطلب التصميم';
+    wa.textContent = 'اطلب زي ده';
+    wa.className = 'pwa wbtn';
     meta.appendChild(code);
     meta.appendChild(wa);
 
+    a.addEventListener('click', function (e) {
+      if (!window.__tdLb2Open) return;
+      e.preventDefault();
+      window.__tdLb2Open({ src: abs, title: it.t, code: it.c, cat: SEC2CAT[SEC] || SEC, real: false, price: '' });
+    });
+
     wrap.appendChild(a);
+    wrap.appendChild(ttl);
     wrap.appendChild(meta);
+    meta.appendChild(fav);
     return wrap;
   }
 
