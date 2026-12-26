@@ -10,6 +10,8 @@
    'html body .bnav{transition:transform .22s ease,opacity .22s ease}'+
    'html body .bnav.tdhid{transform:translateY(calc(100% + 26px))!important;opacity:0!important;pointer-events:none!important}'+
    'html body #lb2{padding-bottom:84px!important}'+
+   'html body .tds{padding-bottom:70px!important}'+
+   'html body .tdd{padding-bottom:70px!important}'+
    'html body .bnav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:0!important;margin:0!important;text-decoration:none!important;font-family:inherit!important;font-size:9.5px!important;font-weight:800!important;line-height:1.1!important;background:none!important;border:0!important;white-space:nowrap!important;position:static!important;flex:0 0 auto!important;width:auto!important}'+
    'html body .bnav a .ic{display:flex!important;align-items:center!important;justify-content:center!important;width:26px!important;height:26px!important;border-radius:50%!important;line-height:0!important}'+
    'html body .bnav a .lb{display:inline-block!important;line-height:1.1!important}'+
