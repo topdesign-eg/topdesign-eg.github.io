@@ -22,7 +22,7 @@
     var p = location.pathname;
     if (p.slice(-1) === '/') p += 'index.html';
     if (!/\.html$/.test(p)) p += '.html';
-    return PAGES[p] || '';
+    return PAGES[p] || PAGES['/' + p.split('/').pop()] || '';
   }
   var SEC = slug();
   var SEC2CAT = { kitchen: 'kitchens', dressing: 'dressing', bedroom: 'bedrooms', living: 'living',
