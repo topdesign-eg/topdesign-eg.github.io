@@ -1,3 +1,4 @@
+window.__tdGalUrl=function(u){try{var p=String(u),H='https://topdesign-eg.github.io/';if(p.indexOf(H)!==0)return p;var b=location.pathname.replace(/\/[^\/]*$/,'/');if(b==='/')return p;return location.origin+b+p.slice(H.length);}catch(e){return u;}};
 /* __tdScrollLock: قفل سكرول واحد بيتشال في كل الحالات (زر الإغلاق، رجوع المتصفح، bfcache، رجوع للتاب) */
 window.__tdLockN = window.__tdLockN || 0;
 window.__tdLock = function () { window.__tdLockN = (window.__tdLockN || 0) + 1; };  /* never touch page scroll: panel is fixed + overscroll-behavior:contain */
@@ -943,7 +944,7 @@ var id=arr[i][0],tt=arr[i][1];
 var c=base.cloneNode(true);
 c.removeAttribute('data-pp');
 var im=c.querySelector('img');
-if(im){im.setAttribute('src',String(id).indexOf('http')===0?id:('https://lh3.googleusercontent.com/d/'+id+(innerWidth<760?'=w400':'=w800')));im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('width',w);im.setAttribute('height',h);im.setAttribute('loading','lazy');im.setAttribute('decoding','async');im.removeAttribute('srcset');}
+if(im){im.setAttribute('src',String(id).indexOf('http')===0?window.__tdGalUrl(id):('https://lh3.googleusercontent.com/d/'+id+(innerWidth<760?'=w400':'=w800')));im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('width',w);im.setAttribute('height',h);im.setAttribute('loading','lazy');im.setAttribute('decoding','async');im.removeAttribute('srcset');}
 var d=c.querySelector('.tdn');if(d)d.textContent=tt;
 frag.appendChild(c);
 }
@@ -1398,7 +1399,7 @@ function fill(){
        _a.setAttribute('href',_h.slice(0,_ix+5)+encodeURIComponent(_ln.join('\n')));}
    }catch(e){}}
    var im=c.querySelector('img');
-   if(im){im.removeAttribute('data-src');im.setAttribute('src',id.indexOf('http')===0?id:('https://lh3.googleusercontent.com/d/'+id+(innerWidth<760?'=w400':'=w800')));im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
+   if(im){im.removeAttribute('data-src');im.setAttribute('src',id.indexOf('http')===0?window.__tdGalUrl(id):('https://lh3.googleusercontent.com/d/'+id+(innerWidth<760?'=w400':'=w800')));im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
    var d=c.querySelector('.tdn');if(!d){d=document.createElement('div');d.className='tdn';c.appendChild(d);}if(d){d.textContent=tt;d.style.textDecoration='none';d.style.color='#2f2a22';d.style.fontWeight='700';d.style.fontSize='13px';d.style.lineHeight='1.35';d.style.padding='6px 2px 2px';d.style.textAlign='right';d.style.display='block';}c.style.textDecoration='none';if(!c.querySelector('.pprice')){var _pr=document.querySelector('#gal .pprice');if(_pr){var _pc=_pr.cloneNode(true);var _wb=c.querySelector('.wbtn');if(_wb&&_wb.parentNode===c){c.insertBefore(_pc,_wb);}else{c.appendChild(_pc);}}}
    gal.appendChild(c);added++;
   }
