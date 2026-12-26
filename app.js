@@ -116,6 +116,10 @@ window.TD_SRC={"wf-13":"rw/rwf-13.webp","wf-14":"rw/rwf-14.webp","wf-15":"rw/rwf
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
   $("dx").addEventListener("click",function(){dlg.close()});dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
   $("form").addEventListener("submit",function(e){e.preventDefault();var d=new FormData(e.target);
+    try{var __lead="https://script.google.com/macros/s/AKfycbyvniZOwuGShdRRHRpqGfKrs_aCgHRbEQ5oJp1RlEMzGlAf2V4R1uBdRyWlhfe6KHZm/exec";
+      var __b={name:String(d.get("name")||""),phone:String(d.get("phone")||""),service:"معاينة: "+String(d.get("type")||"")+" / "+String(d.get("gov")||""),size:String(d.get("stage")||""),note:"وضع: "+String(d.get("stage")||"")+" | محافظة: "+String(d.get("gov")||"")+" | ملاحظات: "+String(d.get("note")||"-")+" | صفحة: "+location.pathname};
+      fetch(__lead,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(__b),keepalive:true}).catch(function(){});}catch(err){}
+
     var m="أهلاً توب ديزاين\nالاسم: "+d.get("name")+"\nالمحافظة: "+d.get("gov")+"\nمحتاج: "+d.get("type")+"\nالوضع: "+d.get("stage")+"\nملاحظات: "+(d.get("note")||"-");window.open(wa(m),"_blank")});
   // social media designs (تصاميم السوشيال): always designs, never شغل منفذ
   var SOC=D.social||{items:[],chunks:[]},sshown=PAGE,socP=null;
