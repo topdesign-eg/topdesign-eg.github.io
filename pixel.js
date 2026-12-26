@@ -1256,7 +1256,7 @@ function titleOf(card,code){
 }
 function imgLink(card,code){
   var im=card.querySelector('img');
-  var src=im?(im.getAttribute('src')||im.getAttribute('data-src')||''):'';
+  var src=im?(im.getAttribute('data-full')||im.getAttribute('src')||im.getAttribute('data-src')||''):'';
   if(/^https?:\/\//.test(src))return src;
   if(src&&src.indexOf('data:')!==0&&src.length>3){
     try{var u=new URL(src,location.href);if(/^https?:/.test(u.protocol))return u.href;}catch(e){}
