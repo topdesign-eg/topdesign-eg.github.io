@@ -1,16 +1,18 @@
-/* «شوف المزيد» — يعرض أول ٣٠ كارت ويحمّل الباقي على دوسة */
+/* صفحة القسم تعرض كل صور القسم — مفيش «شوف المزيد» ولا إخفاء */
 (function(){try{
-var STEP=30;
+var STEP=1e9;
 var shown=STEP;
 function grid(){return document.getElementById('gal');}
 function all(){var g=grid();return g?[].slice.call(g.children):[];}
 function apply(){
-  var c=all();if(c.length<=STEP)return;
+  var c=all();
   for(var i=0;i<c.length;i++){
-    var hide=i>=shown;
-    if(hide){if(c[i].style.display!=='none')c[i].style.display='none';}
-    else if(c[i].style.display==='none')c[i].style.display='';
+    if(c[i].style.display==='none')c[i].style.display='';
   }
+  var oldBtn=document.getElementById('tdMoreBtn');
+  if(oldBtn&&oldBtn.parentNode)oldBtn.parentNode.removeChild(oldBtn);
+  return;
+  var b=null;
   var b=document.getElementById('tdMoreBtn');
   if(!b){
     b=document.createElement('button');b.id='tdMoreBtn';b.type='button';b.className='tdmore';
