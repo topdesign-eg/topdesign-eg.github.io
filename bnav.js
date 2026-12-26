@@ -6,7 +6,10 @@
   var CSS='.bnav{display:none}'+
   '@media(max-width:760px){'+
    'html body{padding-bottom:78px}'+
-   'html body .bnav{display:grid!important;grid-template-columns:repeat(3,1fr)!important;position:fixed!important;bottom:12px!important;left:22px!important;right:22px!important;top:auto!important;z-index:9000!important;height:auto!important;box-sizing:border-box!important;align-items:center!important;background:linear-gradient(180deg,#fdf9ef,#f8efdb)!important;border:1px solid #e6c88f!important;border-radius:16px!important;padding:5px 8px calc(6px + env(safe-area-inset-bottom))!important;box-shadow:0 10px 24px rgba(122,90,16,.15)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'+
+   'html body .bnav{display:grid!important;grid-template-columns:repeat(3,1fr)!important;position:fixed!important;bottom:12px!important;left:22px!important;right:22px!important;top:auto!important;z-index:2147482500!important;height:auto!important;box-sizing:border-box!important;align-items:center!important;background:linear-gradient(180deg,#fdf9ef,#f8efdb)!important;border:1px solid #e6c88f!important;border-radius:16px!important;padding:5px 8px calc(6px + env(safe-area-inset-bottom))!important;box-shadow:0 10px 24px rgba(122,90,16,.15)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'+
+   'html body .bnav{transition:transform .22s ease,opacity .22s ease}'+
+   'html body .bnav.tdhid{transform:translateY(calc(100% + 26px))!important;opacity:0!important;pointer-events:none!important}'+
+   'html body #lb2{padding-bottom:84px!important}'+
    'html body .bnav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:0!important;margin:0!important;text-decoration:none!important;font-family:inherit!important;font-size:9.5px!important;font-weight:800!important;line-height:1.1!important;background:none!important;border:0!important;white-space:nowrap!important;position:static!important;flex:0 0 auto!important;width:auto!important}'+
    'html body .bnav a .ic{display:flex!important;align-items:center!important;justify-content:center!important;width:26px!important;height:26px!important;border-radius:50%!important;line-height:0!important}'+
    'html body .bnav a .lb{display:inline-block!important;line-height:1.1!important}'+
@@ -64,17 +67,38 @@
     var home=(p==='/'||/index\.html$/.test(p));
     var work=/realwork/.test(p);
     var sec=!home&&!work;
+    if(hid)n.classList.add('tdhid');
     n.innerHTML=
       '<a href="/#products" data-menu="1" class="'+(sec?'on':'')+'"><span class="ic">'+I.g+'</span><span class="lb">الأقسام</span></a>'+
       '<a href="/" class="'+(home?'on':'')+'"><span class="ic">'+I.h+'</span><span class="lb">الرئيسية</span></a>'+
       '<a href="/#realwork" class="'+(work?'on':'')+'"><span class="ic">'+I.w+'</span><span class="lb">شغل منفذ</span></a>';
     paint();
+    if(!curEl){curEl=document.scrollingElement||document.documentElement;lastY=curEl.scrollTop||0;}
     var m=n.querySelector('[data-menu]');
     if(m)m.addEventListener('click',function(e){
       var b=document.querySelector('.tdw-btn');
       if(b){e.preventDefault();b.click();}
     });
   }
+
+  var curEl=null,lastY=0,hid=false,idleT=null;
+  function barEl(){return document.querySelector('.bnav');}
+  function showBar(){var n=barEl();if(n&&hid){n.classList.remove('tdhid');hid=false;}}
+  function hideBar(){var n=barEl();if(n&&!hid){n.classList.add('tdhid');hid=true;}}
+  function onScroll(e){
+    var t=e&&e.target;
+    var el=(t&&t.nodeType===1&&t!==document.body&&t!==document.documentElement&&typeof t.scrollTop==='number')?t:(document.scrollingElement||document.documentElement);
+    if(el!==curEl){curEl=el;lastY=el.scrollTop||0;return;}
+    var y=el.scrollTop||0,d=y-lastY;
+    if(y<=30){showBar();}
+    else if(d>4){hideBar();}
+    else if(d<-4){showBar();}
+    lastY=y;
+    if(idleT)clearTimeout(idleT);
+    idleT=setTimeout(showBar,650);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  document.addEventListener('scroll',onScroll,{capture:true,passive:true});
 
   css();build();
   document.addEventListener('DOMContentLoaded',function(){css();build();});
