@@ -487,7 +487,8 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
  bg.onclick=function(){close()};
  window.addEventListener('popstate',function(e){if(sh.classList.contains('on')&&!(e.state&&e.state.tds))close(true);});
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- function item(x,rm){return '<div class="tds-it"><img alt="'+esc(x.t||'')+'" src="'+esc(x.i||'')+'"><div><a href="'+esc(x.u)+'"><b>'+esc(x.t)+'</b></a><span>'+esc(x.p||'')+'</span></div><button type="button" class="rm" data-k="'+esc(x.k)+'" data-l="'+rm+'" aria-label="حذف">✕</button></div>';}
+ function item(x,rm){var __cur=x.p||'';try{var __M=window.TD_CARD_PRICES||{};var __c=x.c||x.code||'';if(!__c){var __m=String(x.k||'').match(/[A-Z]{2,4}-\d{1,4}/);if(__m)__c=__m[0];}if(__c&&__M[__c]!=null){var __n=Number(__M[__c]);if(!isNaN(__n)&&__n>0)__cur='تبدأ من '+__n.toLocaleString('en-US')+' جنيه';}}catch(e){}
+return '<div class="tds-it"><img alt="'+esc(x.t||'')+'" src="'+esc(x.i||'')+'"><div><a href="'+esc(x.u)+'"><b>'+esc(x.t)+'</b></a><span>'+esc(__cur)+'</span></div><button type="button" class="rm" data-k="'+esc(x.k)+'" data-l="'+rm+'" aria-label="حذف">✕</button></div>';}
  function show(title,body,foot){sh.innerHTML='<div class="tds-h"><span>'+title+'</span><button type="button" aria-label="إغلاق">✕</button></div><div class="tds-b">'+body+'</div>'+(foot?'<div class="tds-f">'+foot+'</div>':'');sh.querySelector('.tds-h button').onclick=close;
   [].forEach.call(sh.querySelectorAll('.rm'),function(b){b.onclick=function(){var l=b.getAttribute('data-l'),k=b.getAttribute('data-k');sv(l,ld(l).filter(function(x){return x.k!==k}));paint();if(l==='td_fav')openFav();else openAcc();};});
   bg.classList.add('on');sh.classList.add('on');try{history.pushState({tds:1},'')}catch(e){}}
