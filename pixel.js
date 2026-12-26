@@ -1284,7 +1284,7 @@ function one(a){
       return;
     }
     var txt='عايز تفاصيل عن: '+title+'\nكود '+code+(link?('\n'+link):'');
-    if(!link){var a2=card.querySelector('img');if(a2){var s3=a2.getAttribute('src')||'';if(/^https?:\/\//.test(s3)){txt='عايز تفاصيل عن: '+title+'\nكود '+code+'\n'+s3;}}}
+    if(!link){var a2=card.querySelector('img');if(a2){var s3=a2.getAttribute('data-full')||a2.getAttribute('src')||'';if(/^https?:\/\//.test(s3)){txt='عايز تفاصيل عن: '+title+'\nكود '+code+'\n'+s3;}}}
     var h='https://wa.me/'+TEL+'?text='+encodeURIComponent(txt);
     if(a.getAttribute('href')!==h)a.setAttribute('href',h);
     a.setAttribute('data-tdwa',a.getAttribute('href')||'');
