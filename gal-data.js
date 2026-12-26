@@ -260,7 +260,13 @@ window.TD_GAL["living"]=[["https://topdesign-eg.github.io/g/gal-087.webp","ري�
   ["https://topdesign-eg.github.io/g/gal-395.webp","ليفنج بجدار ميكروسمنت وأريكة بيج"],
   ["https://topdesign-eg.github.io/g/gal-396.webp","ليفنج بكنبتين متقابلتين"],
   ["https://topdesign-eg.github.io/g/gal-397.webp","ليفنج بلمسة بوهيمية"],
-  ["https://topdesign-eg.github.io/g/gal-398.webp","ليفنج بجدار خشب وسجاد رمادي"]];
+  ["https://topdesign-eg.github.io/g/gal-398.webp","ليفنج بجدار خشب وسجاد رمادي"],
+  ["https://topdesign-eg.github.io/g/gal-424.webp","ركنة منحنية كريمي بوكليه وبوفين زيتوني وجدار شرائح خشب"],
+  ["https://topdesign-eg.github.io/g/gal-425.webp","انتريه مودولار كريمي بوسائد زيتوني وإضاءة مخفية"],
+  ["https://topdesign-eg.github.io/g/gal-426.webp","كرسي زيتوني بوكليه بجانب ركنة كريمي وخلفية شرائح"],
+  ["https://topdesign-eg.github.io/g/gal-427.webp","ركنة منحنية في مواجهة جدار شرائح وكونسول معلق"],
+  ["https://topdesign-eg.github.io/g/gal-428.webp","انتريه ليلي بإضاءة دافئة وهالة مراية دائرية"],
+  ["https://topdesign-eg.github.io/g/gal-429.webp","ركنة كريمي وكرسي زيتوني بنور نهاري من ستائر بيج"]];
 window.TD_GAL["dining"]=[["https://topdesign-eg.github.io/g/gal-097.webp","سفرنج بطاولة خشب ومقعد وإضاءة معلقة"],["https://topdesign-eg.github.io/g/gal-098.webp","سفرنج دائري مفتوح على المطبخ بإضاءة نحاس"],["https://topdesign-eg.github.io/g/gal-099.webp","سفرة كلاسيك حديث بسايدبورد ومرآة وثريا"],["https://topdesign-eg.github.io/DN-27.webp","غرفة سفرة كلاسيك خشب داكن وترابيزة رخام أبيض"],["https://topdesign-eg.github.io/DN-28.webp","سفرة مفتوحة برفوف خشب فاتح وترابيزة خشب"],["https://topdesign-eg.github.io/DN-29.webp","سفرة بركنة رمادي أخضر وترابيزة رخام"],["https://topdesign-eg.github.io/DN-30.webp","سفرة خشب فاتح وترابيزة رخام وإضاءة نحاس"],["https://topdesign-eg.github.io/DN-31.webp","ركنة سفرة بخيش ورتان وترابيزة خشب"],["https://topdesign-eg.github.io/DN-32.webp","سفرة خشب فاتح بكرسي بنش ورتان"],["https://topdesign-eg.github.io/DN-33.webp","سفرة خشب فاتح بكرسي بنش خيش"],["https://topdesign-eg.github.io/DN-34.webp","سفرة خشب داكن بكرسي بنش وترابيزة طويلة"],["https://topdesign-eg.github.io/DN-35.webp","سفرة ركنة بيضاء بترابيزة دائرية نحاس"],["https://topdesign-eg.github.io/DN-36.webp","سفرة خشب فاتح مفتوحة على الصالون"],["https://topdesign-eg.github.io/g/gal-120.webp","سفرنج بطاولة ترافرتين بيضاوية وكراسي بوكليه ونيشة مقوّسة"],["https://topdesign-eg.github.io/g/gal-121.webp","سفرنج بطاولة خشب دائرية وكراسي خضراء ودولاب نبيذ زجاج"],["https://topdesign-eg.github.io/g/gal-122.webp","سفرنج بطاولة بلوط فاتح وكراسي قش ومرآة مقوّسة"],["https://topdesign-eg.github.io/g/gal-123.webp","سفرنج بطاولة رخام أسود وكراسي جلد كراميل ونجفة حلقات"],
   ["https://topdesign-eg.github.io/g/gal-249.webp","سفرة بطاولة بلوط فاتح وكراسي قش"],
   ["https://topdesign-eg.github.io/g/gal-250.webp","سفرة بطاولة رخام أسود وكراسي جلد كراميل"],
