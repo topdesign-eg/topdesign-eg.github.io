@@ -1086,8 +1086,11 @@ function run(){
   var cards=gal.querySelectorAll('.kcard');if(!cards.length)return;
   var list=[],i,j;
   for(i=0;i<cards.length;i++){if(cards[i].closest&&cards[i].closest('.pincard'))continue;var nm0=nmOf(cards[i])||((cards[i].querySelector('img')||{}).alt||'')||'تصميم';list.push([cards[i],nm0]);}
+  var __used={},__n=0;
+  for(j=0;j<list.length;j++){var __c0=list[j][0].getAttribute('data-code');if(__c0)__used[__c0]=1;}
   for(j=0;j<list.length;j++){
-   var c=list[j][0],nm=list[j][1],code=pre+'-'+pad(j+1);
+   var c=list[j][0],nm=list[j][1],code=c.getAttribute('data-code');
+   if(!code){do{__n++;code=pre+'-'+pad(__n);}while(__used[code]);__used[code]=1;}
    c.setAttribute('data-code',code);c.setAttribute('id',code);
    var tdn=c.querySelector('.tdn');
    var chip=c.querySelector('.tdcode');
