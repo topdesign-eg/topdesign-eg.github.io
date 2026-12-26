@@ -1087,6 +1087,8 @@ function run(){
   var list=[],i,j;
   for(i=0;i<cards.length;i++){if(cards[i].closest&&cards[i].closest('.pincard'))continue;var nm0=nmOf(cards[i])||((cards[i].querySelector('img')||{}).alt||'')||'تصميم';list.push([cards[i],nm0]);}
   var __used={},__n=0;
+  var __rev={};(function(){var pm=window.TD_PICMAP||{};for(var k in pm){try{var f=String(pm[k]).split('/').pop();if(f&&!__rev[f])__rev[f]=k;}catch(e){}}})();
+  for(j=0;j<list.length;j++){var __cc=list[j][0];if(!__cc.getAttribute('data-code')){var __im=__cc.querySelector('img');var __f='';if(__im){var __s=String(__im.getAttribute('src')||__im.getAttribute('data-full')||'');__f=__s.split('/').pop().split('?')[0];}if(__f&&__rev[__f]){__cc.setAttribute('data-code',__rev[__f]);__cc.setAttribute('id',__rev[__f]);}}}
   for(j=0;j<list.length;j++){var __c0=list[j][0].getAttribute('data-code');if(__c0)__used[__c0]=1;}
   for(j=0;j<list.length;j++){
    var c=list[j][0],nm=list[j][1],code=c.getAttribute('data-code');
