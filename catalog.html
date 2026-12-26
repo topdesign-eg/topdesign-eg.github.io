@@ -37,6 +37,10 @@ h1{font-size:26px;margin:22px 0 6px}
 </style>
 <style>/* td-daily 2026-12-25: إخفاء شريط الموبايل على الكمبيوتر */@media(max-width:760px){html body .tdann .tdnb-ship,html body .tdann .tdnb-div{display:none!important}html body .tdann .tdnb-in{gap:10px!important;justify-content:space-between!important}html body .tdann .tdnb-badge{font-size:12px!important;padding:4px 8px!important}html body .tdann .tdnb-cta{font-size:12px!important;padding:6px 10px!important}html body{padding-bottom:66px!important}}@media(min-width:761px){html body nav.bnav{display:none!important}html body{padding-bottom:0!important}html body .tdann .tdnb-3d{height:50px!important;width:auto!important;opacity:.92}html body .tdann .tdnb-cta{transform:none!important;rotate:0deg!important;border-radius:10px!important}html body .tdann .tdnb-in{gap:16px!important;justify-content:center!important}html body .tdann .tdnb-in>*{flex:0 0 auto}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "الكتالوج — كل أقسام توب ديزاين", "url": "https://topdesign-eg.github.io/catalog.html", "mainEntity": {"@type": "ItemList", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "مطابخ", "url": "https://topdesign-eg.github.io/kitchens.html"}, {"@type": "ListItem", "position": 2, "name": "دريسنج روم", "url": "https://topdesign-eg.github.io/dressing.html"}, {"@type": "ListItem", "position": 3, "name": "غرف نوم", "url": "https://topdesign-eg.github.io/bedrooms.html"}, {"@type": "ListItem", "position": 4, "name": "ريسبشن وليفنج", "url": "https://topdesign-eg.github.io/living.html"}, {"@type": "ListItem", "position": 5, "name": "سفرة", "url": "https://topdesign-eg.github.io/dining.html"}, {"@type": "ListItem", "position": 6, "name": "دواليب", "url": "https://topdesign-eg.github.io/wardrobes.html"}, {"@type": "ListItem", "position": 7, "name": "وحدات تلفزيون", "url": "https://topdesign-eg.github.io/tv-units.html"}, {"@type": "ListItem", "position": 8, "name": "مكاتب", "url": "https://topdesign-eg.github.io/desks.html"}, {"@type": "ListItem", "position": 9, "name": "مداخل", "url": "https://topdesign-eg.github.io/entry.html"}, {"@type": "ListItem", "position": 10, "name": "شغل منفذ", "url": "https://topdesign-eg.github.io/realwork.html"}]}}</script>
+<style>/* صفحة الكتالوج: الأقسام فوق وبعدها البحث بالكود */
+html body .tdcats{display:none!important}
+main.wrap2>h1{margin-top:14px}
+</style>
 </head>
 <body>
 <header class="phead"><div class="wrap">
@@ -45,16 +49,6 @@ h1{font-size:26px;margin:22px 0 6px}
 </div></header>
 <main class="wrap2">
 <h1>الكتالوج</h1>
-<div style="background:#fffdf8;border:1px solid #e4ded5;border-radius:16px;padding:14px;margin:0 0 18px">
- <b style="display:block;font-size:15px;margin-bottom:6px">عندك كود تصميم؟</b>
- <p style="font-size:12.5px;color:#8a7b5f;line-height:1.8;margin:0 0 10px">اكتب الكود اللي شفته على الانستجرام أو هنا (مثال: BH-04) ويفتحلك التصميم بصورته وتفاصيله.</p>
- <div style="display:flex;gap:8px">
-  <input id="codeIn" type="text" placeholder="BH-04" dir="ltr" style="flex:1;padding:11px 12px;border:1px solid #e4ded5;border-radius:12px;font-family:inherit;font-size:15px;text-align:center;letter-spacing:1px">
-  <button id="codeGo" type="button" style="background:#bc9754;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">افتح</button>
- </div>
- <p id="codeMsg" style="font-size:12px;color:#c0392b;margin:8px 0 0;display:none"></p>
-</div>
-
 <p class="lead">كل أقسام توب ديزاين في صفحة واحدة. اختار القسم اللي يهمك وشوف التصميمات، وكل تصميم توضيحي بيتنفّذ على مقاس مكانك بعد المعاينة.</p>
 <div class="cgrid">
 <a class="cc" href="kitchens.html"><span class="cthumb"><img src="d/drive-10.webp?v=20261226b" alt="مطابخ — توب ديزاين" loading="lazy" width="600" height="450" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="cname">مطابخ</span><span class="cdesc">مطابخ على المقاس بكل الأشكال والخامات</span><span class="cgo">شوف التصميمات ←</span></a>
@@ -70,6 +64,16 @@ h1{font-size:26px;margin:22px 0 6px}
 <a class="cc" href="kids.html"><span class="cthumb"><img src="KD-01.webp" alt="غرف أطفال — توب ديزاين" loading="lazy" width="600" height="450" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="cname">غرف أطفال</span><span class="cdesc">غرف أطفال بسرير ومكتب وتخزين</span><span class="cgo">شوف التصميمات ←</span></a>
 <a class="cc" href="library.html"><span class="cthumb"><img src="LB-05.webp" alt="مكتبات ورفوف — توب ديزاين" loading="lazy" width="600" height="450" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="cname">مكتبات ورفوف</span><span class="cdesc">مكتبات ورفوف بتقسيمات مفتوحة وزجاج</span><span class="cgo">شوف التصميمات ←</span></a>
 <a class="cc" href="entry.html"><span class="cthumb"><img src="EN-02.webp" alt="مداخل وأحذية — توب ديزاين" loading="lazy" width="600" height="450" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="cname">مداخل وأحذية</span><span class="cdesc">مداخل ووحدات أحذية ومرايا</span><span class="cgo">شوف التصميمات ←</span></a>
+</div>
+
+<div style="background:#fffdf8;border:1px solid #e4ded5;border-radius:16px;padding:14px;margin:0 0 18px">
+ <b style="display:block;font-size:15px;margin-bottom:6px">عندك كود تصميم؟</b>
+ <p style="font-size:12.5px;color:#8a7b5f;line-height:1.8;margin:0 0 10px">اكتب الكود اللي شفته على الانستجرام أو هنا (مثال: BH-04) ويفتحلك التصميم بصورته وتفاصيله.</p>
+ <div style="display:flex;gap:8px">
+  <input id="codeIn" type="text" placeholder="BH-04" dir="ltr" style="flex:1;padding:11px 12px;border:1px solid #e4ded5;border-radius:12px;font-family:inherit;font-size:15px;text-align:center;letter-spacing:1px">
+  <button id="codeGo" type="button" style="background:#bc9754;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;font-family:inherit">افتح</button>
+ </div>
+ <p id="codeMsg" style="font-size:12px;color:#c0392b;margin:8px 0 0;display:none"></p>
 </div>
 
 <section id="igSec" style="display:none;padding:0 0 26px">
