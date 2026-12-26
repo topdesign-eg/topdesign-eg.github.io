@@ -45,7 +45,9 @@
       'padding:0!important;margin:0!important;display:inline!important;font-size:11px!important;font-weight:600;white-space:nowrap;' +
       'line-height:1.4;text-decoration:none;border-bottom:1px dotted currentColor!important;border-radius:0!important}' +
       '#gal .pincard .pwa:hover{background:none!important;color:#0b6b4f!important}' +
-      '@media (max-width:560px){#gal{grid-template-columns:1fr 1fr;gap:10px}' +
+      '@media (max-width:560px){#gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}' +
+      '#gal .pincard,#gal .pincard .pmeta{min-width:0}' +
+      '#gal .pincard .pwa,#gal .pincard .pcode{white-space:normal}' +
       '#gal .pincard .pmeta{font-size:11px}}';
     document.head.appendChild(st);
   }
