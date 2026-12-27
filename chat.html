@@ -534,6 +534,23 @@
     }
   }).catch(function () {});
 
+  /* خطاف اختبار: ?voicefile=<url> يبعت الملف الصوتي كأنه تسجيل من المايك (للمراجعة بس) */
+  try {
+    var vf = /[?&]voicefile=([^&]+)/.exec(location.search);
+    if (vf) {
+      fetch(decodeURIComponent(vf[1])).then(function (r) { return r.blob(); }).then(function (b) {
+        var fr = new FileReader();
+        fr.onload = function () {
+          var t = (b.type || 'audio/webm').split(';')[0];
+          pick = { kind: 'audio', name: 'تسجيل صوتي', mime: t, data: String(fr.result).split(',')[1], size: (b.size / 1024).toFixed(0) + ' كيلو' };
+          showPreview();
+          send('');
+        };
+        fr.readAsDataURL(b);
+      });
+    }
+  } catch (e) {}
+
   if (!load()) { add('assistant', WELCOME); chips(START_CHIPS); }
   else if (!chipsEl.children.length) chips(START_CHIPS);
   msgsEl.scrollTop = msgsEl.scrollHeight;
