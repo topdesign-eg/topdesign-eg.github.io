@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مساعد توب ديزاين</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#008069">
+<link rel="icon" href="l/logo-ico.webp">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0}
+  body{background:#efeae2;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;color:#111b21;
+       display:flex;flex-direction:column;overscroll-behavior-y:contain}
+  /* ===== الهيدر ===== */
+  .wa-head{background:#008069;color:#fff;display:flex;align-items:center;gap:10px;padding:9px 12px;
+           padding-top:calc(9px + env(safe-area-inset-top));box-shadow:0 1px 3px rgba(0,0,0,.18);z-index:5;flex:none}
+  .wa-head .back{color:#fff;text-decoration:none;font-size:21px;line-height:1;padding:4px 6px;border-radius:50%;background:rgba(255,255,255,.12)}
+  .ava{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;flex:none}
+  .who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .who b{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who small{font-size:11.5px;color:#d9f2ee}
+  .head-act{margin-inline-start:auto;display:flex;gap:6px}
+  .head-act button{background:rgba(255,255,255,.14);border:0;color:#fff;font:inherit;font-size:12px;font-weight:700;
+                   padding:8px 11px;border-radius:99px;cursor:pointer}
+  /* ===== المحادثة ===== */
+  .wa-body{flex:1;overflow-y:auto;padding:14px 10px 8px;display:flex;flex-direction:column;gap:6px;
+           background:#efeae2;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px}
+  .bub{max-width:82%;padding:7px 10px 6px;border-radius:9px;font-size:14.5px;line-height:1.6;position:relative;
+       box-shadow:0 1px .5px rgba(0,0,0,.13);word-break:break-word;white-space:pre-wrap}
+  .bub.bot{background:#fff;align-self:flex-start;border-top-right-radius:2px}
+  .bub.me{background:#d9fdd3;align-self:flex-end;border-top-left-radius:2px}
+  .bub .t{display:block;font-size:10.5px;color:#667781;text-align:left;margin-top:3px;letter-spacing:.2px}
+  .bub img.ph{max-width:100%;border-radius:7px;display:block;margin-bottom:4px}
+  .bub .file{display:flex;align-items:center;gap:8px;background:#f0f2f5;border-radius:7px;padding:8px 10px;margin-bottom:4px;font-size:12.5px}
+  .bub .file b{font-weight:700;display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bub a{color:#027eb5;font-weight:700}
+  .card{margin:2px 0 4px;background:#fff;border-radius:10px;overflow:hidden;max-width:82%;align-self:flex-start;
+        box-shadow:0 1px 1px rgba(0,0,0,.12);text-decoration:none;color:#111b21;display:flex;gap:8px;padding:6px}
+  .card img{width:56px;height:56px;border-radius:7px;object-fit:cover;background:#eee;flex:none}
+  .card b{display:block;font-size:12.5px;line-height:1.4}
+  .card span{display:block;font-size:11px;color:#667781;direction:ltr;text-align:start}
+  .card em{display:block;font-size:11.5px;color:#008069;font-weight:700;font-style:normal;margin-top:2px}
+  .typing{align-self:flex-start;background:#fff;border-radius:9px;padding:10px 13px;display:flex;gap:4px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9aa4a8;animation:tdb 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes tdb{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+  /* ===== الليد ===== */
+  .lead{background:#fff;border-radius:10px;padding:12px;margin:2px 0;max-width:94%;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+  .lead p{margin:0 0 8px;font-size:13px;font-weight:800}
+  .lead input,.lead select{width:100%;border:1px solid #d7dbdd;border-radius:8px;padding:9px 11px;font:inherit;font-size:13.5px;margin-bottom:6px;background:#fff}
+  .lead .row{display:flex;gap:6px}.lead .row>*{flex:1}
+  .lead .go{width:100%;border:0;border-radius:8px;padding:11px;background:#00a884;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+  .err{color:#c62828;font-size:12px;margin:4px 0 0;display:none}
+  /* ===== الشريط السفلي ===== */
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:#f7f5f2;border-top:1px solid #e5ded4;flex:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:#fff;border:1px solid #d8e3df;color:#075e54;font:inherit;font-size:12.5px;font-weight:700;
+        padding:7px 12px;border-radius:99px;cursor:pointer}
+  .comp{display:flex;align-items:flex-end;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#f0f2f5;flex:none}
+  .comp button{border:0;cursor:pointer;font:inherit}
+  .attach{width:42px;height:42px;border-radius:50%;background:#fff;color:#54656f;font-size:19px;flex:none;display:flex;align-items:center;justify-content:center}
+  .field{flex:1;background:#fff;border-radius:22px;display:flex;align-items:center;padding:4px 12px;min-height:44px}
+  .field textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:15px;line-height:1.5;max-height:104px;padding:6px 0;background:transparent;color:#111b21}
+  .send{width:46px;height:46px;border-radius:50%;background:#00a884;color:#fff;font-size:18px;flex:none;display:flex;align-items:center;justify-content:center}
+  .send:disabled{opacity:.5}
+  .preview{display:none;align-items:center;gap:8px;background:#fff;border-top:1px solid #e5ded4;padding:8px 12px;font-size:12.5px}
+  .preview.on{display:flex}
+  .preview img{width:42px;height:42px;border-radius:6px;object-fit:cover}
+  .preview b{font-weight:700;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .preview button{margin-inline-start:auto;background:#f0f2f5;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;color:#c62828;cursor:pointer}
+  /* ورقة المرفقات */
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:20}
+  .sheet.on{display:flex}
+  .sheet .box{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+  .sheet h4{margin:0 0 10px;font-size:14px;color:#54656f;font-weight:700}
+  .sheet button{display:flex;width:100%;align-items:center;gap:11px;background:#f7f8fa;border:0;border-radius:12px;
+                padding:13px 14px;font:inherit;font-size:14.5px;font-weight:700;color:#111b21;margin-bottom:8px;cursor:pointer}
+  .sheet .x{background:#fff;color:#c62828;justify-content:center;margin-top:2px}
+  .off{max-width:520px;margin:60px auto;background:#fff;border-radius:14px;padding:20px;text-align:center;font-size:14.5px;line-height:1.9}
+  .off a{color:#008069;font-weight:800}
+</style>
+</head>
+<body>
+
+<header class="wa-head">
+  <a class="back" href="/" aria-label="رجوع للموقع">←</a>
+  <img class="ava" src="l/logo-sm.webp" alt="توب ديزاين">
+  <div class="who">
+    <b>مساعد توب ديزاين</b>
+    <small id="status">متصل</small>
+  </div>
+  <div class="head-act"><button id="newBtn" type="button">محادثة جديدة</button></div>
+</header>
+
+<main class="wa-body" id="msgs" aria-live="polite"></main>
+
+<div class="preview" id="preview"></div>
+<div class="chips" id="chips"></div>
+
+<form class="comp" id="form" autocomplete="off">
+  <button class="attach" id="attachBtn" type="button" aria-label="إرفاق صورة أو ملف">📎</button>
+  <div class="field"><textarea id="in" rows="1" placeholder="اكتب رسالتك…" aria-label="رسالتك"></textarea></div>
+  <button class="send" id="sendBtn" type="submit" aria-label="إرسال">➤</button>
+</form>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="اختيار مرفق">
+  <div class="box">
+    <h4>إرفاق</h4>
+    <button type="button" data-pick="cam">📷 صورة من الكاميرا</button>
+    <button type="button" data-pick="img">🖼️ صورة من المعرض</button>
+    <button type="button" data-pick="pdf">📄 ملف PDF (مخطط أو عرض سعر)</button>
+    <button type="button" class="x" data-pick="cancel">إلغاء</button>
+  </div>
+</div>
+
+<input type="file" id="fileImg" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+<input type="file" id="fileCam" accept="image/*" capture="environment" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+<input type="file" id="filePdf" accept="application/pdf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://td-assistant.muhammadalsadiqibrahim.workers.dev';
+  var WA = '201017265996', WA_SHOW = '01017265996';
+  var KEY = 'td_chat_page_v2';
+  var MAXIMG = 2.4 * 1024 * 1024, MAXPDF = 5.5 * 1024 * 1024;
+
+  var msgsEl = document.getElementById('msgs'),
+      chipsEl = document.getElementById('chips'),
+      form = document.getElementById('form'),
+      input = document.getElementById('in'),
+      sendBtn = document.getElementById('sendBtn'),
+      statusEl = document.getElementById('status'),
+      previewEl = document.getElementById('preview'),
+      sheet = document.getElementById('sheet');
+
+  var state = { msgs: [], busy: false, pending: null, leadShown: false, codes: [] };
+
+  var WELCOME = 'أهلاً بيك في توب ديزاين 👋\nأنا مساعد الورشة. أقدر أفيدك في أسعار المطابخ والدريسنج، الخامات، مدة التنفيذ، الضمان، وأرشّحلك تصميمات من الكتالوج.\nتقدر كمان تبعتلي صورة أوضة أو ملف PDF (مخطط/عرض سعر) وأنا أقراه وأرد عليك.';
+  var START_CHIPS = ['سعر متر المطبخ كام؟', 'الدريسنج بكام؟', 'مدة التنفيذ قد إيه؟', 'بتشتغلوا فين؟'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function linkify(s) {
+    return esc(s).replace(/(https?:\/\/[^\s]+)/g, function (u) {
+      return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\//, '') + '</a>';
+    });
+  }
+  function now() {
+    var d = new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        msgs: state.msgs.slice(-60).map(function (m) { return { r: m.role, t: m.text, time: m.time, thumb: m.thumb, file: m.file }; }),
+        codes: state.codes.slice(-8), leadShown: state.leadShown
+      }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s || !s.msgs || !s.msgs.length) return false;
+      state.codes = s.codes || []; state.leadShown = !!s.leadShown;
+      s.msgs.forEach(function (m) {
+        state.msgs.push({ role: m.r, text: m.t, time: m.time, thumb: m.thumb, file: m.file });
+        render(m.r, m.t, m.time, m.thumb, m.file);
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function render(role, text, time, thumb, file) {
+    var b = document.createElement('div');
+    b.className = 'bub ' + (role === 'user' ? 'me' : 'bot');
+    var html = '';
+    if (thumb) html += '<img class="ph" src="' + thumb + '" alt="صورة مرفقة">';
+    if (file) html += '<div class="file">📄<div><b>' + esc(file.name) + '</b><span>' + esc(file.size) + '</span></div></div>';
+    html += linkify(text || '');
+    html += '<span class="t">' + esc(time || now()) + '</span>';
+    b.innerHTML = html;
+    msgsEl.appendChild(b);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    return b;
+  }
+  function add(role, text, extra) {
+    extra = extra || {};
+    var time = now();
+    state.msgs.push({ role: role, text: text, time: time, thumb: extra.thumb, file: extra.file });
+    render(role, text, time, extra.thumb, extra.file);
+    save();
+  }
+  function chips(list) {
+    chipsEl.innerHTML = '';
+    (list || []).forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = t;
+      b.onclick = function () { send(t); };
+      chipsEl.appendChild(b);
+    });
+  }
+  function typing(on) {
+    var t = msgsEl.querySelector('.typing');
+    if (on && !t) { var d = document.createElement('div'); d.className = 'typing'; d.innerHTML = '<i></i><i></i><i></i>'; msgsEl.appendChild(d); msgsEl.scrollTop = msgsEl.scrollHeight; }
+    else if (!on && t) t.remove();
+    statusEl.textContent = on ? 'بيدقّ…' : 'متصل';
+  }
+  function cards(list) {
+    (list || []).forEach(function (c) {
+      state.codes.push(c.code);
+      var a = document.createElement('a');
+      a.className = 'card'; a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<img src="' + esc(c.img) + '" alt="" loading="lazy">' +
+        '<div><b>' + esc(c.title) + '</b><span>' + esc(c.code) + ' · ' + esc(c.section) + '</span><em>شوف التصميم ←</em></div>';
+      msgsEl.appendChild(a);
+    });
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+
+  function leadForm() {
+    if (state.leadShown) return;
+    state.leadShown = true; save();
+    var f = document.createElement('div');
+    f.className = 'lead';
+    f.innerHTML = '<p>سيب بياناتك وحد يكلمك (مجانًا، من غير أي التزام):</p>' +
+      '<input id="ln" placeholder="الاسم">' +
+      '<input id="lp" type="tel" inputmode="numeric" placeholder="الموبايل (01xxxxxxxxx)">' +
+      '<div class="row"><input id="la" placeholder="المنطقة"><select id="lu"><option value="">نوع الوحدة</option><option>مطبخ</option><option>دريسنج روم</option><option>دولاب</option><option>غرفة نوم</option><option>ريسبشن</option><option>أثاث تاني</option></select></div>' +
+      '<input id="ls" placeholder="المقاس التقريبي (مثال: 3 متر)">' +
+      '<button class="go" type="button">ابعت البيانات</button><p class="err"></p>';
+    msgsEl.appendChild(f); msgsEl.scrollTop = msgsEl.scrollHeight;
+
+    f.querySelector('.go').onclick = function () {
+      var btn = this, err = f.querySelector('.err');
+      var name = f.querySelector('#ln').value.trim(),
+          phone = f.querySelector('#lp').value.replace(/[^\d]/g, '');
+      err.style.display = 'none';
+      if (name.length < 2) { err.textContent = 'اكتب اسمك.'; err.style.display = 'block'; return; }
+      if (!/^0?1[0125]\d{8}$/.test(phone)) { err.textContent = 'الرقم مش مظبوط — اكتبه زي 01012345678.'; err.style.display = 'block'; return; }
+      btn.disabled = true; btn.textContent = 'بيتبعت…';
+      var payload = {
+        name: name, phone: phone,
+        area: f.querySelector('#la').value.trim(), unit: f.querySelector('#lu').value,
+        size: f.querySelector('#ls').value.trim(), codes: state.codes.slice(-5),
+        page: location.pathname,
+        chat: state.msgs.slice(-8).map(function (m) { return m.role + ': ' + (m.text || ''); }).join('\n')
+      };
+      fetch(API + '/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.ok) throw new Error();
+          var t = 'أهلاً توب ديزاين، جاي من الموقع.\nالاسم: ' + name + '\nالموبايل: ' + phone +
+            (payload.area ? '\nالمنطقة: ' + payload.area : '') + (payload.unit ? '\nنوع الوحدة: ' + payload.unit : '') +
+            (payload.size ? '\nالمقاس: ' + payload.size : '') + (payload.codes.length ? '\nتصميمات: ' + payload.codes.join('، ') : '');
+          f.innerHTML = '<p>تم ✅ وصلنا بياناتك وهنكلمك في أقرب وقت.</p>' +
+            '<a class="go" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">كمل على واتساب</a>';
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = 'ابعت البيانات';
+          err.textContent = 'معلش حصلت مشكلة. جرب تاني أو كلمنا على واتساب ' + WA_SHOW + '.';
+          err.style.display = 'block';
+        });
+    };
+  }
+
+  /* ===== المرفقات ===== */
+  var pick = null;
+  function showPreview() {
+    if (!pick) { previewEl.className = 'preview'; previewEl.innerHTML = ''; return; }
+    previewEl.className = 'preview on';
+    previewEl.innerHTML = (pick.kind === 'image'
+      ? '<img src="' + pick.thumb + '" alt="">'
+      : '📄') + '<b>' + esc(pick.name) + '</b><button type="button" id="rm">إزالة</button>';
+    document.getElementById('rm').onclick = function () { pick = null; showPreview(); };
+  }
+  function readAsDataURL(f) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(String(r.result)); };
+      r.onerror = rej;
+      r.readAsDataURL(f);
+    });
+  }
+  function shrink(dataUrl) {
+    return new Promise(function (res) {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1024, w = img.width, h = img.height;
+        if (Math.max(w, h) > max) { var k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        res({ full: c.toDataURL('image/jpeg', 0.78), thumb: c.toDataURL('image/jpeg', 0.5) });
+      };
+      img.onerror = function () { res({ full: dataUrl, thumb: dataUrl }); };
+      img.src = dataUrl;
+    });
+  }
+  function handleFile(f) {
+    if (!f) return;
+    if (/^image\//.test(f.type)) {
+      if (f.size > 12 * 1024 * 1024) { alert('الصورة كبيرة جدًا. جرب صورة أصغر.'); return; }
+      readAsDataURL(f).then(shrink).then(function (o) {
+        pick = { kind: 'image', name: f.name || 'صورة', mime: 'image/jpeg', data: o.full.split(',')[1], thumb: o.thumb };
+        showPreview();
+      });
+    } else if (f.type === 'application/pdf') {
+      if (f.size > MAXPDF * 0.75) { alert('الملف كبير. أقصى حجم حوالي 4 ميجا — ابعت صورة من الصفحة المهمة.'); return; }
+      readAsDataURL(f).then(function (d) {
+        pick = { kind: 'file', name: f.name || 'ملف.pdf', mime: 'application/pdf', data: d.split(',')[1], size: (f.size / 1024 / 1024).toFixed(1) + ' ميجا' };
+        showPreview();
+      });
+    } else {
+      alert('نقدر نقرا صور وملفات PDF بس.');
+    }
+  }
+  document.getElementById('attachBtn').onclick = function () { sheet.classList.add('on'); };
+  sheet.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-pick]');
+    if (!t) { if (e.target === sheet) sheet.classList.remove('on'); return; }
+    var k = t.getAttribute('data-pick');
+    sheet.classList.remove('on');
+    if (k === 'cam') document.getElementById('fileCam').click();
+    else if (k === 'img') document.getElementById('fileImg').click();
+    else if (k === 'pdf') document.getElementById('filePdf').click();
+  });
+  ['fileImg', 'fileCam', 'filePdf'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('change', function () { handleFile(el.files && el.files[0]); el.value = ''; });
+  });
+
+  /* ===== الإرسال ===== */
+  function send(text) {
+    text = (text || '').trim();
+    if (state.busy) return;
+    if (!text && !pick) return;
+    state.busy = true; sendBtn.disabled = true;
+    var att = pick;
+    pick = null; showPreview();
+
+    add('user', text, att ? { thumb: att.kind === 'image' ? att.thumb : null, file: att.kind === 'file' ? { name: att.name, size: att.size } : null } : {});
+    input.value = ''; input.style.height = 'auto';
+    chips([]); typing(true);
+
+    var payload = {
+      messages: state.msgs.slice(-8).map(function (m) { return { role: m.role, text: m.text || '' }; }),
+      page: location.pathname
+    };
+    if (att) payload.attachments = [{ kind: att.kind, mime: att.mime, name: att.name, data: att.data }];
+
+    fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        typing(false);
+        add('assistant', j.reply || ('معلش، مقدرتش أرد دلوقتي. كلمنا على واتساب ' + WA_SHOW + '.'));
+        if (j.designs && j.designs.length) cards(j.designs);
+        if (j.chips && j.chips.length) chips(j.chips);
+        if (j.lead) leadForm();
+        if (j.wa) {
+          var a = document.createElement('a');
+          a.className = 'card'; a.href = j.waLink || ('https://wa.me/' + WA); a.target = '_blank'; a.rel = 'noopener';
+          a.innerHTML = '<div><b>كمل على واتساب ' + WA_SHOW + '</b><em>افتح واتساب ←</em></div>';
+          msgsEl.appendChild(a); msgsEl.scrollTop = msgsEl.scrollHeight;
+        }
+      })
+      .catch(function () {
+        typing(false);
+        add('assistant', 'معلش، النت قطع عندي. جرب تاني أو كلمنا على واتساب ' + WA_SHOW + '.');
+      })
+      .then(function () { state.busy = false; sendBtn.disabled = false; });
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input.value); }
+  });
+  input.addEventListener('input', function () {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 104) + 'px';
+  });
+
+  document.getElementById('newBtn').onclick = function () {
+    if (!confirm('تبدأ محادثة جديدة؟ المحادثة الحالية هتتمسح.')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    msgsEl.innerHTML = ''; state = { msgs: [], busy: false, pending: null, leadShown: false, codes: [] };
+    add('assistant', WELCOME); chips(START_CHIPS);
+  };
+
+  /* ===== البداية ===== */
+  fetch(API + '/api/health').then(function (r) { return r.json(); }).then(function (j) {
+    if (j && j.chat === false) {
+      msgsEl.innerHTML = '<div class="off">المساعد مشغول دلوقتي 🙏<br>كلمنا على واتساب <a href="https://wa.me/' + WA + '">' + WA_SHOW + '</a> وهنرد عليك فورًا.</div>';
+      document.querySelector('.comp').style.display = 'none';
+      document.querySelector('.chips').style.display = 'none';
+      statusEl.textContent = 'مش متاح';
+    }
+  }).catch(function () {});
+
+  if (!load()) { add('assistant', WELCOME); chips(START_CHIPS); }
+  else if (!chipsEl.children.length) chips(START_CHIPS);
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+})();
+</script>
+</body>
+</html>
