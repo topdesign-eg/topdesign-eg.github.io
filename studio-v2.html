@@ -2,6 +2,24 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<script>(function(){
+ window.__ERR=[];
+ window.addEventListener("error",function(e){try{window.__ERR.push((e.message||"")+" @ "+String(e.filename||"").split("/").pop()+":"+e.lineno);}catch(x){}});
+ window.addEventListener("unhandledrejection",function(e){try{window.__ERR.push("rej:"+((e.reason&&e.reason.message)||e.reason));}catch(x){}});
+ if(/[?&]nogl=1/.test(location.search)){
+  var g=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(t){try{if(/webgl/i.test(String(t)))return null;}catch(x){} return g.apply(this,arguments);};
+ }
+ if(/[?&]dbg=1/.test(location.search)){
+  window.addEventListener("load",function(){setTimeout(function(){
+   var d=document.createElement("div");
+   d.style.cssText="position:fixed;left:8px;right:8px;bottom:70px;z-index:99999;background:#fff;border:2px solid #c0392b;border-radius:12px;padding:10px;font:12px monospace;direction:ltr;max-height:40vh;overflow:auto;white-space:pre-wrap";
+   d.textContent="UA:"+navigator.userAgent+"\nTHREE:"+(typeof window.THREE)+" TDApply:"+(typeof window.TDApply)+" TDPARSE:"+(typeof window.TDPARSE)+" webgl:"+(function(){try{var c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"));}catch(e){return "x";}})()+"\nERR("+window.__ERR.length+"):\n"+window.__ERR.join("\n");
+   document.body.appendChild(d);
+  },3000);});
+ }
+})()</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>(function(){var m=location.search.match(/[?&]mw=(\d{3,4})/);if(m)document.querySelector('meta[name=viewport]').setAttribute('content','width='+m[1]);})()</script>
 <title>معاينة استوديو التصميم v2 | توب ديزاين</title>
@@ -304,7 +322,7 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
 </div>
 
 
-<script src="studio-v2.js?v=20261227-2"></script>
+<script src="studio-v2.js?v=20261227-3"></script>
 <script src="studio-text.js?v=20261227-1"></script>
 <script>
 (function(){
