@@ -20,7 +20,7 @@ function postTD(payload){
  }catch(e){}
 }
 var LOGO="https://github.com/user-attachments/assets/f8313acf-79b1-4f54-88a6-8f6a1acc9121";
-document.getElementById("logoSm").src=LOGO;
+try{var _ls=document.getElementById("logoSm");if(_ls)_ls.src=LOGO;}catch(e){}
 
 /* ---------- data ---------- */
 var PRODUCTS={
@@ -152,7 +152,7 @@ function buildDimsUI(){
   var rng=el("div","rng");
   var inp=el("input");inp.type="range";inp.min=min;inp.max=max;inp.value=S.dims[id];
   var val=el("div","val",S.dims[id]+" سم");
-  inp.oninput=function(){S.dims[id]=+inp.value;val.textContent=inp.value+" سم";save();rebuild3D();buildWarn();buildSummary();};
+  inp.oninput=function(){S.dims[id]=+inp.value;val.textContent=inp.value+" سم";save();safe3D();buildWarn();buildSummary();};
   rng.appendChild(inp);rng.appendChild(val);box.appendChild(rng);w.appendChild(box);
  });
 }
@@ -187,8 +187,8 @@ function buildStepsUI(){
   var row=el("div","stp","<b>"+label+"</b>");
   var pm=el("div","pm");
   var minus=el("button","","−"),v=el("span","v",S.steps[id]),plus=el("button","","+");
-  minus.onclick=function(){if(S.steps[id]>min){S.steps[id]--;v.textContent=S.steps[id];save();rebuild3D();buildSummary();}};
-  plus.onclick=function(){if(S.steps[id]<max){S.steps[id]++;v.textContent=S.steps[id];save();rebuild3D();buildSummary();}};
+  minus.onclick=function(){if(S.steps[id]>min){S.steps[id]--;v.textContent=S.steps[id];save();safe3D();buildSummary();}};
+  plus.onclick=function(){if(S.steps[id]<max){S.steps[id]++;v.textContent=S.steps[id];save();safe3D();buildSummary();}};
   pm.appendChild(minus);pm.appendChild(v);pm.appendChild(plus);
   row.appendChild(pm);w.appendChild(row);
  });
@@ -210,7 +210,7 @@ function buildStepsUI(){
   var row=el("div","opts");row.style.marginTop="8px";
   [["none","من غير باب","مفتوح بالكامل"],["glass","باب زجاج","شفاف والرفوف باينة"],["wood","باب خشب","مقفول بنفس اللون"]].forEach(function(d){
    var o=el("div","opt"+(S.doors===d[0]?" on":""),"<b>"+d[1]+"</b><span>"+d[2]+"</span>");
-   o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();S.doors=d[0];save();[].forEach.call(row.children,function(x){x.classList.toggle('on',x===o);});rebuild3D();buildSummary();};
+   o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();S.doors=d[0];save();[].forEach.call(row.children,function(x){x.classList.toggle('on',x===o);});safe3D();buildSummary();};
    row.appendChild(o);
   });
   dw.appendChild(row);c.appendChild(dw);
@@ -222,14 +222,14 @@ function buildBayUI(w){
  var row=el("div","stp","<b>عدد الباكيات</b>");
  var pm=el("div","pm");
  var mn=el("button","","−"),vn=el("span","v",bays.length),pl=el("button","","+");
- mn.onclick=function(){if(bays.length>1){bays.pop();if(S.selBay>=bays.length)S.selBay=bays.length-1;save();buildStepsUI();rebuild3D();buildSummary();buildWarn();}};
- pl.onclick=function(){if(bays.length<6){bays.push(defBay());save();buildStepsUI();rebuild3D();buildSummary();buildWarn();}};
+ mn.onclick=function(){if(bays.length>1){bays.pop();if(S.selBay>=bays.length)S.selBay=bays.length-1;save();buildStepsUI();safe3D();buildSummary();buildWarn();}};
+ pl.onclick=function(){if(bays.length<6){bays.push(defBay());save();buildStepsUI();safe3D();buildSummary();buildWarn();}};
  pm.appendChild(mn);pm.appendChild(vn);pm.appendChild(pl);row.appendChild(pm);w.appendChild(row);
  var chips=el("div");chips.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px";
  bays.forEach(function(b,i){
   var c=el("button","",("باكيه "+(i+1))+"<small style=\"display:block;font-size:11px;opacity:.75\">"+(b.doors==1?"درفة":"درفتین")+"</small>");
   c.style.cssText="flex:0 0 auto;padding:7px 13px;border-radius:12px;border:1px solid "+(i===S.selBay?"#c9a227":"#e6ddc9")+";background:"+(i===S.selBay?"#fff6df":"#fff")+";font-family:inherit;font-size:14px;color:#4a3a1c;cursor:pointer";
-  c.onclick=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();S.selBay=i;save();buildStepsUI();rebuild3D();};
+  c.onclick=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();S.selBay=i;save();buildStepsUI();safe3D();};
   chips.appendChild(c);
  });
  w.appendChild(chips);
@@ -243,8 +243,8 @@ function buildBayUI(w){
   var r=el("div","stp","<b>"+label+"</b>");
   var p2=el("div","pm");
   var a=el("button","","−"),vv=el("span","v",b[id]),z=el("button","","+");
-  a.onclick=function(){if(b[id]>mi2){b[id]--;vv.textContent=b[id];save();rebuild3D();buildSummary();}};
-  z.onclick=function(){if(b[id]<mx){b[id]++;vv.textContent=b[id];save();rebuild3D();buildSummary();}};
+  a.onclick=function(){if(b[id]>mi2){b[id]--;vv.textContent=b[id];save();safe3D();buildSummary();}};
+  z.onclick=function(){if(b[id]<mx){b[id]++;vv.textContent=b[id];save();safe3D();buildSummary();}};
   p2.appendChild(a);p2.appendChild(vv);p2.appendChild(z);r.appendChild(p2);w.appendChild(r);
  });
  var dr=el("div");dr.style.cssText="margin:12px 0 2px";
@@ -252,7 +252,7 @@ function buildBayUI(w){
  var orow=el("div","opts");orow.style.marginTop="8px";
  [[2,"درفتین (باكيه كبيرة)"],[1,"درفة واحدة (باكيه صغيرة)"]].forEach(function(d){
   var o=el("div","opt"+(b.doors===d[0]?" on":""),"<b>"+d[1]+"</b><span>"+Math.round(d[0]*DOORW*100)+" سم</span>");
-  o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();b.doors=d[0];save();buildStepsUI();rebuild3D();buildSummary();buildWarn();};
+  o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();b.doors=d[0];save();buildStepsUI();safe3D();buildSummary();buildWarn();};
   orow.appendChild(o);
  });
  dr.appendChild(orow);w.appendChild(dr);
@@ -828,6 +828,7 @@ function buildDressing(g,mt){
  if(S.checks.mirror)bx(g,0.5,1.6,0.02,-a/2+0.3,1.1,(S.shape==="I"?D/2+0.1:b*0.4),mt.glass);
 }
 function rebuild3D(){
+ if(!window.THREE){tdStart3D();return;}
  if(!scene){tdStart3D();return;}
  try{resize();}catch(e){}
  if(model){scene.remove(model);model.traverse(function(o){if(o.geometry)o.geometry.dispose();});}
@@ -926,7 +927,7 @@ canvas.addEventListener("pointerup",function(e){
   var mv=Math.hypot(e.clientX-st.x,e.clientY-st.y);
   if(mv<9&&Date.now()-st.t<800){
    var bi=pickBay(e.clientX,e.clientY);
-   if(bi!=null&&bi!==98){if(bi!==S.selBay){S.selBay=bi;save();}buildStepsUI();rebuild3D();buildSummary();}
+   if(bi!=null&&bi!==98){if(bi!==S.selBay){S.selBay=bi;save();}buildStepsUI();safe3D();buildSummary();}
   }
  }
 });
@@ -1160,27 +1161,47 @@ function shareLink(){
  var b=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
  return location.origin+location.pathname+"#d="+b;
 }
+function safe3D(){try{rebuild3D();}catch(e){td3dNote("متصفحك مش قادر يشغّل الـ3D — الخيارات والملخص شغالين عادي.");}}
 function rebuildAll(){
  buildProductUI();buildShapeUI();buildDimsUI();buildMatUI();buildStepsUI();buildHandlesUI();
- buildWarn();buildSummary();rebuild3D();
+ buildWarn();buildSummary();safe3D();
 }
 /* ---------- deferred 3D boot (perf) ---------- */
 var tdStarted=false;
 function tdLoad3D(cb){
  if(window.THREE){cb();return;}
+ function cdn(){
+  var s2=document.createElement("script");
+  s2.src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js";
+  s2.onload=cb;s2.onerror=function(){cb();};
+  document.head.appendChild(s2);
+ }
  var s=document.createElement("script");
- s.src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js";
- s.onload=cb;s.onerror=cb;
+ s.src="three.r128.min.js?v=1";
+ s.onload=cb;
+ s.onerror=function(){ if(window.THREE){cb();return;} cdn(); };
  document.head.appendChild(s);
+}
+function td3dNote(msg){
+ try{
+  var box=document.getElementById("viewerBox");if(!box)return;
+  var n=document.getElementById("td3dnote");
+  if(!n){n=document.createElement("div");n.id="td3dnote";n.style.cssText="margin:8px 10px 10px;background:#fff7e6;border:1px solid #eed9a4;color:#7a5a12;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;text-align:center";box.appendChild(n);}
+  n.textContent=msg;
+ }catch(e){}
 }
 function tdStart3D(){
  if(tdStarted)return;tdStarted=true;
  tdLoad3D(function(){
-  if(!window.THREE)return;
-  tdInit3D();
-  resize();rebuild3D();
-  if(tdStartIO){try{tdStartIO.disconnect();}catch(e){}}
-  loop();
+  if(!window.THREE){td3dNote("مفيش 3D على المتصفح ده — كل الخيارات شغالة والتصميم بيتحفظ والملخص بيتحدّث عادي.");return;}
+  try{
+   tdInit3D();
+   resize();rebuild3D();
+   if(tdStartIO){try{tdStartIO.disconnect();}catch(e){}}
+   loop();
+  }catch(e){
+   td3dNote("متصفحك مش قادر يشغّل الـ3D — كل الخيارات شغالة والملخص بيتحدّث عادي.");
+  }
  });
 }
 function tdBoot(){
