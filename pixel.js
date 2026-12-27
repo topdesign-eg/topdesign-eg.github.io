@@ -1486,6 +1486,7 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
  if(window.__tdDedupe)return; window.__tdDedupe=1;
  function keyOf(card){
   if(card&&card.getAttribute&&card.getAttribute('data-gal'))return '';
+  if(card&&card.closest&&card.closest('.pincard'))return ''; /* كروت pin ليها كود وملفها من pin-illus.json — متتشالش بالتكرار */
   var im=card.querySelector('img'); if(!im)return '';
   var src=im.getAttribute('src')||im.getAttribute('data-src')||'';
   if(!src)return '';
