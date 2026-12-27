@@ -195,7 +195,11 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
   <div class="sec"><h2><span class="n">7</span> ملخص التصميم والإرسال</h2>
     <div class="sum">
       <span class="ref" id="refCode"></span>
+      <div id="openNote" style="display:none;background:#eef7f1;border:1px solid #bfe3cd;color:#12603a;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin:8px 0 4px"></div>
       <div class="savednote" id="savedNote">اتحفظ تلقائيًا على جهازك — تقدر تكمله في أي وقت من نفس الموبايل</div>
+      <button class="btn ghost" id="copyLink" type="button" style="width:100%;justify-content:center;margin:10px 0 2px">انسخ لينك تصميمك — يفتح من أي جهاز</button>
+      <div id="linkOut" style="display:none;word-break:break-all;font-size:11px;color:#6b5f52;background:#fffdf8;border:1px dashed #e0d6c2;border-radius:10px;padding:8px;margin:6px 0 2px" dir="ltr"></div>
+      <p class="note" style="margin:2px 0 6px">اللينك فيه تصميمك نفسه — اللي معاه اللينك بس هو اللي يفتحه، ومفيش أي طريقة حد يشوف أكواد أو تصاميم تانية.</p>
       <ul id="sumList"></ul>
       <div style="margin-top:14px">
         <label class="btn ghost" style="width:100%;justify-content:center;padding:14px;min-height:52px" for="roomPhotos">ارفق صور المكان من موبايلك <span id="photoCount" style="color:var(--wa2)"></span></label>
@@ -255,7 +259,7 @@ html{overflow-x:clip;scroll-padding-top:calc(var(--hh,62px) + 290px)}
 </div>
 
 
-<script src="studio.js?v=20261227-1"></script>
+<script src="studio.js?v=20261227-2"></script>
 <script>
 (function(){
  var viewer=document.getElementById('viewerBox');

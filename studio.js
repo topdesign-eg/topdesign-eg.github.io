@@ -72,6 +72,42 @@ function defState(){return {product:"kitchen",shape:"L",dims:{a:300,b:220,c:260,
  handles:"bar",doors:"none",extras:{led:true,softclose:true,glassEx:false},bays:[defBay(),defBay(),defBay()],selBay:0};}
 var S=defState(),REF=null;
 try{var sv=JSON.parse(localStorage.getItem("td3d")||"null");if(sv&&sv.S){S=sv.S;REF=sv.ref;}}catch(e){}
+
+/* ---------- فتح تصميم من لينك مشاركة (#d=) — شغل كله في المتصفح، مفيش أي قايمة أو تخمين ---------- */
+var TD_RESTORED=false;
+(function(){
+ try{
+  var m=(location.hash||"").match(/[#&]d=([A-Za-z0-9_-]+)/);
+  if(!m)return;
+  var b=m[1].replace(/-/g,"+").replace(/_/g,"/");
+  while(b.length%4)b+="=";
+  var o=JSON.parse(decodeURIComponent(escape(atob(b))));
+  if(!o||o.v!==1||!o.S)return;
+  var d=defState();
+  function nm(v,lo,hi,df){v=parseFloat(v);if(!isFinite(v))return df;return Math.max(lo,Math.min(hi,Math.round(v)));}
+  function pick(list,v,df){for(var i=0;i<list.length;i++)if(list[i][0]===v)return v;return df;}
+  var s=o.S;
+  var p=PRODUCTS[s.product]?s.product:d.product;
+  var sh=(PRODUCTS[p].shapes&&PRODUCTS[p].shapes[s.shape])?s.shape:Object.keys(PRODUCTS[p].shapes)[0];
+  var dims=s.dims||{},st=s.steps||{},ch=s.checks||{},ex=s.extras||{};
+  var out={product:p,shape:sh,
+   dims:{a:nm(dims.a,50,1200,d.dims.a),b:nm(dims.b,50,1200,d.dims.b),c:nm(dims.c,50,1200,d.dims.c),w:nm(dims.w,50,1200,d.dims.w),h:nm(dims.h,100,400,d.dims.h),d:nm(dims.d,30,120,d.dims.d)},
+   material:pick(MATS,s.material,d.material),color:pick(COLORS,s.color,d.color),counter:pick(COUNTERS,s.counter,d.counter),
+   steps:{shelves:nm(st.shelves,0,8,d.steps.shelves),drawers:nm(st.drawers,0,8,d.steps.drawers),rails:nm(st.rails,0,8,d.steps.rails)},
+   checks:{},handles:pick(HANDLES,s.handles,d.handles),
+   doors:["none","glass","wood"].indexOf(s.doors)>-1?s.doors:"none",
+   extras:{},bays:[],selBay:0};
+  Object.keys(d.checks).forEach(function(k){out.checks[k]=!!ch[k];});
+  Object.keys(d.extras).forEach(function(k){out.extras[k]=!!ex[k];});
+  var bays=Array.isArray(s.bays)?s.bays.slice(0,8):[];
+  bays.forEach(function(x){if(!x)return;out.bays.push({doors:nm(x.doors,1,4,2),shelves:nm(x.shelves,0,6,2),drawers:nm(x.drawers,0,6,2),rails:nm(x.rails,0,6,2)});});
+  if(!out.bays.length)out.bays=[defBay(),defBay(),defBay()];
+  S=out;
+  if(typeof o.ref==="string"&&/^TD-[A-Z0-9]{4,8}$/.test(o.ref))REF=o.ref;
+  TD_RESTORED=true;
+ }catch(e){}
+})();
+
 if(!PRODUCTS[S.product]||!PRODUCTS[S.product].shapes[S.shape]){var _d=defState();S.product=_d.product;S.shape=_d.shape;S.dims=_d.dims;}
 if(!COLORS.filter(function(c){return c[0]===S.color;}).length)S.color="walnut";
 S.material="hpl";S.color="walnut";
@@ -1115,6 +1151,14 @@ document.getElementById("resetBtn").onclick=function(){
 var waDef="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent("أهلاً توب ديزاين، عايز أعرف تفاصيل");
 var _wt=document.getElementById("waTop");if(_wt)_wt.href=waDef;var _wf=document.getElementById("waFloat");if(_wf)_wf.href=waDef;
 
+
+/* ---------- لينك التصميم: الكود + التصميم نفسه في اللينك، ويفتح من أي جهاز ---------- */
+function tdRand(n){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<n;i++)o+=a.charAt(Math.floor(Math.random()*a.length));return o;}
+function shareLink(){
+ var payload={v:1,ref:REF,S:S,n:tdRand(8)};
+ var b=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ return location.origin+location.pathname+"#d="+b;
+}
 function rebuildAll(){
  buildProductUI();buildShapeUI();buildDimsUI();buildMatUI();buildStepsUI();buildHandlesUI();
  buildWarn();buildSummary();rebuild3D();
@@ -1196,3 +1240,28 @@ function wireRoomUI(){
  if(c)c.onclick=function(){document.getElementById("dlSheet").style.display="none";};
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wireRoomUI);else wireRoomUI();
+
+/* ---------- لينك التصميم: زرار النسخ/المشاركة + ملاحظة الفتح من لينك ---------- */
+(function(){
+ function wire(){
+  var b=document.getElementById("copyLink");
+  if(b&&!b.getAttribute("data-w")){
+   b.setAttribute("data-w","1");
+   b.onclick=function(){
+    var u=shareLink();
+    var out=document.getElementById("linkOut");
+    if(out){out.style.display="block";out.textContent=u;}
+    try{navigator.clipboard.writeText(u);}catch(e){}
+    if(navigator.share){try{navigator.share({title:"تصميم "+REF,url:u}).catch(function(){});}catch(e){}}
+    b.textContent="اتنسخ ✓ — ابعته لنفسك أو لأي حد";
+   };
+  }
+  if(TD_RESTORED){
+   var on=document.getElementById("openNote");
+   if(on){on.style.display="block";on.textContent="اتفتح تصميم محفوظ بكود "+REF+" — تقدر تكمله، وهيحفظ نفسه على الجهاز ده.";}
+   try{save();}catch(e){}
+  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire();
+ setTimeout(wire,1200);
+})();
