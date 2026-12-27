@@ -71,17 +71,18 @@
   .err{color:#c62828;font-size:12px;margin:4px 0 0;display:none}
 
   /* ===== الشريط السفلي ===== */
-  .chips{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:#f4ead6;border-top:1px solid #e3d3ae;flex:none}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:5px 14px 2px;background:transparent;flex:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{flex:none;background:#fff;border:1px solid #e3d3ae;color:#8a5a00;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
-  .comp{display:flex;align-items:center;gap:5px;padding:6px 7px calc(6px + env(safe-area-inset-bottom));background:#f4ead6;flex:none}
-  .cbtn{width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#6b5a3a;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-  .cbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .field{flex:1;background:#fff;border-radius:22px;display:flex;align-items:center;padding:3px 13px;min-height:40px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-  .field textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:15px;line-height:1.5;max-height:104px;padding:5px 0;background:transparent;color:#1a1511}
-  .mic{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(180deg,#e9a31a,#c97c05);color:#241d15;
+  .chip{flex:none;background:#fff;border:1px solid #e3d3ae;color:#8a5a00;font:inherit;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;cursor:pointer}
+  .comp{display:flex;align-items:center;gap:4px;padding:5px 10px calc(5px + env(safe-area-inset-bottom));
+        background:#f4ead6;flex:none;margin:0 10px 8px;border-radius:22px;box-shadow:0 1px 3px rgba(120,90,20,.12)}
+  .cbtn{width:33px;height:33px;border-radius:50%;border:0;background:#fff;color:#6b5a3a;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .cbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .field{flex:1;background:#fff;border-radius:20px;display:flex;align-items:center;padding:2px 12px;min-height:36px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .field textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:14.5px;line-height:1.5;max-height:104px;padding:5px 0;background:transparent;color:#1a1511}
+  .mic{width:41px;height:41px;border-radius:50%;border:0;background:linear-gradient(180deg,#e9a31a,#c97c05);color:#241d15;
        display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-shadow:0 2px 6px rgba(160,100,0,.28)}
-  .mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .mic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .mic.rec{background:#e53935;color:#fff;animation:pulse 1.1s infinite}
   .mic.hide,.send.hide{display:none}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.5)}50%{box-shadow:0 0 0 9px rgba(229,57,53,0)}}
