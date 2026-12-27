@@ -1154,6 +1154,7 @@ var _wt=document.getElementById("waTop");if(_wt)_wt.href=waDef;var _wf=document.
 
 /* ---------- لينك التصميم: الكود + التصميم نفسه في اللينك، ويفتح من أي جهاز ---------- */
 function tdRand(n){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<n;i++)o+=a.charAt(Math.floor(Math.random()*a.length));return o;}
+window.TDShareLink=function(){return shareLink();};
 function shareLink(){
  var payload={v:1,ref:REF,S:S,n:tdRand(8)};
  var b=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -1223,7 +1224,7 @@ if(TD_API){
 }
 window.TDGetState=function(){return S;};
 window.TDApply=function(patch){try{if(!patch)return;Object.keys(patch).forEach(function(k){if(k==="dims"||k==="steps"||k==="checks"||k==="extras"){if(!S[k])S[k]={};Object.keys(patch[k]).forEach(function(dk){S[k][dk]=patch[k][dk];});}else{S[k]=patch[k];}});save();rebuildAll();}catch(e){}};
-window.TDGetRef=function(){return REF;};})();
+window.TDGetRef=function(){return REF;};window.TDSave=function(){try{save();}catch(e){}};window.TDRestored=function(){return !!TD_RESTORED;};})();
 
 /* room panel + download sheet wiring */
 function wireRoomUI(){
@@ -1248,18 +1249,19 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   if(b&&!b.getAttribute("data-w")){
    b.setAttribute("data-w","1");
    b.onclick=function(){
-    var u=shareLink();
+    var u=window.TDShareLink?window.TDShareLink():'';
     var out=document.getElementById("linkOut");
     if(out){out.style.display="block";out.textContent=u;}
     try{navigator.clipboard.writeText(u);}catch(e){}
-    if(navigator.share){try{navigator.share({title:"تصميم "+REF,url:u}).catch(function(){});}catch(e){}}
+    if(navigator.share&&u){try{navigator.share({title:"تصميم "+(window.TDGetRef?window.TDGetRef():""),url:u}).catch(function(){});}catch(e){}}
     b.textContent="اتنسخ ✓ — ابعته لنفسك أو لأي حد";
    };
   }
-  if(TD_RESTORED){
+  if(window.TDRestored&&window.TDRestored()){
    var on=document.getElementById("openNote");
-   if(on){on.style.display="block";on.textContent="اتفتح تصميم محفوظ بكود "+REF+" — تقدر تكمله، وهيحفظ نفسه على الجهاز ده.";}
-   try{save();}catch(e){}
+   var rf=window.TDGetRef?window.TDGetRef():"";
+   if(on){on.style.display="block";on.textContent="اتفتح تصميم محفوظ بكود "+rf+" — تقدر تكمله، وهيحفظ نفسه على الجهاز ده.";}
+   if(window.TDSave)try{window.TDSave();}catch(e){}
   }
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire();
