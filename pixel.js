@@ -1563,7 +1563,7 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
 /* v77: floating contact buttons fade out whenever they would cover a real button */
 (function(){var raf=null;
 function fabs(){return [].slice.call(document.querySelectorAll('.wafloat,.callfloat'));}
-function targets(){return [].slice.call(document.querySelectorAll('.tdact a,.tdact button,.wbtn,.btn,a.btn,button'));}
+function targets(){return [].slice.call(document.querySelectorAll('.tdact a,.tdact button,.wbtn,.btn,a.btn,button,.svc-sec .fact,.svc-sec b,.svc-sec span,.facts .fact,.tdtrust b'));}
 function check(){raf=null;var fs=fabs();if(!fs.length)return;var ts=targets();var hide=false;
  for(var i=0;i<fs.length&&!hide;i++){var f=fs[i].getBoundingClientRect();
   for(var j=0;j<ts.length;j++){var t=ts[j].getBoundingClientRect();
