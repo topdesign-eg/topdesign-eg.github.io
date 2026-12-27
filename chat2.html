@@ -558,7 +558,8 @@
           setTimeout(function () {
             res({ json: function () {
               var r = STUB_REPLIES[stubN++ % STUB_REPLIES.length];
-              return Promise.resolve({ ok: true, reply: r, designs: [], chips: ['أسعار المطابخ', 'مدة التنفيذ', 'الضمان'], lead: false, wa: false });
+              var ds = stubN % 2 ? [{ code: 'PS-011', title: 'مطبخ جوز بتوزيع ذكي', section: 'مطابخ', img: 'https://topdesign-eg.github.io/pin/PS-011.webp', link: 'https://topdesign-eg.github.io/pic.html?c=PS-011' }] : [];
+              return Promise.resolve({ ok: true, reply: r, designs: ds, chips: ['أسعار المطابخ', 'مدة التنفيذ', 'الضمان'], lead: false, wa: false });
             } });
           }, 700);
         })
