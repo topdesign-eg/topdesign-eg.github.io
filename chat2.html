@@ -545,7 +545,7 @@
 
     var voiceIn = !!(att && att.kind === 'audio');
     add('user', text, att ? { thumb: att.kind === 'image' ? att.thumb : null, file: att.kind !== 'image' ? { name: att.kind === 'audio' ? '🎤 رسالة صوتية' : att.name, size: att.size } : null } : {});
-    input.value = ''; input.style.height = 'auto';
+    input.value = ''; input.style.height = 'auto'; refreshSend();
     chips([]); typing(true);
 
     var payload = {
@@ -658,6 +658,7 @@
     }
   } catch (e) {}
 
+  refreshSend();
   if (!load()) {
     var day = document.createElement('div');
     day.className = 'day'; day.textContent = 'النهاردة';
