@@ -146,6 +146,14 @@
       sheet = document.getElementById('sheet');
 
   var state = { msgs: [], busy: false, pending: null, leadShown: false, codes: [] };
+  /* وضع اختبار الواجهة بدون أي استهلاك لحصة جوجل: ?stub=1 */
+  var STUB = /[?&]stub=1/.test(location.search);
+  var STUB_REPLIES = [
+    'تمام يا باشا، دي تجربة واجهة (بدون استهلاك حصة). تحب نكمل على مطبخ ولا دريسنج؟',
+    'معاك حق يا فندم، التجربة دي بتتأكد من الشكل بس. تحب نحدد معاينة؟',
+    'شكراً يا باشا، الواجهة شغالة تمام. اكتب أي حاجة تانية وأنا أرد.'
+  ];
+  var stubN = 0;
 
   var WELCOME = 'أهلاً بيك في توب ديزاين 👋\nأنا مساعد الورشة. أقدر أفيدك في أسعار المطابخ والدريسنج، الخامات، مدة التنفيذ، الضمان، وأرشّحلك تصميمات من الكتالوج.\nتقدر كمان تبعتلي صورة أوضة أو ملف PDF (مخطط/عرض سعر) وأنا أقراه وأرد عليك.';
   var START_CHIPS = ['سعر متر المطبخ كام؟', 'الدريسنج بكام؟', 'مدة التنفيذ قد إيه؟', 'بتشتغلوا فين؟'];
@@ -421,7 +429,7 @@
     return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
   }
   function speak(text, bubble) {
-    if (!text) return;
+    if (!text || STUB) return;
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'play'; btn.textContent = '🔊 اسمع الرد';
     bubble.appendChild(btn);
@@ -467,7 +475,17 @@
     }
     if (att) payload.attachments = [{ kind: att.kind, mime: att.mime, name: att.name, data: att.data }];
 
-    fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+    var doFetch = STUB
+      ? new Promise(function (res) {
+          setTimeout(function () {
+            res({ json: function () {
+              var r = STUB_REPLIES[stubN++ % STUB_REPLIES.length];
+              return Promise.resolve({ ok: true, reply: r, designs: [], chips: ['أسعار المطابخ', 'مدة التنفيذ', 'الضمان'], lead: false, wa: false });
+            } });
+          }, 700);
+        })
+      : fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+    doFetch
       .then(function (r) { return r.json(); })
       .then(function (j) {
         typing(false);
@@ -507,7 +525,7 @@
   };
 
   /* ===== البداية ===== */
-  fetch(API + '/api/health').then(function (r) { return r.json(); }).then(function (j) {
+  if (!STUB) fetch(API + '/api/health').then(function (r) { return r.json(); }).then(function (j) {
     if (j && j.chat === false) {
       msgsEl.innerHTML = '<div class="off">المساعد مشغول دلوقتي 🙏<br>كلمنا على واتساب <a href="https://wa.me/' + WA + '">' + WA_SHOW + '</a> وهنرد عليك فورًا.</div>';
       document.querySelector('.comp').style.display = 'none';
