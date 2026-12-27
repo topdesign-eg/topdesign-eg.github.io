@@ -21,7 +21,7 @@ function postTD(payload){
  }catch(e){}
 }
 var LOGO="https://github.com/user-attachments/assets/f8313acf-79b1-4f54-88a6-8f6a1acc9121";
-document.getElementById("logoSm").src=LOGO;
+try{var _ls=document.getElementById("logoSm");if(_ls)_ls.src=LOGO;}catch(e){}
 
 /* ---------- data ---------- */
 var PRODUCTS={

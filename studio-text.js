@@ -276,9 +276,28 @@
            handles: 'bar', extras: { led: false, softclose: true, glassEx: false } } }
   ];
 
+  function tap(el, fn) {
+    if (!el) return;
+    var busy = false;
+    function h(ev) {
+      if (busy) return;
+      busy = true; setTimeout(function () { busy = false; }, 400);
+      try { if (ev && ev.cancelable && ev.type === 'pointerdown') ev.preventDefault(); } catch (e) {}
+      fn(ev);
+    }
+    el.addEventListener('pointerdown', h, { passive: false });
+    el.addEventListener('click', h);
+  }
+  function withApply(patch, tries) {
+    if (root.TDApply) { root.TDApply(patch); return true; }
+    tries = tries || 0;
+    if (tries > 12) return false;
+    setTimeout(function () { withApply(patch, tries + 1); }, 250);
+    return true;
+  }
   function initUI() {
     var go = document.getElementById('tdGo');
-    if (!go || !root.TDApply) return;
+    if (!go) { setTimeout(initUI, 300); return; }
     var ta = document.getElementById('tdText');
     var ask = document.getElementById('tdAsk');
     var warn = document.getElementById('tdWarn');
@@ -288,7 +307,9 @@
     function applyParsed(r) {
       show(ask, ''); show(warn, ''); show(done, '');
       if (r.ask) { show(ask, r.ask); return false; }
-      if (r.patch && Object.keys(r.patch).length) root.TDApply(r.patch);
+      if (r.patch && Object.keys(r.patch).length) {
+        if (!withApply(r.patch, 0)) { show(ask, 'الاستوديو لسه بيحمّل — استنى ثانية وجرب تاني.'); return false; }
+      }
       var msgs = (r.warnings || []).concat(r.notes || []);
       if (msgs.length) show(warn, msgs.join(' '));
       show(done, 'تم — بنينا التصميم على طلبك، وشوف الملخص تحت وأرسله لنا على واتساب.');
@@ -297,14 +318,19 @@
       return true;
     }
 
-    go.onclick = function () { applyParsed(parse(ta.value)); };
+    tap(go, function () {
+      var oldTxt = go.textContent;
+      go.textContent = 'بيفهم طلبك…'; go.disabled = true;
+      setTimeout(function () { go.textContent = oldTxt; go.disabled = false; }, 500);
+      applyParsed(parse(ta.value));
+    });
     ta.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); go.click(); } });
     var eg = document.getElementById('tdEg');
-    if (eg) eg.onclick = function () {
+    if (eg) tap(eg, function () {
       var list = ['عايز دولاب ٣ متر باب سحاب خشب زان لون بني وفيه ٤ أدراج', 'مطبخ ٣ متر على شكل L أبيض', 'دريسنج ٢٥٠ سم ٦ درج'];
       var cur = ta.value.trim(), idx = list.indexOf(cur);
       ta.value = list[(idx + 1) % list.length]; ta.focus();
-    };
+    });
 
     /* مسار النموذج الجاهز */
     var box = document.getElementById('tplBtns');
@@ -314,21 +340,23 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.innerHTML = tpl.t + '<span>' + tpl.s + '</span>';
-        b.onclick = function () {
-          root.TDApply(tpl.p);
+        tap(b, function () {
+          withApply(tpl.p, 0);
           show(document.getElementById('tplWarn'), '');
           var sl = document.getElementById('sumList');
           if (sl && sl.scrollIntoView) setTimeout(function () { sl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 500);
-        };
+        });
         box.appendChild(b);
       });
     }
     var ws = document.getElementById('waySay'), wm = document.getElementById('wayModel');
     var sayBox = document.getElementById('sayBox'), tplBox = document.getElementById('tplBox');
     if (ws && wm) {
-      ws.onclick = function () { ws.classList.add('on'); wm.classList.remove('on'); sayBox.style.display = 'block'; tplBox.style.display = 'none'; };
-      wm.onclick = function () { wm.classList.add('on'); ws.classList.remove('on'); sayBox.style.display = 'none'; tplBox.style.display = 'block'; };
+      tap(ws, function () { ws.classList.add('on'); wm.classList.remove('on'); sayBox.style.display = 'block'; tplBox.style.display = 'none'; });
+      tap(wm, function () { wm.classList.add('on'); ws.classList.remove('on'); sayBox.style.display = 'none'; tplBox.style.display = 'block'; });
     }
+    /* لو الاستوديو اتأخر في التحميل، نعيد المحاولة بدل ما نستسلم */
+    if (!root.TDApply) setTimeout(initUI, 500);
   }
 
   if (typeof document !== 'undefined') {
