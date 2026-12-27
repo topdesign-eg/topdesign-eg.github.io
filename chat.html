@@ -534,20 +534,17 @@
     }
   }).catch(function () {});
 
-  /* خطاف اختبار: ?voicefile=<url> يبعت الملف الصوتي كأنه تسجيل من المايك (للمراجعة بس) */
+  /* خطاف اختبار (للمراجعة بس): لو فيه td_test_voice في sessionStorage يبعته كأنه تسجيل مايك */
   try {
-    var vf = /[?&]voicefile=([^&]+)/.exec(location.search);
-    if (vf) {
-      fetch(decodeURIComponent(vf[1])).then(function (r) { return r.blob(); }).then(function (b) {
-        var fr = new FileReader();
-        fr.onload = function () {
-          var t = (b.type || 'audio/webm').split(';')[0];
-          pick = { kind: 'audio', name: 'تسجيل صوتي', mime: t, data: String(fr.result).split(',')[1], size: (b.size / 1024).toFixed(0) + ' كيلو' };
-          showPreview();
-          send('');
-        };
-        fr.readAsDataURL(b);
-      });
+    var tv = sessionStorage.getItem('td_test_voice');
+    if (tv) {
+      sessionStorage.removeItem('td_test_voice');
+      var tj = JSON.parse(tv);
+      setTimeout(function () {
+        pick = { kind: 'audio', name: 'تسجيل صوتي', mime: tj.mime || 'audio/webm', data: tj.data, size: 'اختبار' };
+        showPreview();
+        send('');
+      }, 600);
     }
   } catch (e) {}
 
