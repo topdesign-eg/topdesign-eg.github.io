@@ -16,7 +16,7 @@
     if (/[?&]chat=off/.test(location.search)) { sessionStorage.setItem('td_chat_off', '1'); off = true; }
     if (/[?&]chat=on/.test(location.search)) { sessionStorage.removeItem('td_chat_off'); off = false; }
     if (sessionStorage.getItem('td_chat_off') === '1') off = true;
-    if (/\/chat\.html$/.test(location.pathname)) off = true; /* مفيش زرار جوه صفحة الشات */
+    if (/^\/chat/.test(location.pathname)) off = true; /* مفيش زرار جوه صفحات الشات */
   } catch (e) {}
   if (off) return;
 
