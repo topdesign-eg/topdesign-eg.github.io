@@ -209,7 +209,7 @@
       sheet = document.getElementById('sheet');
 
   var MIC_SVG = '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg>';
-  var state = { msgs: [], busy: false, pending: null, leadShown: false, codes: [] };
+  var state = { msgs: [], busy: false, pending: null, leadShown: false, codes: [], flow: [] };
   /* وضع اختبار الواجهة بدون أي استهلاك لحصة جوجل: ?stub=1 */
   var STUB = /[?&]stub=1/.test(location.search);
   var STUB_REPLIES = [
@@ -239,20 +239,25 @@
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        msgs: state.msgs.slice(-60).map(function (m) { return { r: m.role, t: m.text, time: m.time, thumb: m.thumb, file: m.file }; }),
-        codes: state.codes.slice(-8), leadShown: state.leadShown
+        flow: state.flow.slice(-80), codes: state.codes.slice(-8), leadShown: state.leadShown
       }));
     } catch (e) {}
   }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (!s || !s.msgs || !s.msgs.length) return false;
+      if (!s || !s.flow || !s.flow.length) return false;
       state.codes = s.codes || []; state.leadShown = !!s.leadShown;
-      s.msgs.forEach(function (m) {
-        state.msgs.push({ role: m.r, text: m.t, time: m.time, thumb: m.thumb, file: m.file });
-        render(m.r, m.t, m.time, m.thumb, m.file);
+      var day = document.createElement('div');
+      day.className = 'day'; day.textContent = 'النهاردة';
+      msgsEl.appendChild(day);
+      s.flow.forEach(function (f) {
+        if (f.k === 'c') { drawCard(f.card); return; }
+        state.msgs.push({ role: f.r, text: f.t, time: f.time, thumb: f.thumb, file: f.file });
+        state.flow.push(f);
+        render(f.r, f.t, f.time, f.thumb, f.file);
       });
+      msgsEl.scrollTop = msgsEl.scrollHeight;
       return true;
     } catch (e) { return false; }
   }
@@ -275,6 +280,7 @@
     extra = extra || {};
     var time = now();
     state.msgs.push({ role: role, text: text, time: time, thumb: extra.thumb, file: extra.file });
+    state.flow.push({ k: 'm', r: role, t: text, time: time, thumb: extra.thumb, file: extra.file });
     var b = render(role, text, time, extra.thumb, extra.file);
     save();
     return b;
@@ -294,15 +300,20 @@
     else if (!on && t) t.remove();
     statusEl.textContent = on ? 'بيدقّ…' : 'متصل';
   }
+  function drawCard(c) {
+    var a = document.createElement('a');
+    a.className = 'card'; a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<img src="' + esc(c.img) + '" alt="" loading="lazy">' +
+      '<div><b>' + esc(c.title) + '</b><span>' + esc(c.code) + ' · ' + esc(c.section) + '</span><em>شوف التصميم ←</em></div>';
+    msgsEl.appendChild(a);
+  }
   function cards(list) {
     (list || []).forEach(function (c) {
       state.codes.push(c.code);
-      var a = document.createElement('a');
-      a.className = 'card'; a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
-      a.innerHTML = '<img src="' + esc(c.img) + '" alt="" loading="lazy">' +
-        '<div><b>' + esc(c.title) + '</b><span>' + esc(c.code) + ' · ' + esc(c.section) + '</span><em>شوف التصميم ←</em></div>';
-      msgsEl.appendChild(a);
+      state.flow.push({ k: 'c', card: c });
+      drawCard(c);
     });
+    save();
     msgsEl.scrollTop = msgsEl.scrollHeight;
   }
 
