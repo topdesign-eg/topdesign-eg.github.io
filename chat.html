@@ -462,6 +462,9 @@
       messages: state.msgs.slice(-8).map(function (m) { return { role: m.role, text: m.text || '' }; }),
       page: location.pathname
     };
+    if (att && !text) {
+      payload.messages[payload.messages.length - 1].text = att.kind === 'audio' ? '(رسالة صوتية)' : '(مرفق)';
+    }
     if (att) payload.attachments = [{ kind: att.kind, mime: att.mime, name: att.name, data: att.data }];
 
     fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
