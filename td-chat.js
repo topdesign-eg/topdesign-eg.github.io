@@ -21,16 +21,18 @@
   if (off) return;
 
   var CSS = [
-    '.tdc-fab{position:fixed;z-index:2147482600;right:16px;bottom:96px;display:flex;align-items:center;gap:8px;',
-    'text-decoration:none;font:inherit;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(180deg,#12b886,#0a8f6a);',
-    'padding:11px 16px 11px 14px;border-radius:99px;box-shadow:0 10px 24px rgba(10,143,106,.32);',
+    /* الشمال = نفس جنبة زرار الواتساب، والمساعد فوقه */
+    '.tdc-fab{position:fixed;z-index:2147482600;left:18px;right:auto;bottom:90px;display:flex;align-items:center;gap:8px;',
+    'text-decoration:none;font:inherit;font-weight:800;font-size:14px;color:#241d15;background:linear-gradient(180deg,#e9a31a,#c97c05);',
+    'padding:11px 16px 11px 14px;border-radius:99px;box-shadow:0 10px 24px rgba(160,100,0,.34);',
     'transition:transform .16s ease,box-shadow .16s ease,opacity .18s ease}',
-    '.tdc-fab:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(10,143,106,.4)}',
+    '.tdc-fab:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(160,100,0,.42)}',
     '.tdc-fab svg{width:21px;height:21px;flex:none}',
     '.tdc-fab .tdc-dot{position:absolute;top:-1px;right:-1px;width:10px;height:10px;border-radius:50%;background:#ff5252;border:2px solid #fff}',
     '.tdc-fab.tdc-hide{transform:translateY(160%);opacity:0;pointer-events:none}',
-    '@media(max-width:760px){.tdc-fab{right:12px;bottom:100px;padding:0;width:50px;height:50px;border-radius:50%;justify-content:center}',
-    '.tdc-fab .tdc-lbl{display:none}.tdc-fab svg{width:24px;height:24px}}',
+    '@media(max-width:820px){.tdc-fab{left:12px;right:auto;bottom:142px;padding:0;width:50px;height:50px;border-radius:50%;justify-content:center}',
+    '.tdc-fab .tdc-lbl{display:none}.tdc-fab svg{width:24px;height:24px}',
+    '#toTop{bottom:206px}}',
     '@media(prefers-reduced-motion:reduce){.tdc-fab{transition:none}}'
   ].join('');
 
