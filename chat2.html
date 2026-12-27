@@ -243,7 +243,7 @@
   ];
   var stubN = 0;
 
-  var WELCOME = 'أهلاً بيك في توب ديزاين 👋\nأنا مساعد الورشة. أقدر أفيدك في أسعار المطابخ والدريسنج، الخامات، مدة التنفيذ، الضمان، وأرشّحلك تصميمات من الكتالوج.\nتقدر كمان تبعتلي صورة أوضة أو ملف PDF (مخطط/عرض سعر) وأنا أقراه وأرد عليك.';
+  var WELCOME = 'أهلاً بيك في توب ديزاين 👋\nأنا مساعد الورشة، مطابخ ودريسنج على المقاس بخبرة ١٠ سنين.\nابعتلي مقاس المكان أو صورة الأوضة وأنا أقولك التقدير وأرشّحلك تصميم من الكتالوج.\n\nبتحلم بمطبخ ولا دريسنج روم؟';
   var START_CHIPS = ['سعر متر المطبخ كام؟', 'الدريسنج بكام؟', 'مدة التنفيذ قد إيه؟', 'بتشتغلوا فين؟'];
 
   /* ===== لينكات التواصل (اتأكدت منها كلها ٢٧ ديسمبر ٢٠٢٦) ===== */
@@ -391,7 +391,7 @@
           phone = f.querySelector('#lp').value.replace(/[^\d]/g, '');
       err.style.display = 'none';
       if (name.length < 2) { err.textContent = 'اكتب اسمك.'; err.style.display = 'block'; return; }
-      if (!/^0?1[0125]\d{8}$/.test(phone)) { err.textContent = 'الرقم مش مظبوط — اكتبه زي 01012345678.'; err.style.display = 'block'; return; }
+      if (!/^0?1[0125]\d{8}$/.test(phone)) { err.textContent = 'الرقم مش مظبوط — اكتبه زي 01xxxxxxxxx.'; err.style.display = 'block'; return; }
       btn.disabled = true; btn.textContent = 'بيتبعت…';
       var payload = {
         name: name, phone: phone,
