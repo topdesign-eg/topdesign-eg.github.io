@@ -80,10 +80,13 @@
   .cbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .field{flex:1;background:#fff;border-radius:20px;display:flex;align-items:center;padding:2px 12px;min-height:36px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
   .field textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:14.5px;line-height:1.5;max-height:104px;padding:5px 0;background:transparent;color:#1a1511}
-  .mic{width:41px;height:41px;border-radius:50%;border:0;background:linear-gradient(180deg,#e9a31a,#c97c05);color:#241d15;
-       display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-shadow:0 2px 6px rgba(160,100,0,.28)}
-  .mic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .mic.rec{background:#e53935;color:#fff;animation:pulse 1.1s infinite}
+  .mic,.send{width:37px;height:37px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+  .mic{background:#fff;color:#8a5a00;box-shadow:0 1px 2px rgba(0,0,0,.10);border:1px solid #e3d3ae}
+  .send{background:linear-gradient(180deg,#e9a31a,#c97c05);color:#241d15;box-shadow:0 2px 6px rgba(160,100,0,.28)}
+  .mic svg,.send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .send svg{fill:currentColor;stroke:none}
+  .mic.rec{background:#e53935;color:#fff;border-color:#e53935;animation:pulse 1.1s infinite}
+  .send:disabled{opacity:.42;cursor:default;box-shadow:none}
   .mic.hide,.send.hide{display:none}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.5)}50%{box-shadow:0 0 0 9px rgba(229,57,53,0)}}
   .preview{display:none;align-items:center;gap:8px;background:#fffdf8;border-top:1px solid #e3d3ae;padding:7px 12px;font-size:12.5px}
@@ -173,7 +176,7 @@
   <button class="mic" id="micBtn" type="button" aria-label="سجّل رسالة صوتية">
     <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg>
   </button>
-  <button class="mic hide" id="sendBtn" type="submit" aria-label="إرسال">
+  <button class="send" id="sendBtn" type="submit" aria-label="إرسال" disabled>
     <svg viewBox="0 0 24 24"><path d="M4 12l16-7-7 16-2.2-6.3z"/></svg>
   </button>
 </form>
@@ -487,7 +490,7 @@
       recbar.classList.add('on');
       micBtn.classList.add('rec');
       micBtn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.6" fill="currentColor" stroke="none"/></svg>';
-      micBtn.classList.remove('hide'); sendWrap.classList.add('hide');
+      sendWrap.disabled = true;
       rec.timer = setInterval(function () {
         var s = Math.floor((Date.now() - rec.t0) / 1000);
         rectime.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
@@ -588,7 +591,7 @@
         typing(false);
         add('assistant', 'معلش، النت قطع عندي. جرب تاني أو كلمنا على واتساب ' + WA_SHOW + '.');
       })
-      .then(function () { state.busy = false; sendBtn.disabled = false; });
+      .then(function () { state.busy = false; refreshSend(); });
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
@@ -605,8 +608,7 @@
   var sendWrap = document.getElementById('sendBtn');
   function refreshSend() {
     var has = input.value.trim().length > 0 || !!pick;
-    if (has) { sendWrap.classList.remove('hide'); micBtn.classList.add('hide'); }
-    else { sendWrap.classList.add('hide'); if (!rec.mr) micBtn.classList.remove('hide'); }
+    sendWrap.disabled = !has || !!state.busy || !!rec.mr;
   }
   document.getElementById('camBtn').onclick = function () { document.getElementById('fileCam').click(); };
   var EMO = ['\u{1F600}','\u{1F60A}','\u{1F44D}','\u{1F64F}','\u{2764}\u{FE0F}','\u{1F602}','\u{1F642}','\u{1F44C}','\u{1F525}','\u{2705}','\u{1F4DE}','\u{1F3E0}','\u{1F4B0}','\u{1F4C4}','\u{1F4F7}','\u{1F6E0}\u{FE0F}'];
