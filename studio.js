@@ -2,7 +2,6 @@
 (function(){
 "use strict";
 var WA_NUM="201017265996";
-window.__TDV="matcol-4";
 var TD_API="https://script.google.com/macros/s/AKfycbxwvn09ITaUcgNhoJpWYBmQaceQ_M82UDmHiUrhjr1QVQV8tiLwRsL-mr_eNkUD2LU8/exec"; /* Apps Script exec URL */
 var TD_WORKER="https://td-proxy.muhammadalsadiqibrahim.workers.dev/"; /* بروكسي كلاودفلير - مسار أساسي لأن شبكات كتير في مصر بتحجب script.google.com */
 function postTD(payload){
@@ -21,14 +20,12 @@ function postTD(payload){
  }catch(e){}
 }
 var LOGO="https://github.com/user-attachments/assets/f8313acf-79b1-4f54-88a6-8f6a1acc9121";
-try{var _ls=document.getElementById("logoSm");if(_ls)_ls.src=LOGO;}catch(e){}
+document.getElementById("logoSm").src=LOGO;
 
 /* ---------- data ---------- */
 var PRODUCTS={
  kitchen:{name:"مطبخ",shapes:{I:"مستقيم (حائط واحد)",L:"زاوية L",U:"حرف U"}},
- dressing:{name:"دريسنج روم",shapes:{I:"حائط واحد",L:"حائطين L",U:"3 حوائط U"}},
- wardrobe:{name:"دولاب",shapes:{I:"حائط واحد",L:"زاوية L"}},
- corner:{name:"ركنة",shapes:{I:"مستقيمة",L:"زاوية L"}}
+ dressing:{name:"دريسنج روم",shapes:{I:"حائط واحد",L:"حائطين L",U:"3 حوائط U"}}
 };
 var DIMS={
  kitchen:{I:[["a","طول الحائط",150,450,300]],
@@ -36,11 +33,7 @@ var DIMS={
    U:[["a","حائط أ",120,450,260],["b","الحائط الخلفي",180,450,280],["c","حائط ج",120,450,220]]},
  dressing:{I:[["a","طول الحائط",120,400,300],["d","العمق",45,65,58]],
    L:[["a","حائط أ",120,400,300],["b","حائط ب",120,400,240],["d","العمق",45,65,58]],
-   U:[["a","حائط أ",120,400,280],["b","حائط ب",120,400,280],["c","حائط ج",120,400,280],["d","العمق",45,65,58]]},
- wardrobe:{I:[["a","طول الحائط",120,400,240],["d","العمق",55,70,60]],
-   L:[["a","حائط أ",120,400,240],["b","حائط ب",120,400,200],["d","العمق",55,70,60]]},
- corner:{I:[["a","طول الركنة",150,400,240],["d","العمق",70,100,85]],
-   L:[["a","الضلع الأول",150,400,280],["b","الضلع التاني",150,400,220],["d","العمق",70,100,85]]}
+   U:[["a","حائط أ",120,400,280],["b","حائط ب",120,400,280],["c","حائط ج",120,400,280],["d","العمق",45,65,58]]}
 };
 var MATS=[["melamine","ميلامين MDF","اقتصادية وعملية",.55],["hpl","HPL","مقاومة عالية للخدش والرطوبة",.45],
  ["acrylic","أكريليك","لامعة وفخمة",.12],["duco","دوكو لاكيه","دهان ناعم بلون موحد",.3],
@@ -57,15 +50,11 @@ var COUNTERS=[["granite","جرانيت أسود","#1f1d1b"],["quartz","كوار�
 var HANDLES=[["bar","مقبض بار معدني"],["knob","مقبض زرار"],["gola","جورجيا (بدون مقبض)"],["push","Push (ضغطة، بدون مقبض)"]];
 var STEPS={
  kitchen:[["drawers","أدراج",1,4,3]],
- dressing:[["shelves","أرفف",0,6,3],["drawers","أدراج",0,4,2],["rails","علاقات",1,3,2]],
- wardrobe:[["shelves","أرفف",0,6,3],["drawers","أدراج",0,4,2],["rails","علاقات",1,3,2]],
- corner:[["seats","مقاعد",2,6,3],["drawers","أدراج تخزين",0,3,1]]
+ dressing:[["shelves","أرفف",0,6,3],["drawers","أدراج",0,4,2],["rails","علاقات",1,3,2]]
 };
 var CHECKS={
  kitchen:[["uppers","وحدات علوية"],["tall","وحدة عالية (تلاجة/فرن)"],["island","جزيرة وسط المطبخ"],["glass","وحدات علوية بواجهة زجاج"]],
- dressing:[["island","جزيرة أدراج وسط الأوضة"],["mirror","مراية طولية"]],
- wardrobe:[["mirror","مراية داخلية"]],
- corner:[["storage","تخزين تحت المقاعد"],["armrests","مساند جانبية"]]
+ dressing:[["island","جزيرة أدراج وسط الأوضة"],["mirror","مراية طولية"]]
 };
 var EXTRAS=[["led","إضاءة LED مخفية"],["softclose","مفصلات وسكك سوفت كلوز"],["glassEx","أرفف زجاج"]];
 
@@ -80,7 +69,7 @@ function defState(){return {product:"kitchen",shape:"L",dims:{a:300,b:220,c:260,
  material:"hpl",color:"walnut",counter:"granite",
  steps:{shelves:3,drawers:3,rails:2},
  checks:{uppers:true,tall:false,island:false,glass:false,shoes:false,mirror:false,backdrop:true,ledtv:true},
- handles:"bar",doors:"none",doorType:"hinged",extras:{led:true,softclose:true,glassEx:false},bays:[defBay(),defBay(),defBay()],selBay:0};}
+ handles:"bar",doors:"none",extras:{led:true,softclose:true,glassEx:false},bays:[defBay(),defBay(),defBay()],selBay:0};}
 var S=defState(),REF=null;
 try{var sv=JSON.parse(localStorage.getItem("td3d")||"null");if(sv&&sv.S){S=sv.S;REF=sv.ref;}}catch(e){}
 
@@ -107,7 +96,6 @@ var TD_RESTORED=false;
    steps:{shelves:nm(st.shelves,0,8,d.steps.shelves),drawers:nm(st.drawers,0,8,d.steps.drawers),rails:nm(st.rails,0,8,d.steps.rails)},
    checks:{},handles:pick(HANDLES,s.handles,d.handles),
    doors:["none","glass","wood"].indexOf(s.doors)>-1?s.doors:"none",
-   doorType:["hinged","sliding"].indexOf(s.doorType)>-1?s.doorType:"hinged",
    extras:{},bays:[],selBay:0};
   Object.keys(d.checks).forEach(function(k){out.checks[k]=!!ch[k];});
   Object.keys(d.extras).forEach(function(k){out.extras[k]=!!ex[k];});
@@ -122,6 +110,7 @@ var TD_RESTORED=false;
 
 if(!PRODUCTS[S.product]||!PRODUCTS[S.product].shapes[S.shape]){var _d=defState();S.product=_d.product;S.shape=_d.shape;S.dims=_d.dims;}
 if(!COLORS.filter(function(c){return c[0]===S.color;}).length)S.color="walnut";
+S.material="hpl";S.color="walnut";
 if(!S.bays||!S.bays.length)S.bays=[defBay(),defBay(),defBay()];
 if(S.selBay==null||S.selBay<0||S.selBay>=S.bays.length)S.selBay=0;
 if(!REF)REF="TD-"+Date.now().toString(36).toUpperCase().slice(-5);
@@ -136,16 +125,9 @@ function buildProductUI(){
  var w=document.getElementById("oProduct");w.innerHTML="";
  Object.keys(PRODUCTS).forEach(function(p){
   var o=el("div","opt"+(S.product===p?" on":""),"<b>"+PRODUCTS[p].name+"</b>");
-  o.onclick=function(){
-   if(p!==S.product){
-    var df=defaultsFor(p);
-    S.steps=JSON.parse(JSON.stringify(df.steps));S.checks=JSON.parse(JSON.stringify(df.checks));
-    S.extras=JSON.parse(JSON.stringify(df.extras));S.handles=df.handles;S.doors=df.doors;S.doorType=df.doorType;
-    S.bays=[defBay(),defBay(),defBay()];S.selBay=0;
-   }
-   S.product=p;S.shape=Object.keys(PRODUCTS[p].shapes)[0];
-   if(p==="kitchen"){S.shape="L";} if(p==="dressing"||p==="wardrobe"||p==="corner"){S.shape="L";}
-   var V={kitchen:[-0.75,0.38],dressing:[-1.15,0.40],wardrobe:[-1.15,0.40],corner:[-0.95,0.34]};
+  o.onclick=function(){S.product=p;S.shape=Object.keys(PRODUCTS[p].shapes)[0];
+   if(p==="kitchen"){S.shape="L";} if(p==="dressing"){S.shape="L";}
+   var V={kitchen:[-0.75,0.38],dressing:[-1.15,0.40]};
    yaw=V[p][0];pitch=V[p][1];
    save();rebuildAll();};
   w.appendChild(o);
@@ -170,7 +152,7 @@ function buildDimsUI(){
   var rng=el("div","rng");
   var inp=el("input");inp.type="range";inp.min=min;inp.max=max;inp.value=S.dims[id];
   var val=el("div","val",S.dims[id]+" سم");
-  inp.oninput=function(){S.dims[id]=+inp.value;val.textContent=inp.value+" سم";save();safe3D();buildWarn();buildSummary();};
+  inp.oninput=function(){S.dims[id]=+inp.value;val.textContent=inp.value+" سم";save();rebuild3D();buildWarn();buildSummary();};
   rng.appendChild(inp);rng.appendChild(val);box.appendChild(rng);w.appendChild(box);
  });
 }
@@ -182,27 +164,8 @@ function renumberSecs(){
  });
 }
 function buildMatUI(){
- var isFab=(S.product==="corner");
- var matSec=document.getElementById("matSec");
- if(matSec){var h2=matSec.querySelector("h2");if(h2)h2.innerHTML='<span class="n">4</span> '+(isFab?"لون القماش":"الخامة واللون");}
- var omBox=document.getElementById("oMat");if(omBox)omBox.style.display=isFab?"none":"grid";
- /* الخامة واللون: كل اختيار ليه أثر حقيقي في الـ3D (شكل المادة + لمعة + حبيبة الخشب) */
- var om=document.getElementById("oMat");
- if(om&&!isFab){om.innerHTML="";
-  MATS.forEach(function(m){
-   var o=el("div","opt"+(S.material===m[0]?" on":""),"<b>"+m[1]+"</b><span>"+m[2]+"</span>");
-   o.onclick=function(){S.material=m[0];save();safe3D();buildMatUI();buildSummary();};
-   om.appendChild(o);
-  });
- }
- var oc2=document.getElementById("oColor");
- if(oc2){oc2.innerHTML="";
-  COLORS.forEach(function(c){
-   var o=el("div","sw"+(S.color===c[0]?" on":""),"<i style=\"background:linear-gradient(135deg,"+c[2]+","+c[3]+")\"></i><span>"+c[1]+"</span>");
-   o.onclick=function(){S.color=c[0];save();safe3D();buildMatUI();buildSummary();};
-   oc2.appendChild(o);
-  });
- }
+ /* الشكل ثابت على الجوز وخامة HPL — مفيش اختيار خامات ولا ألوان في الواجهة */
+ S.material="hpl";S.color="walnut";
  var cs=document.getElementById("counterSec");
  if(cs)cs.style.display=(S.product==="kitchen")?"block":"none";
  var oc=document.getElementById("oCounter");if(oc){oc.innerHTML="";
@@ -216,7 +179,7 @@ function buildMatUI(){
 }
 function buildStepsUI(){
  var w=document.getElementById("oSteps");w.innerHTML="";
- if(S.product==="dressing"||S.product==="wardrobe"){buildBayUI(w);}else{
+ if(S.product==="dressing"){buildBayUI(w);}else{
  STEPS[S.product].forEach(function(st){
   var id=st[0],label=st[1],min=st[2],max=st[3];
   if(S.steps[id]===undefined)S.steps[id]=st[4];
@@ -224,8 +187,8 @@ function buildStepsUI(){
   var row=el("div","stp","<b>"+label+"</b>");
   var pm=el("div","pm");
   var minus=el("button","","−"),v=el("span","v",S.steps[id]),plus=el("button","","+");
-  minus.onclick=function(){if(S.steps[id]>min){S.steps[id]--;v.textContent=S.steps[id];save();safe3D();buildSummary();}};
-  plus.onclick=function(){if(S.steps[id]<max){S.steps[id]++;v.textContent=S.steps[id];save();safe3D();buildSummary();}};
+  minus.onclick=function(){if(S.steps[id]>min){S.steps[id]--;v.textContent=S.steps[id];save();rebuild3D();buildSummary();}};
+  plus.onclick=function(){if(S.steps[id]<max){S.steps[id]++;v.textContent=S.steps[id];save();rebuild3D();buildSummary();}};
   pm.appendChild(minus);pm.appendChild(v);pm.appendChild(plus);
   row.appendChild(pm);w.appendChild(row);
  });
@@ -240,25 +203,17 @@ function buildStepsUI(){
   l.onclick=function(ev){ev.preventDefault();S.checks[id]=!S.checks[id];save();rebuildAll();};
   c.appendChild(l);
  });
- if(S.product==="dressing"||S.product==="wardrobe"){
+ if(S.product==="dressing"){
   if(S.doors===undefined)S.doors="none";
-  if(S.doorType===undefined)S.doorType="hinged";
   var dw=el("div");dw.style.gridColumn="1/-1";dw.style.marginTop="12px";
   dw.appendChild(el("b","","الأبواب"));
   var row=el("div","opts");row.style.marginTop="8px";
   [["none","من غير باب","مفتوح بالكامل"],["glass","باب زجاج","شفاف والرفوف باينة"],["wood","باب خشب","مقفول بنفس اللون"]].forEach(function(d){
    var o=el("div","opt"+(S.doors===d[0]?" on":""),"<b>"+d[1]+"</b><span>"+d[2]+"</span>");
-   o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();S.doors=d[0];save();[].forEach.call(row.children,function(x){x.classList.toggle('on',x===o);});safe3D();buildSummary();};
+   o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();S.doors=d[0];save();[].forEach.call(row.children,function(x){x.classList.toggle('on',x===o);});rebuild3D();buildSummary();};
    row.appendChild(o);
   });
-  dw.appendChild(row);
-  var rowT=el("div","opts");rowT.style.marginTop="8px";
-  [["hinged","أبواب مفصلي","تفتح بالدرفة"],["sliding","أبواب سحاب","بتتزحلق على بعضها"]].forEach(function(d){
-   var o=el("div","opt"+(S.doorType===d[0]?" on":""),"<b>"+d[1]+"</b><span>"+d[2]+"</span>");
-   o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();S.doorType=d[0];save();[].forEach.call(rowT.children,function(x){x.classList.toggle('on',x===o);});safe3D();buildSummary();};
-   rowT.appendChild(o);
-  });
-  dw.appendChild(rowT);c.appendChild(dw);
+  dw.appendChild(row);c.appendChild(dw);
  }
 }
 function buildBayUI(w){
@@ -267,14 +222,14 @@ function buildBayUI(w){
  var row=el("div","stp","<b>عدد الباكيات</b>");
  var pm=el("div","pm");
  var mn=el("button","","−"),vn=el("span","v",bays.length),pl=el("button","","+");
- mn.onclick=function(){if(bays.length>1){bays.pop();if(S.selBay>=bays.length)S.selBay=bays.length-1;save();buildStepsUI();safe3D();buildSummary();buildWarn();}};
- pl.onclick=function(){if(bays.length<6){bays.push(defBay());save();buildStepsUI();safe3D();buildSummary();buildWarn();}};
+ mn.onclick=function(){if(bays.length>1){bays.pop();if(S.selBay>=bays.length)S.selBay=bays.length-1;save();buildStepsUI();rebuild3D();buildSummary();buildWarn();}};
+ pl.onclick=function(){if(bays.length<6){bays.push(defBay());save();buildStepsUI();rebuild3D();buildSummary();buildWarn();}};
  pm.appendChild(mn);pm.appendChild(vn);pm.appendChild(pl);row.appendChild(pm);w.appendChild(row);
  var chips=el("div");chips.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px";
  bays.forEach(function(b,i){
   var c=el("button","",("باكيه "+(i+1))+"<small style=\"display:block;font-size:11px;opacity:.75\">"+(b.doors==1?"درفة":"درفتین")+"</small>");
   c.style.cssText="flex:0 0 auto;padding:7px 13px;border-radius:12px;border:1px solid "+(i===S.selBay?"#c9a227":"#e6ddc9")+";background:"+(i===S.selBay?"#fff6df":"#fff")+";font-family:inherit;font-size:14px;color:#4a3a1c;cursor:pointer";
-  c.onclick=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();S.selBay=i;save();buildStepsUI();safe3D();};
+  c.onclick=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();S.selBay=i;save();buildStepsUI();rebuild3D();};
   chips.appendChild(c);
  });
  w.appendChild(chips);
@@ -288,8 +243,8 @@ function buildBayUI(w){
   var r=el("div","stp","<b>"+label+"</b>");
   var p2=el("div","pm");
   var a=el("button","","−"),vv=el("span","v",b[id]),z=el("button","","+");
-  a.onclick=function(){if(b[id]>mi2){b[id]--;vv.textContent=b[id];save();safe3D();buildSummary();}};
-  z.onclick=function(){if(b[id]<mx){b[id]++;vv.textContent=b[id];save();safe3D();buildSummary();}};
+  a.onclick=function(){if(b[id]>mi2){b[id]--;vv.textContent=b[id];save();rebuild3D();buildSummary();}};
+  z.onclick=function(){if(b[id]<mx){b[id]++;vv.textContent=b[id];save();rebuild3D();buildSummary();}};
   p2.appendChild(a);p2.appendChild(vv);p2.appendChild(z);r.appendChild(p2);w.appendChild(r);
  });
  var dr=el("div");dr.style.cssText="margin:12px 0 2px";
@@ -297,7 +252,7 @@ function buildBayUI(w){
  var orow=el("div","opts");orow.style.marginTop="8px";
  [[2,"درفتین (باكيه كبيرة)"],[1,"درفة واحدة (باكيه صغيرة)"]].forEach(function(d){
   var o=el("div","opt"+(b.doors===d[0]?" on":""),"<b>"+d[1]+"</b><span>"+Math.round(d[0]*DOORW*100)+" سم</span>");
-  o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();b.doors=d[0];save();buildStepsUI();safe3D();buildSummary();buildWarn();};
+  o.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(ev&&ev.preventDefault)ev.preventDefault();b.doors=d[0];save();buildStepsUI();rebuild3D();buildSummary();buildWarn();};
   orow.appendChild(o);
  });
  dr.appendChild(orow);w.appendChild(dr);
@@ -329,15 +284,6 @@ function validate(){
   if(S.checks.island&&S.shape!=="I"&&Math.min(d.a,d.b)<240)w.push("الجزيرة محتاجة مساحة أكبر (الأفضل حائط 240 سم على الأقل) — راجع المقاس مع الهندس.");
   if(S.checks.tall&&d.a<180)w.push("الوحدة العالية بتاخد 60 سم من الحائط — الحائط قصير، راجع التوزيع مع الهندس.");
  }
- if(S.product==="corner"){
-  if(d.d<70)w.push("عمق الركنة أقل من 70 سم — مش هيكفي للقعدة (الأنسب 85 سم).");
-  if(S.shape==="L"&&(d.a<200||d.b<200))w.push("الركنة الزاوية محتاجة ضلعين 200 سم على الأقل عشان تبقى مريحة.");
- }
- if(S.product==="wardrobe"){
-  if(d.d<55)w.push("عمق الدولاب أقل من 55 سم — مش هيكفي علاقات الهدوم (الأنسب 60 سم).");
-  var ww=baysTotal(S.bays)*100;
-  if(ww>d.a+1)w.push("عرض الباكيات "+Math.round(ww)+" سم أكبر من طول الحائط "+d.a+" سم — قلل باكيه أو خلي بعضها درفة واحدة.");
- }
  if(S.product==="dressing"){
   if(S.checks.island&&Math.min(d.a,d.b||999,d.c||999)<240)w.push("جزيرة الأدراج محتاجة ممر حواليها 80 سم على الأقل — ممكن مش تليق في المقاس ده.");
   if(d.d<50)w.push("العمق أقل من 50 سم — مناسب للأرفف بس، مش لعلاقات الهدوم.");
@@ -357,7 +303,7 @@ function dimText(){
  return DIMS[S.product][S.shape].map(function(d){return d[1]+": "+S.dims[d[0]]+" سم"}).join("، ");
 }
 function partsText(){
- if(S.product==="dressing"||S.product==="wardrobe"){
+ if(S.product==="dressing"){
   var bs=S.bays||[],out=[];
   bs.forEach(function(b,i){
    var q=[];if(b.shelves)q.push(b.shelves+" أرفف");if(b.drawers)q.push(b.drawers+" أدراج");if(b.rails)q.push(b.rails+" علاقات");
@@ -366,13 +312,7 @@ function partsText(){
   return out.join(" | ");
  }
  var p=[];
- STEPS[S.product].forEach(function(st){
-  var n=S.steps[st[0]]||0;if(n<=0)return;
-  var label=st[1];
-  if(S.product==="corner"&&st[0]==="drawers")label=(n===1?"درج تخزين":n===2?"درجين تخزين":"أدراج تخزين");
-  else if(S.product==="corner"&&st[0]==="seats")label=(n===1?"مقعد":n===2?"مقعدين":"مقاعد");
-  p.push(n+" "+label);
- });
+ STEPS[S.product].forEach(function(st){if(S.steps[st[0]]>0)p.push(S.steps[st[0]]+" "+st[1]);});
  CHECKS[S.product].forEach(function(ch){if(S.checks[ch[0]])p.push(ch[1]);});
  return p.join("، ")||"تقسيم قياسي";
 }
@@ -382,15 +322,14 @@ function extrasText(){
 }
 function summaryLines(){
  var L=["المنتج: "+PRODUCTS[S.product].name+" — "+PRODUCTS[S.product].shapes[S.shape],
-  "المقاسات: "+dimText()];
- if(S.product==="corner")L.push("القماش: "+nameOf(COLORS,S.color)+" — مفصلات ومساند قابلة للفك للتنضيف");
- else L.push("خامة الواجهات: "+nameOf(MATS,S.material)+" — اللون: "+nameOf(COLORS,S.color));
+  "المقاسات: "+dimText(),
+  "خامة الواجهات: "+nameOf(MATS,S.material)+" — اللون: "+nameOf(COLORS,S.color)];
  if(S.product==="kitchen")L.push("سطح العمل: "+nameOf(COUNTERS,S.counter));
- if(S.product==="dressing"||S.product==="wardrobe")L.push("عدد الباكيات: "+((S.bays||[]).length)+" — إجمالي العرض: "+Math.round((S.dims.a||300))+" سم");
+ if(S.product==="dressing")L.push("عدد الباكيات: "+((S.bays||[]).length)+" — إجمالي العرض: "+Math.round(baysTotal(S.bays)*100)+" سم");
  L.push("التقسيمات: "+partsText());
- if((S.product==="dressing"||S.product==="wardrobe")&&S.doors)L.push("الأبواب: "+(S.doors==="glass"?"زجاج شفاف":S.doors==="wood"?"خشب مقفول":"من غير أبواب")+(S.doors!=="none"?(S.doorType==="sliding"?" — سحاب":" — مفصلي"):""));
- if(S.product!=="corner")L.push("المقابض: "+nameOf(HANDLES,S.handles));
- if(S.product!=="corner")L.push("الإضافات: "+extrasText());
+ if(S.product==="dressing"&&S.doors)L.push("الأبواب: "+(S.doors==="glass"?"زجاج شفاف":S.doors==="wood"?"خشب مقفول":"من غير أبواب"));
+ L.push("المقابض: "+nameOf(HANDLES,S.handles));
+ L.push("الإضافات: "+extrasText());
  return L;
 }
 function TD_LINK(){try{var p=JSON.stringify({S:S,ref:REF});return location.origin+location.pathname+"#d="+btoa(unescape(encodeURIComponent(p))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}catch(e){return location.href;}}
@@ -603,20 +542,6 @@ function M(){ /* material set from state */
  }
  var wt=FRONTT[w[0]]||0xffffff;
  var front=woodMat(wt,0),front2=woodMat(wt,.37),carc=woodMat(wt,.19,.96),innerW=woodMat(wt,.62,.97);
- if(S.material==="duco"){ /* دوكو: دهان ناعم بلون موحد من غير حبيبة خشب */
-  var base=new THREE.Color(parseInt(w[2].slice(1),16));
-  front=new THREE.MeshStandardMaterial({color:base.clone().multiplyScalar(.98),roughness:.26,metalness:.02,envMapIntensity:.55});
-  front2=new THREE.MeshStandardMaterial({color:base.clone().multiplyScalar(.9),roughness:.26,metalness:.02,envMapIntensity:.55});
- }else if(S.material==="acrylic"){ /* أكريليك: لامع جدًا وعاكس */
-  front.roughness=.07;front2.roughness=.07;front.metalness=.16;front2.metalness=.16;
-  front.envMapIntensity=1.15;front2.envMapIntensity=1.15;
-  front.normalScale=new THREE.Vector2(.12,.12);front2.normalScale=new THREE.Vector2(.12,.12);
- }else if(S.material==="pvc"){ /* PVC: مطفي شوية وأنضف */
-  front.roughness=.33;front2.roughness=.33;front.normalScale=new THREE.Vector2(.3,.3);front2.normalScale=new THREE.Vector2(.3,.3);
- }else if(S.material==="wood"){ /* خشب طبيعي: حبيبة واضحة ولمعة خفيفة */
-  front.roughness=.42;front2.roughness=.42;front.normalScale=new THREE.Vector2(1.1,1.1);front2.normalScale=new THREE.Vector2(1.1,1.1);
-  front.envMapIntensity=.3;front2.envMapIntensity=.3;
- }
  var cHex="1f1d1b";for(var ci=0;ci<COUNTERS.length;ci++)if(COUNTERS[ci][0]===S.counter)cHex=COUNTERS[ci][2].slice(1);
  cHex=parseInt(cHex,16);
  var out={front:front,front2:front2,carc:carc,
@@ -636,10 +561,6 @@ function M(){ /* material set from state */
   shoe:new THREE.MeshStandardMaterial({color:0x2b2723,roughness:.6}),
   sel:new THREE.MeshBasicMaterial({color:0xd9a441,toneMapped:false}),
   inner:innerW};
- var fabHex=parseInt(w[2].slice(1),16);
- out.fabric=new THREE.MeshStandardMaterial({color:new THREE.Color(fabHex),roughness:.94,metalness:0});
- out.fabric2=new THREE.MeshStandardMaterial({color:new THREE.Color(fabHex).multiplyScalar(.82),roughness:.95,metalness:0});
- out.pipe=new THREE.MeshStandardMaterial({color:new THREE.Color(fabHex).multiplyScalar(.68),roughness:.9,metalness:0});
  out.carc.envMapIntensity=0;out.carc.roughness=Math.max(.94,out.carc.roughness||0);out.carc.metalness=0;
  out.inner.envMapIntensity=0;out.inner.roughness=Math.max(.95,out.inner.roughness||0);out.inner.metalness=0;
  out.dark.envMapIntensity=0;out.dark.roughness=.94;out.dark.metalness=0;
@@ -759,27 +680,8 @@ function openUnit(len,H,D,mt,rails){
  if(S.extras.led)ledBar(g,len-0.08,len/2,H-0.07,D/2-0.08,0,mt);
  return g;
 }
-function slideLeaves(g,x0,len,H,D,mt,kind){
- var mat=(kind==="glass")?mt.glass:mt.front;
- var n=len>2.6?4:2, lw=len/2+0.03;
- bx(g,len,0.045,0.07,x0+len/2,H-0.02,D/2+0.025,mt.carc);
- bx(g,len,0.03,0.05,x0+len/2,0.02,D/2+0.025,mt.carc);
- for(var i=0;i<n;i++){
-  var cx=x0+(i%2? len-lw/2-0.005 : lw/2+0.005);
-  var z=D/2+(i%2?0.052:0.016);
-  bx(g,lw-0.012,H-0.1,0.02,cx,H/2,z,mat);
-  bx(g,0.02,0.22,0.032,(i%2? cx-lw/2+0.055 : cx+lw/2-0.055),H/2,z+0.022,mt.metal);
-  if(kind==="glass"){
-   bx(g,0.03,H-0.1,0.03,cx-lw/2+0.02,H/2,z+0.005,mt.frame);
-   bx(g,0.03,H-0.1,0.03,cx+lw/2-0.02,H/2,z+0.005,mt.frame);
-   bx(g,lw-0.02,0.03,0.03,cx,H-0.06,z+0.005,mt.frame);
-   bx(g,lw-0.02,0.03,0.03,cx,0.06,z+0.005,mt.frame);
-  }
- }
-}
 function addDoors(g,len,H,D,mt,kind){
  if(kind!=="glass"&&kind!=="wood")return;
- if(S.doorType==="sliding"){slideLeaves(g,0,len,H,D,mt,kind);return;}
  var t=0.018,nDiv=Math.max(1,Math.round(len/0.9)),secW=len/nDiv;
  var mat=(kind==="glass")?mt.glass:mt.front;
  for(var s=0;s<nDiv;s++){
@@ -813,7 +715,6 @@ function addDoors(g,len,H,D,mt,kind){
  }
 }
 function doorPanels(g,x0,len,H,D,mt,kind,n){
- if(S.doorType==="sliding"){slideLeaves(g,x0,len,H,D,mt,kind);return;}
  var t=0.018,mat=(kind==="glass")?mt.glass:mt.front,pw=len/n,i;
  for(i=0;i<n;i++){
   var px=x0+pw*(i+0.5);
@@ -850,12 +751,7 @@ function buildBay(g,x0,len,H,D,mt,bay,idx,selected){
  var shelfTop=nr>0?Math.max(baseY+0.35,railYs[railYs.length-1]-0.30):(H-0.14);
  for(i=0;i<ns;i++){
   var sy=baseY+(shelfTop-baseY)*(i+1)/(ns+1);
-  if(S.extras&&S.extras.glassEx){
-   bx(g,iw-0.01,0.012,D-0.04,c,sy,0,mt.glass);
-   bx(g,iw-0.01,0.016,0.012,c,sy,D/2-0.03,mt.metal);
-  }else{
-   bx(g,iw-0.01,0.016,D-0.04,c,sy,0,mt.carc);
-  }
+  bx(g,iw-0.01,0.016,D-0.04,c,sy,0,mt.carc);
   if(i%2===0&&nr===0){
   }
  }
@@ -909,10 +805,10 @@ function buildRun(g,bays,H,D,mt,limit,selIdx,tag){
 function buildDressing(g,mt){
  var H=2.4,D=S.dims.d/100;
  var bays=(S.bays&&S.bays.length)?S.bays:[defBay(),defBay(),defBay()];
- var a=(S.dims.a||300)/100;
+ var a=baysTotal(bays)||S.dims.a/100;
  var b=(S.dims.b||240)/100,c=(S.dims.c||240)/100;
  var uA=new THREE.Group();
- buildRun(uA,bays,H,D,mt,a,S.selBay,true);
+ buildRun(uA,bays,H,D,mt,0,S.selBay,true);
  uA.position.set(-a/2,0,-D/2);g.add(uA);
  if(S.shape==="L"||S.shape==="U"){
   var uB=new THREE.Group();
@@ -931,66 +827,16 @@ function buildDressing(g,mt){
  }
  if(S.checks.mirror)bx(g,0.5,1.6,0.02,-a/2+0.3,1.1,(S.shape==="I"?D/2+0.1:b*0.4),mt.glass);
 }
-function buildCorner(g,mt){
- var d=(S.dims.d||85)/100, a=(S.dims.a||240)/100, b=(S.shape==="L"?(S.dims.b||220):(S.dims.d||85))/100;
- var seatH=0.42, backH=0.86, backT=0.13, legH=0.10;
- /* قاعدة المقاعد */
- bx(g,a,seatH-legH,d,a/2,legH+(seatH-legH)/2,d/2,mt.fabric2);
- if(S.shape==="L")bx(g,d,seatH-legH,b,a-d/2,legH+(seatH-legH)/2,b/2,mt.fabric2);
- /* أرجل */
- [[0.10,0.10],[a-0.10,0.10],[0.10,d-0.10],[a-0.10,d-0.10]].forEach(function(p){bx(g,0.07,legH,0.07,p[0],legH/2,p[1],mt.frame);});
- if(S.shape==="L")[[a-d+0.10,b-0.10],[a-0.10,b-0.10]].forEach(function(p){bx(g,0.07,legH,0.07,p[0],legH/2,p[1],mt.frame);});
- /* ظهر */
- bx(g,a,backH-seatH+0.04,backT,a/2,seatH+(backH-seatH)/2,backT/2,mt.fabric);
- if(S.shape==="L")bx(g,backT,backH-seatH+0.04,b,a-backT/2,seatH+(backH-seatH)/2,b/2,mt.fabric);
- /* مساند جانبية */
- if(S.checks.armrests){
-  bx(g,0.14,backH-seatH+0.10,d,0.07,seatH+(backH-seatH)/2,d/2,mt.fabric);
-  if(S.shape==="L")bx(g,d,backH-seatH+0.10,0.14,a-d/2,seatH+(backH-seatH)/2,b-0.07,mt.fabric);
-  else bx(g,0.14,backH-seatH+0.10,d,a-0.07,seatH+(backH-seatH)/2,d/2,mt.fabric);
- }
- /* كوشنات المقاعد */
- var nA=Math.max(2,Math.round(a/0.75)),i;
- for(i=0;i<nA;i++)bx(g,a/nA-0.03,0.13,d-0.10,(i+.5)*a/nA,seatH+0.065,d/2+0.03,mt.fabric);
- if(S.shape==="L"){
-  var nB=Math.max(1,Math.round(b/0.75));
-  for(i=0;i<nB;i++)bx(g,d-0.10,0.13,b/nB-0.03,a-d/2,seatH+0.065,(i+.5)*b/nB,mt.fabric);
- }
- /* كوشنات الظهر */
- var nC=S.steps.seats||3;
- for(i=0;i<nC;i++)bx(g,(a-0.10)/nC-0.04,0.34,0.10,0.05+(i+.5)*(a-0.10)/nC,seatH+0.29,backT+0.05,mt.fabric2);
- if(S.shape==="L"){
-  var nD2=Math.max(2,Math.round(b/0.8));
-  for(i=0;i<nD2;i++)bx(g,0.10,0.34,(b-0.10)/nD2-0.04,a-backT-0.05,seatH+0.29,0.05+(i+.5)*(b-0.10)/nD2,mt.fabric2);
- }
- /* تخزين أو أدراج تحت المقاعد */
- if(S.checks.storage||S.steps.drawers>0){
-  var nd=Math.max(1,S.steps.drawers||1),wA=(a-0.2)/nd;
-  for(i=0;i<nd;i++){
-   bx(g,wA-0.04,0.20,0.02,0.1+(i+.5)*wA,0.22,d-0.02,mt.fabric2);
-   bx(g,0.16,0.02,0.03,0.1+(i+.5)*wA,0.30,d+0.005,mt.metal);
-  }
- }
-}
-function defaultsFor(p){
- var d={handles:"bar",doors:"none",doorType:"hinged",steps:{},checks:{},extras:{led:false,softclose:true,glassEx:false}};
- if(p==="kitchen"){d.steps={drawers:3};d.checks={uppers:true,tall:false,island:false,glass:false};}
- else if(p==="dressing"||p==="wardrobe"){d.steps={shelves:3,drawers:2,rails:2};d.checks={island:false,mirror:false};}
- else if(p==="corner"){d.steps={seats:3,drawers:1};d.checks={storage:true,armrests:true};d.extras={led:false,softclose:false,glassEx:false};}
- return d;
-}
 function rebuild3D(){
- if(!window.THREE){tdStart3D();return;}
  if(!scene){tdStart3D();return;}
  try{resize();}catch(e){}
  if(model){scene.remove(model);model.traverse(function(o){if(o.geometry)o.geometry.dispose();});}
  model=new THREE.Group();
  var mt=M();
- if(S.product==="kitchen")buildKitchen(model,mt);
- else if(S.product==="corner")buildCorner(model,mt);
- else buildDressing(model,mt);
+ if(S.product==="dressing")buildDressing(model,mt);
+ else buildKitchen(model,mt);
  scene.add(model);
- var dress=S.product!=="kitchen";
+ var dress=S.product==="dressing";
  fillL.intensity=dress?0.5:0;
  hemi.intensity=dress?0.4:0.22;
  if(dress){
@@ -1080,7 +926,7 @@ canvas.addEventListener("pointerup",function(e){
   var mv=Math.hypot(e.clientX-st.x,e.clientY-st.y);
   if(mv<9&&Date.now()-st.t<800){
    var bi=pickBay(e.clientX,e.clientY);
-   if(bi!=null&&bi!==98){if(bi!==S.selBay){S.selBay=bi;save();}buildStepsUI();safe3D();buildSummary();}
+   if(bi!=null&&bi!==98){if(bi!==S.selBay){S.selBay=bi;save();}buildStepsUI();rebuild3D();buildSummary();}
   }
  }
 });
@@ -1314,47 +1160,27 @@ function shareLink(){
  var b=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
  return location.origin+location.pathname+"#d="+b;
 }
-function safe3D(){try{rebuild3D();}catch(e){td3dNote("متصفحك مش قادر يشغّل الـ3D — الخيارات والملخص شغالين عادي.");}}
 function rebuildAll(){
  buildProductUI();buildShapeUI();buildDimsUI();buildMatUI();buildStepsUI();buildHandlesUI();
- buildWarn();buildSummary();safe3D();
+ buildWarn();buildSummary();rebuild3D();
 }
 /* ---------- deferred 3D boot (perf) ---------- */
 var tdStarted=false;
 function tdLoad3D(cb){
  if(window.THREE){cb();return;}
- function cdn(){
-  var s2=document.createElement("script");
-  s2.src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js";
-  s2.onload=cb;s2.onerror=function(){cb();};
-  document.head.appendChild(s2);
- }
  var s=document.createElement("script");
- s.src="three.r128.min.js?v=1";
- s.onload=cb;
- s.onerror=function(){ if(window.THREE){cb();return;} cdn(); };
+ s.src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js";
+ s.onload=cb;s.onerror=cb;
  document.head.appendChild(s);
-}
-function td3dNote(msg){
- try{
-  var box=document.getElementById("viewerBox");if(!box)return;
-  var n=document.getElementById("td3dnote");
-  if(!n){n=document.createElement("div");n.id="td3dnote";n.style.cssText="margin:8px 10px 10px;background:#fff7e6;border:1px solid #eed9a4;color:#7a5a12;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;text-align:center";box.appendChild(n);}
-  n.textContent=msg;
- }catch(e){}
 }
 function tdStart3D(){
  if(tdStarted)return;tdStarted=true;
  tdLoad3D(function(){
-  if(!window.THREE){td3dNote("مفيش 3D على المتصفح ده — كل الخيارات شغالة والتصميم بيتحفظ ويتابعه الملخص، وابعتلنا التصميم وهنرسمه لك.");return;}
-  try{
-   tdInit3D();
-   resize();rebuild3D();
-   if(tdStartIO){try{tdStartIO.disconnect();}catch(e){}}
-   loop();
-  }catch(e){
-   td3dNote("متصفحك مش قادر يشغّل الـ3D — كل الخيارات شغالة والملخص بيتحدّث عادي.");
-  }
+  if(!window.THREE)return;
+  tdInit3D();
+  resize();rebuild3D();
+  if(tdStartIO){try{tdStartIO.disconnect();}catch(e){}}
+  loop();
  });
 }
 function tdBoot(){
@@ -1396,17 +1222,8 @@ if(TD_API){
  });
  postTD({action:"hit",page:"studio",ref2:String(document.referrer||"").slice(0,200)});
 }
-window.TDConfig={PRODUCTS:PRODUCTS,DIMS:DIMS,MATS:MATS,COLORS:COLORS,COUNTERS:COUNTERS,HANDLES:HANDLES};
 window.TDGetState=function(){return S;};
-window.TDApply=function(patch){try{if(!patch)return;
-  if(patch.product&&patch.product!==S.product&&PRODUCTS[patch.product]){
-   var df=defaultsFor(patch.product);
-   S.steps=df.steps;S.checks=df.checks;S.extras=df.extras;S.handles=df.handles;S.doors=df.doors;S.doorType=df.doorType;
-   if(S.product!==patch.product&&(patch.product==="dressing"||patch.product==="wardrobe")&&(!patch.dims||patch.dims.a===undefined)){
-    S.dims.a=Math.max(120,Math.min(400,Math.round((S.dims.a||300)/50)*50));
-   }
-  }
-  Object.keys(patch).forEach(function(k){if(k==="dims"||k==="steps"||k==="checks"||k==="extras"){if(!S[k])S[k]={};Object.keys(patch[k]).forEach(function(dk){S[k][dk]=patch[k][dk];});}else{S[k]=patch[k];}});save();rebuildAll();}catch(e){}};
+window.TDApply=function(patch){try{if(!patch)return;Object.keys(patch).forEach(function(k){if(k==="dims"||k==="steps"||k==="checks"||k==="extras"){if(!S[k])S[k]={};Object.keys(patch[k]).forEach(function(dk){S[k][dk]=patch[k][dk];});}else{S[k]=patch[k];}});save();rebuildAll();}catch(e){}};
 window.TDGetRef=function(){return REF;};window.TDSave=function(){try{save();}catch(e){}};window.TDRestored=function(){return !!TD_RESTORED;};})();
 
 /* room panel + download sheet wiring */
