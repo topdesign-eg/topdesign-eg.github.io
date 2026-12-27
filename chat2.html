@@ -732,7 +732,10 @@
     msgsEl.appendChild(day);
     add('assistant', WELCOME); chips(START_CHIPS); addSocial();
   }
-  else if (!chipsEl.children.length) chips(START_CHIPS);
+  else {
+    if (!state.flow.some(function (f) { return f.k === 's'; })) addSocial();
+    if (!chipsEl.children.length) chips(START_CHIPS);
+  }
   msgsEl.scrollTop = msgsEl.scrollHeight;
 })();
 
