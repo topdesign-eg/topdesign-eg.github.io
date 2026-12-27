@@ -21,31 +21,6 @@ window.addEventListener('pagehide', function () { window.__tdHardUnlock(); }, tr
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') window.__tdEnsureUnlock(); }, true);
 window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b = document.getElementById('lb2F'); return !!((a && a.classList.contains('on')) || (b && b.classList.contains('on'))); };
 ['touchstart', 'touchmove', 'wheel', 'scroll'].forEach(function (ev) { window.addEventListener(ev, function () { if (!window.__tdViewerOpen() && (document.body.style.overflow === 'hidden' || document.body.style.position === 'fixed')) window.__tdHardUnlock(); }, { passive: true, capture: true }); });
-/* Meta Pixel بقى في fbpixel.js وبيتحمّل بعد أول رسم للصفحة عشان ما يزاحمش الصور والكروت.
-   هنا بنسجّل ضغطات واتساب في طابور، وfbpixel.js بيبعتها لما يجهز. */
-(function () {
-  window.__tdLeadQ = window.__tdLeadQ || [];
-  function isWa(el) {
-    var a = el && el.closest ? el.closest('a[href]') : null;
-    if (!a) return false;
-    var h = a.getAttribute('href') || '';
-    return h.indexOf('wa.me') > -1 || h.indexOf('api.whatsapp.com') > -1 || h.indexOf('whatsapp://') > -1;
-  }
-  document.addEventListener('click', function (e) {
-    if (isWa(e.target)) { try { window.__tdLeadQ.push(1); } catch (err) {} }
-  }, true);
-  function go() {
-    try {
-      if (document.getElementById('tdFbPixel')) return;
-      var s = document.createElement('script');
-      s.id = 'tdFbPixel'; s.src = 'fbpixel.js?v=1'; s.async = true;
-      document.head.appendChild(s);
-    } catch (e) {}
-  }
-  if (document.readyState === 'complete') setTimeout(go, 900);
-  else window.addEventListener('load', function () { setTimeout(go, 900); });
-})();
-
 /* ---- price under image + product sheet ---- */
 (function(){
  if(window.__pbInit)return; window.__pbInit=1;
@@ -963,7 +938,6 @@ var a=e.target&&e.target.closest?e.target.closest('a[href*="wa.me"], a[href^="te
 if(!a)return;
 var type=(a.getAttribute('href')||'').indexOf('tel:')===0?'call':'whatsapp';
 if(window.gtag)gtag('event','generate_lead',{method:type,page:location.pathname});
-if(window.fbq)fbq('track','Lead',{method:type});
 if(window.ttq)ttq.track('Contact',{method:type});
 }catch(_){}},true);
 }catch(e){}})();

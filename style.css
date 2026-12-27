@@ -500,3 +500,9 @@ body:has(#catRow) .slider{margin-top:0}
 .pfoot .legal .tdcity{display:inline-block;color:#8a6a2a;font-weight:600;text-decoration:none}
 .pfoot .legal .tdcity:hover{text-decoration:underline;text-decoration-style:solid}
 .pfoot .legal .tdcity+.tdcity::before{content:none}
+
+/* زرار واتساب العائم: أصغر وعلى الحيطة اليسرى فوق الشريط السفلي — مايغطيش كارت ولا يقطع نص */
+@media(max-width:600px){
+ html body a.wafloat{width:40px;height:40px;left:8px;bottom:72px;box-shadow:0 4px 12px #1faa5940;opacity:.96}
+ html body a.wafloat svg{width:20px!important;height:20px!important}
+}
