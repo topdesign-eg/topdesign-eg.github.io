@@ -2146,13 +2146,14 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   if(!cur||!sh||!sh.classList.contains('on'))return;
   if(sh.scrollTop<60){paintRows();}else{buildNear();}
  }
+ function shareUrlFor(code){return location.origin+'/share/'+encodeURIComponent(code)+'.html';}
  function waLinkFor(item){
   var code=String((item&&item.code)||'').trim();
   var src=String((item&&item.src)||'');
   var link='';
   if(/^https?:/i.test(src))link=src;
   else if(src&&src.indexOf('data:')!==0)link=location.origin+'/'+src.replace(/^\.?\//,'');
-  if(!link&&code)link=location.origin+'/pic.html?c='+encodeURIComponent(code);
+  if(code)link=shareUrlFor(code); /* صفحة مشاركة بكود فيها og:image عشان السوشيال */
   var txt='عايز تفاصيل عن: '+(item&&item.title?item.title:'التصميم')+(code?(' (كود '+code+')'):'')+(link?('\n'+link):'');
   return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt);
  }
@@ -2188,7 +2189,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
    window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),'_blank');
   });
   function doShare(){
-   var u=abs(item.src);
+   var u=item.code?shareUrlFor(item.code):abs(item.src);
    if(navigator.share){navigator.share({title:item.title+' — كود '+item.code,text:'تصميم من توب ديزاين',url:u}).catch(function(){});return;}
    copy(u);
   }
@@ -2398,7 +2399,7 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
   }).catch(function(){window.open(u,'_blank')});
  }
  function sh(){
-  var u=abs(curSrc);
+  var u=curCode?shareUrlFor(curCode):abs(curSrc);
   if(navigator.share){navigator.share({title:curCode,url:u}).catch(function(){});return;}
   try{navigator.clipboard.writeText(u)}catch(e){}
  }

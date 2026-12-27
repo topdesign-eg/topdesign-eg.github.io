@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="توب ديزاين">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تصميم من توب ديزاين — صورة التصميم بالكود">
+<meta property="og:description" content="شوف تصميمات توب ديزاين بالكود، وبصورة التصميم كاملة — تنفيذ على المقاس بعد المعاينة.">
+<meta property="og:image" content="https://topdesign-eg.github.io/pin/PS-061.webp">
+<meta property="og:url" content="https://topdesign-eg.github.io/pic.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تصميم من توب ديزاين — صورة التصميم بالكود">
+<meta name="twitter:description" content="شوف تصميمات توب ديزاين بالكود، وبصورة التصميم كاملة — تنفيذ على المقاس بعد المعاينة.">
+<meta name="twitter:image" content="https://topdesign-eg.github.io/pin/PS-061.webp">
 <title>صورة التصميم · توب ديزاين</title>
 <meta name="robots" content="noindex">
 <style>
@@ -45,7 +56,7 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
    var link='';
    if(/^https?:/i.test(src||''))link=src;
    else if(src&&String(src).indexOf('data:')!==0)link=location.origin+'/'+String(src).replace(/^\.?\//,'');
-   if(!link)link=location.origin+location.pathname+'?c='+code;
+   if(code)link=location.origin+'/share/'+encodeURIComponent(code)+'.html';
    return 'https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+title+'\nكود '+code+'\n'+link);
   }
   var q=new URLSearchParams(location.search);
