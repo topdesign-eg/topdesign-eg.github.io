@@ -31,6 +31,20 @@ body{margin:0;background:#faf9f6;color:var(--ink);font-family:Tajawal,system-ui,
 .wrap2{max-width:1100px;margin:0 auto;padding:0 16px}
 h1{font-size:26px;margin:22px 0 6px}
 .lead{color:#7c7365;font-size:14px;line-height:1.9;margin:0 0 18px}
+.chero{display:grid;gap:14px;margin:14px 0 10px;background:linear-gradient(180deg,#fffdf8,#f6efe1);border:1px solid var(--line);border-radius:20px;padding:14px}
+.chero-img{order:-1;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#f1e9da}
+.chero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.chero h1{font-size:23px;line-height:1.4;margin:0}
+.chero p{font-size:13.5px;line-height:1.95;color:#6d6455;margin:8px 0 0}
+.csearch{display:flex;gap:8px;margin-top:12px}
+.csearch input{flex:1;min-width:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.csearch button{background:var(--gold);color:#fff;border:0;border-radius:12px;padding:0 18px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.cbtns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cbtn{flex:1 1 45%;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px 12px;border-radius:12px}
+.cbtn-gold{background:#24211e;color:#fff}
+.cbtn-wa{background:var(--wa);color:#fff}
+.chint{font-size:12.5px;color:#c0392b;margin:8px 0 0;display:none}
+@media(min-width:900px){.chero{grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:20px}.chero-img{order:2;aspect-ratio:16/11}.chero h1{font-size:31px}.chero p{font-size:14.5px}.cbtn{flex:0 0 auto;padding:13px 26px}}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding-bottom:26px}
 .cc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit}
 .cthumb{display:block;aspect-ratio:4/3;background:#f1e9da}
@@ -54,9 +68,23 @@ main.wrap2>h1{margin-top:14px}
 <a class="pwa" href="https://wa.me/201017265996" target="_blank" rel="noopener">اطلب تفاصيل</a>
 </div></header>
 <main class="wrap2">
-<h1>الكتالوج</h1>
-<p class="lead">كل أقسام توب ديزاين في صفحة واحدة. اختار القسم اللي يهمك وشوف التصميمات، وكل تصميم توضيحي بيتنفّذ على مقاس مكانك بعد المعاينة.</p>
-<div class="cgrid">
+<section class="chero">
+ <div class="chero-img"><img src="d/drive-10.webp?v=20261226b" alt="مطبخ على المقاس من تنفيذ توب ديزاين" width="800" height="500" fetchpriority="high"></div>
+ <div class="chero-txt">
+  <h1>اكتشف تصميم الأثاث المناسب لبيتك</h1>
+  <p>كل تصميماتنا على المقاس: مطابخ، دريسنج، غرف نوم، ريسبشن، سفرة ووحدات حمام — بصور حقيقية من شغلنا، والتصميمات التوضيحية معلّم عليها بوضوح. اختار القسم، شوف التصميمات، وابعتلنا مقاساتك على واتساب ونرجعلك بالخامات والتفاصيل.</p>
+  <form class="csearch" role="search" onsubmit="return false">
+   <input id="catQ" type="search" placeholder="ابحث بكود التصميم أو اسم القسم" aria-label="ابحث في الكتالوج">
+   <button type="button" id="catGo">ابحث</button>
+  </form>
+  <p class="chint" id="catHint">مفيش قسم بالاسم ده — جرّب كود التصميم (زي BH-136) أو اختار من الأقسام تحت.</p>
+  <div class="cbtns">
+   <a class="cbtn cbtn-gold" href="#cats">تصفح الكل</a>
+   <a class="cbtn cbtn-wa" href="https://wa.me/201017265996?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%A7%D8%AA" target="_blank" rel="noopener">اطلب على واتساب</a>
+  </div>
+ </div>
+</section>
+<div class="cgrid" id="cats">
 <a class="cc" href="kitchens.html"><span class="cthumb"><img src="d/drive-10.webp?v=20261226b" alt="مطابخ — توب ديزاين" loading="lazy" width="600" height="450" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="cname">مطابخ</span><span class="cdesc">مطابخ على المقاس بكل الأشكال والخامات</span><span class="cgo">شوف التصميمات ←</span></a>
 <a class="cc" href="dressing.html"><span class="cthumb"><img src="d/drive-03.webp?v=20261226b" alt="دريسنج روم — توب ديزاين" loading="lazy" width="600" height="450" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="cname">دريسنج روم</span><span class="cdesc">دريسنج وغرف ملابس بتقسيمات داخلية</span><span class="cgo">شوف التصميمات ←</span></a>
 <a class="cc" href="bedrooms.html"><span class="cthumb"><img src="d/drive-02.webp?v=20261226b" alt="غرف نوم — توب ديزاين" loading="lazy" width="600" height="450" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="cname">غرف نوم</span><span class="cdesc">غرف نوم ماستر وأطفال بسرير وتخزين مدمج</span><span class="cgo">شوف التصميمات ←</span></a>
@@ -88,6 +116,26 @@ main.wrap2>h1{margin-top:14px}
  <div id="igGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px"></div>
 </section>
 
+<script>
+(function(){
+ var q=document.getElementById('catQ'), go=document.getElementById('catGo'), hint=document.getElementById('catHint');
+ if(!q)return;
+ function show(t){ if(hint){ hint.textContent=t||hint.getAttribute('data-t')||hint.textContent; hint.style.display=t?'block':'none'; } }
+ function run(){
+  var v=(q.value||'').trim();
+  if(!v){ show(''); return; }
+  var code=v.toUpperCase().replace(/\s+/g,'');
+  if(/^[A-Z]{2,3}-\d+$/.test(code)){ location.href='pic.html?c='+encodeURIComponent(code); return; }
+  var cards=[].slice.call(document.querySelectorAll('.cc'));
+  var hit=cards.filter(function(a){return (a.textContent||'').indexOf(v)>-1;})[0];
+  if(hit){ hit.scrollIntoView({behavior:'smooth',block:'center'}); hit.style.outline='3px solid #bc9754'; hit.style.outlineOffset='2px';
+   setTimeout(function(){ hit.style.outline=''; },1800); show(''); return; }
+  show('1');
+ }
+ q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); run(); } });
+ if(go) go.addEventListener('click',run);
+})();
+</script>
 </main>
 <footer class="pfoot">توب ديزاين فيرنتشر — مطابخ ودرسينج روم وأثاث بتفصيل حسب الطلب · واتساب <a href="https://wa.me/201017265996" target="_blank" rel="noopener">01017265996</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط والضمان</a><span style="display:block;margin-top:6px">ساعات العمل: السبت – الخميس من 9 ص إلى 6 م · الجمعة مغلق</span>
 · <a href="about.html">من نحن</a> · <a href="catalog.html">الكتالوج</a>
