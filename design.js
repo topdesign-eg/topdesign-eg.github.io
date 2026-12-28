@@ -90,7 +90,9 @@
     if (img) { im.src = img; im.hidden = false; im.alt = title + ' — توب ديزاين'; }
     if (tag) tag.hidden = !!(item.real);
     if (tag && item.real) { tag.textContent = 'شغل منفذ'; }
-    pr.textContent = price ? money(price) : 'حسب المقاسات';
+    var _np = window.TD_NO_PRICE || [];
+    if (_np.indexOf(CODE) > -1) { pr.textContent = ''; pr.style.display = 'none'; }
+    else { pr.style.display = ''; pr.textContent = price ? money(price) : 'حسب المقاسات'; }
     specs(sec, title);
     var canon = HOST + 'design.html?c=' + encodeURIComponent(CODE);
     var msg = 'عايز أنفذ التصميم ده: ' + title + '\nكود ' + CODE + '\n' + canon;

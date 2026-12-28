@@ -17,6 +17,8 @@
       for (var i = 0; i < els.length; i++) {
         var k = String(els[i].getAttribute('data-code') || '').toUpperCase();
         if (!k) continue;
+        var NP = window.TD_NO_PRICE || [];
+        if (NP.indexOf(k) > -1) { var pz = els[i].querySelector('.pprice'); if (pz) pz.style.display = 'none'; continue; }
         var v = M[k];
         if (v == null || v === '') continue;
         if (O[k] != null) continue;
