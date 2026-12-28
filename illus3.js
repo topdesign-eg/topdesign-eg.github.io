@@ -44,7 +44,7 @@
       '#gal .pincard .kcard img{width:100%;height:100%;object-fit:cover;display:block}' +
       '#gal .pincard .pmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#6b6459;padding:0 2px}' +
       '#gal .pincard .pcode{white-space:nowrap;font-weight:600;letter-spacing:.4px;color:#2f2a22}' +
-      '#gal .pincard .pdesc{margin:0 2px 8px;font-size:11.5px;line-height:1.75;color:#7a7062;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
+      '#gal .pincard .pdesc{margin:0 2px 8px;font-size:11.5px;line-height:1.75;color:#7a7062;display:block;overflow:visible}' +
       '#gal .pincard .pdet{display:inline-flex;align-items:center;gap:4px;border:1px solid #e6dcc6;background:#fffdf8;color:#7a5f1f;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;text-decoration:none;white-space:nowrap}' +
       '#gal .pincard .pdet:hover{background:#f6efe1}' +
       '#gal .pincard .tdn .pcode{display:block;font-size:10.5px;color:#a4967f;font-weight:600;letter-spacing:.3px;margin-top:2px}' +
