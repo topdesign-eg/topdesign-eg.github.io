@@ -77,7 +77,7 @@
     if (!c.querySelector('img')) return;
     var d = document.createElement('div');
     d.className = 'pprice';
-    d.innerHTML = '<span class="pl">السعر</span><b class="mut"><span dir="ltr" style="unicode-bidi:isolate">بيتحدد حسب المقاس</span></b>';
+    d.innerHTML = '<span class="pl">يبدأ من</span><b class="mut"><span dir="ltr" style="unicode-bidi:isolate">بيتحدد حسب المقاس</span></b>';
     var act = c.querySelector('.tdact');
     if (act && act.parentNode === c) c.insertBefore(d, act); else c.appendChild(d);
   }
