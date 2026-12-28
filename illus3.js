@@ -25,6 +25,8 @@
     return PAGES[p] || PAGES['/' + p.split('/').pop()] || '';
   }
   var SEC = slug();
+  var COLW = ['أبيض','أسود','جوز','بلوط','رمادي','بيج','بني','طيني','أخضر','أزرق','ذهبي','كريمي','وردي'];
+  var SHPW = ['مودرن','عصري','كلاسيك','مينيمال','مقوّس','مقوس','منحني','دائري','هندسي'];
   var SECAR = { kitchen: 'مطبخ', dressing: 'دريسنج', bedroom: 'غرفة نوم', living: 'ريسبيشن وليفنج', dining: 'سفرة', tv: 'وحدة تلفزيون', bath: 'وحدة حمام', wardrobe: 'دولاب', library: 'مكتبة', desk: 'مكتب', entry: 'مدخل', kids: 'غرفة أطفال', corners: 'ركنة' };
   var SEC2CAT = { kitchen: 'kitchens', dressing: 'dressing', bedroom: 'bedrooms', living: 'living',
     corner: 'corners', dining: 'dining', tv: 'tv-units', wardrobe: 'wardrobes', kids: 'kids',
@@ -45,6 +47,7 @@
       '#gal .pincard .pdesc{margin:0 2px;font-size:11.5px;line-height:1.7;color:#7a7062;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
       '#gal .pincard .pdet{display:inline-flex;align-items:center;gap:4px;border:1px solid #e6dcc6;background:#fffdf8;color:#7a5f1f;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;text-decoration:none;white-space:nowrap}' +
       '#gal .pincard .pdet:hover{background:#f6efe1}' +
+      '#gal .pincard .kcard > .fav{display:inline-flex!important;position:absolute;top:6px;left:6px;z-index:2;width:28px!important;height:28px!important;flex:0 0 28px!important}' +
       '#gal .pincard .pwa{color:#0b6b4f!important;background:none!important;border:0!important;box-shadow:none!important;' +
       'padding:0!important;margin:0!important;display:inline!important;font-size:11px!important;font-weight:600;white-space:nowrap;' +
       'line-height:1.4;text-decoration:none;border-bottom:1px dotted currentColor!important;border-radius:0!important}' +
@@ -95,7 +98,11 @@
 
     var desc = document.createElement('p');
     desc.className = 'pdesc';
-    desc.textContent = (SECAR[SEC] || 'تصميم') + ' بتفصيل على المقاس — الخامة والمقاسات بتتظبط معاك قبل التنفيذ.';
+    var ttlTxt = String(it.t || '');
+    var trait = '';
+    for (var ci = 0; ci < COLW.length; ci++) { if (ttlTxt.indexOf(COLW[ci]) > -1) { trait = 'لون ' + COLW[ci]; break; } }
+    if (!trait) { for (var si = 0; si < SHPW.length; si++) { if (ttlTxt.indexOf(SHPW[si]) > -1) { trait = 'ستايل ' + SHPW[si]; break; } } }
+    desc.textContent = (trait ? trait + ' · ' : '') + (SECAR[SEC] || 'تصميم') + ' بتفصيل على المقاس — الخامة والمقاسات بتتظبط معاك قبل التنفيذ.';
 
     var fav = document.createElement('button');
     fav.type = 'button';
@@ -140,7 +147,7 @@
     wrap.appendChild(ttl);
     wrap.appendChild(desc);
     wrap.appendChild(meta);
-    meta.appendChild(fav);
+    a.appendChild(fav);
     return wrap;
   }
 
