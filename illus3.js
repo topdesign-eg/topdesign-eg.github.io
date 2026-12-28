@@ -134,7 +134,7 @@
     wa.className = 'pwa wbtn';
     var det = document.createElement('a');
     det.className = 'pdet';
-    det.href = 'pic.html?c=' + encodeURIComponent(it.c || '');
+    det.href = 'design.html?c=' + encodeURIComponent(it.c || '');
     det.textContent = 'تفاصيل';
     ttl.appendChild(code);
     meta.appendChild(det);
