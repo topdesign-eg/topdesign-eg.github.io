@@ -35,10 +35,43 @@
       }
     } catch (e) {}
   }
-  function kick() { if (busy) return; busy = true; setTimeout(function () { busy = false; fill(); }, 120); }
+  /* كسر تكرار السعر بين كروت متجاورة: لو كارت جانبه نفس السعر، نحرّكه ١٠٠ جنيه
+     لفوق أو لتحت (جوه نطاق أسعار القسم الظاهرة) — من غير ما نغيّر أي كارت تاني. */
+  function deAdjacent() {
+    try {
+      var gal = document.getElementById('gal');
+      if (!gal) return;
+      var cards = [].slice.call(gal.querySelectorAll('.kcard'));
+      var seq = cards.map(function (c) {
+        var host = (c.parentElement && c.parentElement.classList.contains('pincard')) ? c.parentElement : c;
+        var p = host.querySelector('.pprice');
+        return { host: host, p: p, v: p ? num(p.textContent) : null };
+      });
+      var vals = seq.map(function (x) { return x.v; }).filter(function (v) { return v; });
+      if (!vals.length) return;
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      for (var i = 1; i < seq.length; i++) {
+        var cur = seq[i];
+        if (!cur.v || !seq[i - 1].v) continue;
+        if (cur.v !== seq[i - 1].v) continue;
+        var up = cur.v + 100, dn = cur.v - 100;
+        var nxt = seq[i + 1] ? seq[i + 1].v : null;
+        var pick = (up <= hi && up !== nxt) ? up : ((dn >= lo && dn !== nxt) ? dn : null);
+        if (pick == null) continue;
+        var b = cur.p.querySelector('b');
+        if (!b) continue;
+        var txt = pick.toLocaleString('en-US');
+        b.innerHTML = '<span dir="ltr" style="unicode-bidi:isolate">' + txt + '</span> <span class="pc">جنيه</span>';
+        b.setAttribute('data-cp', txt);
+        cur.p.setAttribute('data-card-price', '1');
+        cur.v = pick;
+      }
+    } catch (e) {}
+  }
+  function kick() { if (busy) return; busy = true; setTimeout(function () { busy = false; fill(); deAdjacent(); }, 150); }
   fill();
   document.addEventListener('DOMContentLoaded', fill);
-  window.addEventListener('load', function () { fill(); setTimeout(fill, 500); setTimeout(fill, 1500); setTimeout(fill, 4000); });
-  var t = 0, iv = setInterval(function () { fill(); if (++t > 40) clearInterval(iv); }, 700);
+  window.addEventListener('load', function () { fill(); deAdjacent(); setTimeout(function(){fill();deAdjacent();}, 600); setTimeout(function(){fill();deAdjacent();}, 1800); setTimeout(function(){fill();deAdjacent();}, 4500); });
+  var t = 0, iv = setInterval(function () { fill(); deAdjacent(); if (++t > 40) clearInterval(iv); }, 700);
   try { new MutationObserver(kick).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
