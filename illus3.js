@@ -47,6 +47,9 @@
       '#gal .pincard .pdesc{margin:0 2px;font-size:11.5px;line-height:1.7;color:#7a7062;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
       '#gal .pincard .pdet{display:inline-flex;align-items:center;gap:4px;border:1px solid #e6dcc6;background:#fffdf8;color:#7a5f1f;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;text-decoration:none;white-space:nowrap}' +
       '#gal .pincard .pdet:hover{background:#f6efe1}' +
+      '#gal .pincard .tdn .pcode{display:block;font-size:10.5px;color:#a4967f;font-weight:600;letter-spacing:.3px;margin-top:2px}' +
+      '#gal .pincard .pmeta{gap:8px!important;justify-content:space-between!important}' +
+      '#gal .pincard .pmeta .pdet,#gal .pincard .pmeta .pwa{flex:0 0 auto}' +
       '#gal .pincard .kcard > .fav{display:inline-flex!important;position:absolute;top:6px;left:6px;z-index:2;width:28px!important;height:28px!important;flex:0 0 28px!important}' +
       '#gal .pincard .pwa{color:#0b6b4f!important;background:none!important;border:0!important;box-shadow:none!important;' +
       'padding:0!important;margin:0!important;display:inline!important;font-size:11px!important;font-weight:600;white-space:nowrap;' +
@@ -133,7 +136,7 @@
     det.className = 'pdet';
     det.href = 'pic.html?c=' + encodeURIComponent(it.c || '');
     det.textContent = 'تفاصيل';
-    meta.appendChild(code);
+    ttl.appendChild(code);
     meta.appendChild(det);
     meta.appendChild(wa);
 
