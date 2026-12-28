@@ -90,7 +90,7 @@ window.TD_SRC={"wf-13":"rw/rwf-13.webp","wf-14":"rw/rwf-14.webp","wf-15":"rw/rwf
       if(!ok.length){$("grid").innerHTML=skel(Math.min(shown,8));$("empty").hidden=true;var mb0=$("more");if(mb0)mb0.style.display="none";return;}
       var use=ok.slice(0,shown);
       $("grid").innerHTML=use.map(function(i){var u=src(i.img);
-        return '<article class="card" data-id="'+i.id+'" data-code="TD-'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" decoding="async" alt="'+i.title+'" src="'+u+'"></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
+        return '<article class="card" data-id="'+i.id+'" data-code="TD-'+i.id+'"><div class="ph"><span class="tag'+(i.kind==="real"?" real":"")+'">'+(i.kind==="real"?"شغل منفذ":"تصميم توضيحي")+'</span><img loading="lazy" decoding="async" alt="'+i.title+'" src="'+thumbU+'"></div><div class="t"><b>'+i.title+'</b><span class="c">'+name[i.cat]+' · كود TD-'+pad(i.id)+'</span><a class="wbtn" target="_blank" rel="noopener" href="'+wa("عايز تفاصيل عن: "+i.title+" (كود TD-"+pad(i.id)+")")+'">اطلب تفاصيل</a></div></article>'}).join("");
       $("empty").hidden=pool.length>0;
       var mb=$("more");if(mb)mb.style.display=(use.length>=shown&&pool.length>shown)?"":"none";
     }
@@ -147,7 +147,7 @@ window.TD_SRC={"wf-13":"rw/rwf-13.webp","wf-14":"rw/rwf-14.webp","wf-15":"rw/rwf
     $("dwa").href=wa("عايز تصميم إعلان زي ده: "+it.title);
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
   // real executed work photos (شغل منفذ)
-  var RW=D.real||{items:[],chunks:[]},rshown=Math.max(PAGE,19),realP=null;
+  var RW=D.real||{items:[],chunks:[]},rshown=8,realP=null;
   if(!RW.items.length){var rsec=$("realwork");if(rsec)rsec.style.display="none"}
   function loadReal(){
     if(realP)return realP;
@@ -167,11 +167,12 @@ window.TD_SRC={"wf-13":"rw/rwf-13.webp","wf-14":"rw/rwf-14.webp","wf-15":"rw/rwf
         var rwf=/^real-0(0[1-9]|1[0-2])$/.test(String(it.img||''))?('0'+String(it.img).slice(-2)).slice(-2):'';
         var code=it.code||(rwf?('RWF-'+rwf):('WF-'+("0"+(i+1)).slice(-2)));
         var imgU=u?(u.indexOf('data:')===0?'':(u.indexOf('http')===0?u:'https://topdesign-eg.github.io/'+u.replace(/^\//,''))):'';
+        var thumbU=u?u.replace(/^\/?rw\//,'th/').replace(/^\/?th\//,'th/').replace(/^\/?((TD-\d+)\.webp)$/,'th/$1'):u;
         return '<article class="card" data-rid="'+o.ix+'" data-code="'+(it.code||('WF-'+("0"+(i+1)).slice(-2)))+'"><div class="ph"><span class="tag real">شغل منفذ</span><img loading="lazy" alt="'+(it.title?it.title+' — ':'')+'شغل منفذ من توب ديزاين '+(it.code||('WF-'+('0'+(i+1)).slice(-2)))+'" src="'+u+'"></div><div class="t"><b>'+(it.title||'شغل منفذ')+'</b><span class="c">'+(it.code?'كود '+it.code:'من ورشة توب ديزاين')+'</span><a class="wbtn" target="_blank" rel="noopener" data-code="'+code+'" data-img="'+imgU+'" href="'+wa("عايز شغل زي ده: "+(it.title||"شغل منفذ")+"\nكود الشغل: "+code+(imgU?"\nصورة الشغل: "+imgU:"")+"\nلينك الشغل: https://topdesign-eg.github.io/pic.html?c="+code)+'">اطلب زيه</a></div></article>'}).join("");
       var rm=$("rmore");if(rm)rm.hidden=pool.length<=rshown;
     });
   }
-  on("rmore","click",function(){rshown+=PAGE;renderReal()});
+  on("rmore","click",function(){rshown+=8;renderReal()});
   on("realGrid","click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(!c)return;var it=RW.items[+c.dataset.rid];
     $("dimg").src=src(it.img);$("dimg").alt="شغل منفذ من توب ديزاين";$("dt").textContent="شغل منفذ";$("dtag").textContent="شغل منفذ";
     $("dc").textContent=(it.desc||"صورة حقيقية من شغل نفذناه في ورشة توب ديزاين.");
