@@ -68,7 +68,8 @@
     var p=location.pathname||'/';
     var home=(p==='/'||/index\.html$/.test(p));
     var cat=/catalog/i.test(p);
-    var sec=!home&&!cat;
+    var skip=/visit\.html|planner\.html/i.test(p);
+    var sec=!home&&!cat&&!skip;
     if(hid)n.classList.add('tdhid');
     n.innerHTML=
       '<a href="/#products" data-menu="1" class="'+(sec?'on':'')+'"><span class="ic">'+I.g+'</span><span class="lb">الأقسام</span></a>'+

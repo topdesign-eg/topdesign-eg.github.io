@@ -443,6 +443,7 @@ body:has(#catRow) .slider{margin-top:0}
 /* نموذج الطلب: توسيط الفورم بدل ما يسيب فراغ كبير على الشمال */
 #request .frow,#request form{max-width:760px;margin-inline:auto}
 #request .frow{gap:16px}
+@media(max-width:760px){#request .frow{width:100%!important;margin-inline:0!important;grid-template-columns:1fr!important}}
 
 /* فوتر: منع تداخل أزرار السوشيال (واتساب/فيسبوك) على الموبايل */
 .foot .fsocial{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
