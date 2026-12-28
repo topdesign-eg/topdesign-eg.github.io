@@ -78,6 +78,13 @@
     var sec = item.sec || '';
     var img = item.img || '';
     ti.textContent = title;
+    var bc = el('bc');
+    if (bc) {
+      var su = sec && SECURL[sec] ? SECURL[sec] : '';
+      bc.innerHTML = '<a href="index.html">الرئيسية</a>' +
+        (su ? '<i>›</i><a href="' + su + '">' + (SECAR[sec] || 'الكتالوج') + '</a>' : '') +
+        '<i>›</i><b>' + title + '</b>';
+    }
     ti.className = '';
     cd.textContent = 'كود ' + CODE;
     if (img) { im.src = img; im.hidden = false; im.alt = title + ' — توب ديزاين'; }
