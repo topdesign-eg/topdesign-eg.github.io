@@ -151,3 +151,21 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* __tdPinCodes v1: كود الكارت من اسم الصورة (PS-296 وأخواتها) — زيادة بس، مش بيغيّر أي كود موجود ومش بيعرضه */
+;(function(){'use strict';
+ function run(){try{
+  var cs=document.querySelectorAll('#gal .kcard'),n=0;
+  for(var i=0;i<cs.length;i++){
+   var c=cs[i];if(c.getAttribute('data-code'))continue;
+   var im=c.querySelector('img');if(!im)continue;
+   var f=String(im.getAttribute('data-full')||im.getAttribute('src')||'').split('/').pop().split('?')[0];
+   var m=f.match(/^((?:PS|GAL)-\d+)\.\w+$/i);if(!m)continue;
+   c.setAttribute('data-code',m[1].toUpperCase());n++;
+  }
+  if(n){try{window.dispatchEvent(new Event('tdcodes:ready'));}catch(e){}}
+ }catch(e){}}
+ run();
+ window.addEventListener('load',function(){setTimeout(run,200);});
+ var t=0,iv=setInterval(function(){run();if(++t>10)clearInterval(iv);},500);
+})();
