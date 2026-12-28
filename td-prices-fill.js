@@ -21,7 +21,7 @@
         var pz = els[i].querySelector('.pprice');
         /* الصور غير المنتج: قبل كده كان سطر السعر بيتخفي خالص، فالكارت بيبقى أقصر من
            اللي جنبه والأزرار بتطلع لفوق ويسيب فراغ تحتها. دلوقتي بنسيب السطر ونكتب فيه
-           نص الموقع نفسه بدل ما نخفي، مفيش رقم ومفيش فراغ. */
+           نص الموقع نفسه في سطر محجوز، وبعدين النص ده نفسه بيتخفي بvisibility. */
         if (NP.indexOf(k) > -1 && O[k] == null) {
           if (pz) {
             if (pz.style.display === 'none') pz.style.display = '';
@@ -34,10 +34,14 @@
               if (lz && lz.textContent.trim() !== 'يبدأ من') lz.textContent = 'يبدأ من';
               pz.setAttribute('data-card-price', '1');
             }
+            /* محمد: النص ما يبانش خالص، بس المساحة تفضل محجوزة عشان الكارت يبقى
+               بنفس طول اللي جنبه والأزرار تفضل في نفس الصف. */
+            if (pz.style.visibility !== 'hidden') pz.style.visibility = 'hidden';
           }
           continue;
         }
         if (pz && pz.style.display === 'none') pz.style.display = '';
+        if (pz && pz.style.visibility === 'hidden') pz.style.visibility = '';
         var v = M[k];
         if (v == null || v === '') continue;
         if (O[k] != null) continue;
