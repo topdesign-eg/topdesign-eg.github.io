@@ -18,7 +18,26 @@
         var k = String(els[i].getAttribute('data-code') || '').toUpperCase();
         if (!k) continue;
         var NP = window.TD_NO_PRICE || [];
-        if (NP.indexOf(k) > -1) { var pz = els[i].querySelector('.pprice'); if (pz) pz.style.display = 'none'; continue; }
+        var pz = els[i].querySelector('.pprice');
+        /* الصور غير المنتج: قبل كده كان سطر السعر بيتخفي خالص، فالكارت بيبقى أقصر من
+           اللي جنبه والأزرار بتطلع لفوق ويسيب فراغ تحتها. دلوقتي بنسيب السطر ونكتب فيه
+           نص الموقع نفسه بدل ما نخفي، مفيش رقم ومفيش فراغ. */
+        if (NP.indexOf(k) > -1 && O[k] == null) {
+          if (pz) {
+            if (pz.style.display === 'none') pz.style.display = '';
+            var bz = pz.querySelector('b');
+            if (bz && bz.textContent.replace(/\s+/g, ' ').trim() !== 'بيتحدد حسب المقاس') {
+              bz.innerHTML = '<span dir="ltr" style="unicode-bidi:isolate">بيتحدد حسب المقاس</span>';
+              if (String(bz.className).indexOf('mut') < 0) bz.className = (bz.className ? bz.className + ' ' : '') + 'mut';
+              bz.removeAttribute('data-cp');
+              var lz = pz.querySelector('.pl');
+              if (lz && lz.textContent.trim() !== 'يبدأ من') lz.textContent = 'يبدأ من';
+              pz.setAttribute('data-card-price', '1');
+            }
+          }
+          continue;
+        }
+        if (pz && pz.style.display === 'none') pz.style.display = '';
         var v = M[k];
         if (v == null || v === '') continue;
         if (O[k] != null) continue;
