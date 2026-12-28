@@ -46,7 +46,7 @@
     '<div class="tdstr-facts">' +
       '<span class="tdstr-fact tdstr-f1">' + EYE + '<span class="tdstr-long">معاينة مجانية في أبو حماد</span><span class="tdstr-short">معاينة مجانية بأبو حماد</span></span><i class="tdstr-dia tdstr-d2"></i>' +
       '<span class="tdstr-fact tdstr-f2">' + TOOL + 'التركيب علينا</span><i class="tdstr-dia tdstr-d3"></i>' +
-      '<span class="tdstr-fact tdstr-f3">' + SHLD + 'ضمان 5 سنين</span><i class="tdstr-dia tdstr-d4"></i>' +
+      '<span class="tdstr-fact tdstr-f3">' + SHLD + 'ضمان 5 سنين ضد عيوب الصناعة</span><i class="tdstr-dia tdstr-d4"></i>' +
       '<span class="tdstr-fact tdstr-f4">' + CAL + 'تنفيذ 15–20 يوم</span>' +
     '</div>' +
     '<div class="tdstr-end">' +
