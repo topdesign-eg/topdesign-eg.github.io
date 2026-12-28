@@ -5,7 +5,7 @@
 
   var CSS='.bnav{display:none}'+
   '@media(max-width:760px){'+
-   'html body{padding-bottom:70px}'+
+   'html body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}'+
    'html body .bnav{display:grid!important;grid-template-columns:repeat(3,1fr)!important;position:fixed!important;bottom:12px!important;left:34px!important;right:34px!important;top:auto!important;z-index:2147482500!important;height:auto!important;box-sizing:border-box!important;align-items:center!important;background:linear-gradient(180deg,#fdf9ef,#f8efdb)!important;border:1px solid #e6c88f!important;border-radius:14px!important;padding:2px 6px calc(3px + env(safe-area-inset-bottom))!important;box-shadow:0 10px 24px rgba(122,90,16,.15)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'+
    'html body .bnav{transition:transform .22s ease,opacity .22s ease}'+
    'html body .bnav.tdhid{transform:translateY(calc(100% + 26px))!important;opacity:0!important;pointer-events:none!important}'+
