@@ -49,12 +49,27 @@
   function share() {
     var url = location.href;
     var t = (ti.textContent || 'تصميم') + ' — توب ديزاين';
-    if (navigator.share) { navigator.share({ title: t, url: url }).catch(function () {}); return; }
-    var done = function () { sh.textContent = 'اتنسخ الرابط ✓'; setTimeout(function () { sh.textContent = 'شارك التصميم'; }, 2000); };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done); return; }
-    } catch (e) {}
-    var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+    var done = function () { if (!sh) return; sh.textContent = 'اتنسخ الرابط ✓'; setTimeout(function () { sh.textContent = 'شارك التصميم'; }, 2000); };
+    var copy = function () {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done).catch(function () { legacyCopy(url, done); }); return; }
+      } catch (e) {}
+      legacyCopy(url, done);
+    };
+    if (navigator.share) {
+      navigator.share({ title: t, url: url }).catch(function (e) {
+        if (e && e.name === 'AbortError') return;
+        copy();
+      });
+      return;
+    }
+    copy();
+  }
+  function legacyCopy(url, done) {
+    var ta = document.createElement('textarea');
+    ta.value = url; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
     try { document.execCommand('copy'); done(); } catch (e) {}
     document.body.removeChild(ta);
   }
