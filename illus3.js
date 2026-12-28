@@ -25,6 +25,7 @@
     return PAGES[p] || PAGES['/' + p.split('/').pop()] || '';
   }
   var SEC = slug();
+  var SECAR = { kitchen: 'مطبخ', dressing: 'دريسنج', bedroom: 'غرفة نوم', living: 'ريسبيشن وليفنج', dining: 'سفرة', tv: 'وحدة تلفزيون', bath: 'وحدة حمام', wardrobe: 'دولاب', library: 'مكتبة', desk: 'مكتب', entry: 'مدخل', kids: 'غرفة أطفال', corners: 'ركنة' };
   var SEC2CAT = { kitchen: 'kitchens', dressing: 'dressing', bedroom: 'bedrooms', living: 'living',
     corner: 'corners', dining: 'dining', tv: 'tv-units', wardrobe: 'wardrobes', kids: 'kids',
     library: 'library', desk: 'desks', entry: 'entry', bath: 'bath' };
@@ -41,6 +42,9 @@
       '#gal .pincard .kcard img{width:100%;height:100%;object-fit:cover;display:block}' +
       '#gal .pincard .pmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#6b6459;padding:0 2px}' +
       '#gal .pincard .pcode{white-space:nowrap;font-weight:600;letter-spacing:.4px;color:#2f2a22}' +
+      '#gal .pincard .pdesc{margin:0 2px;font-size:11.5px;line-height:1.7;color:#7a7062;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+      '#gal .pincard .pdet{display:inline-flex;align-items:center;gap:4px;border:1px solid #e6dcc6;background:#fffdf8;color:#7a5f1f;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;text-decoration:none;white-space:nowrap}' +
+      '#gal .pincard .pdet:hover{background:#f6efe1}' +
       '#gal .pincard .pwa{color:#0b6b4f!important;background:none!important;border:0!important;box-shadow:none!important;' +
       'padding:0!important;margin:0!important;display:inline!important;font-size:11px!important;font-weight:600;white-space:nowrap;' +
       'line-height:1.4;text-decoration:none;border-bottom:1px dotted currentColor!important;border-radius:0!important}' +
@@ -89,6 +93,10 @@
     ttl.className = 'tdn';
     ttl.textContent = it.t || '';
 
+    var desc = document.createElement('p');
+    desc.className = 'pdesc';
+    desc.textContent = (SECAR[SEC] || 'تصميم') + ' بتفصيل على المقاس — الخامة والمقاسات بتتظبط معاك قبل التنفيذ.';
+
     var fav = document.createElement('button');
     fav.type = 'button';
     fav.className = 'hr';
@@ -114,7 +122,12 @@
     wa.rel = 'noopener';
     wa.textContent = 'اطلب زي ده';
     wa.className = 'pwa wbtn';
+    var det = document.createElement('a');
+    det.className = 'pdet';
+    det.href = 'pic.html?c=' + encodeURIComponent(it.c || '');
+    det.textContent = 'تفاصيل';
     meta.appendChild(code);
+    meta.appendChild(det);
     meta.appendChild(wa);
 
     a.addEventListener('click', function (e) {
@@ -125,6 +138,7 @@
 
     wrap.appendChild(a);
     wrap.appendChild(ttl);
+    wrap.appendChild(desc);
     wrap.appendChild(meta);
     meta.appendChild(fav);
     return wrap;
