@@ -2434,28 +2434,28 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
 
-/* tdThumbSrcset: صور الكروت بقت ليها نسخة 480px في th/ — المتصفح بيختارها على الموبايل
-   بدل تحميل الصورة الكبيرة (كان فيه كروت ١٣٠–٢٠٠ كيلو بتتعرض في ١٨٠ بكسل). */
+/* tdThumbSrcset: صور الكروت ليها نسخة صغيرة في th/ وp/t/ — المتصفح يختارها على الموبايل.
+   مهم: بنلمس بس الصور اللي لسه ما بدأتش تحمّل، عشان ما نعملش تحميل مكرر. */
 ;(function(){try{
-var done={};
 function tune(){
  var ims=document.images;
  for(var i=0;i<ims.length;i++){
   var im=ims[i];
   if(im.getAttribute('data-ss'))continue;
+  if(im.currentSrc)continue;
   var s=im.getAttribute('src')||'';
-  var small=null,bigw=1200;
+  var small=null,bigw=1200,sw=480;
   if(/^[A-Za-z0-9_-]+\.webp$/.test(s)){small='th/'+s;}
-  else if(/^p\/[A-Za-z0-9_-]+\.webp$/.test(s)){small=s.replace(/^p\//,'p/t/');bigw=1400;}
+  else if(/^p\/[A-Za-z0-9_-]+\.webp$/.test(s)){small=s.replace(/^p\//,'p/t/');bigw=1400;sw=560;}
+  else if(/^https:\/\/lh3\.googleusercontent\.com\//.test(s)){small=s.replace(/=w\d+$/,'=w600');bigw=1600;sw=600;}
   if(!small)continue;
-  im.setAttribute('srcset',small+' 560w, '+s+' '+bigw+'w');
+  im.setAttribute('srcset',small+' '+sw+'w, '+s+' '+bigw+'w');
   im.setAttribute('sizes','(max-width:600px) 46vw, 240px');
   im.setAttribute('data-ss','1');
  }
 }
-function kick(){if(done.t)return;done.t=1;setTimeout(function(){done.t=0;tune();},120);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tune);else tune();
 window.addEventListener('load',tune);
-setTimeout(tune,900);setTimeout(tune,2500);setTimeout(tune,5000);
-try{new MutationObserver(kick).observe(document.body,{childList:true,subtree:true});}catch(e){}
+setTimeout(tune,900);setTimeout(tune,2500);
+try{new MutationObserver(function(){setTimeout(tune,60);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 }catch(e){}})();
