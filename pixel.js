@@ -945,17 +945,18 @@ if(window.ttq)ttq.track('Contact',{method:type});
 }catch(_){}},true);
 }catch(e){}})();
 
-/* __tdGA: Google Analytics 4 (Top Design) */
+/* __tdGA: Google Analytics 4 (Top Design) — بيتحمّل بعد أول تفاعل أو 2.5 ثانية بعد load */
 (function(){try{
 var ID='G-6WBESY4BHS';
 window.dataLayer=window.dataLayer||[];
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
-if(!window.__tdGAinit){
-window.__tdGAinit=1;
+function init(){if(window.__tdGAinit)return;window.__tdGAinit=1;
 var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
-window.gtag('js',new Date());
-window.gtag('config',ID);
-}
+window.gtag('js',new Date());window.gtag('config',ID);}
+var fired=false;function once(){if(fired)return;fired=true;init();}
+try{['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,once,{once:true,passive:true});});}catch(_){}
+function later(){setTimeout(once,2500);}
+if(document.readyState==='complete')later();else window.addEventListener('load',later);
 }catch(e){}})();
 
 /* __tdStudio: link the 3D kitchen studio page from the section strip and the footer */
