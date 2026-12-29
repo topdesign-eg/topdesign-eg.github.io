@@ -117,7 +117,7 @@
     });
   }
   function similar(sec, imgSrc) {
-    fetch('pin/pin-illus.json?v=22').then(function (r) { return r.json(); }).then(function (j) {
+    fetch('pin/pin-illus.json?v=23').then(function (r) { return r.json(); }).then(function (j) {
       var items = ((j && j.items) || []).filter(function (x) { return x.s === sec && x.c !== CODE; }).slice(0, 6);
       sim.innerHTML = items.map(function (x) {
         return '<a class="sim" href="design.html?c=' + encodeURIComponent(x.c) + '"><img loading="lazy" alt="' + (x.t || '') + ' — توب ديزاين" src="pin/c/' + x.f + '"><span>' + (x.t || x.c) + '</span></a>';
@@ -135,7 +135,7 @@
     if (!CODE) { fail('مفيش كود تصميم في اللينك'); return; }
     var price = (window.TD_CARD_PRICES || {})[CODE];
     var img = absFromMap();
-    fetch('pin/pin-illus.json?v=22').then(function (r) { return r.json(); }).then(function (j) {
+    fetch('pin/pin-illus.json?v=23').then(function (r) { return r.json(); }).then(function (j) {
       var hit = null, items = (j && j.items) || [];
       for (var i = 0; i < items.length; i++) { if (String(items[i].c).toUpperCase() === CODE) { hit = items[i]; break; } }
       if (hit) {
