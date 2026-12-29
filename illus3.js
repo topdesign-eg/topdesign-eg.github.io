@@ -102,9 +102,10 @@
     var desc = document.createElement('p');
     desc.className = 'pdesc';
     var ttlTxt = String(it.t || '');
+    var ttlHead = ttlTxt.split(' ').slice(0, 3).join(' ');
     var trait = '';
-    for (var ci = 0; ci < COLW.length; ci++) { if (ttlTxt.indexOf(COLW[ci]) > -1) { trait = 'لون ' + COLW[ci]; break; } }
-    if (!trait) { for (var si = 0; si < SHPW.length; si++) { if (ttlTxt.indexOf(SHPW[si]) > -1) { trait = 'ستايل ' + SHPW[si]; break; } } }
+    for (var ci = 0; ci < COLW.length; ci++) { if (ttlHead.indexOf(COLW[ci]) > -1) { trait = 'لون ' + COLW[ci]; break; } }
+    if (!trait) { for (var si = 0; si < SHPW.length; si++) { if (ttlHead.indexOf(SHPW[si]) > -1) { trait = 'ستايل ' + SHPW[si]; break; } } }
     desc.textContent = (trait ? trait + ' · ' : '') + 'تفصيل على المقاس — الخامة والمقاسات معاك.';
 
     var fav = document.createElement('button');
