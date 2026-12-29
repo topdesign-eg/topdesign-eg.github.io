@@ -2444,8 +2444,11 @@ function tune(){
   var im=ims[i];
   if(im.getAttribute('data-ss'))continue;
   var s=im.getAttribute('src')||'';
-  if(!/^[A-Za-z0-9_-]+\.webp$/.test(s))continue;
-  im.setAttribute('srcset','th/'+s+' 480w, '+s+' 1200w');
+  var small=null,bigw=1200;
+  if(/^[A-Za-z0-9_-]+\.webp$/.test(s)){small='th/'+s;}
+  else if(/^p\/[A-Za-z0-9_-]+\.webp$/.test(s)){small=s.replace(/^p\//,'p/t/');bigw=1400;}
+  if(!small)continue;
+  im.setAttribute('srcset',small+' 560w, '+s+' '+bigw+'w');
   im.setAttribute('sizes','(max-width:600px) 46vw, 240px');
   im.setAttribute('data-ss','1');
  }
