@@ -522,3 +522,12 @@ body:has(#catRow) .slider{margin-top:0}
   .chip>span:not(.tile){font-size:10px!important;line-height:1.6!important}
   .chip .tile svg{width:22px!important;height:22px!important}
 }
+
+/* موبايل: زراير عايمة أصغر، تحت على الشمال، وبتختفي مع السكرول */
+@media (max-width:640px){
+  a.wafloat{width:46px!important;height:46px!important;bottom:72px!important;left:12px!important;box-shadow:0 6px 18px #1faa5955!important}
+  a.wafloat svg{width:24px!important;height:24px!important}
+  .tdc-fab{bottom:126px!important;left:12px!important;padding:8px 12px!important;font-size:12px!important;border-radius:22px!important}
+  .tdc-fab svg{width:17px!important;height:17px!important}
+}
+a.wafloat.tdhid{transform:translateY(180%)!important;opacity:0!important;pointer-events:none!important;transition:transform .2s ease,opacity .2s ease}

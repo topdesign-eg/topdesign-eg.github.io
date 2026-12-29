@@ -111,3 +111,19 @@
   setTimeout(function(){build();},4000);
   setInterval(paint,2500);
 })();
+
+/* إخفاء الزراير العايمة أثناء السكرول */
+(function(){
+  var last=window.scrollY||0, hidden=false;
+  function setHidden(h){
+    if(h===hidden)return; hidden=h;
+    var wa=document.querySelector('a.wafloat'); if(wa) wa.classList.toggle('tdhid',h);
+    var fab=document.querySelector('.tdc-fab'); if(fab) fab.classList.toggle('tdc-hide',h);
+  }
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    if(y<=140){setHidden(false);}
+    else if(Math.abs(y-last)>8){setHidden(y>last);}
+    last=y;
+  },{passive:true});
+})();
