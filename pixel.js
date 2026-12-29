@@ -2446,6 +2446,9 @@ function tune(){
   var im=ims[i];
   if(im.getAttribute('data-ss'))continue;
   if(im.currentSrc)continue;
+  /* الهيرو والعارض الكبير لازم ياخدوا الصورة الأصلية — المصغرة بتطلع مبكسلة */
+  if(im.closest&&im.closest('.slider,#top,.slides,.gal'))continue;
+  if(im.className&&/gimg|\bbig\b/.test(String(im.className)))continue;
   var s=im.getAttribute('src')||'';
   var small=null,bigw=1200,sw=480;
   if(/^[A-Za-z0-9_-]+\.webp$/.test(s)){small='th/'+s;}
