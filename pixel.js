@@ -1195,9 +1195,13 @@ window.google.visualization.Query={setResponse:function(res){
   [1200,3000,6000,10000].forEach(function(d){setTimeout(function(){apply(map)},d)});
  }catch(e){}
 }};
-var s=document.createElement('script');
+/* أسعار الشيت (تعديلات اللوحة) بتيجي بعد تحميل الصفحة، مش في المسار الحرج.
+   prices.js المحلي فيه كل الأسعار، فالتأخير ده مش بيأثر على اللي بيشوفه الزائر. */
+var __tdGo=function(){try{var s=document.createElement('script');
 s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json&sheet=prices&t='+Date.now();
-document.head.appendChild(s);
+document.head.appendChild(s);}catch(e){}};
+if(document.readyState==='complete'){setTimeout(__tdGo,1200);}
+else{window.addEventListener('load',function(){setTimeout(__tdGo,1200);});}
 }catch(e){}})();;;;
 /* __tdWaShare v5: كل زرار واتساب في أي كارت بياخد العنوان + الكود + لينك صورة يفتح */
 ;(function(){try{window.__tdWaShareLoaded=5;
