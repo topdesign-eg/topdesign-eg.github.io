@@ -17,7 +17,7 @@ function build(rows){
   list.forEach(function(r){
     var code=r[1],img='p/'+r[0]+'.webp';
     var a=document.createElement('a');a.className='tdrs-c';a.href=img;a.target='_blank';a.rel='noopener';
-    var im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=img;im.alt=code+' — شغل منفذ من توب ديزاين';im.width=300;im.height=225;
+    var im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src='p/t/'+r[0]+'.webp';im.onerror=function(){this.onerror=null;this.src=img;};im.alt=code+' — شغل منفذ من توب ديزاين';im.width=300;im.height=225;
     var c=document.createElement('span');c.className='tdrs-k';c.textContent='كود '+code;
     a.appendChild(im);a.appendChild(c);g.appendChild(a);
   });

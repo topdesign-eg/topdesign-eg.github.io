@@ -2433,3 +2433,26 @@ addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
  s.textContent='#gal .kcard,figure.kcard,#realGrid .card,.pincard{content-visibility:auto;contain-intrinsic-size:auto 320px}';
  (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
+
+/* tdThumbSrcset: صور الكروت بقت ليها نسخة 480px في th/ — المتصفح بيختارها على الموبايل
+   بدل تحميل الصورة الكبيرة (كان فيه كروت ١٣٠–٢٠٠ كيلو بتتعرض في ١٨٠ بكسل). */
+;(function(){try{
+var done={};
+function tune(){
+ var ims=document.images;
+ for(var i=0;i<ims.length;i++){
+  var im=ims[i];
+  if(im.getAttribute('data-ss'))continue;
+  var s=im.getAttribute('src')||'';
+  if(!/^[A-Za-z0-9_-]+\.webp$/.test(s))continue;
+  im.setAttribute('srcset','th/'+s+' 480w, '+s+' 1200w');
+  im.setAttribute('sizes','(max-width:600px) 46vw, 240px');
+  im.setAttribute('data-ss','1');
+ }
+}
+function kick(){if(done.t)return;done.t=1;setTimeout(function(){done.t=0;tune();},120);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tune);else tune();
+window.addEventListener('load',tune);
+setTimeout(tune,900);setTimeout(tune,2500);setTimeout(tune,5000);
+try{new MutationObserver(kick).observe(document.body,{childList:true,subtree:true});}catch(e){}
+}catch(e){}})();
