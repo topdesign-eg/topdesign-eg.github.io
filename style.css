@@ -510,3 +510,6 @@ body:has(#catRow) .slider{margin-top:0}
 
 /* td-hero-static: نفس قواعد الهيرو اللي كانت بتتحقن من pixel.js بعد التحميل، بقت ثابتة عشان مفيش قفزة */
 @media(max-width:430px){.slider{min-height:0!important}.slide.gslide{height:396px!important}.slide .slide-vis{width:148px!important;min-height:0!important}.slide .slide-in{padding:14px 14px 18px!important;gap:10px!important}}
+
+/* أداء: الباوزر يتخطى تخطيط ورسم الكروت اللي بره الشاشة */
+.card, figure.kcard, .gal figure { content-visibility: auto; contain-intrinsic-size: 320px 380px; }
