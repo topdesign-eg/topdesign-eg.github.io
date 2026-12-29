@@ -202,6 +202,9 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
  var isIdx=(p==='index');
  function href(c){return c[2]?'/'+c[2]+'.html':'/#products'}
  function cover(k){try{return (window.TD_COVERS||{})[k]||''}catch(e){return ''}}
+ /* صورة قسم صغيرة: بنستخدم نسخة th/ (480px) مباشرة بدل الأصل، وبنحدد المقاس */
+ function covImg(k,alt,cls){var s=cover(k);if(!s)return '';var th=/^[A-Za-z0-9_-]+\.webp$/.test(s)?('th/'+s):s;
+  return '<img'+(cls?' class="'+cls+'"':'')+' alt="'+alt+'" src="'+th+'" width="120" height="120" decoding="async">';}
  var st=document.createElement('style');
  st.textContent='.cats-sec{display:none!important}'+
  '.tdacc{margin:0 0 6px;border-bottom:1px solid rgba(184,145,47,.25)}.tdacc-h{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;padding:13px 10px;font:inherit;font-size:15px;font-weight:800;color:#1b1712;cursor:pointer}.tdacc-h:after{content:"⌄";font-size:18px;transition:transform .2s}.tdacc.open .tdacc-h:after{transform:rotate(180deg)}.tdacc-b{display:none;padding:0 4px 8px}.tdacc.open .tdacc-b{display:block}.tdacc-b a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;color:#1b1712;text-decoration:none;font-size:14.5px;font-weight:600}.tdacc-b a img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#f4f0e8}.tdw-help{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(184,145,47,.35);background:rgba(255,252,245,.9)}.tdw-help span{display:block;font-size:12px;color:#6b5f52}.tdw-help b{display:block;font-size:16px;color:#1b1712;direction:ltr;text-align:right}.tdw-help a{width:44px;height:44px;border-radius:50%;background:#dd940e;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px}'+
@@ -224,7 +227,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
   CATS.forEach(function(c){
    var b=document.createElement('button');b.type='button';
    if(c[2]===p)b.className='on';
-   b.innerHTML='<img alt="'+c[1]+' — توب ديزاين" src="'+cover(c[0])+'"><span>'+c[1]+'</span>';
+   b.innerHTML=covImg(c[0],c[1]+' — توب ديزاين')+'<span>'+c[1]+'</span>';
    b.addEventListener('click',function(){
     if(isIdx){var o=document.querySelector('#catRow .catc[data-k="'+c[0]+'"]');if(o){o.click();return;}}
     location.href=href(c);
@@ -255,7 +258,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
   var l=document.querySelector('.tdw-l'),pn=document.querySelector('.tdw');
   if(!l||!pn||pn.getAttribute('data-acc'))return false;pn.setAttribute('data-acc','1');
   var a=document.createElement('div');a.className='tdacc open';
-  a.innerHTML='<button type="button" class="tdacc-h">الأقسام</button><div class="tdacc-b">'+CATS.map(function(c){return '<a href="'+href(c)+'"><img alt="'+c[1]+' — توب ديزاين" src="'+cover(c[0])+'"><span>'+c[1]+'</span></a>'}).join('')+'</div>';
+  a.innerHTML='<button type="button" class="tdacc-h">الأقسام</button><div class="tdacc-b">'+CATS.map(function(c){return '<a href="'+href(c)+'">'+covImg(c[0],c[1]+' — توب ديزاين')+'<span>'+c[1]+'</span></a>'}).join('')+'</div>';
   a.querySelector('.tdacc-h').addEventListener('click',function(){a.classList.toggle('open')});
   l.insertBefore(a,l.firstChild);
   var h=document.createElement('div');h.className='tdw-help';
