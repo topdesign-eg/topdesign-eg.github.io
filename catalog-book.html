@@ -132,6 +132,27 @@ body{margin:0;overflow:hidden;background:#8f6a41;font-family:Cairo,Tajawal,syste
 .perf{position:fixed;top:0;inset-inline-end:0;padding:8px 12px;font:600 12px/1.4 monospace;color:#0f0;background:rgba(0,0,0,.55);z-index:30;display:none;direction:ltr}
 .notice{position:fixed;inset-inline:0;bottom:0;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:8px;text-align:center;display:none;z-index:40}
 
+
+/* ---------- pop-out: المنتج بيطلع من الورقة مع كل تقليبة ---------- */
+#pop{position:fixed;left:0;top:0;width:0;height:0;z-index:16;pointer-events:none;opacity:0;
+  transform-style:preserve-3d;will-change:transform,opacity;transform-origin:50% 50%;
+  transform:translateZ(0) scale(1) rotateY(0deg) rotateZ(0deg)}
+#pop .pin{position:absolute;inset:0;transform-style:preserve-3d}
+#pop .pin>*{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+  width:100%!important;height:100%!important;margin:0!important;box-shadow:none!important;filter:none!important}
+#pop .print{inset:0!important;padding:0!important}
+#pop .print img{padding:0!important;background:none!important;border-radius:10px!important;
+  box-shadow:none!important;filter:none!important;transform:none!important}
+
+#psh{position:fixed;left:0;top:0;width:0;height:0;z-index:15;pointer-events:none;opacity:0;
+  border-radius:50%;transform-origin:50% 50%;will-change:transform,opacity;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(44,26,8,.60), rgba(44,26,8,.30) 42%, rgba(44,26,8,.12) 62%, rgba(44,26,8,0) 80%)}
+@keyframes land{from{transform:translateZ(95px) scale(1.07);opacity:.45}to{transform:translateZ(0) scale(1);opacity:1}}
+.land{animation:land 300ms cubic-bezier(.2,.7,.2,1) both}
+#slotL .stand,#slotL .print,#leafFront .stand,#leafFront .print{transition:opacity 90ms linear}
+.popped{opacity:0!important}
+@media (prefers-reduced-motion:reduce){#pop,#psh{display:none}}
+
 @media (max-width:700px){
   .book{width:min(calc(100vw - 10px),394px);height:calc(min(calc(100vw - 10px),394px)/.928);transform:rotateX(8deg) rotateZ(-.5deg)}
   .stage{padding:12px 0 0;justify-content:center;overflow-x:hidden}
@@ -192,6 +213,8 @@ body{margin:0;overflow:hidden;background:#8f6a41;font-family:Cairo,Tajawal,syste
   <div class="hint">اسحب بإصبعك أو دوس على الصفحة لتقليبها</div>
   <div class="perf" id="perf"></div>
   <div class="notice" id="notice"></div>
+  <div id="pop" aria-hidden="true"><div class="pin"></div></div>
+  <i id="psh" aria-hidden="true"></i>
 </div>
 
 <script>
@@ -270,13 +293,78 @@ function buildDots(){
   for(let i=0;i<cur().length;i++) dotsEl.appendChild(document.createElement('i'));
   dots=[...dotsEl.children];
 }
+/* ---------- pop-out: المنتج بيتفصل عن الورقة ويطلع 3د ---------- */
+const popEl=document.getElementById('pop'), popPin=popEl.querySelector('.pin'), psh=document.getElementById('psh');
+let popOn=false;
+function localBox(el){
+  const r=el.getBoundingClientRect();
+  return {x:r.left,y:r.top,w:r.width,h:r.height};
+}
+function productOf(host){ return host.querySelector('.stand') || host.querySelector('.print'); }
+function popStart(host){
+  if(reduce) return;
+  const src=productOf(host||slotL); if(!src) return;
+
+  const geo=productOf(slotL)||src;
+  const b=localBox(geo);
+  popEl.style.left=b.x+'px'; popEl.style.top=b.y+'px';
+  popEl.style.width=b.w+'px'; popEl.style.height=b.h+'px';
+  popPin.innerHTML=''; popPin.appendChild(src.cloneNode(true));
+  src.classList.add('popped'); popEl._src=src;
+  popEl.style.transform='translateZ(0px) scale(1) rotateY(0deg) rotateZ(0deg)';
+  popEl.style.opacity=1;
+  const br=book.getBoundingClientRect(), S=1.35;
+  const hw=b.w*S/2, hh=b.h*S/2;
+  let tcx=br.left+br.width*0.50, tcy=br.top+br.height*0.44;
+  tcx=Math.min(Math.max(tcx,br.left+hw+2), br.right-hw-2);
+  tcy=Math.min(Math.max(tcy,br.top+hh*0.55), br.bottom-hh*0.45);
+  popEl._dx=tcx-(b.x+b.w/2); popEl._dy=tcy-(b.y+b.h/2);
+  psh.style.left=(b.x+b.w*0.10)+'px'; psh.style.top=(b.y+b.h*0.84)+'px';
+  psh.style.width=(b.w*0.80)+'px'; psh.style.height=(b.h*0.16)+'px';
+  psh.style.opacity=0; popOn=true;
+}
+function popAt(p){
+  if(!popOn) return;
+  let z,sc,ry,rx,rz,op,sh,dx,dy;
+  const DX=popEl._dx||0, DY=popEl._dy||0, Z0=380, SMAX=1.35;
+  if(p<0.30){ const u=p/0.30, e=u*u*(3-2*u); z=Z0*e; sc=1+(SMAX-1)*e; rx=8*e; ry=-16*e; rz=-1.2*e; op=1; sh=e; dx=DX*e; dy=DY*e; }
+  else if(p<0.64){ const u=(p-0.30)/0.34; z=Z0+18*Math.sin(u*Math.PI); sc=SMAX; rx=8; ry=-16+32*u; rz=-1.2+1.2*u; op=1; sh=1; dx=DX; dy=DY; }
+  else { const u=(p-0.64)/0.36, e=u*u; z=(Z0+18)*(1-e); sc=SMAX-(SMAX-1)*e; rx=8*(1-e); ry=16*(1-u); rz=0;
+         dx=DX*(1-e); dy=DY*(1-e);
+         op=u>0.72?Math.max(0,1-(u-0.72)/0.28):1; sh=1-e; }
+  popEl.style.transform='translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,'+z.toFixed(1)+'px) scale('+sc.toFixed(3)+') rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg)';
+  popEl.style.opacity=op.toFixed(3);
+  psh.style.opacity=(0.62*sh).toFixed(3);
+  psh.style.transform='translate('+(dx*0.85).toFixed(1)+'px,0) scale('+(1+0.55*sh).toFixed(3)+')';
+}
+function popEnd(){ popOn=false; popEl.style.opacity=0; psh.style.opacity=0;
+  document.querySelectorAll('.popped').forEach(function(e){e.classList.remove('popped');}); }
+function landIn(){
+  if(reduce) return;
+  const np=productOf(slotL); if(!np) return;
+  np.classList.remove('land'); void np.offsetWidth; np.classList.add('land');
+  np.addEventListener('animationend',()=>np.classList.remove('land'),{once:true});
+}
+let preloaded={};
+function preload(){
+  cur().forEach(function(p){
+    const u = p.bk ? ('bk/'+p.bk+'.webp') : ('pin-clean/'+p.f);
+    if(preloaded[u]) return; preloaded[u]=1;
+    const im=new Image(); im.decoding='async';
+    im.onload=function(){ if(im.decode){ im.decode().then(function(){preloaded[u]=2;},function(){preloaded[u]=2;}); } else preloaded[u]=2; };
+    im.onerror=function(){ preloaded[u]=2; };
+    im.src=u;
+  });
+}
 function paintStatic(){
   const L=cur();
   mcap.innerHTML = capHTML(L[idx], idx, L.length);
   slotL.innerHTML = pageHTML(L[idx], idx, L.length);
   slotR.innerHTML = quietHTML(L[idx], idx, L.length);
   leaf.style.opacity=0; leaf.style.transform='rotateY(0deg)'; cast.style.opacity=0;
+  popEnd();
   dots.forEach((d,i)=>d.classList.toggle('on', i===idx));
+  preload();
 }
 function paintFlip(p,d){
   const e = p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
@@ -293,8 +381,12 @@ function startFlip(d){
   if(n<2) return;
   flipping=true; dir=d; swapped=false; flipStart=performance.now();
   const nx = d>0 ? (idx+1)%n : (idx-1+n)%n;
-  if(d>0){ leafF.innerHTML=pageHTML(L[idx],idx,n); leafB.innerHTML=quietHTML(L[nx],nx,n); slotL.innerHTML=pageHTML(L[nx],nx,n); }
-  else   { leafF.innerHTML=pageHTML(L[nx],nx,n);   leafB.innerHTML=quietHTML(L[idx],idx,n); slotR.innerHTML=quietHTML(L[nx],nx,n); }
+  popStart(slotL);
+  if(d>0){ leafF.innerHTML=pageHTML(L[idx],idx,n); leafB.innerHTML=quietHTML(L[nx],nx,n); slotL.innerHTML=pageHTML(L[nx],nx,n);
+    const nl=productOf(slotL); if(nl) nl.classList.add('popped');
+    const lf=productOf(leafF); if(lf) lf.classList.add('popped'); }
+  else   { leafF.innerHTML=pageHTML(L[nx],nx,n);   leafB.innerHTML=quietHTML(L[idx],idx,n); slotR.innerHTML=quietHTML(L[nx],nx,n);
+    const lf=productOf(leafF); if(lf) lf.classList.add('popped'); }
   leaf.style.opacity=1;
 }
 function maybeSwap(p){
@@ -316,12 +408,15 @@ function commitFlip(){
   mcap.innerHTML=capHTML(L[idx],idx,n);
   leaf.style.opacity=0; cast.style.opacity=0;
   flipping=false; lastEnd=performance.now();
+  popEnd();
+  const np0=productOf(slotL); if(np0) np0.classList.remove('popped');
+  landIn();
   dots.forEach((d,i)=>d.classList.toggle('on', i===idx));
 }
 function tick(now){
   if(flipping){
     const p=Math.min(1,(now-flipStart)/FLIP);
-    maybeSwap(p); paintFlip(p,dir);
+    maybeSwap(p); paintFlip(p,dir); popAt(p);
     if(p>=1) commitFlip();
   }
   requestAnimationFrame(tick);
@@ -355,10 +450,15 @@ window.__seek=function(ms){
     const p=(ph-2900)/FLIP, nx=(idx+1)%n;
     leafF.innerHTML=pageHTML(L[idx],idx,n);
     leafB.innerHTML=quietHTML(L[nx],nx,n);
+    if(!popOn && p<0.9) popStart();
     slotL.innerHTML=pageHTML(L[nx],nx,n);
+    const nl2=productOf(slotL); if(nl2) nl2.classList.add('popped');
+    const lf2=productOf(leafF); if(lf2) lf2.classList.add('popped');
     if(p>=0.45){ slotR.innerHTML=quietHTML(L[nx],nx,n); mcap.innerHTML=capHTML(L[nx],nx,n); }
     paintFlip(p,1);
-  } else { leaf.style.opacity=0; cast.style.opacity=0; }
+    popAt(p);
+    if(p>=0.99){ popEnd(); const nl3=productOf(slotL); if(nl3) nl3.classList.remove('popped'); }
+  } else { leaf.style.opacity=0; cast.style.opacity=0; popEnd(); }
   return i+':'+Math.round(ph);
 };
 
