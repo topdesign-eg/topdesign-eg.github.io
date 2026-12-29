@@ -34,8 +34,8 @@ window.TD_SRC={"wf-13":"rw/rwf-13.webp","wf-14":"rw/rwf-14.webp","wf-15":"rw/rwf
     var p=GS[i-1];
     if(!p||p.done)return;p.done=1;
     var direct=src(p.i);
-    if(direct){tdHeroSrc(p.el,direct);return;}
-    var s=document.createElement("script");s.src=p.f;s.onload=function(){tdHeroSrc(p.el,src(p.i))};s.onerror=function(){p.done=0};document.head.appendChild(s);
+    if(direct){p.el.removeAttribute('srcset');p.el.src=direct;return;}
+    var s=document.createElement("script");s.src=p.f;s.onload=function(){p.el.removeAttribute('srcset');p.el.src=src(p.i)};s.onerror=function(){p.done=0};document.head.appendChild(s);
   }
 
   // promo slider
