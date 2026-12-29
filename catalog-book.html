@@ -365,7 +365,7 @@ window.__seek=function(ms){
 /* live prices: طبقة الأسعار الحيّة فوق أرقام prices.js */
 (function live(){
   const URL='https://topdesign-prices.muhammadalsadiqibrahim.workers.dev/prices';
-  const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),4500);
+  const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),2000);   /* لو الخدمة اتأخرت أكتر من ٢ث الصفحة تكمل بالأسعار المدمجة */
   fetch(URL,{signal:ctl.signal,cache:'no-store'}).then(r=>r.ok?r.json():null).then(map=>{
     clearTimeout(to);
     if(!map||typeof map!=='object') return;
