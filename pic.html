@@ -74,7 +74,7 @@ html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system
     ms.textContent='الصورة تصميم توضيحي من توب ديزاين. التنفيذ والتركيب على مقاس مكانك.';
     wa.setAttribute('href',waHref('تصميم كود '+code,code,mp));
     /* اسم التصميم بدل ما الكود يتكتب مرتين (عنوان + بادج) */
-    fetch('/pin/pin-illus.json?v=12').then(function(r){return r.json()}).then(function(j){
+    fetch('/pin/pin-illus.json?v=13').then(function(r){return r.json()}).then(function(j){
       var it=(j&&j.items)||[],hit=null,i;
       for(i=0;i<it.length;i++){if(String(it[i].c).toUpperCase()===String(code).toUpperCase()){hit=it[i];break;}}
       if(hit&&hit.t){
