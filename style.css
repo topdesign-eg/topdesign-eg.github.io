@@ -513,3 +513,12 @@ body:has(#catRow) .slider{margin-top:0}
 
 /* أداء: الباوزر يتخطى تخطيط ورسم الكروت اللي بره الشاشة */
 .card, figure.kcard, .gal figure { content-visibility: auto; contain-intrinsic-size: 320px 380px; }
+
+/* موبايل: صف الميزات 2×2 بدل 4 في صف */
+@media (max-width:640px){
+  .strip{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+  .chip{padding:12px 10px!important;gap:6px!important}
+  .chip b{font-size:12.5px!important;line-height:1.45!important;white-space:normal!important}
+  .chip>span:not(.tile){font-size:10px!important;line-height:1.6!important}
+  .chip .tile svg{width:22px!important;height:22px!important}
+}
