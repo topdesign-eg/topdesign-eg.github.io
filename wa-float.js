@@ -49,6 +49,16 @@
       document.body.appendChild(a);
     }
     if (!a.querySelector('svg')) a.innerHTML = SVG;
+    /* الزر يفضل ظاهر على الموبايل حتى لو صفحة تانية بتخفيه مع السكرول */
+    if (a.classList.contains('tdhid')) a.classList.remove('tdhid');
+    if (!a.__tdWaObs) {
+      a.__tdWaObs = 1;
+      try {
+        new MutationObserver(function () {
+          if (a.classList.contains('tdhid')) a.classList.remove('tdhid');
+        }).observe(a, { attributes: true, attributeFilter: ['class'] });
+      } catch (e) {}
+    }
     a.setAttribute('href', href());
     a.setAttribute('target', '_blank');
     a.setAttribute('rel', 'noopener');
