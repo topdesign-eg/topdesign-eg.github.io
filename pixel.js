@@ -1398,7 +1398,7 @@ function fill(){
    var d=c.querySelector('.tdn');if(!d){d=document.createElement('div');d.className='tdn';c.appendChild(d);}if(d){d.textContent=tt;d.style.textDecoration='none';d.style.color='#2f2a22';d.style.fontWeight='700';d.style.fontSize='13px';d.style.lineHeight='1.35';d.style.padding='6px 2px 2px';d.style.textAlign='right';d.style.display='block';}c.style.textDecoration='none';if(!c.querySelector('.pprice')){var _pr=document.querySelector('#gal .pprice');if(_pr){var _pc=_pr.cloneNode(true);var _wb=c.querySelector('.wbtn');if(_wb&&_wb.parentNode===c){c.insertBefore(_pc,_wb);}else{c.appendChild(_pc);}}}
    gal.appendChild(c);added++;
    }
-   if(_i<arr.length){(window.requestAnimationFrame||function(f){return setTimeout(f,16);})(_batch);}
+   if(_i<arr.length){setTimeout(_batch,document.hidden?0:16);}
    else{try{window.dispatchEvent(new Event('tdgal:ready'));}catch(e){}}
   }
   _batch();
