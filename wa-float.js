@@ -17,10 +17,12 @@
       if (!code && pdp) code = (pdp.getAttribute('data-code') || pdp.textContent || '').trim();
       var name = '';
       var h1 = document.querySelector('#pdp h1, #pdp .pi h3, h1');
-      if (h1) name = clean(h1.textContent);
-      if (!name) {
+      if (h1) name = clean(h1.innerText || h1.textContent);
+      var home = (location.pathname === '/' || /\/index\.html$/.test(location.pathname));
+      if (!name || home || name.length > 70) {
         var t = clean(document.title || '');
-        name = t.split(/\s*[|—–]\s*/)[0] || t;
+        var first = t.split(/\s*[|—–]\s*/)[0] || t;
+        if (first) name = first;
       }
       if (code && name.indexOf(code) === -1) name = name + ' (كود ' + code + ')';
       return name.slice(0, 90);
