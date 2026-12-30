@@ -80,7 +80,9 @@
       '<button type="button" class="tdfb-clear">مسح الفلاتر</button>' +
       '<span class="tdfb-count"></span></div>';
     bar.innerHTML = html;
-    gal.parentNode.insertBefore(bar, gal);
+    var _slot=document.getElementById('tdfbSlot');
+    if(_slot){_slot.appendChild(bar);_slot.style.minHeight='0';}
+    else{gal.parentNode.insertBefore(bar, gal);}
 
     var act = { col: {}, shp: {} };
     var sortEl = bar.querySelector('.tdfb-sort');

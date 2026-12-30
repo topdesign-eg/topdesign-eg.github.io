@@ -534,3 +534,6 @@ a.wafloat.tdhid{transform:translateY(180%)!important;opacity:0!important;pointer
 
 /* حجز ارتفاع المعرض من أول رسم: المحتوى اللي تحت المعرض ميبانش في الشاشة الأولى ثم يقفز */
 #gal{min-height:100vh}
+/* خانة محجوزة لشريط الفلاتر: تتاخد مساحتها من أول رسم فمفيش قفزة لما الشريط يتحقن */
+#tdfbSlot{min-height:165px}
+@media (min-width:700px){#tdfbSlot{min-height:172px}}
