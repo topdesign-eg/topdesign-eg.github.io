@@ -531,3 +531,6 @@ body:has(#catRow) .slider{margin-top:0}
   .tdc-fab svg{width:17px!important;height:17px!important}
 }
 a.wafloat.tdhid{transform:translateY(180%)!important;opacity:0!important;pointer-events:none!important;transition:transform .2s ease,opacity .2s ease}
+
+/* حجز ارتفاع المعرض من أول رسم: المحتوى اللي تحت المعرض ميبانش في الشاشة الأولى ثم يقفز */
+#gal{min-height:100vh}
