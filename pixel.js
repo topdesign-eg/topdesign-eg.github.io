@@ -1369,7 +1369,12 @@ function fill(){
   var gal=document.getElementById('gal');if(!gal)return false;
   var base=gal.querySelector('.kcard');if(!base)return false;
   var arr=window.TD_GAL[key],added=0;
-  for(var i=0;i<arr.length;i++){
+  /* حقن الكروت على دفعات 50: نفس الكروت ونفس الترتيب، بس الـmain thread مبيتجمّدش */
+  var _i=0,_CH=50;
+  function _batch(){
+   var _end=Math.min(_i+_CH,arr.length);
+   for(;_i<_end;_i++){
+    var i=_i;
    var id=String(arr[i][0]),tt=arr[i][1];
    var dup=false;
    /* التكرار بيتقاس بالصورة نفسها مش بالعنوان: صور مختلفة ممكن يكون ليها نفس الوصف */
@@ -1392,7 +1397,11 @@ function fill(){
    if(im){im.removeAttribute('data-src');var __full2=id.indexOf('http')===0?window.__tdGalUrl(id):('https://lh3.googleusercontent.com/d/'+id+(innerWidth<760?'=w400':'=w800'));var __th2=/\/g\/gal-\d+\.\w+$/.test(__full2)?__full2.replace('/g/gal-','/thumbs/gal-'):('https://topdesign-eg.github.io/thumbs/'+__full2.split('/').pop());im.setAttribute('data-full',__full2);im.onerror=function(){this.onerror=null;var f=this.getAttribute('data-full');if(f)this.setAttribute('src',f);};im.setAttribute('src',__th2.indexOf('/thumbs/')>-1?__th2:__full2);if(c.tagName==='A'){c.setAttribute('href',__full2);c.setAttribute('target','_blank');c.setAttribute('rel','noopener');}im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
    var d=c.querySelector('.tdn');if(!d){d=document.createElement('div');d.className='tdn';c.appendChild(d);}if(d){d.textContent=tt;d.style.textDecoration='none';d.style.color='#2f2a22';d.style.fontWeight='700';d.style.fontSize='13px';d.style.lineHeight='1.35';d.style.padding='6px 2px 2px';d.style.textAlign='right';d.style.display='block';}c.style.textDecoration='none';if(!c.querySelector('.pprice')){var _pr=document.querySelector('#gal .pprice');if(_pr){var _pc=_pr.cloneNode(true);var _wb=c.querySelector('.wbtn');if(_wb&&_wb.parentNode===c){c.insertBefore(_pc,_wb);}else{c.appendChild(_pc);}}}
    gal.appendChild(c);added++;
+   }
+   if(_i<arr.length){(window.requestAnimationFrame||function(f){return setTimeout(f,16);})(_batch);}
+   else{try{window.dispatchEvent(new Event('tdgal:ready'));}catch(e){}}
   }
+  _batch();
   return true;
  }catch(e){return false;}
 }
