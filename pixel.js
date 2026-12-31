@@ -127,7 +127,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
    '<span class="tg'+(o.real?' real':'')+'">'+esc(o.tag)+'</span>'+
    '<h2>'+esc(o.title)+'</h2><div class="pp"><span class="pl">'+esc(o.pl[0])+'</span><b'+(/[0-9]/.test(o.pl[1])?'':' class="mut"')+'>'+numH(o.pl[1])+'</b></div>'+
    '<p class="ds">'+esc(o.desc)+(o.cat?' القسم: '+esc(o.cat)+'.':'')+'</p>'+
-   '<ul class="f"><li>ضمان 5 سنين ضد عيوب الصناعة</li><li>تنفيذ من 15 لـ 20 يوم من اعتماد التصميم</li><li>تصميم على مقاس مكانك بالخامات والألوان اللي تختارها</li><li>توصيل وتركيب لكل المحافظات</li></ul>'+
+   '<ul class="f"><li>ضمان ضد عيوب الصناعة</li><li>تنفيذ من 15 لـ 20 يوم من اعتماد التصميم</li><li>تصميم على مقاس مكانك بالخامات والألوان اللي تختارها</li><li>توصيل وتركيب لكل المحافظات</li></ul>'+
    '<div class="nt">السعر النهائي بيتحدد بعد المعاينة والمقاسات والخامات.</div>'+
    '<div class="bar"><b><span class="pl">'+esc(o.pl[0])+'</span>'+numH(o.pl[1])+'</b><a target="_blank" rel="noopener" href="'+wa+'">كلمنا على واتساب</a></div>';
   if(sim.length){
