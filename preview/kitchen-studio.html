@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<base href="/"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>صمّم مطبخك بنفسك — استوديو 3D | توب ديزاين</title>
 <meta property="og:image" content="https://topdesign-eg.github.io/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -29,11 +30,11 @@
 .pfoot a{color:#8a7b5f}
 .back{display:inline-flex;align-items:center;gap:6px;color:#8a7b5f;text-decoration:none;font-size:13px;font-weight:700;padding:8px 0}
 </style>
-<script src="../td-strip.js?v=5" defer></script>
+<script src="td-strip.js?v=5" defer></script>
 </head>
 <body>
-<header class="phead"><div class="wrap"><a class="brand" href="index.html">توب ديزاين<small>Top Design Furniture</small></a><a class="pwa" href="https://wa.me/201017265996" target="_blank" rel="noopener">اطلب تفاصيل</a></div></header>
-<section class="hero"><a class="back" href="index.html">→ رجوع للموقع</a><div class="eyebrow" style="margin-top:8px">صمّم وحدتك بنفسك</div><h1>مطبخك.. على مقاسك وباختياراتك</h1><p>ابدأ بتحديد شكل المطبخ ومقاساته، اختار لون الخامة وشاهد تصورًا ثلاثي الأبعاد يتغير مع اختياراتك. لما تخلص، احفظ التصميم وابعته لفريق توب ديزاين لطلب عرض سعر.</p></section>
+<header class="phead"><div class="wrap"><a class="brand" href="/preview/index.html">توب ديزاين<small>Top Design Furniture</small></a><a class="pwa" href="https://wa.me/201017265996" target="_blank" rel="noopener">اطلب تفاصيل</a></div></header>
+<section class="hero"><a class="back" href="/preview/index.html">→ رجوع للموقع</a><div class="eyebrow" style="margin-top:8px">صمّم وحدتك بنفسك</div><h1>مطبخك.. على مقاسك وباختياراتك</h1><p>ابدأ بتحديد شكل المطبخ ومقاساته، اختار لون الخامة وشاهد تصورًا ثلاثي الأبعاد يتغير مع اختياراتك. لما تخلص، احفظ التصميم وابعته لفريق توب ديزاين لطلب عرض سعر.</p></section>
 <main class="layout">
 <section class="viewer"><div class="viewer-head"><strong>معاينة مطبخك ثلاثية الأبعاد</strong><span class="pill">تصميم مبدئي قابل للتخصيص</span></div><div class="canvas-wrap" id="stage"><div class="view-help">اسحب لتدوير المشهد • عجلة الماوس للتقريب</div></div><div class="viewer-foot"><span>المعاينة توضيحية وليست رسومات تصنيع نهائية</span><div class="actions"><button class="btn" id="reset">إعادة ضبط</button><button class="btn" id="homeView">زاوية البداية</button></div></div></section>
 <aside class="panel"><div class="steps"><i class="step active"></i><i class="step active"></i><i class="step active"></i><i class="step"></i></div><h2>خصص تفاصيل مطبخك</h2><p class="sub">غيّر الاختيارات وشاهد تأثيرها مباشرة على المعاينة.</p>
@@ -50,7 +51,7 @@
 <div class="panel-actions"><button class="btn" id="save">حفظ التصميم</button><button class="btn" id="export">تحميل تفاصيل التصميم</button><button class="btn primary gold" id="request">إرسال التصميم وطلب عرض سعر</button></div>
 </aside>
 </main>
-<div class="footer-note">Top Design — تصنيع المطابخ حسب مساحة المكان واختيارات العميل. إرسال التصميم لا يعني اعتماد المقاسات أو بدء التصنيع؛ يتم تأكيد التفاصيل مع فريق العمل أولًا.</div><footer class="pfoot">توب ديزاين فيرنتشر — مطابخ ودريسنج روم وأثاث بتفصيل حسب الطلب · واتساب <a href="https://wa.me/201017265996" target="_blank" rel="noopener">01017265996</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط والضمان</a><span style="display:block;margin-top:6px">ساعات العمل: السبت – الخميس من 9 ص إلى 6 م · الجمعة مغلق</span></footer>
+<div class="footer-note">Top Design — تصنيع المطابخ حسب مساحة المكان واختيارات العميل. إرسال التصميم لا يعني اعتماد المقاسات أو بدء التصنيع؛ يتم تأكيد التفاصيل مع فريق العمل أولًا.</div><footer class="pfoot">توب ديزاين فيرنتشر — مطابخ ودريسنج روم وأثاث بتفصيل حسب الطلب · واتساب <a href="https://wa.me/201017265996" target="_blank" rel="noopener">01017265996</a> · <a href="/preview/privacy.html">سياسة الخصوصية</a> · <a href="/preview/terms.html">الشروط والضمان</a><span style="display:block;margin-top:6px">ساعات العمل: السبت – الخميس من 9 ص إلى 6 م · الجمعة مغلق</span></footer>
 <div class="toast" id="toast"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -211,6 +212,6 @@ function animate(){requestAnimationFrame(animate);controls.update();renderer.ren
 rebuild();summary();frame();animate();
 </script>
 <script src="/bnav.js?v=20261230c" defer></script>
-<script src="../td-chat.js?v=20261230a" defer></script>
-<script src="../wa-float.js?v=20261230c" defer></script>
+<script src="td-chat.js?v=20261230a" defer></script>
+<script src="wa-float.js?v=20261230c" defer></script>
 </body></html>
