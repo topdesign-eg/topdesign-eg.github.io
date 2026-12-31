@@ -1371,6 +1371,9 @@ function fill(){
   var arr=window.TD_GAL[key],added=0;
   /* حقن الكروت على دفعات 50: نفس الكروت ونفس الترتيب، بس الـmain thread مبيتجمّدش */
   var _i=0,_CH=50;
+  /* فهرس صور المعرض مرة واحدة — بدل مسح الـDOM لكل كارت (كان O(n²)) */
+  var __srcs=[];
+  (function(){var ims=gal.querySelectorAll('img');for(var j=0;j<ims.length;j++){__srcs.push((ims[j].getAttribute('src')||'')+' '+(ims[j].getAttribute('data-full')||''));}})();
   function _batch(){
    var _end=Math.min(_i+_CH,arr.length);
    for(;_i<_end;_i++){
@@ -1378,9 +1381,8 @@ function fill(){
    var id=String(arr[i][0]),tt=arr[i][1];
    var dup=false;
    /* التكرار بيتقاس بالصورة نفسها مش بالعنوان: صور مختلفة ممكن يكون ليها نفس الوصف */
-   var _cards=gal.querySelectorAll('.kcard');
-   if(!dup){var __bid=String(id).split('/').pop(),ims=gal.querySelectorAll('img');
-   for(var j=0;j<ims.length;j++){var s2=(ims[j].getAttribute('src')||'')+' '+(ims[j].getAttribute('data-full')||'');if(s2.indexOf(__bid)>-1){dup=true;break;}}}
+   if(!dup){var __bid=String(id).split('/').pop();
+   for(var j=0;j<__srcs.length;j++){if(__srcs[j].indexOf(__bid)>-1){dup=true;break;}}}
    if(dup)continue;
    var c=base.cloneNode(true);
    c.removeAttribute('data-pp');c.removeAttribute('data-code');c.removeAttribute('id');
@@ -1397,6 +1399,7 @@ function fill(){
    if(im){im.removeAttribute('data-src');var __full2=id.indexOf('http')===0?window.__tdGalUrl(id):('https://lh3.googleusercontent.com/d/'+id+(innerWidth<760?'=w400':'=w800'));var __th2=/\/g\/gal-\d+\.\w+$/.test(__full2)?__full2.replace('/g/gal-','/thumbs/gal-'):('https://topdesign-eg.github.io/thumbs/'+__full2.split('/').pop());im.setAttribute('data-full',__full2);im.onerror=function(){this.onerror=null;var f=this.getAttribute('data-full');if(f)this.setAttribute('src',f);};im.setAttribute('src',__th2.indexOf('/thumbs/')>-1?__th2:__full2);if(c.tagName==='A'){c.setAttribute('href',__full2);c.setAttribute('target','_blank');c.setAttribute('rel','noopener');}im.setAttribute('alt',tt);im.setAttribute('data-nm',tt);im.setAttribute('loading','lazy');im.removeAttribute('srcset');}
    var d=c.querySelector('.tdn');if(!d){d=document.createElement('div');d.className='tdn';c.appendChild(d);}if(d){d.textContent=tt;d.style.textDecoration='none';d.style.color='#2f2a22';d.style.fontWeight='700';d.style.fontSize='13px';d.style.lineHeight='1.35';d.style.padding='6px 2px 2px';d.style.textAlign='right';d.style.display='block';}c.style.textDecoration='none';if(!c.querySelector('.pprice')){var _pr=document.querySelector('#gal .pprice');if(_pr){var _pc=_pr.cloneNode(true);var _wb=c.querySelector('.wbtn');if(_wb&&_wb.parentNode===c){c.insertBefore(_pc,_wb);}else{c.appendChild(_pc);}}}
    gal.appendChild(c);added++;
+   try{var __i2=c.querySelector('img');if(__i2)__srcs.push((__i2.getAttribute('src')||'')+' '+(__i2.getAttribute('data-full')||''));}catch(e){}
    }
    if(_i<arr.length){setTimeout(_batch,document.hidden?0:16);}
    else{try{window.dispatchEvent(new Event('tdgal:ready'));}catch(e){}}
@@ -1580,17 +1583,22 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
 /* v77: floating contact buttons fade out whenever they would cover a real button */
 (function(){var raf=null;
 function fabs(){return [].slice.call(document.querySelectorAll('.wafloat,.callfloat'));}
-function targets(){return [].slice.call(document.querySelectorAll('.tdact a,.tdact button,.wbtn,.btn,a.btn,button,.svc-sec .fact,.svc-sec b,.svc-sec span,.facts .fact,.tdtrust b'));}
-function check(){raf=null;var fs=fabs();if(!fs.length)return;var ts=targets();var hide=false;
- for(var i=0;i<fs.length&&!hide;i++){var f=fs[i].getBoundingClientRect();
-  for(var j=0;j<ts.length;j++){var t=ts[j].getBoundingClientRect();
-   if(t.width<12||t.height<12||t.bottom<0||t.top>innerHeight)continue;
-   var ox=Math.min(t.right,f.right)-Math.max(t.left,f.left),oy=Math.min(t.bottom,f.bottom)-Math.max(t.top,f.top);
-   if(ox>2&&oy>2){hide=true;break;}}}
+var SEL='.tdact a,.tdact button,.wbtn,.btn,a.btn,button,.svc-sec .fact,.svc-sec b,.svc-sec span,.facts .fact,.tdtrust b';
+function hitAt(x,y){try{
+ var els=document.elementsFromPoint?document.elementsFromPoint(x,y):[];
+ for(var k=0;k<els.length;k++){var e=els[k];if(!e||e.nodeType!==1)continue;
+  if(e.closest&&e.closest('.wafloat,.callfloat'))continue;
+  if(e.closest&&e.closest(SEL))return true;}
+ return false;}catch(err){return false;}}
+function check(){raf=null;var fs=fabs();if(!fs.length)return;var hide=false;
+ for(var i=0;i<fs.length&&!hide;i++){var f=fs[i].getBoundingClientRect();if(!f.width)continue;
+  var xs=[f.left+f.width*0.3,f.left+f.width*0.7],ys=[f.top+f.height*0.3,f.top+f.height*0.7];
+  for(var a=0;a<2&&!hide;a++)for(var b=0;b<2;b++){if(hitAt(xs[a],ys[b])){hide=true;break;}}}
  fs.forEach(function(e){e.style.transition='opacity .15s';e.style.opacity=hide?'0':'';e.style.pointerEvents=hide?'none':'';});}
-function kick(){if(!raf)raf=requestAnimationFrame(check);}
+var __ckT=null;
+function kick(){if(__ckT)clearTimeout(__ckT);__ckT=setTimeout(function(){if(!raf)raf=requestAnimationFrame(check);},120);}
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
-addEventListener('load',check);setTimeout(check,800);setInterval(check,700);
+addEventListener('load',check);[800,1600,3000,5000,8000].forEach(function(t){setTimeout(check,t)});
 })();
 
 /* v86: show the card's code inside the image viewer */
