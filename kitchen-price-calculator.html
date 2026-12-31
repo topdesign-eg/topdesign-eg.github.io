@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة سعر المطبخ والدريسنج بالمتر | توب ديزاين</title>
+<meta name="description" content="احسب تقدير مبدئي لسعر مطبخك أو دريسنجك: اكتب الطول والارتفاع واعرف النطاق على 7500-9500 للمطبخ و6200-8900 للدريسنج. السعر النهائي بعد المقاسات.">
+<link rel="canonical" href="https://topdesign-eg.github.io/kitchen-price-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="توب ديزاين">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة سعر المطبخ والدريسنج بالمتر | توب ديزاين">
+<meta property="og:description" content="احسب تقدير مبدئي لسعر مطبخك أو دريسنجك: اكتب الطول والارتفاع واعرف النطاق على 7500-9500 للمطبخ و6200-8900 للدريسنج. السعر النهائي بعد المقاسات.">
+<meta property="og:url" content="https://topdesign-eg.github.io/kitchen-price-calculator.html">
+<meta property="og:image" content="https://topdesign-eg.github.io/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="توب ديزاين — مطابخ ودريسنج روم وأثاث بتفصيل على المقاس">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة سعر المطبخ والدريسنج بالمتر | توب ديزاين">
+<meta name="twitter:description" content="احسب تقدير مبدئي لسعر مطبخك أو دريسنجك: اكتب الطول والارتفاع واعرف النطاق على 7500-9500 للمطبخ و6200-8900 للدريسنج. السعر النهائي بعد المقاسات.">
+<meta name="twitter:image" content="https://topdesign-eg.github.io/d/og-main.jpg">
+<link rel="preload" as="font" type="font/woff2" href="f/cairo-ar.woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=20261231a">
+<style>
+.phead{position:sticky;top:0;z-index:20;background:rgba(253,249,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.phead .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.brand{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;line-height:1.2}
+.brand small{font-weight:600;font-size:10px;color:#8a7b5f;letter-spacing:.5px}
+.pwa{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:12px;font-size:14px;white-space:nowrap}
+.crumb{font-size:13px;color:#8a7b5f;padding:14px 0 0}
+.crumb a{color:#8a7b5f;text-decoration:none}
+.phero{padding:18px 0 6px}
+.phero h1{font-size:30px;line-height:1.35;margin:6px 0 12px;color:var(--ink)}
+.phero p{font-size:16px;line-height:1.95;color:#4a4438;margin:0 0 12px;max-width:760px}
+.gold{color:var(--gold)}
+.lock{margin:0 0 6px}
+.lock .tdl-ft{margin:0 0 14px}
+.lock .tdl-ft img{width:72px!important}
+.lock .tdl-ft b{font-size:26px!important}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-size:15px;color:var(--ink);margin-bottom:3px}
+.fact span{font-size:12.5px;color:#7c7264}
+.sec-t{font-size:22px;margin:30px 0 6px;color:var(--ink)}
+.sec-s{font-size:14px;color:#8a7b5f;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step b{display:block;margin-bottom:4px;color:var(--ink)}
+.step span{font-size:13px;color:#6f6659;line-height:1.8}
+.cta{margin:26px 0;background:#17140f;border-radius:18px;padding:22px;text-align:center;color:#fff}
+.cta b{display:block;font-size:19px;margin-bottom:6px}
+.cta p{margin:0 0 14px;font-size:14px;color:#cfc6b6}
+.cta a{display:inline-block;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;padding:12px 26px;border-radius:12px}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.plinks a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#5b5347;text-decoration:none}
+.pfoot{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 40px;font-size:13px;color:#8a7b5f;text-align:center}
+.pfoot a{color:#8a7b5f}
+.seclinks a{color:#a3813f;text-decoration:none;font-weight:700;border-bottom:1px solid rgba(188,151,84,.4)}.seclinks a:hover{color:var(--ink)}
+</style>
+<style>
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.areas span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#5b5347}
+.faq{margin-top:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.faq summary{font-weight:700;cursor:pointer;color:var(--ink);font-size:15px}
+.faq p{margin:8px 0 0;font-size:14px;line-height:1.9;color:#5b5347}
+.citylinks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.citylinks a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;color:#5b5347;text-decoration:none}
+.citylinks a b{color:var(--ink)}
+</style>
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+
+
+<style>
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.calc-row{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:12px}
+.calc-row label{font-size:13.5px;color:#6f6659;font-weight:700}
+.calc-row input,.calc-row select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.cbtn{font:inherit;font-weight:800;font-size:16px;background:var(--wa);color:#fff;border:0;border-radius:12px;padding:13px 22px;width:100%;cursor:pointer}
+.cbtn:active{transform:translateY(1px)}
+.cout{margin-top:14px;font-size:15px;line-height:1.9;color:#4a4438}
+.cout .big{display:block;font-size:24px;font-weight:800;color:var(--ink);margin:4px 0 6px}
+.cout .warn{color:#a3411f;font-weight:700}
+.cgrid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 0}
+@media(min-width:620px){.calc-row{grid-template-columns:200px 1fr;align-items:center}.calc-row label{margin:0}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة سعر المطبخ والدريسنج بالمتر", "url": "https://topdesign-eg.github.io/kitchen-price-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "حاسبة تقدير مبدئي لسعر المطبخ والدريسنج بالمتر على نطاق 7500-9500 للمطبخ و6200-8900 للدريسنج، والسعر النهائي بعد المعاينة والمقاسات."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://topdesign-eg.github.io/"}, {"@type": "ListItem", "position": 2, "name": "سعر المتر", "item": "https://topdesign-eg.github.io/kitchen-meter-price.html"}, {"@type": "ListItem", "position": 3, "name": "حاسبة السعر", "item": "https://topdesign-eg.github.io/kitchen-price-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "الحساب ده نهائي؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. ده تقدير مبدئي على نطاق سعر المتر بس. السعر النهائي بيتحدد بعد المعاينة والمقاسات والخامات والإكسسوارات، وبنبعته في عرض سعر مكتوب."}}, {"@type": "Question", "name": "ليه النتيجة نطاق مش رقم واحد؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن المتر بيتحرك جوه النطاق حسب خامة الأبواب والهيكل وعدد الأدراج والإكسسوارات. رقم واحد ثابت بيبقى مضلل."}}, {"@type": "Question", "name": "الارتفاع القياسي كام؟", "acceptedAnswer": {"@type": "Answer", "text": "الارتفاع القياسي للوحدة 300 سم شامل الوزرة، ولو السقف أقل بنظبط التقسيم على الارتفاع الفعلي."}}, {"@type": "Question", "name": "الحساب بيشمل الأجهزة؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. الفرن والبوتاجاز والشفاط والحوض بيتحددوا لوحدهم وبيتكتبوا في العرض منفصلين عن المتر."}}]}</script>
+</head>
+<body>
+<header class="phead"><div class="wrap"><a class="brand" href="index.html">توب ديزاين<small>Top Design Furniture</small></a><a class="pwa" href="https://wa.me/201017265996" target="_blank" rel="noopener">اطلب تفاصيل</a></div></header>
+<main class="wrap">
+<nav class="crumb"><a href="index.html">الرئيسية</a> / <a href="kitchen-meter-price.html">سعر المتر</a> / حاسبة السعر</nav>
+<section class="phero">
+  <h1>حاسبة سعر المطبخ والدريسنج بالمتر</h1>
+  <p>اكتب طول الحيطة وارتفاع الوحدة، والحاسبة تقولك التقدير المبدئي على نطاق سعر المتر اللي بنشتغل بيه. الحساب تقريبي، والسعر النهائي بيطلع بعد المعاينة والمقاسات.</p>
+</section>
+<div class="calc">
+  <div class="calc-row"><label for="cType">نوع القطعة</label><select id="cType"><option value="kitchen">مطبخ</option><option value="dressing">دريسنج روم</option></select></div>
+  <div class="calc-row"><label for="cLen">الطول (بالمتر)</label><input id="cLen" type="number" inputmode="decimal" step="0.1" min="0.5" max="20" value="3"></div>
+  <div class="calc-row"><label for="cHt">الارتفاع (بالمتر)</label><input id="cHt" type="number" inputmode="decimal" step="0.1" min="1.5" max="4" value="2.7"></div>
+  <button id="cGo" class="cbtn" type="button">احسب التقدير</button>
+  <div id="cOut" class="cout" aria-live="polite">اكتب المقاسات واضغط «احسب التقدير».</div>
+</div>
+<h2 class="sec-t">الأرقام اللي الحاسبة بتستخدمها</h2>
+<p class="sec-s">دي نفس أرقام <a href="kitchen-meter-price.html">صفحة سعر المتر</a>، من غير أي زيادة.</p>
+<div class="steps"><div class="step"><b>مطابخ: من 7500 لـ 9500 جنيه للمتر المربع</b><span>الفرق جوه النطاق بيعتمد على خامة الأبواب والهيكل وعدد الأدراج والإكسسوارات.</span></div><div class="step"><b>دريسنج روم: من 6200 لـ 8900 جنيه للمتر المربع</b><span>نفس القاعدة: الخامة والتقسيم وعدد الأدراج والمرايا بتحدد الرقم في النطاق.</span></div></div>
+<h2 class="sec-t">الحساب بيتعمل إزاي؟</h2>
+<p>المساحة = الطول × الارتفاع. مثال: حيطة طولها 3 متر وارتفاع الوحدة 2.7 متر = 8.1 متر مربع. على نطاق المطبخ، التقدير من 60,750 لـ76,950 جنيه. نفس الحساب بيمشي على الدريسنج بنطاقه.</p>
+<p>الحساب بيغطي الوحدات نفسها من غير الأجهزة (فرن، بوتاجاز، شفاط) والتركيب والنقل، لأن دول بيتحددوا حسب المكان والنوع وبيتكتبوا في العرض منفصلين.</p>
+<h2 class="sec-t">إيه اللي بيغيّر الرقم بعد الحساب؟</h2>
+<div class="steps"><div class="step"><b>الخامة</b><span>ألمنيوم أو MDF مقاوم للرطوبة أو HPL — كل واحدة ليها موقعها في النطاق.</span></div><div class="step"><b>الإكسسوارات والمفصلات</b><span>نوع المفصلة ومجرى الدرج ونظام الإغلاق الهادئ بيفرقوا في السعر والعمر.</span></div><div class="step"><b>الجزيرة والركنات</b><span>الجزيرة بتتحسب بمساحتها وخامتها، والركنات بتدخل حسب التقسيم.</span></div><div class="step"><b>التركيب ونطاق الخدمة</b><span>بنركّب في الشرقية والقاهرة وكل المحافظات، والنقل والتركيب بيتكتبوا حسب المكان.</span></div></div>
+<div class="cta">
+  <b>عايز رقم دقيق على مقاس مكانك؟</b>
+  <p>ابعتلنا المقاسات أو اطلب معاينة، وهنبعتلك عرض سعر تفصيلي مكتوب.</p>
+  <a href="https://wa.me/201017265996" target="_blank" rel="noopener">كلّمنا على واتساب 01017265996</a><a href="visit.html" style="background:#24211e;margin-top:10px">اطلب معاينة</a>
+</div>
+<h2 class="sec-t">أسئلة بتتكرر</h2>
+<div class="faq"><details><summary>الحساب ده نهائي؟</summary><p>لأ. ده تقدير مبدئي على نطاق سعر المتر بس. السعر النهائي بيتحدد بعد المعاينة والمقاسات والخامات والإكسسوارات، وبنبعته في عرض سعر مكتوب.</p></details><details><summary>ليه النتيجة نطاق مش رقم واحد؟</summary><p>لأن المتر بيتحرك جوه النطاق حسب خامة الأبواب والهيكل وعدد الأدراج والإكسسوارات. رقم واحد ثابت بيبقى مضلل.</p></details><details><summary>الارتفاع القياسي كام؟</summary><p>الارتفاع القياسي للوحدة 300 سم شامل الوزرة، ولو السقف أقل بنظبط التقسيم على الارتفاع الفعلي.</p></details><details><summary>الحساب بيشمل الأجهزة؟</summary><p>لأ. الفرن والبوتاجاز والشفاط والحوض بيتحددوا لوحدهم وبيتكتبوا في العرض منفصلين عن المتر.</p></details></div>
+<h2 class="sec-t">صفحات تانية</h2>
+<p class="sec-s">التفاصيل الكاملة في الصفحات دي.</p>
+<div class="plinks"><a href="kitchen-meter-price.html">سعر المتر بالتفصيل</a><a href="kitchens.html">كل المطابخ</a><a href="dressing.html">الدريسنج</a><a href="alumetal-kitchens.html">مطابخ الوميتال</a><a href="kitchen-details.html">تفصيل مطبخ</a></div>
+</main>
+<footer class="pfoot wrap">
+توب ديزاين فيرنتشر — مطابخ ودريسنج روم وأثاث بتفصيل حسب الطلب · واتساب <a href="https://wa.me/201017265996" target="_blank" rel="noopener">01017265996</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط والضمان</a> · <a href="about.html">من نحن</a>
+<span style="display:block;margin-top:6px">ساعات العمل: السبت – الخميس من 9 ص إلى 6 م · الجمعة مغلق</span>
+</footer>
+<script>
+(function(){
+  var KMIN=7500,KMAX=9500,DMIN=6200,DMAX=8900;
+  var t=document.getElementById('cType'),len=document.getElementById('cLen'),ht=document.getElementById('cHt'),out=document.getElementById('cOut'),go=document.getElementById('cGo');
+  function fmt(n){return Math.round(n).toLocaleString('en-US');}
+  function calc(){
+    var L=parseFloat(len.value),H=parseFloat(ht.value);
+    if(!isFinite(L)||!isFinite(H)||L<0.5||H<1.5||L>20||H>4){
+      out.innerHTML='<span class="warn">اكتب طول من 0.5 لـ20 متر وارتفاع من 1.5 لـ4 متر.</span>';return;
+    }
+    var area=L*H, k=t.value==='dressing';
+    var lo=area*(k?DMIN:KMIN), hi=area*(k?DMAX:KMAX);
+    out.innerHTML=(k?'دريسنج روم':'مطبخ')+' على مساحة '+area.toFixed(2)+' متر مربع:<span class="big">من '+fmt(lo)+' لـ '+fmt(hi)+' جنيه</span>تقدير مبدئي على نطاق سعر المتر. السعر النهائي بيتحدد بعد المعاينة والمقاسات والخامات والإكسسوارات، وبيتكتب في عرض سعر.';
+  }
+  go.addEventListener('click',calc);
+  [len,ht,t].forEach(function(el){el.addEventListener('change',calc);});
+})();
+</script>
+<script src="pixel.js?v=20261231c" defer></script>
+<script src="/td-search.js?v=20261225-8" defer></script>
+<script src="/bnav.js?v=20261230c" defer></script>
+<script src="td-chat.js?v=20261230a" defer></script>
+<script src="wa-float.js?v=20261230c" defer></script>
+</body>
+</html>
