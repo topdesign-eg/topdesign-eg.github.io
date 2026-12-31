@@ -386,7 +386,7 @@ body:has(#catRow) .slider{margin-top:0}
 @media(min-width:430px) and (max-width:430px){.slide.gslide{height:448px!important}.slider{min-height:448px}}
 
 /* reserve top blocks */
-@media(max-width:760px){.tdann{min-height:37px}.tdh{min-height:61px}.tdcats{min-height:117px}.svc-sec{min-height:319px}}
+@media(max-width:760px){.tdann{min-height:37px}.tdh{min-height:61px}.tdcats{min-height:44px}.svc-sec{min-height:319px}}
 
 /* ==== td-daily 2026-12-25: تعديلات معتمدة من محمد ==== */
 @media (min-width:761px){
@@ -537,3 +537,9 @@ a.wafloat.tdhid{transform:translateY(180%)!important;opacity:0!important;pointer
 /* خانة محجوزة لشريط الفلاتر: تتاخد مساحتها من أول رسم فمفيش قفزة لما الشريط يتحقن */
 #tdfbSlot{min-height:165px}
 @media (min-width:700px){#tdfbSlot{min-height:172px}}
+
+/* ٣١ ديسمبر: شريط الأقسام — النص سطر واحد، والحافة بتدل إن فيه المزيد بدل ما تقطع نص */
+.tdcats button{width:auto!important;min-width:64px!important;padding:0 3px!important}
+.tdcats span{white-space:nowrap!important;font-size:11.5px!important}
+.tdcats{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(to left,#000 calc(100% - 22px),transparent 100%);scroll-snap-type:x proximity}
+.tdcats button{scroll-snap-align:start}
