@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-td-nostrip>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<title>صمّم وحدتك بنفسك — توب ديزاين</title>
+<meta name="description" content="صمّم وحدتك بنفسك على مقاس المكان: اختار النوع، حط المقاسات، وشوف المسقط والوحدات — مصمم توب ديزاين المجاني.">
+<link rel="canonical" href="https://topdesign-eg.github.io/planner.html">
+<meta property="og:title" content="صمّم وحدتك بنفسك — مصمم توب ديزاين">
+<meta property="og:description" content="اختار النوع والمقاسات وشوف المسقط والوحدات، وبعدها ابعت التصميم على واتساب.">
+<meta property="og:image" content="https://topdesign-eg.github.io/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="توب ديزاين — مطابخ ودريسنج روم وأثاث بتفصيل على المقاس">
+<meta property="og:url" content="https://topdesign-eg.github.io/planner.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://topdesign-eg.github.io/d/og-main.jpg">
+
+<style>
+  @font-face{font-family:"Cairo";src:url("f/cairo-ar.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+  :root{
+    /* ألوان الموقع الحقيقية من style.css */
+    --cream:#f6ecd9; --bg:#faf6ee; --ink:#221c17; --ink2:#6b5f52;
+    --gold:#dd940e; --gold2:#b06c05; --card:#fff; --card2:var(--card); --line:#eadfca;
+    --txt:var(--ink); --mut:var(--ink2); --ok:#3f8f6b; --bad:#c2413a; --teal:#2f8a7d;
+    --r:14px; --sh:0 6px 22px rgba(80,62,36,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:#faf6ee;
+    color:var(--txt);font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
+    font-size:15px;line-height:1.6;min-height:100vh;
+  }
+  #app{display:none;max-width:1280px;margin:0 auto;padding:0 0 120px}
+  #app.on{display:block}
+  /* ---------- الهيدر ---------- */
+  .hd{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+  .hd h1{font-size:16px;margin:0;font-weight:800;letter-spacing:.2px}
+  .hd .brand{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:1px;display:block;margin-top:-2px}
+  .hd .sp{flex:1}
+  .hd button{background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:10px;
+             padding:7px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .hd button:active{transform:scale(.97)}
+  /* ---------- شرائح الحوائط ---------- */
+  #walls{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 4px;scrollbar-width:none}
+  #walls::-webkit-scrollbar{display:none}
+  .wchip{white-space:nowrap;background:transparent;color:var(--mut);border:1px solid var(--line);
+         border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .wchip.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .wchip.add{color:var(--teal);border-color:rgba(143,211,199,.45)}
+  /* ---------- شرائط الطول ---------- */
+  #strip{display:flex;gap:10px;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none}
+  #strip::-webkit-scrollbar{display:none}
+  .strow{min-width:180px;flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .sttop{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);font-weight:700}
+  .stnum{color:var(--gold2);font-variant-numeric:tabular-nums}
+  .stbar{height:6px;background:rgba(34,28,23,.09);border-radius:99px;margin:6px 0 4px;overflow:hidden}
+  .stbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .18s}
+  .stbar i.tight{background:linear-gradient(90deg,#dd940e,#e9b451)}
+  .stbar i.over{background:linear-gradient(90deg,#c2413a,#e0574b)}
+  .stfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+  /* ---------- شريط الطلب ---------- */
+  .actbar{display:flex;gap:8px;margin:10px 8px 0}
+  .actbar .go2{flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--gold2),var(--gold));
+    color:var(--ink);text-decoration:none;border:0;border-radius:12px;padding:13px 10px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;
+    box-shadow:0 4px 14px rgba(176,108,5,.20)}
+  .actbar .go2:active{transform:scale(.99)}
+  .actbar .share2{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px 12px;
+    font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  /* ---------- زر وعرض 3D ---------- */
+  .td3dbar{margin:10px 8px 0}
+  #btn3d{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);border:0;border-radius:14px;
+    padding:15px 12px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;
+    box-shadow:0 6px 18px rgba(176,108,5,.28)}
+  #btn3d:active{transform:scale(.99)}
+  #btn3d svg{width:21px;height:21px;flex:0 0 auto}
+  #td3d{position:fixed;inset:0;z-index:95;background:#faf6ee;display:none;flex-direction:column}
+  #td3d.on{display:flex}
+  .td3d-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+  .td3d-bar b{font-size:14px}
+  .td3d-hint{font-size:11px;color:var(--mut);flex:1}
+  #td3dClose{background:#fff;border:1px solid var(--line);border-radius:10px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer;color:var(--txt)}
+  #td3dCanvas{flex:1;width:100%;display:block;touch-action:none}
+  .td3d-msg{position:absolute;inset:45% 0 auto 0;text-align:center;font-size:13px;color:var(--mut);pointer-events:none}
+  .td3d-note{display:none;padding:8px 12px;background:#fff3d8;border-bottom:1px solid var(--line);
+    font-size:11.5px;font-weight:700;color:#8a5a00;line-height:1.5}
+  .td3d-note.on{display:block}
+  .td3d-cap{display:none}
+  /* موبايل: العرض ٣D في كارت بارتفاع ثابت عشان التصميم يبان كامل ومالي الكارت */
+  @media (max-width:700px){
+    #td3d #td3dCanvas{box-sizing:border-box;flex:0 0 auto;width:calc(100% - 24px);height:min(58vh, calc(100vw - 24px));margin:auto 12px 0;
+      border-radius:18px;background:#faf6ee;border:1px solid var(--line);
+      box-shadow:0 2px 6px rgba(34,28,23,.07),0 10px 24px rgba(34,28,23,.05)}
+    .td3d-cap{display:block;margin:10px 16px auto;text-align:center;font-size:12.5px;line-height:1.7;color:var(--mut)}
+    .td3d-cap b{display:block;font-size:13px;color:var(--txt);margin-bottom:2px}
+  }
+  /* ---------- المسقط ---------- */
+  .planwrap{margin:2px 8px 0;background:#fff;border:1px solid var(--line);
+            border-radius:16px;padding:8px 4px;box-shadow:var(--sh);overflow:hidden}
+  #planBox{display:flex;justify-content:center;width:100%;overflow:hidden}
+  #planBox svg{touch-action:none;user-select:none;max-width:100%;height:auto;margin:0 auto;display:block}
+  #legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 0;font-size:10.5px;color:var(--mut)}
+  .planhint{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+  #legend span{display:inline-flex;align-items:center;gap:4px}
+  #legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .ph{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px 14px;color:var(--mut);font-size:12.5px;text-align:center;line-height:1.7}
+  .pu{cursor:grab}
+  .planhint{text-align:center;font-size:11px;color:var(--mut);margin:8px 0 0}
+  /* ---------- التنبيهات ---------- */
+  #warns{margin:10px 14px 0}
+  #warns .ok{font-size:12px;color:var(--ok);background:rgba(63,143,107,.08);border:1px solid rgba(63,143,107,.25);
+             border-radius:10px;padding:7px 11px}
+  #warns.has .ok{display:none}
+  .wn{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#8f2a24;background:rgba(194,65,58,.07);
+      border:1px solid rgba(224,87,75,.35);border-radius:10px;padding:7px 10px;margin-bottom:6px}
+  .wn span{flex:1}
+  .wn button{background:var(--bad);color:#fff;border:0;border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  /* ---------- المكتبة ---------- */
+  .libhd{display:flex;align-items:baseline;justify-content:space-between;margin:16px 14px 6px}
+  .libhd b{font-size:14px}
+  .libhd small{font-size:11px;color:var(--mut)}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;
+        padding:6px 13px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  .chip.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:0 14px}
+  .ucard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px 7px;box-shadow:0 1px 0 rgba(43,38,32,.03);display:flex;
+         flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--txt);font:inherit}
+  .ucard:active{transform:scale(.97);border-color:var(--gold)}
+  .ucard .ico{width:46px;height:46px;display:block}
+  .uname{font-size:11px;font-weight:700;text-align:center;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;word-break:break-word}
+  .uw{font-size:10px;color:var(--mut)}
+  /* ---------- لوحة التعديل ---------- */
+  #editor{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--card2);
+          border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:12px 14px 22px;
+          box-shadow:0 -10px 40px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .22s ease;
+          max-height:76vh;overflow:auto;display:none}
+  #editor.on{display:block;transform:translateY(0)}
+  .eh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .eh b{font-size:14px}
+  .eh .x{background:transparent;border:0;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px}
+  .erow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12.5px}
+  .erow label{width:66px;color:var(--mut);font-weight:700;flex:none}
+  .erow input[type=range]{flex:1;accent-color:var(--gold)}
+  .erow input[type=number]{width:80px;direction:ltr;text-align:center;background:#fff;color:var(--txt);border:1px solid var(--line);
+                           border-radius:8px;padding:5px 8px;font:inherit}
+  .erow select{flex:1;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
+  .seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px}
+  .seg button{background:transparent;border:0;color:var(--mut);font:inherit;font-size:12px;font-weight:700;
+              padding:4px 10px;border-radius:6px;cursor:pointer}
+  .seg button.on{background:var(--gold);color:var(--ink)}
+  .seg.big{flex:1}
+  .seg.big button{flex:1;padding:8px 4px;font-size:13px}
+  .sw{display:flex;gap:6px;flex-wrap:wrap}
+  .sw button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+  .sw button.on{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
+  .eacts{display:flex;gap:7px;margin-top:12px}
+  .eacts button{flex:1;background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:10px;
+                padding:9px 4px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .eacts button.danger{color:#b3352d;border-color:rgba(194,65,58,.35);background:rgba(194,65,58,.07)}
+  /* ---------- شاشة البداية ---------- */
+  #setup{position:fixed;inset:0;z-index:80;background:#faf6ee;display:none;overflow:auto;padding:18px 14px 40px}
+  #setup.on{display:block}
+  .sbox{max-width:560px;margin:6vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 16px;box-shadow:var(--sh)}
+  .sbox h2{margin:0;font-size:19px;font-weight:800}
+  .sbox .sub{margin:4px 0 16px;font-size:12.5px;color:var(--mut)}
+  .ssec{margin-bottom:14px}
+  .ssec>label{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-bottom:6px}
+  .lens{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .lens input{width:96px;background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:15px;font-weight:700;text-align:center;direction:ltr}
+  .lens span{font-size:11.5px;color:var(--mut)}
+  .tpls{display:flex;gap:7px;flex-wrap:wrap}
+  .tpls button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:7px 11px;
+               font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  .go{width:100%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);border:0;border-radius:12px;
+      padding:13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px}
+  .ghost{width:100%;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:10px;
+         font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;margin-top:8px}
+  /* ---------- توست ---------- */
+  #toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:86vw;z-index:90;
+         background:var(--ink);color:var(--cream);font-size:12.5px;font-weight:800;padding:9px 16px;border-radius:99px;
+         opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;box-shadow:var(--sh)}
+  #toast.on{opacity:1;transform:translateY(0)}
+  .note{margin:14px 14px 0;font-size:11px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px}
+  @media(min-width:900px){
+    #app{padding-bottom:60px}
+    .main{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;padding:0 20px}
+    .colA{padding-top:4px;min-width:0}
+    .ugrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+    .uname{font-size:12px}
+    .ucard .ico{width:52px;height:52px}
+    #editor{position:static;transform:none;display:block;min-height:120px;max-height:none;border-radius:16px;margin:14px 0 0;
+            box-shadow:var(--sh);border:1px solid var(--line);padding:14px}
+    .hd{position:static}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hd">
+    <div>
+      <span class="brand">TOP DESIGN</span>
+      <h1>صمّم وحدتك بنفسك</h1>
+    </div>
+    <div class="sp"></div>
+    <button id="btnUndo">تراجع</button>
+    <button id="btnNew">جديد</button>
+  </div>
+
+  <div class="main">
+    <div class="colA">
+      <div id="walls"></div>
+      <div id="strip"></div>
+      <div class="planwrap">
+        <div id="planBox"></div>
+        <div id="legend"></div>
+        <div class="planhint">اسحب أي وحدة على الحائط عشان تحرّكها · دوس عليها عشان تعدّلها</div>
+      </div>
+      <div class="td3dbar">
+        <button id="btn3d" type="button" aria-label="شوف تصميمك ٣D">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2.8 20.2 7v10L12 21.2 3.8 17V7z"/><path d="M3.8 7 12 11.2 20.2 7"/><path d="M12 11.2v10"/>
+          </svg>
+          <span>شوف تصميمك ٣D</span>
+        </button>
+      </div>
+      <div class="actbar">
+        <a id="lnkOrder" class="go2" href="#" target="_blank" rel="noopener">اطلب التصميم ده على واتساب</a>
+        <button id="btnShare" class="share2" type="button">مشاركة التصميم</button>
+      </div>
+      <div id="warns"></div>
+      <div class="libhd"><b>المكتبة</b><small>دوس على أي وحدة عشان تنزل على الحائط</small></div>
+      <div id="lib"></div>
+      <div class="note">الأسعار مش ظاهرة في النسخة دي — هتتحسب بعد اعتماد سعر المتر. المقاسات سم، والارتفاع القياسي ٣٠٠ سم.</div>
+    </div>
+    <div class="colB">
+      <div id="editor"></div>
+    </div>
+  </div>
+</div>
+
+<div id="setup"></div>
+<div id="toast"></div>
+<script src="../units-data.js?v=20261225q"></script>
+<script src="../planner-core.js?v=20261225q"></script>
+<script src="../planner-ui.js?v=20261225q"></script>
+<script src="../planner3d.js?v=20261225q"></script>
+<script src="/bnav.js?v=20261230c" defer></script>
+<script src="../td-chat.js?v=20261230a" defer></script>
+<script src="../wa-float.js?v=20261230c" defer></script>
+</body>
+</html>

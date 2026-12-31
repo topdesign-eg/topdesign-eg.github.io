@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-td-nostrip>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>محرر التصميم | توب ديزاين</title>
+<meta name="description" content="محرر توب ديزاين: ابنِ وحدات مطبخك أو دولابك قطعة قطعة بخامات وسماكات حقيقية، شوفها 3D، واطلع قائمة القطع بأكواد الشريط والفحر.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="preload" as="font" type="font/woff2" href="../f/cairo-ar.woff2" crossorigin>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../editor.css?v=20261204-ed11">
+</head>
+<body>
+<header class="appbar">
+  <a class="back" href="studio.html" title="المعالج خطوة بخطوة">المعالج</a>
+  <input id="projectName" class="pname" type="text" value="مشروع جديد" aria-label="اسم المشروع">
+  <a id="waSend" class="wabtn" target="_blank" rel="noopener">إرسال</a>
+  <span id="saveState" class="savestate">محفوظ</span>
+</header>
+
+<main id="stage" class="stage">
+  <canvas id="view3d"></canvas>
+  <div class="stage-hint">اسحب للفّ المشهد · اضغط على وحدة لتحديدها</div>
+  <div id="emptyState" class="empty" hidden>
+    <p>المشهد فاضي — ابدأ بإضافة وحدة من <b>المكتبة</b> تحت.</p>
+  </div>
+  <div id="welcome" class="welcome" hidden>
+    <div class="wcard">
+      <h2 id="wTitle">بتصمم إيه النهارده؟</h2>
+      <p id="wSub" class="wsub">اختار وإحنا نجهزلك التصميم على طول</p>
+      <div id="wBody" class="wbody"></div>
+      <button id="wSkip" type="button" class="wskip">هصمم بنفسي من الصفر</button>
+    </div>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="أقسام المحرر">
+  <button class="tab" data-tab="lib" type="button">🗄️<span>المكتبة</span></button>
+  <button class="tab" data-tab="mat" type="button">🎨<span>الخامات</span></button>
+  <button class="tab" data-tab="props" type="button">⚙️<span>الخصائص</span></button>
+  <button class="tab" data-tab="docs" type="button">📋<span>المستندات</span></button>
+</nav>
+
+<section id="sheet" class="sheet" hidden>
+  <div class="sheet-head">
+    <b id="sheetTitle">المكتبة</b>
+    <button id="sheetClose" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div id="sheetBody" class="sheet-body"></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="../editor.js?v=20261205-ed21"></script>
+<script src="../drawer.js?v=20261224-4" defer></script>
+</body>
+</html>

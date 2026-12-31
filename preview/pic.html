@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="توب ديزاين">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تصميم من توب ديزاين — صورة التصميم بالكود">
+<meta property="og:description" content="شوف تصميمات توب ديزاين بالكود، وبصورة التصميم كاملة — تنفيذ على المقاس بعد المعاينة.">
+<meta property="og:image" content="https://topdesign-eg.github.io/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="توب ديزاين — مطابخ ودريسنج روم وأثاث بتفصيل على المقاس">
+<meta property="og:url" content="https://topdesign-eg.github.io/pic.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تصميم من توب ديزاين — صورة التصميم بالكود">
+<meta name="twitter:description" content="شوف تصميمات توب ديزاين بالكود، وبصورة التصميم كاملة — تنفيذ على المقاس بعد المعاينة.">
+<meta name="twitter:image" content="https://topdesign-eg.github.io/pin/PS-061.webp">
+<title>صورة التصميم · توب ديزاين</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#141210;color:#f6efe2;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #2a2621;background:#1b1815}
+.top b{font-size:15px;font-weight:800;color:#e7c98d}
+.top a{color:#cfc4b0;text-decoration:none;font-size:13px;font-weight:700}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px}
+.stage img{max-width:100%;max-height:76vh;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.55);background:#221e1a}
+.info{padding:12px 16px 20px;text-align:center}
+.info h1{font-size:17px;line-height:1.5;margin:0 0 6px;font-weight:800}
+.code{display:inline-block;direction:ltr;font-weight:800;font-size:13px;letter-spacing:.4px;color:#bc9754;border:1px solid #3a332b;background:#201c18;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#08331a;font-weight:800;font-size:15px;text-decoration:none;border-radius:12px;padding:12px 20px}
+.msg{padding:0 18px 18px;text-align:center;font-size:13px;color:#a99f8e;line-height:1.7}
+.err{color:#f0b3a8}
+</style>
+<script src="../td-strip.js?v=5" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <b>توب ديزاين فيرنتشر</b>
+    <a href="/">الموقع</a>
+  </div>
+  <div class="stage"><img id="im" alt="" hidden></div>
+  <div class="info">
+    <h1 id="ti">جاري التحميل…</h1>
+    <div class="code" id="cd"></div>
+    <div><a class="cta" id="wa" href="https://wa.me/201017265996" target="_blank" rel="noopener">اطلب التصميم ده على واتساب</a></div>
+  </div>
+  <div class="msg" id="ms">الصورة تصميم توضيحي من توب ديزاين. التنفيذ والتركيب على مقاس مكانك.</div>
+</div>
+<script src="/pic-map.js?v=20261228-1"></script>
+<script src="/pics.js?v=20261225-1"></script>
+<script>
+(function(){
+  function waHref(title,code,src){
+   var link='';
+   if(/^https?:/i.test(src||''))link=src;
+   else if(src&&String(src).indexOf('data:')!==0)link=location.origin+'/'+String(src).replace(/^\.?\//,'');
+   if(code)link=location.origin+'/share/'+encodeURIComponent(code)+'.html';
+   return 'https://wa.me/201017265996?text='+encodeURIComponent('عايز تفاصيل عن: '+title+'\nكود '+code+'\n'+link);
+  }
+  var q=new URLSearchParams(location.search);
+  var code=q.get('c')||'', key=q.get('k')||'';
+  var im=document.getElementById('im'),ti=document.getElementById('ti'),cd=document.getElementById('cd'),ms=document.getElementById('ms'),wa=document.getElementById('wa');
+  var file='',title='';
+  if(code&&window.TD_PIC&&window.TD_PIC[code]){file=window.TD_PIC[code][0];key=window.TD_PIC[code][1];}
+  if(!file&&key&&window.TD_PIC_BYKEY&&window.TD_PIC_BYKEY[key]){file=window.TD_PIC_BYKEY[key][0];code=window.TD_PIC_BYKEY[key][1];title=window.TD_PIC_BYKEY[key][2]||'';}
+  if(!file){
+   /* مش موجود في pics.js: نجرّب خريطة الأكواد الكاملة (كل أكواد الموقع) */
+   var mp=(window.TD_PICMAP||{})[String(code||'').toUpperCase()];
+   if(mp){
+    im.src=mp;im.hidden=false;im.alt='تصميم كود '+code;
+    ti.className='';ti.textContent='تصميم كود '+code;cd.textContent='كود '+code;cd.hidden=false;
+    ms.textContent='الصورة تصميم توضيحي من توب ديزاين. التنفيذ والتركيب على مقاس مكانك.';
+    wa.setAttribute('href',waHref('تصميم كود '+code,code,mp));
+    /* اسم التصميم بدل ما الكود يتكتب مرتين (عنوان + بادج) */
+    fetch('/pin/pin-illus.json?v=25').then(function(r){return r.json()}).then(function(j){
+      var it=(j&&j.items)||[],hit=null,i;
+      for(i=0;i<it.length;i++){if(String(it[i].c).toUpperCase()===String(code).toUpperCase()){hit=it[i];break;}}
+      if(hit&&hit.t){
+        ti.textContent=hit.t;im.alt=hit.t+' — توب ديزاين';
+        wa.setAttribute('href',waHref(hit.t,code,mp));
+      }else{cd.hidden=true;cd.textContent='';}
+    }).catch(function(){cd.hidden=true;cd.textContent='';});
+    return;
+   }
+   ti.textContent='التصميم مش موجود';ti.className='err';im.hidden=true;ms.textContent='الكود اللي في اللينك مش موجود. ارجع للموقع واختار التصميم من قسمه.';return;}
+  if(code)cd.textContent='كود '+code;
+  var img=(window.TD_IMG&&window.TD_IMG[key])||'';
+  function show(){
+    img=(window.TD_IMG&&window.TD_IMG[key])||img;
+    if(!img){ti.textContent='الصورة مش متاحة دلوقتي';ti.className='err';im.hidden=true;ms.textContent='الكود صح بس الصورة نفسها مش موجودة على السيرفر. جرّب تفتحها من الموقع أو كلّمنا على واتساب.';return;}
+    im.src=img;im.hidden=false;im.alt=title||('تصميم كود '+code);
+    ti.className='';ti.textContent=title||('تصميم كود '+code);
+    if(!title){cd.hidden=true;cd.textContent='';}
+    wa.setAttribute('href',waHref(title||('تصميم كود '+code),code,img));
+  }
+  var s=document.createElement('script');
+  s.src='/'+file.replace(/^\/+/,'');
+  s.onload=show;s.onerror=function(){ti.textContent='مش قادرين نحمّل الصورة';ti.className='err';};
+  document.body.appendChild(s);
+})();
+</script>
+<script src="/td-search-index.js?v=20261225-1" defer></script>
+<script defer>
+(function(){
+  function codeOf(src){
+    var m=String(src||'').match(/([A-Za-z]{2,4})[-\/]?(\d{1,5})/);
+    return m?(m[1].toUpperCase()+'-'+m[2]):'';
+  }
+  function boot(){
+    var q=new URLSearchParams(location.search);
+    var code=String(q.get('c')||'').toUpperCase();
+    if(!code)return;
+    var tries=0;
+    var iv=setInterval(function(){
+      tries++;
+      var IDX=window.TD_SIDX;
+      if(!IDX){ if(tries>40)clearInterval(iv); return; }
+      clearInterval(iv);
+      var sec=-1,i;
+      for(i=0;i<IDX.i.length;i++){ if(codeOf(IDX.i[i][1])===code){ sec=IDX.i[i][2]; break; } }
+      var pool=[];
+      if(sec>=0){ for(i=0;i<IDX.i.length;i++){ if(IDX.i[i][2]===sec && codeOf(IDX.i[i][1])!==code) pool.push(IDX.i[i]); } }
+      if(/^GAL-/.test(code)){
+        var fs=['/sim/sim-base-add.js','/sim/sim-nn-add-0.js','/sim/sim-nn-add-1.js','/sim/sim-nn-add-2.js','/sim/sim-nn-add-3.js'],left=fs.length;
+        var fin=function(){ if(--left>0)return; buildFrom((window.TD_NN||{})[code]||[]); };
+        for(var z=0;z<fs.length;z++){ var sc2=document.createElement('script'); sc2.src=fs[z]+'?v=20261225-2'; sc2.onload=fin; sc2.onerror=fin; document.head.appendChild(sc2); }
+        return;
+      }
+      if(!pool.length)return;
+      buildFrom([]);
+      return;
+      function buildFrom(nnList){
+        var seen={},merged=[],k,c,src;
+        for(k=0;k<nnList.length;k++){ src=String(nnList[k][2]||''); if(!/\.webp$/i.test(src))continue; c=codeOf(src); if(!c||c===code||seen[c])continue; seen[c]=1; merged.push([0,src,0]); }
+        for(k=0;k<pool.length;k++){ c=codeOf(pool[k][1]); if(!c||c===code||seen[c])continue; seen[c]=1; merged.push(pool[k]); }
+        if(!merged.length)return;
+        pool=merged;
+      var wrap=document.createElement('div');
+      wrap.id='tdpr';
+      wrap.innerHTML='<div class="tdpr-h">صور قريبة <span id="tdpr-n">('+pool.length+')</span></div><div class="tdpr-g" id="tdpr-g"></div><div id="tdpr-more" style="height:1px"></div>';
+      document.body.appendChild(wrap);
+      var css=document.createElement('style');
+      css.textContent='#tdpr{padding:18px 14px 40px;max-width:1100px;margin:0 auto}#tdpr .tdpr-h{font:800 15px/1.4 system-ui;color:#2b2118;margin:0 0 10px}#tdpr .tdpr-h span{color:#8a7d6a;font-weight:700;font-size:12px}#tdpr .tdpr-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:700px){#tdpr .tdpr-g{grid-template-columns:repeat(4,1fr)}}#tdpr .tdpr-g a{display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#f1eade}#tdpr .tdpr-g img{width:100%;height:100%;object-fit:cover;display:block}';
+      document.head.appendChild(css);
+      var g=document.getElementById('tdpr-g'),shown=0;
+      function add(n){
+        var end=Math.min(pool.length,shown+n);
+        for(var j=shown;j<end;j++){
+          var it=pool[j],a=document.createElement('a');
+          a.href='/pic.html?c='+encodeURIComponent(codeOf(it[1]));
+          var im=document.createElement('img'); im.loading='lazy'; im.alt=''; im.src='/'+String(it[1]).replace(/^\/+/,'');
+          a.appendChild(im); g.appendChild(a);
+        }
+        shown=end;
+        var nn=document.getElementById('tdpr-n'); if(nn)nn.textContent='('+shown+' من '+pool.length+')';
+      }
+      add(16);
+      var mo=document.getElementById('tdpr-more');
+      if('IntersectionObserver' in window && mo){
+        new IntersectionObserver(function(es){ if(es[0].isIntersecting) add(16); },{rootMargin:'600px'}).observe(mo);
+      }
+      }
+    },250);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<script src="/bnav.js?v=20261230c" defer></script>
+<script src="../td-chat.js?v=20261230a" defer></script>
+<script src="../wa-float.js?v=20261230c" defer></script>
+</body>
+</html>
