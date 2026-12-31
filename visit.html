@@ -48,7 +48,7 @@ textarea.v-i{min-height:88px;resize:vertical}
 <script src="td-strip.js?v=5" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["LocalBusiness", "FurnitureStore"], "name": "توب ديزاين فيرنتشر", "alternateName": "Top Design Furniture", "url": "https://topdesign-eg.github.io/", "image": "https://topdesign-eg.github.io/p/logo.png", "logo": "https://topdesign-eg.github.io/p/logo.png", "telephone": "+201017265996", "priceRange": "$$", "currenciesAccepted": "EGP", "areaServed": [{"@type": "City", "name": "أبو حماد"}, {"@type": "City", "name": "العاشر من رمضان"}, {"@type": "City", "name": "الزقازيق"}, {"@type": "City", "name": "بلبيس"}], "address": {"@type": "PostalAddress", "addressCountry": "EG", "addressRegion": "الشرقية", "addressLocality": "أبو حماد"}, "sameAs": ["https://maps.google.com/?cid=5344331886331944075"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5", "bestRating": "5", "reviewCount": "1"}, "review": [{"@type": "Review", "author": {"@type": "Person", "name": "امل"}, "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}, "reviewBody": "بجد تسلم ايدكم شغل تحفه ومواعيد مظبوطه", "url": "https://maps.google.com/?cid=5344331886331944075"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "معاينة مجانية وتصميم وتركيب أثاث ومطابخ", "serviceType": "تصميم وتنفيذ وتركيب مطابخ ودواليب وغرف نوم وأثاث", "provider": {"@type": "LocalBusiness", "name": "توب ديزاين فيرنتشر", "telephone": "+201017265996", "url": "https://topdesign-eg.github.io/"}, "areaServed": ["أبو حماد", "العاشر من رمضان", "الزقازيق", "بلبيس"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP", "description": "معاينة مجانية في أبو حماد"}}</script>
-</head>
+<style>.v-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.v-chips label{position:relative}.v-chips input{position:absolute;opacity:0;width:1px;height:1px;right:0;top:0}.v-chips span{display:inline-block;border:1.5px solid #e2d8c6;border-radius:999px;padding:6px 13px;font-size:13px;background:#fff}.v-chips input:checked+span{background:#201a12;color:#fff;border-color:#201a12}.tdc-btn,.tdc-fab,#td-chat-btn,.wa-float{display:none!important}</style></head>
 <body class="v-page">
 <header class="v-head">
   <a class="v-logo" href="/">توب ديزاين</a>
@@ -60,6 +60,7 @@ textarea.v-i{min-height:88px;resize:vertical}
     <p class="v-free">المعاينة مجانية في أبو حماد، وفي باقي المحافظات بنتفق على التكلفة قبل الزيارة.</p>
     <p class="v-sub">اكتب بياناتك وهنكلمك على واتساب ونحدد معاد المعاينة والتسعير.</p>
     <form id="vf" novalidate>
+      <div class="v-f" id="f-svc"><span class="v-l">محتاج إيه؟</span><div class="v-chips"><label><input type="radio" name="svc" value="مطبخ" checked><span>مطبخ</span></label><label><input type="radio" name="svc" value="دريسنج روم"><span>دريسنج روم</span></label><label><input type="radio" name="svc" value="غرفة نوم"><span>غرفة نوم</span></label><label><input type="radio" name="svc" value="دولاب"><span>دولاب</span></label><label><input type="radio" name="svc" value="تاني"><span>تاني</span></label></div></div>
       <label class="v-f" id="f-name">
         <span class="v-l">الاسم <span>(مطلوب)</span></span>
         <input class="v-i" id="vname" name="name" type="text" inputmode="text" autocomplete="name" placeholder="اسمك الكريم">
@@ -75,11 +76,11 @@ textarea.v-i{min-height:88px;resize:vertical}
         <input class="v-i" id="varea" name="area" type="text" placeholder="مثال: العاشر من رمضان، الحي التاني">
         <em class="v-err" id="e-area">اكتب المنطقة</em>
       </label>
-      <label class="v-f" id="f-notes">
+      <details><summary class="v-l">إضافة ملاحظات (اختياري)</summary><label class="v-f" id="f-notes">
         <span class="v-l">ملاحظات <span>(اختياري)</span></span>
         <textarea class="v-i" id="vnotes" name="notes" placeholder="نوع الوحدة، المقاس التقريبي، أي تفاصيل تحب تقولها"></textarea>
         <em class="v-err" id="e-notes">ملاحظات</em>
-      </label>
+      </label></details>
       <button class="v-btn" type="submit">ابعت طلب المعاينة</button>
       <p class="v-ok" id="vok">تم فتح واتساب برسالة طلب المعاينة. لو مفتحش، اضغط على الرقم تحت وابعتلنا الرسالة.</p>
           <p class="v-free" style="margin-top:14px">الدفع على 3 دفعات: المقدم 70%، و15% بعد ما نصور لك الشغل وتشوفه، و15% الأخيرة عند التسليم. الشحن على العميل، والتركيب علينا.</p>
@@ -124,21 +125,14 @@ textarea.v-i{min-height:88px;resize:vertical}
       try{first.focus();}catch(err){}
       return;
     }
-    var msg='طلب معاينة — الاسم: '+String(name.value).replace(/\s+/g,' ').trim()
-      +' / الموبايل: '+norm(phone.value)
-      +' / المنطقة: '+(String(area.value||'').trim()||'—')
-      +' / ملاحظات: '+(String(notes.value||'').trim()||'—');
-    var url='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
-    var w=null;
-    try{w=window.open(url,'_blank');}catch(err){}
+    var svc=(f.querySelector('input[name=svc]:checked')||{}).value||'معاينة';
     setBad('name',false);setBad('phone',false);
-    if(!w){location.href=url;return;}
+    window.tdSendLead({name:String(name.value).trim(),phone:norm(phone.value),service:svc,kind:'طلب معاينة',area:String(area.value||'').trim(),notes:String(notes.value||'').trim()});
     ok.className='v-ok on';
   });
 })();
 </script>
 <script src="/bnav.js?v=20261230c" defer></script>
-<script src="td-chat.js?v=20261230a" defer></script>
-<script src="wa-float.js?v=20261230c" defer></script>
+<script src="/lead-gate.js?v=1"></script>
 </body>
 </html>
