@@ -1627,6 +1627,7 @@ addEventListener('load',check);[800,1600,3000,5000,8000].forEach(function(t){set
   'html body a.tdc-fab svg{width:22px!important;height:22px!important}'+
   'html body #toTop{left:8px!important;bottom:calc(178px + env(safe-area-inset-bottom,0px))!important;width:40px!important;height:40px!important}'+
   'html body .foot,html body .pfoot{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}'+
+  'html body .note{padding-left:64px!important;padding-right:12px!important}'+
   '}';
  document.head.appendChild(s);
 }catch(e){}})();
