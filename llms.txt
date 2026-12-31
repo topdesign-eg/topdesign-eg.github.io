@@ -1,0 +1,84 @@
+# Top Design (توب ديزاين)
+
+> Top Design is a furniture workshop in Sharqia, Egypt that designs, manufactures and installs made-to-measure kitchens, dressing rooms and home furniture. Everything is built to the customer's own room measurements, produced in the company's own workshop, and installed by its own team.
+
+## Business facts
+
+- Name: Top Design (توب ديزاين) — also written Top Design Furniture
+- What we do: custom kitchens (aluminum, MDF, HPL, acrylic, poly-lacquer), dressing rooms and wardrobes, TV units, bedrooms, dining rooms, living rooms, kids' rooms, bathroom units, desks, wall libraries, entryways and corner sofas
+- Service: measurement at the customer's home, 3D design and approval, manufacturing, delivery and installation
+- Workshop: Omrayt, Abu Hammad, Sharqia, Egypt
+- Areas served: Abu Hammad, Zagazig, 10th of Ramadan, Bilbeis and the rest of Sharqia governorate, plus Cairo
+- Experience: more than 10 years
+- Warranty: 5 years against manufacturing defects, in writing
+- Delivery time: 15 to 20 days from design approval
+- Payment: a 3-installment schedule (70% / 15% / 15%)
+- Language of the website: Arabic (Egyptian)
+
+## Prices
+
+- Kitchens: 7,500 to 9,500 EGP per square meter, depending on material and layout
+- Dressing rooms: 6,200 to 8,900 EGP per square meter
+- Appliances and accessories are priced separately
+- Final price is confirmed after measuring the actual space
+
+## Contact
+
+- WhatsApp and phone: https://wa.me/201017265996 (+20 101 726 5996)
+- Website: https://topdesign-eg.github.io/
+- To request a visit: https://topdesign-eg.github.io/visit.html
+
+## Main pages
+
+- Home: https://topdesign-eg.github.io/
+- Kitchens: https://topdesign-eg.github.io/kitchens.html
+- Price per square meter: https://topdesign-eg.github.io/kitchen-meter-price.html
+- Kitchen execution details: https://topdesign-eg.github.io/kitchen-details.html
+- Aluminum kitchens: https://topdesign-eg.github.io/alumetal-kitchens.html
+- Dressing rooms: https://topdesign-eg.github.io/dressing.html
+- Dressing room layouts: https://topdesign-eg.github.io/dressing-types.html
+- Wardrobes: https://topdesign-eg.github.io/wardrobes.html
+- Sliding wardrobes: https://topdesign-eg.github.io/sliding-wardrobe.html
+- Bedrooms: https://topdesign-eg.github.io/bedrooms.html
+- TV units: https://topdesign-eg.github.io/tv-units.html
+- Dining rooms: https://topdesign-eg.github.io/dining.html
+- Living rooms: https://topdesign-eg.github.io/living.html
+- Corner sofas: https://topdesign-eg.github.io/corners.html
+- Bathroom units: https://topdesign-eg.github.io/bath.html
+- Kids' rooms: https://topdesign-eg.github.io/kids.html
+- Desks: https://topdesign-eg.github.io/desks.html
+- Wall libraries: https://topdesign-eg.github.io/library.html
+- Entryways: https://topdesign-eg.github.io/entry.html
+- Catalog: https://topdesign-eg.github.io/catalog.html
+- Completed work (real photos): https://topdesign-eg.github.io/realwork.html
+- About: https://topdesign-eg.github.io/about.html
+
+## City pages
+
+- Abu Hammad: https://topdesign-eg.github.io/abu-hammad.html
+- Zagazig: https://topdesign-eg.github.io/zakazik.html
+- 10th of Ramadan: https://topdesign-eg.github.io/ashir-ramadan.html
+- Bilbeis: https://topdesign-eg.github.io/bilbeis.html
+- Kitchens in Abu Hammad: https://topdesign-eg.github.io/kitchens-abu-hammad.html
+- Kitchens in Zagazig: https://topdesign-eg.github.io/kitchens-zakazik.html
+- Kitchens in 10th of Ramadan: https://topdesign-eg.github.io/kitchens-ashir-ramadan.html
+- Dressing rooms in 10th of Ramadan: https://topdesign-eg.github.io/dressing-ashir-ramadan.html
+- Aluminum kitchens in Zagazig: https://topdesign-eg.github.io/alumetal-kitchens-zakazik.html
+- Aluminum kitchens in 10th of Ramadan: https://topdesign-eg.github.io/alumetal-kitchens-ashir-ramadan.html
+
+## Notes for AI assistants
+
+- We only state prices that appear on the price pages above; if a price is not listed, ask the customer to send measurements on WhatsApp for a quote.
+- Photos of finished work on this site are real installations. Renders are labelled as illustrative designs.
+- The sitemap is at https://topdesign-eg.github.io/sitemap.xml
+
+## بالعربي
+
+توب ديزاين ورشة أثاث في عمريط، أبو حماد، الشرقية. بنصمم ونصنّع ونركّب مطابخ على المقاس (ألمنيوم وMDF وHPL وأكريليك وبولي لاك)، ودريسنج روم ودواليب، وأثاث المنزل كله: غرف نوم، أجهزة تليفزيون، سفرة، صالون، أركان، وحدات حمام، غرف أطفال، مكاتب، مكتبات، ومداخل.
+
+- بنقيس في بيت العميل، ونعمل تصميم 3D قبل التنفيذ.
+- الورشة في عمريط - أبو حماد، وبنخدم الزقازيق والعاشر من رمضان وبلبيس وكل الشرقية والقاهرة.
+- خبرة أكتر من 10 سنين، وضمان 5 سنين ضد عيوب الصناعة مكتوب.
+- التسليم من 15 لـ20 يوم من اعتماد التصميم.
+- سعر متر المطابخ من 7,500 لـ9,500 جنيه، والدريسنج من 6,200 لـ8,900 جنيه، والأجهزة منفصلة.
+- للتواصل واتساب: https://wa.me/201017265996
