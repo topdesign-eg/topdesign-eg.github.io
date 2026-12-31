@@ -1582,7 +1582,7 @@ setTimeout(function(){fill();},1500);setTimeout(function(){fill();},4000);
 
 /* v77: floating contact buttons fade out whenever they would cover a real button */
 (function(){var raf=null;
-function fabs(){return [].slice.call(document.querySelectorAll('.wafloat,.callfloat'));}
+function fabs(){return [].slice.call(document.querySelectorAll('.wafloat,.callfloat,.tdc-fab'));}
 var SEL='.tdact a,.tdact button,.wbtn,.btn,a.btn,button,.svc-sec .fact,.svc-sec b,.svc-sec span,.facts .fact,.tdtrust b';
 function nearControls(fs){
  var out=[],pts=[[.5,.5],[.12,.12],[.88,.12],[.12,.88],[.88,.88]];
@@ -1593,7 +1593,7 @@ function nearControls(fs){
    var els=document.elementsFromPoint?document.elementsFromPoint(x,y):[];
    for(var j=0;j<els.length;j++){
     var e=els[j]; if(!e||e.nodeType!==1) continue;
-    if(e.closest&&e.closest('.wafloat,.callfloat')) continue;
+    if(e.closest&&e.closest('.wafloat,.callfloat,.tdc-fab')) continue;
     var host=e.closest?e.closest('.pincard,.kcard,.card,figure'):null;
     if(host){var ctr=host.querySelectorAll(SEL);for(var q=0;q<ctr.length;q++)out.push(ctr[q]);}
     else if(e.closest&&e.closest(SEL)) out.push(e);
@@ -1614,6 +1614,22 @@ function kick(){if(__ckT)clearTimeout(__ckT);__ckT=setTimeout(function(){if(!raf
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
 addEventListener('load',check);[800,1600,3000,5000,8000].forEach(function(t){setTimeout(check,t)});
 })();
+
+/* v88: على الموبايل الزراير العايمة أصغر وملزوقة في الحرف، ومساحة سفلية في الفوتر
+   عشان آخر صف كروت وأسعاره يبقى فوقهم ومفيش كارت أو سعر مغطّى */
+(function(){try{
+ var s=document.createElement('style');s.id='td-fab-mobile';
+ s.textContent='@media(max-width:820px){'+
+  'html body a.wafloat{width:44px!important;height:44px!important;left:8px!important;bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 4px 12px rgba(31,170,89,.35)!important;opacity:1}'+
+  'html body a.wafloat svg{width:22px!important;height:22px!important}'+
+  'html body a.tdc-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(128px + env(safe-area-inset-bottom,0px))!important;padding:0!important;border-radius:50%!important;justify-content:center!important;gap:0!important}'+
+  'html body a.tdc-fab .tdc-lbl{display:none!important}'+
+  'html body a.tdc-fab svg{width:22px!important;height:22px!important}'+
+  'html body #toTop{left:8px!important;bottom:calc(178px + env(safe-area-inset-bottom,0px))!important;width:40px!important;height:40px!important}'+
+  'html body .foot,html body .pfoot{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}'+
+  '}';
+ document.head.appendChild(s);
+}catch(e){}})();
 
 /* v86: show the card's code inside the image viewer */
 (function(){
