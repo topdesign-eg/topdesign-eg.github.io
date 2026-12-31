@@ -59,6 +59,15 @@
 .pfoot{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 40px;font-size:13px;color:#8a7b5f;text-align:center}
 .pfoot a{color:#8a7b5f}
 .seclinks a{color:#a3813f;text-decoration:none;font-weight:700;border-bottom:1px solid rgba(188,151,84,.4)}.seclinks a:hover{color:var(--ink)}
+@media(max-width:600px){
+.mtable,.mtable tbody,.mtable tr,.mtable td{display:block;width:100%}
+.mtable thead{display:none}
+.mtable tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff}
+.mtable td{border:0;border-bottom:1px solid var(--line);padding:8px 12px;font-size:13px}
+.mtable td:last-child{border-bottom:0}
+.mtable td:before{content:attr(data-label);display:block;font-size:11px;color:#8a7b5f;font-weight:700;margin-bottom:2px}
+.mscroll{overflow:visible}
+}
 </style>
 <style>
 .areas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
@@ -98,7 +107,7 @@
 <div class="steps"><div class="step"><b>MDF</b><span>ألواح ألياف خشب مضغوطة، سطحها ناعم وثابت فبتتشطّب بشكل ممتاز. نسختها المقاومة للرطوبة (قلب متعالج) هي الشائع في المطابخ. عيبها إن الأطراف بتحتاج تقفيل كويس.</span></div><div class="step"><b>كونتر (أبلكاش)</b><span>طبقات خشب رقيقة متعاكسة الاتجاه. تحمّله للوزن وللمفصلات أعلى، ومقاومته للرطوبة أحسن من MDF العادي، وبيستخدم في القواعد والأدراج والمطابخ.</span></div><div class="step"><b>HPL</b><span>طبقة لامينيت ضغط عالي بتتلزق على قلب MDF أو كونتر. بتدي سطح مقاوم للخدش والحرارة والرطوبة، وأكبر تنوّع في الألوان والخشبيات.</span></div><div class="step"><b>خشب طبيعي</b><span>زان أو بلوط أو غيرهم. تشطيب فاخر وإحساس مختلف، وأكتر استخدامه في الدريسنج وغرف النوم. في المطبخ بيتأثر بالبخار أكتر ويحتاج صيانة.</span></div></div>
 <h2 class="sec-t">مقارنة سريعة</h2>
 <p class="sec-s">الجدول ده للمقارنة العامة بين الخامات، والتشطيب الفعلي بيختلف حسب الورشة والمكونات.</p>
-<div class="mscroll"><table class="mtable"><thead><tr><th>الخامة</th><th>تحمّل الوزن</th><th>مقاومة الرطوبة</th><th>التشطيب</th><th>الأنسب لـ</th><th>ملاحظة</th></tr></thead><tbody><tr><td>MDF عادي</td><td>متوسطة</td><td>ضعيفة عند الأطراف لو مش متعالجة</td><td>ممتاز — سطح ناعم</td><td>دريسنج وغرف نوم</td><td>أقل تكلفة</td></tr><tr><td>MDF مقاوم للرطوبة</td><td>متوسطة إلى جيدة</td><td>جيدة — القلب متعالج ضد الرطوبة</td><td>ممتاز</td><td>مطابخ ودريسنج</td><td>الأكثر شيوعًا للمطابخ</td></tr><tr><td>كونتر (أبلكاش)</td><td>عالية</td><td>جيدة — طبقات متعاكسة</td><td>جيد</td><td>قواعد وأدراج ومطابخ</td><td>تحمّل أعلى للمفصلات</td></tr><tr><td>HPL</td><td>عالية جدًا للسطح</td><td>عالية — طبقة خارجية</td><td>ممتاز + ألوان وخشبيات</td><td>مطابخ ودريسنج</td><td>الأقوى ضد الخدش</td></tr><tr><td>خشب طبيعي</td><td>عالية</td><td>منخفضة بدون صيانة</td><td>فاخر</td><td>دريسنج ونوم</td><td>يحتاج عناية دورية</td></tr></tbody></table></div>
+<div class="mscroll"><table class="mtable"><thead><tr><th>الخامة</th><th>تحمّل الوزن</th><th>مقاومة الرطوبة</th><th>التشطيب</th><th>الأنسب لـ</th><th>ملاحظة</th></tr></thead><tbody><tr><td data-label="الخامة">MDF عادي</td><td data-label="تحمّل الوزن">متوسطة</td><td data-label="مقاومة الرطوبة">ضعيفة عند الأطراف لو مش متعالجة</td><td data-label="التشطيب">ممتاز — سطح ناعم</td><td data-label="الأنسب لـ">دريسنج وغرف نوم</td><td data-label="ملاحظة">أقل تكلفة</td></tr><tr><td data-label="الخامة">MDF مقاوم للرطوبة</td><td data-label="تحمّل الوزن">متوسطة إلى جيدة</td><td data-label="مقاومة الرطوبة">جيدة — القلب متعالج ضد الرطوبة</td><td data-label="التشطيب">ممتاز</td><td data-label="الأنسب لـ">مطابخ ودريسنج</td><td data-label="ملاحظة">الأكثر شيوعًا للمطابخ</td></tr><tr><td data-label="الخامة">كونتر (أبلكاش)</td><td data-label="تحمّل الوزن">عالية</td><td data-label="مقاومة الرطوبة">جيدة — طبقات متعاكسة</td><td data-label="التشطيب">جيد</td><td data-label="الأنسب لـ">قواعد وأدراج ومطابخ</td><td data-label="ملاحظة">تحمّل أعلى للمفصلات</td></tr><tr><td data-label="الخامة">HPL</td><td data-label="تحمّل الوزن">عالية جدًا للسطح</td><td data-label="مقاومة الرطوبة">عالية — طبقة خارجية</td><td data-label="التشطيب">ممتاز + ألوان وخشبيات</td><td data-label="الأنسب لـ">مطابخ ودريسنج</td><td data-label="ملاحظة">الأقوى ضد الخدش</td></tr><tr><td data-label="الخامة">خشب طبيعي</td><td data-label="تحمّل الوزن">عالية</td><td data-label="مقاومة الرطوبة">منخفضة بدون صيانة</td><td data-label="التشطيب">فاخر</td><td data-label="الأنسب لـ">دريسنج ونوم</td><td data-label="ملاحظة">يحتاج عناية دورية</td></tr></tbody></table></div>
 <h2 class="sec-t">إزاي بنختار الخامة معاك؟</h2>
 <p>بنبدأ من الاستخدام مش من الاسم: مطبخ بيتطبخ فيه كل يوم غير مطبخ شقة مصيف، وحيطة قريبة من الحمام أو بها تهوية ضعيفة غير حيطة جافة. بعد كده بنشوف المكان: هل فيه بخار مباشر؟ هل الوحدة على الأرض ولا معلّقة؟ وفي الآخر الميزانية — كل خامة ليها موقعها جوه نطاق سعر المتر، وبنقولك الفرق قبل ما تعتمد.</p>
 <p>ولو حابب تعرف تأثير الخامة على السعر، شوف <a href="/preview/kitchen-meter-price.html">صفحة سعر المتر</a>، أو احسب تقدير مبدئي على <a href="/preview/kitchen-price-calculator.html">حاسبة السعر</a>.</p>
