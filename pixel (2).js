@@ -151,7 +151,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
    '<span class="tg'+(o.real?' real':'')+'">'+esc(o.tag)+'</span>'+
    '<h2>'+esc(o.title)+'</h2><div class="pp"><span class="pl">'+esc(o.pl[0])+'</span><b'+(/[0-9]/.test(o.pl[1])?'':' class="mut"')+'>'+numH(o.pl[1])+'</b></div>'+
    '<p class="ds">'+esc(o.desc)+(o.cat?' القسم: '+esc(o.cat)+'.':'')+'</p>'+
-   '<ul class="f"><li>ضمان ضد عيوب الصناعة</li><li>تنفيذ من 15 لـ 20 يوم من اعتماد التصميم</li><li>تصميم على مقاس مكانك بالخامات والألوان اللي تختارها</li><li>توصيل وتركيب لكل المحافظات</li></ul>'+
+   '<ul class="f"><li>ضمان 5 سنين ضد عيوب الصناعة</li><li>تنفيذ من 15 لـ 20 يوم من اعتماد التصميم</li><li>تصميم على مقاس مكانك بالخامات والألوان اللي تختارها</li><li>توصيل وتركيب لكل المحافظات</li></ul>'+
    '<div class="nt">السعر النهائي بيتحدد بعد المعاينة والمقاسات والخامات.</div>'+
    '<div class="bar"><b><span class="pl">'+esc(o.pl[0])+'</span>'+numH(o.pl[1])+'</b><a target="_blank" rel="noopener" href="'+wa+'">كلمنا على واتساب</a></div>';
   if(sim.length){
@@ -218,7 +218,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
  '.tdcats{display:flex;gap:14px;overflow-x:auto;padding:12px 14px 6px;background:#fff;border-bottom:1px solid #eadfca;direction:rtl;scrollbar-width:none}.tdcats::-webkit-scrollbar{display:none}.tdcats button{flex:0 0 auto;width:68px;border:0;background:none;padding:0;text-align:center;font-family:inherit;cursor:pointer}.tdcats img{width:60px;height:60px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 4px;border:2px solid #f0dfb8;background:#f4f0e8}.tdcats span{display:block;font-size:12px;font-weight:700;color:#221c17;line-height:1.4}';
  document.head.appendChild(st);
  var msg='ورشة توب ديزاين في عمريط - أبو حماد، الشرقية';
- var items=[msg,'ضمان ضد عيوب الصناعة','تنفيذ من 15 لـ 20 يوم','تصميم على مقاس مكانك','توصيل وتركيب لـ 27 محافظة'];
+ var items=[msg,'ضمان 5 سنين ضد عيوب الصناعة','تنفيذ من 15 لـ 20 يوم','تصميم على مقاس مكانك','توصيل وتركيب لـ 27 محافظة'];
  var one=items.map(function(t){return '<span>'+t+'</span>'}).join('');
  if(!document.querySelector('.tdann')){
  var bar=document.createElement('div');bar.className='tdann';bar.setAttribute('aria-label','معلومات الورشة');
