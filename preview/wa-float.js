@@ -114,7 +114,7 @@
     var leftSide=(anchor.left+anchor.width/2) < vw/2;
     if(leftSide){ a.style.left=Math.max(10,Math.round(anchor.left))+'px'; a.style.right='auto'; }
     else { a.style.right=Math.max(10,Math.round(vw-anchor.right))+'px'; a.style.left='auto'; }
-    a.style.bottom=Math.round(vh-topMost+14)+'px';
+    a.style.bottom=Math.round(vh-topMost+24)+'px';
   }
   function callGo(){try{call();}catch(e){}}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',callGo); else callGo();
