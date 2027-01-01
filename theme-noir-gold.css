@@ -1,9 +1,9 @@
 @import url("theme-sunny.css?v=20261224-2");
-@import url("https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap");
 /* توب ديزاين — ثيم «أسود وذهبي» (طبقة تجاوز فوق ثيم شمسي) */
 
 :root{--cream:#121214;--bg:#0A0A0B;--ink:#F6F1E6;--ink2:#A8A29A;--gold:#F7B500;--gold2:#C08E00;
---card:#17171A;--line:#2B2B30;--wa:#1FA855;--wa2:#178A44;--td-head:'Reem Kufi';--td-body:'IBM Plex Sans Arabic'}
+--card:#17171A;--line:#2B2B30;--wa:#1FA855;--wa2:#178A44;--td-head:'Almarai';--td-body:'IBM Plex Sans Arabic'}
 html,body{background:#0A0A0B!important;color:#F6F1E6!important}
 /* ============ TYPOGRAPHY ============ */
 html body,html body *{font-family:var(--td-body),system-ui,sans-serif!important}
@@ -126,7 +126,7 @@ html body .slides{overflow-x:hidden!important}
 html body .slides > .slide:not(.s1){display:none!important}
 
 /* ===== production fixes: Arabic display faces need looser boxes ===== */
-html body .slide h1,html body .slide h2{line-height:1.55!important;overflow:visible!important;height:auto!important;padding-bottom:4px!important}
+html body .slide h1,html body .slide h2{line-height:1.45!important;overflow:visible!important;height:auto!important;padding-bottom:4px!important}
 html body .kicker{line-height:1.75!important;padding:5px 12px 6px!important;display:inline-block!important}
 html body .chip b{height:auto!important;min-height:0!important;line-height:1.85!important;overflow:visible!important;display:block!important;font-size:11px!important;margin-top:2px!important;padding:0!important}
 html body .card b{line-height:1.45!important;height:auto!important}
@@ -158,3 +158,16 @@ html body .kinds button.on,html body .tdfb-chip.on{background:#F7B500!important;
 html body .kinds button:not(.on):hover,html body .tdfb-chip:not(.on):hover{background:#242428!important;color:#F6F1E6!important}
 /* WhatsApp green: deeper, still WhatsApp, white text stays legible */
 html body .btn.wa,html body a.btn.wa,html body .wa-btn{background:linear-gradient(180deg,#1FA855,#178A44)!important;color:#FFFFFF!important}
+
+/* ===== catalog tiles and remaining light surfaces ===== */
+html body .cc{background:#17171A!important;border-color:#2B2B30!important}
+html body .cthumb{background:#1F1F23!important}
+html body .cname{color:#F6F1E6!important}
+html body .cdesc{color:#A8A29A!important}
+html body .ccount{color:#A8A29A!important}
+html body .cgo{color:#F7B500!important}
+html body .fact,html body .step{background:#141416!important;border-color:#2B2B30!important;color:#F6F1E6!important}
+html body .fact b,html body .step b,html body .fact strong,html body .step strong{color:#F7B500!important}
+html body .sec-t{color:#F6F1E6!important}
+html body .sec-s{color:#A8A29A!important}
+html body .plinks a{background:#17171A!important;border-color:#2B2B30!important;color:#F6F1E6!important}
