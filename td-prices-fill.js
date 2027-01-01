@@ -40,8 +40,8 @@
           var bm = pm.querySelector('b');
           if (bm) {
             var txtm = Number(mv).toLocaleString('en-US');
-            var shown = String(bm.textContent || '').replace(/[^0-9]/g, '');
-            if (shown !== txtm.replace(/[^0-9]/g, '')) {
+            var shown = String(bm.textContent || '').replace(/\s+/g, ' ').trim();
+            if (shown !== (txtm + ' جنيه')) {
               bm.innerHTML = '<span dir="ltr" style="unicode-bidi:isolate">' + txtm + '</span> <span class="pc">جنيه</span>';
             }
             bm.setAttribute('data-cp', txtm);
