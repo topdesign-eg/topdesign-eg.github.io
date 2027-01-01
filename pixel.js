@@ -25,7 +25,7 @@ window.__tdViewerOpen = function () { var a = document.getElementById('lb2'), b 
 (function(){
  if(window.__pbInit)return; window.__pbInit=1;
  var PHONE='201017265996',DEF=['يبدأ من','بيتحدد حسب المقاس'];
- var PR={kitchen:['سعر المتر (من مساحة الغرفة)','يبدأ من 8,200'],dressing:['سعر المتر (من مساحة الغرفة)','يبدأ من 6,800'],bedrooms:['يبدأ من','84,000'],kids:['يبدأ من','50,000'],living:['يبدأ من','69,000'],corners:['يبدأ من','58,000'],dining:['يبدأ من','47,000']};
+ var PR={kitchen:['سعر المتر','7,500'],dressing:['سعر المتر','6,800'],bedrooms:['يبدأ من','84,000'],kids:['يبدأ من','50,000'],living:['يبدأ من','69,000'],corners:['يبدأ من','58,000'],dining:['يبدأ من','47,000']};
  var PAGES={kitchens:'kitchen',dressing:'dressing',bedrooms:'bedrooms',kids:'kids',living:'living',corners:'corners',dining:'dining'};
  function byText(t){
   t=t||'';
