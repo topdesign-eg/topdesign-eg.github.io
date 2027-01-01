@@ -40,10 +40,11 @@
           var bm = pm.querySelector('b');
           if (bm) {
             var txtm = Number(mv).toLocaleString('en-US');
-            if (bm.getAttribute('data-cp') !== txtm) {
+            var shown = String(bm.textContent || '').replace(/[^0-9]/g, '');
+            if (shown !== txtm.replace(/[^0-9]/g, '')) {
               bm.innerHTML = '<span dir="ltr" style="unicode-bidi:isolate">' + txtm + '</span> <span class="pc">جنيه</span>';
-              bm.setAttribute('data-cp', txtm);
             }
+            bm.setAttribute('data-cp', txtm);
             bm.className = String(bm.className).replace(/\bmut\b/g, '').trim();
           }
           var labm = pm.querySelector('.pl');
