@@ -289,9 +289,11 @@ function renderStats(d){
   h+='</div>';
 
   h+='<div class="stats4">';
-  h+='<div class="stat"><b>'+esc(d.whatsapp_clicks||0)+'</b><span>ضغطات واتساب</span></div>';
-  h+='<div class="stat"><b>'+esc(d.call_clicks||0)+'</b><span>ضغطات الاتصال</span></div>';
+  var ce=(d.contact_events_yesterday!=null?d.contact_events_yesterday:(d.contact_events!=null?d.contact_events:null));
+  var cu=(d.contact_users_yesterday!=null?d.contact_users_yesterday:null);
+  h+='<div class="stat"><b>'+(ce==null?'غير متاح':esc(ce)+' أحداث')+'</b><span>أحداث التواصل — أمس (٣١ ديسمبر)'+(cu!=null?' · من '+esc(cu)+' مستخدمين':'')+'</span></div>';
   h+='</div>';
+  if(d.contact_note)h+='<p class="stnote">'+esc(d.contact_note)+'</p>';
   if(d.excluded_us===true)h+='<p class="stnote">الزيارات الداخلية (إحنا) مستثنية من الأرقام دي.</p>';
   box.innerHTML=h;
 }
@@ -300,6 +302,7 @@ function hasData(d){
   for(var i=0;i<k.length;i++){ if(Number(d[k[i]])>0)return true; }
   if((d.sources||[]).some(function(x){return Number(x.sessions)>0}))return true;
   if((d.top_pages||[]).length)return true;
+  if(d.contact_events_yesterday!=null||d.contact_events!=null)return true;
   if(Number(d.whatsapp_clicks)>0||Number(d.call_clicks)>0)return true;
   return false;
 }
