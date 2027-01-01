@@ -8,9 +8,19 @@
   /* سعر المتر المعتمد من محمد: المطبخ 7500 والدريسنج 6800 لكل كارت في القسمين.
      الرقم بيظهر بنفس ستايل السعر (رقم برتقالي + جنيه أصغر) واللافتة بتبقى «سعر المتر». */
   var METER = { KT: 7500, DR: 6800 };
+  /* كروت PS (صور بنترست) اللي بتظهر جوه جاليري المطابخ والدريسنج بتاخد نفس سعر القسم
+     بدل أرقامها القديمة من prices.js — محمد: متسيبش رقم مخترع في قسم سعره بالمتر. */
+  var PAGE_METER = (function () {
+    var p = String(location.pathname.split('/').pop() || '').toLowerCase();
+    if (/^kitchens/.test(p)) return 7500;
+    if (/^dressing/.test(p)) return 6800;
+    return null;
+  })();
   function meterVal(k) {
     var pre = String(k || '').split('-')[0].toUpperCase();
-    return METER[pre] || null;
+    if (METER[pre]) return METER[pre];
+    if (PAGE_METER && pre === 'PS') return PAGE_METER;
+    return null;
   }
   function num(s) {
     var m = String(s || '').replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
