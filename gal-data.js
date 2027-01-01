@@ -714,4 +714,5 @@ window.TD_GAL["dining"]=[["https://topdesign-eg.github.io/g/gal-097.webp","سف�
 ["https://topdesign-eg.github.io/g/gal-1188.webp","سفرة بلمسة ترابية وطاولة حجرية","DN-204"],
 ["https://topdesign-eg.github.io/g/gal-1189.webp","سفرة صغيرة بركن طعام في المطبخ","DN-205"],
 ["https://topdesign-eg.github.io/g/gal-1190.webp","سفرة بطاولة خشب وأريكة زاوية","DN-206"],
-["https://topdesign-eg.github.io/g/gal-1191.webp","سفرة بلمسة عصرية وكراسي معدنية","DN-207"]];
+["https://topdesign-eg.github.io/g/gal-1191.webp","سفرة بلمسة عصرية وكراسي معدنية","DN-207"],
+["https://topdesign-eg.github.io/g/gal-1192.webp","سفرة بلمسة ريفية حديثة وطاولة خشب طبيعي","DN-208"]];
