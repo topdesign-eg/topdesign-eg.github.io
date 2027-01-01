@@ -94,8 +94,11 @@
         if (!p) continue;
         var b = p.querySelector('b');
         if (!b) continue;
-        if (num(p.textContent) === Number(v)) continue;
         var txt = Number(v).toLocaleString('en-US');
+        /* الشكل بس: لو الرقم مظبوط بس مكتوب من غير فاصلة آلاف («42000»)، نعيد كتابته
+           بالشكل الموحّد («42,000») من غير أي تغيير في القيمة. */
+        var shownTxt = String(b.textContent || '').replace(/\s+/g, ' ').trim();
+        if (shownTxt === txt + ' جنيه') continue;
         b.innerHTML = '<span dir="ltr" style="unicode-bidi:isolate">' + txt + '</span> <span class="pc">جنيه</span>';
         b.setAttribute('data-cp', txt);
         b.className = String(b.className).replace(/\bmut\b/g, '').trim();
