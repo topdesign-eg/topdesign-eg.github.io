@@ -127,9 +127,3 @@
     last=y;
   },{passive:true});
 })();
-
-
-;(function(){if(window.__tdNoir)return;window.__tdNoir=1;
-var l=document.createElement('link');l.rel='stylesheet';l.href='theme-noir-gold.css?v=3';
-document.head.appendChild(l);
-var s=document.createElement('script');s.src='theme-noir-gold.js?v=1';s.defer=true;document.head.appendChild(s);})();
