@@ -27,6 +27,26 @@
       .match(/[0-9][0-9,]*/);
     return m ? parseInt(m[0].replace(/,/g, ''), 10) : null;
   }
+  /* توحيد شكل الأرقام: بعض الكروت (زي كروت الركنات) سعرها مش جاي من TD_CARD_PRICES
+     فالسطر اللي فوق مش بيلمسها. الدالة دي بتعيد كتابة نفس الرقم بفاصلة آلاف من غير
+     ما تغيّر قيمته: «42000 جنيه» تبقى «42,000 جنيه». */
+  function fmtOnly() {
+    try {
+      var els = document.querySelectorAll('.pprice b');
+      for (var i = 0; i < els.length; i++) {
+        var b = els[i];
+        var txt = String(b.textContent || '').replace(/\s+/g, ' ').trim();
+        var m = txt.match(/^([0-9]{4,}) جنيه$/);
+        if (!m) continue;
+        var n = parseInt(m[1], 10);
+        if (!isFinite(n)) continue;
+        var f = n.toLocaleString('en-US');
+        if (f === m[1]) continue;
+        b.innerHTML = '<span dir="ltr" style="unicode-bidi:isolate">' + f + '</span> <span class="pc">جنيه</span>';
+        b.setAttribute('data-cp', f);
+      }
+    } catch (e) {}
+  }
   function fill() {
     try {
       var M = window.TD_CARD_PRICES || {}, O = window.TD_PRICE_OV || {};
@@ -106,6 +126,7 @@
         var lab = p.querySelector('.pl');
         if (lab && lab.textContent.trim() !== 'يبدأ من') lab.textContent = 'يبدأ من';
       }
+      fmtOnly();
     } catch (e) {}
   }
   /* كسر تكرار السعر بين كروت متجاورة: لو كارت جانبه نفس السعر، نحرّكه ١٠٠ جنيه
