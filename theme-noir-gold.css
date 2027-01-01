@@ -3,7 +3,7 @@
 /* توب ديزاين — ثيم «أسود وذهبي» (طبقة تجاوز فوق ثيم شمسي) */
 
 :root{--cream:#121214;--bg:#0A0A0B;--ink:#F6F1E6;--ink2:#A8A29A;--gold:#F7B500;--gold2:#C08E00;
---card:#17171A;--line:#2B2B30;--wa:#25D366;--wa2:#1DAA52;--td-head:'Reem Kufi';--td-body:'IBM Plex Sans Arabic'}
+--card:#17171A;--line:#2B2B30;--wa:#1FA855;--wa2:#178A44;--td-head:'Reem Kufi';--td-body:'IBM Plex Sans Arabic'}
 html,body{background:#0A0A0B!important;color:#F6F1E6!important}
 /* ============ TYPOGRAPHY ============ */
 html body,html body *{font-family:var(--td-body),system-ui,sans-serif!important}
@@ -145,3 +145,16 @@ html body .sec .n,html body .step .n{background:#F7B500!important;color:#0A0A0B!
 
 html body .opt.on,html body .opts .on,html body .opts button.on,html body .opt[aria-pressed="true"]{background:#F7B500!important;border-color:#F7B500!important;color:#0A0A0B!important}
 html body .opt,html body .opts button{background:#17171A!important;border-color:#2B2B30!important;color:#F6F1E6!important}
+
+/* ===== runtime-injected product cards (category pages) ===== */
+html body [class*="card"],html body [class*="Card"],html body .krcard,html body .pcard,html body .prodcard,html body .gcard{
+ background:#17171A!important;border-color:#2B2B30!important;color:#F6F1E6!important}
+html body [class*="card"] h3,html body [class*="card"] h4,html body [class*="card"] b,html body [class*="card"] strong{color:#F6F1E6!important}
+html body [class*="card"] .det,html body [class*="card"] .code,html body [class*="card"] .meta,html body [class*="card"] small{color:#A8A29A!important}
+
+/* ===== filter pills: one consistent state pair in both groups ===== */
+html body .kinds button,html body .tdfb-chip{background:#17171A!important;border:1px solid #2B2B30!important;color:#D9D2C4!important}
+html body .kinds button.on,html body .tdfb-chip.on{background:#F7B500!important;border-color:#F7B500!important;color:#0A0A0B!important;font-weight:700!important}
+html body .kinds button:not(.on):hover,html body .tdfb-chip:not(.on):hover{background:#242428!important;color:#F6F1E6!important}
+/* WhatsApp green: deeper, still WhatsApp, white text stays legible */
+html body .btn.wa,html body a.btn.wa,html body .wa-btn{background:linear-gradient(180deg,#1FA855,#178A44)!important;color:#FFFFFF!important}
