@@ -135,7 +135,13 @@
     try {
       var gal = document.getElementById('gal');
       if (!gal) return;
-      var cards = [].slice.call(gal.querySelectorAll('.kcard')).filter(function (c) { return !meterVal(c.getAttribute('data-code') || ''); });
+      var M0 = window.TD_CARD_PRICES || {};
+      var cards = [].slice.call(gal.querySelectorAll('.kcard')).filter(function (c) {
+        var k = String(c.getAttribute('data-code') || '').toUpperCase();
+        if (meterVal(k)) return false;
+        if (M0[k] != null) return false;
+        return true;
+      });
       var seq = cards.map(function (c) {
         var host = (c.parentElement && c.parentElement.classList.contains('pincard')) ? c.parentElement : c;
         var p = host.querySelector('.pprice');
