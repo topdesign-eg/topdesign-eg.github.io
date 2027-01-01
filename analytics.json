@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T09:00:00+02:00",
+  "updated": "2027-01-01T09:10:00+02:00",
   "today": 2,
   "yesterday": 4,
   "last7": 39,
@@ -33,7 +33,10 @@
       "views": 16
     }
   ],
-  "whatsapp_clicks": 0,
-  "call_clicks": 0,
+  "contact_events": 7,
+  "contact_split_available": false,
+  "contact_note": "أحداث التواصل (generate_lead) — لسه مش مقسومة واتساب/اتصال",
+  "whatsapp_clicks": null,
+  "call_clicks": null,
   "excluded_us": true
 }
