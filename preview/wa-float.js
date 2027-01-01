@@ -114,12 +114,12 @@
     var leftSide=(anchor.left+anchor.width/2) < vw/2;
     if(leftSide){ a.style.left=Math.max(10,Math.round(anchor.left))+'px'; a.style.right='auto'; }
     else { a.style.right=Math.max(10,Math.round(vw-anchor.right))+'px'; a.style.left='auto'; }
-    a.style.bottom=Math.round(vh-topMost+24)+'px';
+    a.style.bottom=Math.round(vh-topMost+14)+'px';
   }
   function callGo(){try{call();}catch(e){}}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',callGo); else callGo();
   window.addEventListener('load',callGo); setTimeout(callGo,1200); setTimeout(callGo,3000); setTimeout(callGo,6000);
-  window.addEventListener('resize',callGo);
+  window.addEventListener('resize',callGo); var _n=0; var _iv=setInterval(function(){callGo(); if(++_n>14) clearInterval(_iv);},700);
   var lastY=-1;
   window.addEventListener('scroll',function(){ var y=window.pageYOffset; if(Math.abs(y-lastY)>40){lastY=y;callGo();} },{passive:true});
 })();
