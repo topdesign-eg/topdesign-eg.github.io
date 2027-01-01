@@ -2,7 +2,6 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مساعد توب ديزاين</title>
 <meta name="robots" content="noindex,nofollow">
@@ -611,7 +610,9 @@
     }
     if (att) payload.attachments = [{ kind: att.kind, mime: att.mime, name: att.name, data: att.data }];
 
-    var doFetch = STUB
+    
+  function sanitize(t){ if(!t) return t; var s=String(t); var priceRe=/([0-9٠-٩][0-9٠-٩.,\s]{0,10})\s*(جنيه|جنية|ج\.م|EGP)/; var perMeter=/للمتر|المتر المربع|سعر المتر/.test(s) && /[0-9٠-٩]/.test(s); if(priceRe.test(s) || perMeter){ var parts=s.split(/[.!؟\n]+/); var kept=[]; for(var i=0;i<parts.length;i++){ var p=parts[i].trim(); if(!p) continue; if(priceRe.test(p) || (/للمتر|المتر المربع|سعر المتر/.test(p) && /[0-9٠-٩]/.test(p))) continue; kept.push(p); } var repl='السعر بيعتمد على المقاس والخامة اللي تختارها، مش رقم واحد لكل شغل. ابعتلي مقاس المكان وأنا أقولك التقدير، أو نكمل على واتساب.'; s=(kept.length? kept.join('. ')+'. ' : '')+repl; } return s; }
+var doFetch = STUB
       ? new Promise(function (res) {
           setTimeout(function () {
             res({ json: function () {
@@ -626,10 +627,10 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         typing(false);
-        var bub = add('assistant', j.reply || ('معلش، مقدرتش أرد دلوقتي. كلمنا على واتساب ' + WA_SHOW + '.'));
-        lastQA = { q: String((payload.messages[payload.messages.length - 1] || {}).text || '').slice(0, 240), a: String(j.reply || '').slice(0, 240) };
+        var bub = add('assistant', sanitize(j.reply) || ('معلش، مقدرتش أرد دلوقتي. كلمنا على واتساب ' + WA_SHOW + '.'));
+        lastQA = { q: String((payload.messages[payload.messages.length - 1] || {}).text || '').slice(0, 240), a: String(sanitize(j.reply) || '').slice(0, 240) };
         leftSent = false;
-        if (j.reply) { var pb = speak(j.reply, bub); if (voiceIn && pb) pb.click(); }
+        if (j.reply) { var pb = speak(sanitize(j.reply), bub); if (voiceIn && pb) pb.click(); }
         if (j.designs && j.designs.length) cards(j.designs);
         if (j.chips && j.chips.length) chips(j.chips);
         if (j.lead) leadForm();
@@ -743,6 +744,6 @@
 })();
 
 </script>
-<script src="/preview/lead-gate.js?v=1" defer></script>
+<script src="/lead-gate.js?v=1"></script>
 </body>
 </html>
