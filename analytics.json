@@ -1,36 +1,36 @@
 {
-  "updated": "2026-12-31T08:45:00+02:00",
-  "today": 1,
-  "yesterday": 5,
+  "updated": "2027-01-01T09:00:00+02:00",
+  "today": 2,
+  "yesterday": 4,
   "last7": 39,
-  "last28": 96,
+  "last28": 97,
   "sources": [
     {
       "name": "بحث جوجل",
-      "sessions": 3
+      "sessions": 14
     },
     {
       "name": "مباشر",
-      "sessions": 3
+      "sessions": 0
     },
     {
       "name": "سوشيال",
-      "sessions": 0
+      "sessions": 1
     }
   ],
-  "avg_time_seconds": 112,
+  "avg_time_seconds": 768,
   "top_pages": [
     {
-      "path": "/",
-      "views": 2
+      "path": "/kitchens.html",
+      "views": 19
     },
     {
-      "path": "/kitchen-meter-price.html",
-      "views": 2
+      "path": "/index.html",
+      "views": 18
     },
     {
-      "path": "/library.html",
-      "views": 2
+      "path": "/bath.html",
+      "views": 16
     }
   ],
   "whatsapp_clicks": 0,
