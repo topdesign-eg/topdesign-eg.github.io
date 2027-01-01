@@ -5,6 +5,13 @@
 (function () {
   'use strict';
   var busy = false;
+  /* سعر المتر المعتمد من محمد: المطبخ 7500 والدريسنج 6800 لكل كارت في القسمين.
+     الرقم بيظهر بنفس ستايل السعر (رقم برتقالي + جنيه أصغر) واللافتة بتبقى «سعر المتر». */
+  var METER = { KT: 7500, DR: 6800 };
+  function meterVal(k) {
+    var pre = String(k || '').split('-')[0].toUpperCase();
+    return METER[pre] || null;
+  }
   function num(s) {
     var m = String(s || '').replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
       .match(/[0-9][0-9,]*/);
@@ -17,6 +24,33 @@
       for (var i = 0; i < els.length; i++) {
         var k = String(els[i].getAttribute('data-code') || '').toUpperCase();
         if (!k) continue;
+        var mv = meterVal(k);
+        if (mv) {
+          var pm = els[i].querySelector('.pprice');
+          if (!pm) {
+            pm = document.createElement('div');
+            pm.className = 'pprice';
+            pm.innerHTML = '<span class="pl">سعر المتر</span><b></b>';
+            var anchor = els[i].querySelector('.ord, .kbtn, a.btn, .cart');
+            if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(pm, anchor);
+            else els[i].appendChild(pm);
+          }
+          pm.style.display = '';
+          pm.style.visibility = '';
+          var bm = pm.querySelector('b');
+          if (bm) {
+            var txtm = Number(mv).toLocaleString('en-US');
+            if (bm.getAttribute('data-cp') !== txtm) {
+              bm.innerHTML = '<span dir="ltr" style="unicode-bidi:isolate">' + txtm + '</span> <span class="pc">جنيه</span>';
+              bm.setAttribute('data-cp', txtm);
+            }
+            bm.className = String(bm.className).replace(/\bmut\b/g, '').trim();
+          }
+          var labm = pm.querySelector('.pl');
+          if (labm && labm.textContent.trim() !== 'سعر المتر') labm.textContent = 'سعر المتر';
+          pm.setAttribute('data-card-price', '1');
+          continue;
+        }
         var NP = window.TD_NO_PRICE || [];
         var pz = els[i].querySelector('.pprice');
         /* الصور غير المنتج: قبل كده كان سطر السعر بيتخفي خالص، فالكارت بيبقى أقصر من
@@ -66,7 +100,7 @@
     try {
       var gal = document.getElementById('gal');
       if (!gal) return;
-      var cards = [].slice.call(gal.querySelectorAll('.kcard'));
+      var cards = [].slice.call(gal.querySelectorAll('.kcard')).filter(function (c) { return !meterVal(c.getAttribute('data-code') || ''); });
       var seq = cards.map(function (c) {
         var host = (c.parentElement && c.parentElement.classList.contains('pincard')) ? c.parentElement : c;
         var p = host.querySelector('.pprice');
