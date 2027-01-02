@@ -77,7 +77,7 @@
 
   /* ===== زر اتصال بتوب ديزاين — دايرة جنب الواتساب (معاينة) ===== */
   var TEL='+201017265996';
-  var SVGPH='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1 2 2.6 3.6 4.6 4.6l1.6-1.6c.2-.2.5-.3.8-.2 1 .3 2 .5 3.1.5.4 0 .7.3.7.7V18c0 .4-.3.7-.7.7C9.6 18.7 5.3 14.4 5.3 7.3c0-.4.3-.7.7-.7h3.2c.4 0 .7.3.7.7 0 1.1.2 2.1.5 3.1.1.3 0 .6-.2.8l-1.6 1.6z"/></svg>';
+  var SVGPH='<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1 2 2.6 3.6 4.6 4.6l1.6-1.6c.2-.2.5-.3.8-.2 1 .3 2 .5 3.1.5.4 0 .7.3.7.7V18c0 .4-.3.7-.7.7C9.6 18.7 5.3 14.4 5.3 7.3c0-.4.3-.7.7-.7h3.2c.4 0 .7.3.7.7 0 1.1.2 2.1.5 3.1.1.3 0 .6-.2.8l-1.6 1.6z"/></svg>';
   function callCss(){ if(document.getElementById('tdcall-css'))return;
     var s=document.createElement('style'); s.id='tdcall-css';
     s.textContent='.tdcall{position:fixed;z-index:2147483000;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#111827;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.28);text-decoration:none;-webkit-tap-highlight-color:transparent} .tdcall:active{transform:scale(.95)} .tdcall-tip{position:fixed;z-index:2147483000;background:#111827;color:#fff;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:7px 10px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:nowrap;direction:rtl;opacity:1;transition:opacity .5s}';
